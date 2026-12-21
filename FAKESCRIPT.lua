@@ -2317,6 +2317,48 @@ local function addPatternRing(name, x, y, diameter, color, transparency, thickne
     return stroke
 end
 
+local function addPatternDiamond(name, x, y, size, color, transparency)
+    local diamond = Instance.new("Frame")
+    diamond.Name = name
+    diamond.AnchorPoint = Vector2.new(0.5, 0.5)
+    diamond.Size = UDim2.fromOffset(size, size)
+    diamond.Position = UDim2.fromOffset(x, y)
+    diamond.Rotation = 45
+    diamond.BackgroundColor3 = color
+    diamond.BackgroundTransparency = transparency or 0
+    diamond.BorderSizePixel = 0
+    diamond.ZIndex = 3
+    diamond.Active = false
+    diamond.Parent = patternRoot
+    addCorner(diamond, 2)
+    return diamond
+end
+
+local function addDotCluster(name, x, y, rows, columns, spacing, color, transparency)
+    local dots = {}
+    local dotSize = 2.5
+    for row = 0, rows - 1 do
+        for column = 0, columns - 1 do
+            local dot = Instance.new("Frame")
+            dot.Name = name .. "_" .. row .. "_" .. column
+            dot.Size = UDim2.fromOffset(dotSize, dotSize)
+            dot.Position = UDim2.fromOffset(
+                x + column * spacing,
+                y + row * spacing
+            )
+            dot.BackgroundColor3 = color
+            dot.BackgroundTransparency = transparency or 0
+            dot.BorderSizePixel = 0
+            dot.ZIndex = 3
+            dot.Active = false
+            dot.Parent = patternRoot
+            addCorner(dot, 2)
+            dots[#dots + 1] = dot
+        end
+    end
+    return dots
+end
+
 local orbitStrokes = {}
 -- Three separated decorative islands. No concentric stacks, crossing constellations,
 -- or dot fields sitting on top of the main shapes.
