@@ -1,42 +1,36 @@
-12:33:30 -- [PB SPREAD STATE]	========== START ==========
-12:33:30 -- [PB SPREAD STATE]	candidateScripts=246	loadedModulesOK=true	loadedModules=213
-12:33:30 -- [PB SPREAD STATE]	targets: full cf state + all game-owned NoSpread / shot / remote callsites
-12:33:30 -- [PB SPREAD STATE]	TARGET_CF	StarterPlayer.StarterPlayerScripts.cf	decompiling
-12:33:31 -- [PB SPREAD STATE]	CF_SOURCE	bytes=871620
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=1 offset=21833 range=20733-22933 -----
-12:33:31 -- [PB SPREAD STATE]	     if u1934 and u1934.SendSetKarambit then
-            u1934.SendSetKarambit(v1)
+12:55:17 -- [PB MOD TRACE] ========== START ==========
+12:55:17 -- [PB MOD TRACE] LocalPlayer=ink_lov2
+12:55:17 -- [PB MOD TRACE] SharedEngine=ReplicatedStorage.SharedEngine
+12:55:17 -- [PB MOD TRACE] getloadedmodulesCallOK=true count=213
+12:55:17 -- [PB MOD TRACE] targets=184
+12:55:17 -- [PB MOD TRACE] Needles=AdminModifiers,adminModifiers,RapidFire,rapidFire,InfAmmo,infAmmo,NoSpread,noSpread,no_spread,IsNoSpread,ExecutePrimaryFire,SendWeaponAction,WriteClientWeaponAction,OP_CL_WEAPON_ACTION,FireRate,fireRate,NextFire,nextFire,FireCooldown,fireCooldown,CanFire,canFire,LastFire,lastFire,FireDelay,fireDelay,Ammo,ammo,ReserveAmmo,reserveAmmo,Clip,clip,Reload,reload,GetSpread,GetInaccuracy,SpreadSeed,CalculateSpreadOffset,SV_ADMIN_SYNC,ReadAdminSync
+12:55:17 -- [PB MOD TRACE] PROGRESS 1/184 Players.ink_lov2.PlayerScripts.ac reason=priority-live-ac
+12:55:17 -- [PB MOD TRACE] SOURCE_MATCH Players.ink_lov2.PlayerScripts.ac bytes=4831 totalHits=1 displayed=1
+12:55:17 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.ac #1 keys=reload range=4514-4831 ---
+12:55:17 -- [PB MOD TRACE] 15 (val)
+    local v1
+    local v2 = table.create(12)
+    local v3 = #u16
+
+    for i = 1, v3, 12 do
+        table.clear(v2)
+
+        v1 = math.min(i + 12 - 1, #u16)
+
+        for j = i, v1 do
+            table.insert(v2, u16[j])
         end
 
-        if u67 and u68 then
-            local EquippedItem = u67:GetEquippedItem()
-
-            if EquippedItem and EquippedItem.Id == "Knife" then
-                if u69 and u1887 then
-                    u1887(u69, "Knife")
-                end
-
-                u68:StopLayer(4)
-                u68:StopLayer(3)
-
-                if v1 then
-                    u68:PlayAnim("ButterflyHold", true)
-                    u68:PlayAnim("ButterflyEquip", true)
-
-                    return
-                end
-
-                Ru()
-            end
-        end
+        pcall(u15.PreloadAsync, u15, v2)
+        task.wait(0.05)
     end
-
-    function u17.SetButterfly(a1) -- Line: 4; upvalues: Rq (val)
-        Rq()
-    end
-
-    ;(LocalPlayer:GetAttributeChangedSignal("Karambit")):Connect(Ru)
-    ;(LocalPlayer:GetAttributeChangedSignal("Butterfly")):Connect(Rq)
+end)
+12:55:17 -- [PB MOD TRACE] PROGRESS 2/184 Players.ink_lov2.PlayerScripts.ax reason=priority-live-ax
+12:55:17 -- [PB MOD TRACE] PROGRESS 3/184 Players.ink_lov2.PlayerScripts.bx reason=priority-live-bx
+12:55:17 -- [PB MOD TRACE] PROGRESS 4/184 Players.ink_lov2.PlayerScripts.cf reason=priority-live-cf
+12:55:18 -- [PB MOD TRACE] SOURCE_MATCH Players.ink_lov2.PlayerScripts.cf bytes=871616 totalHits=198 displayed=36
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #1 keys=NoSpread,RapidFire,InfAmmo,AdminModifiers range=21583-22534 ---
+12:55:18 -- [PB MOD TRACE] al("Butterfly")):Connect(Rq)
     Ru()
     Rq()
 end
@@ -75,200 +69,9 @@ do
             DoubleTapKey = "NONE",
             DoubleTapMode = "Toggle",
             TargetSelection = "Highest damage",
-            Hitchance = 50,
-            MinDmg = false,
-            MinDmgValue = 10,
-            OverrideMinDmg = false,
-            OverrideMinDmgActive = false,
-            OverrideMinDmgKey = "NONE",
-            OverrideMinDmgMode = "Toggle",
-            OverrideMinDmgValue = 20,
-            BAim = false,
-            BAimActive = false,
-            BAimKey = "NONE",
-            BAimMode = "
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=3 offset=57208 range=56108-58308 -----
-12:33:31 -- [PB SPREAD STATE]	Anim("Idle")
-
-do
-    local v19 = if not u17.Butterfly then
-        if not u17.Karambit then "KnifeHold" else "KarambitHold"
-    else
-        "ButterflyHold"
-    u68:PlayAnim(v19)
-end
-
-local u3165 = 0
-local u3168 = 0
-local u3171 = 0
-local u3174 = 0
-local u3176 = {}
-
-function da.GetVisualRig(a1) -- Line: 4; upvalues: u3176 (val)
-    return u3176[a1]
-end
-
-local u3179 = {}
-local u3182 = {}
-local u3184 = {}
-local u3187 = {}
-local u3189 = {}
-local u3192 = {}
-local u3195 = {}
-local u3198 = {}
-
-do
-    local u3200 = {}
-    local u3203 = {}
-
-    if u2061 and u2061.SetSlotMappings then
-        u2061.SetSlotMappings(u3189, u3192)
-    end
-
-    local u2512 = {}
-    local u3205 = nil
-    local u3207 = nil
-    local u2414 = {
-        ArmsEnabled = false,
-        ArmsMaterial = "Default",
-        ArmsTransparency = 0,
-        WeaponEnabled = false,
-        WeaponMaterial = "Default",
-        WeaponTransparency = 0,
-    }
-    u2414.ArmsColor = Color3.fromRGB(255, 255, 255)
-    u2414.WeaponColor = Color3.fromRGB(255, 255, 255)
-    u2514.CustomVM = u2414
-
-    local function at(a1) -- Line: 4; upvalues: u3070 (val), LocalPlayer (val), u3200 (val), u1647 (val)
-        if a1 and not u3070.FriendlyFire then
-            local Attribute = LocalPlayer:GetAttribute("Team")
-
-            if Attribute and Attribute ~= "None" and Attribute ~= "" then
-                local v1
-                local v2 = u3200[a1]
-
-                if v2 ~= nil then
-                    v1 = false
-
-                    if v2 ~= "" then
-                        v1 = false
-
-                        if v2 ~= "None" then
-                            v1 = v2 == Attribute
-                        end
-                    end
-
-                    return v1
-                end
-
-                local Attribute_2 = a1:GetAttribute("Team")
-
-                if not Attribute_2 and a1.Parent then
-                    Attribute_2 = a1.Parent:GetAttribute("Team")
-                end
-
-                if not Attribute_2 and a1.Parent then
-                    v1 = u1647:FindFirstChild(a1.Parent.Name)
-
-                    if v1 then
-                        Attribute_2 = v1:GetAttribute("Team")
-                    end
-                end
-
-    
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=5 offset=306017 range=304917-307117 -----
-12:33:31 -- [PB SPREAD STATE]	cal v10 = {damage = 0, id = v9}
-                    v10.tick = v4 or v6 and v6.tick or 0
-                    v10.target = v1
-                    v10.player = v3
-                    v10.hitbox = v8
-                    v10.hitbox_id = v2
-                    v10.hitchance = v5 and v5 > 0 and v5 or v6 and v6.hitchance or 0
-                    v10.reason = v7
-                    v10.resolved_yaw = v6 and v6.resolved_yaw or 0
-
-                    FireAimbotEvent("aim_miss", v10)
-                end
-            end
-        )
-
-        u1452.RegisterHandler(
-            SV_BULLET_IMPACT,
-            function(a1, a2) -- Line: 4; upvalues: ReadBulletImpact (val), u1982 (upval)
-                if a2 < 15 then
-                    return
-                end
-
-                local v1, v2, v3, v4, v5 = ReadBulletImpact(a1)
-
-                if u1982 and u1982.CorrectBulletImpact then
-                    u1982.CorrectBulletImpact(v1, v2, v3, v4, v5)
-                end
-            end
-        )
-    end)()
-
-    ;(function()
-        -- Line: 4
-        -- upvalues: u1748 (val), u1452 (val), u2818 (ref), u3070 (val), u2085 (val), LocalPlayer (val), u2752 (val)
-        -- upvalues: u2864 (ref), u1934 (val), u2887 (ref), u2980 (ref), u3002 (ref), u3024 (ref)
-        local bs = require(u1748:WaitForChild("bs"))
-        local db = require(u1748:WaitForChild("db"))
-        local di = require(u1748:WaitForChild("di"))
-        local es = require(u1748:WaitForChild("es"))
-        local SV_CONFIG_RESPONSE = db.Opcodes.SV_CONFIG_RESPONSE
-        local ReadConfigResponse = db.Packets.Config.ReadConfigResponse
-        local SV_USER_CONFIGS = db.Opcodes.SV_USER_CONFIGS
-        local ReadUserConfigs = db.Packets.Config.ReadUserConfigs
-        local SV_SYNC_CROSSHAIR = db.Opcodes.SV_SYNC_CROSSHAIR
-        local ReadSyncCrosshair = db.Packets.Config.ReadSyncCrosshair
-        local SV_ADMIN_SYNC = db.Opcodes.SV_ADMIN_SYNC
-        local ReadAdminSync = db.Packets.Admin.ReadAdminSync
-        local SV_ANNOUNCE = db.Opcodes.SV_ANNOUNCE
-        local ReadServerAnnounce = db.Packets.ReadServerAnnounce
-        local u52 = nil
-
-        local function hy(a1) -- Line: 4; upvalues: u52 (ref), u1748 (upval)
-     
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=6 offset=312678 range=311578-313778 -----
-12:33:31 -- [PB SPREAD STATE]	      if _Window.OnShareCodeUpdated then
-                                    pcall(_Window.OnShareCodeUpdated, v4)
-                                end
-                            end
-                        end
-                    end
-
-                    if _Window.OnConfigListUpdated then
-                        pcall(_Window.OnConfigListUpdated)
-                    end
-                end
-            end
-        )
-
-        u1452.RegisterHandler(
-            SV_SYNC_CROSSHAIR,
-            function(a1, a2) -- Line: 4; upvalues: ReadSyncCrosshair (val), es (val), u2818 (upval)
-                if a2 < 3 then
-                    return
-                end
-
-                local v1 = ReadSyncCrosshair(a1)
-
-                if v1 ~= "" then
-                    local v2 = es.Deserialize(v1)
-
-                    if u2818 then
-                        u2818(v2)
-                    end
-                end
-            end
-        )
-
-        u1452.RegisterHandler(
-            SV_ADMIN_SYNC,
-            function(a1, a2)
-                -- Line: 4
+  
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #2 keys=NoSpread,RapidFire,InfAmmo range=312622-313763 ---
+12:55:18 -- [PB MOD TRACE] 4
                 -- upvalues: ReadAdminSync (val), u3070 (upval), u2085 (upval), LocalPlayer (upval)
                 if a2 < 2 then
                     return
@@ -294,74 +97,9 @@ do
 
         u1452.RegisterHandler(
             SV_ANNOUNCE,
-            function(a1, a2) -- Line: 4; upvalues: Rea
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=16 offset=317361 range=316261-318461 -----
-12:33:31 -- [PB SPREAD STATE]	34.SendPingReport then
-                    u1934.SendPingReport(v1)
-                end
-
-                task.wait(10)
-            end
-        end)
-    end)()
-
-    ;(function()
-        -- Line: 4
-        -- upvalues: ft (val), eh (val), u1958 (val), u1934 (val), u2414 (val), u17 (ref), u3198 (val), u1647 (val)
-        -- upvalues: u1345 (ref), u1675 (val), LocalPlayer (val), u63 (ref), u64 (ref), u3132 (ref), da (val)
-        -- upvalues: u1344 (ref), u2610 (ref), u1272 (ref), u2658 (ref), CurrentCamera (ref), u1310 (ref), u1311 (ref)
-        -- upvalues: u2586 (ref), u2958 (val), u1267 (ref), u1273 (ref), u1274 (ref), u1268 (ref), u1269 (ref)
-        -- upvalues: u1270 (ref), u1586 (val), u68 (ref), u3134 (ref), u1286 (ref), u1287 (ref), u1288 (ref)
-        -- upvalues: u1322 (ref), u1773 (ref), u1271 (ref), u67 (ref), u1645 (ref), u1430 (ref), u1275 (ref)
-        -- upvalues: u1302 (ref), u1428 (ref), u1429 (ref), u1619 (val), u2061 (val), u3189 (val), u3192 (val), at (val)
-        -- upvalues: u3176 (val), u3184 (val), u3179 (val), u2204 (val), dh (val), u2486 (ref), u2462 (ref), u3070 (val)
-        -- upvalues: u2316 (val), u1793 (ref), u2224 (val), u3211 (val), u1266 (val), u69 (ref), u1887 (ref)
-        -- upvalues: u2010 (val), u2109 (val), u2510 (ref), u1982 (val), u1301 (ref), u1305 (ref), u1303 (ref)
-        -- upvalues: u1296 (ref), u1297 (ref), u1298 (ref), u2538 (ref), u1313 (ref), u1314 (ref), u1315 (ref)
-        -- upvalues: u1316 (ref), u1317 (ref), u1318 (ref), u2775 (ref), u2085 (val), u1319 (ref), u1320 (ref)
-        -- upvalues: u1400 (ref), u1323 (ref), ReplicatedStorage (val), u1703 (val)
-        local PlaySpatial = ft.PlaySpatial
-        local PlaySequence = ft.PlaySequence
-        local StopDeploy = ft.StopDeploy
-        local PlayDeploy = ft.PlayDeploy
-        local PlayLocalShoot = ft.PlayLocalShoot
-        local u10 = {}
-
-        for i, j in eh.Weapons do
-            if 0 < (j.ClipSize or 0) and j.Recoil then
-                u10[i] = (table.freeze(u1958.GenerateRecoilTable(j)))
-            end
-        end
-
-        table.freeze(u10)
-
-        local SendWeaponAction = u1934.SendWeaponAction
-        local u28 = nil
-        local u29 = nil
-
-
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=17 offset=333049 range=331949-334149 -----
-12:33:31 -- [PB SPREAD STATE]	 camYaw = function() -- Line: 4; upvalues: u1310 (upval)
-                return u1310
-            end,
-            camPitch = function() -- Line: 4; upvalues: u1311 (upval)
-                return u1311
-            end,
-            slotToCollide = u3189,
-            collideToSlot = u3192,
-            getLocalCollide = function() -- Line: 4; upvalues: u3134 (upval)
-                return u3134
-            end,
-            isTeammate = at,
-            isProtected = ho,
-            remoteVisualRigs = u3176,
-            remotePrevPositions = u3184,
-            remoteAnimControllers = u3179,
-            getBacktrackInterp = function(a1) -- Line: 4; upvalues: u2204 (upval), dh (upval)
-                return u2204[a1], dh
-            end,
-            getEquippedItem = function() -- Line: 4; upvalues: u67 (upval)
-                if u67 then
+            function(a1, a2) -- Line: 4; up
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #3 keys=adminModifiers range=332768-333548 ---
+12:55:18 -- [PB MOD TRACE]          if u67 then
                     return (u67:GetEquippedItem())
                 end
 
@@ -382,41 +120,9 @@ do
 
         function u17.GetRagebotTarget(a1, a2, a3, a4, a5, a6, a7, a8) -- Line: 4; upvalues: u2061 (upval)
             return u2061.GetTarget(a1, a2, a3, a4, a5, a6, a7, a8)
-        end
-
-        u17.GetEffectiveMinDmg = GetEffectiveMinDmgValue
-
-        local function Ye(a1) -- Line: 4; upvalues: u17 (upval), u2316 (upval), u1793 (upval), u2224 (upval)
-            local v1 = u17
-            local v2 = v1 and v1.DoubleTap == true
-            local v3 = v1 and v1.DoubleTapActive == true
-            local v4, v5, v6 = u2316.GetDTStats()
-            local DoubleTapRechargeCooldownTicks = v1 and v1.DoubleTapRechargeCooldownTicks or 0
-
-            if u1793 then
-                return false
-            end
-
-            if v1
-                and v2
-                and v3
-     
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=19 offset=344240 range=343140-345340 -----
-12:33:31 -- [PB SPREAD STATE]	dispatch = if not v58 then 27 else 26
-                                end
-                            elseif dispatch < 39 then
-                                if dispatch < 32 then
-                                    if dispatch < 29 then
-                                        if dispatch < 27 then
-                                            FireRate = 0.25
-                                            dispatch = 30
-                                        elseif dispatch < 28 then
-                                            dispatch = if not v55 then 29 else 28
-                                        else
-                                            FireRate = v55.FireRate
-                                            dispatch = if FireRate then 30 else 29
-                                        end
-                                    elseif dispatch < 30 then
+       
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #4 keys=RapidFire range=343982-344762 ---
+12:55:18 -- [PB MOD TRACE] seif dispatch < 30 then
                                         FireRate = 0.25
                                         dispatch = 30
                                     elseif dispatch < 31 then
@@ -429,38 +135,9 @@ do
                                     if dispatch < 33 then
                                         dispatch = if not (v44 - u1430 < FireRate) then 34 else 33
                                     elseif dispatch < 34 then
-                                        return false
-                                    else
-                                        dispatch = if not u1645(EquippedItem.Id) then 37 else 35
-                                    end
-                                elseif dispatch < 37 then
-                                    if not (dispatch < 36) then
-                                        return false
-                                    end
-
-                                    dispatch = if not (v44 < u1275) then 37 else 36
-                                else
-                       
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=20 offset=347671 range=346571-348771 -----
-12:33:31 -- [PB SPREAD STATE]	                                dispatch = if dispatch < 45 then
-                                        if v55.Category == "Grenade" then 48 else 45
-                                    else
-                                        if EquippedItem.Category == "Grenade" then 48 else 46
-                                elseif dispatch < 43 then
-                                    return true
-                                else
-                                    dispatch = if not v55 then 45 else 44
-                                end
-                            elseif dispatch < 49 then
-                                if dispatch < 47 then
-                                    dispatch = if EquippedItem.Id == "HE" then 48 else 47
-                                elseif dispatch < 48 then
-                                    dispatch = if EquippedItem.Id ~= "Molotov" then 113 else 48
-                                else
-                                    u1430 = v44
-                                    v59 = u3211[EquippedItem.Id] or "GrenadeThrow"
-                                    v58 = u3070
-                                    dispatch = if not v58 then 52 else 49
+                 
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #5 keys=InfAmmo range=347687-348467 ---
+12:55:18 -- [PB MOD TRACE]                       dispatch = if not v58 then 52 else 49
                                 end
                             elseif dispatch < 51 then
                                 if dispatch < 50 then
@@ -475,35 +152,9 @@ do
                             else
                                 dispatch = if not u68 then 56 else 53
                             end
-                        elseif dispatch < 84 then
-                            if dispatch < 66 then
-                                if dispatch < 59 then
-                                    if dispatch < 56 then
-                                        if dispatch < 54 then
-                                            dispatch = if v58 then
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=22 offset=366304 range=365204-367404 -----
-12:33:31 -- [PB SPREAD STATE]	      end
-                                            end
-                                        end
-                                    end
-                                )
-
-                                dispatch = 112
-                            end
-                        elseif dispatch < 113 then
-                            return true
-                        else
-                            dispatch = if not v55 then 127 else 114
-                        end
-                    elseif dispatch < 207 then
-                        if dispatch < 140 then
-                            if dispatch < 127 then
-                                if dispatch < 120 then
-                                    if dispatch < 117 then
-                                        if dispatch < 115 then
-                                            dispatch = if not (0 < v55.ClipSize) then 127 else 115
-                                        elseif dispatch < 116 then
-                                            ClipSize = EquippedItem.Ammo or 0
+                        elseif dispatch 
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #6 keys=InfAmmo range=366173-366953 ---
+12:55:18 -- [PB MOD TRACE]                                ClipSize = EquippedItem.Ammo or 0
                                             dispatch = if not u3070 then 119 else 116
                                         else
                                             dispatch = if u3070.InfAmmo ~= true then 119 else 117
@@ -514,147 +165,41 @@ do
                                         EquippedItem.Ammo = v55.ClipSize
                                         ClipSize = v55.ClipSize
                                         dispatch = 119
-                                    else
-                                        dispatch = if not (ClipSize <= 0) then 124 else 120
+                                 
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #7 keys=InfAmmo range=367955-368735 ---
+12:55:18 -- [PB MOD TRACE]                   else
+                                        dispatch = if not u3070 then 126 else 125
                                     end
-                                elseif dispatch < 123 then
-                                    if dispatch < 121 then
-                                        u1273 = false
-                                        u1274 = 0
-                                        dispatch = if not (0 < (EquippedItem.Reserve 
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=26 offset=391208 range=390108-392308 -----
-12:33:31 -- [PB SPREAD STATE]	atch = if Magnitude then 208 else 207
-                        end
-                    elseif dispatch < 234 then
-                        if dispatch < 220 then
-                            if dispatch < 213 then
-                                if dispatch < 210 then
-                                    if dispatch < 208 then
-                                        Magnitude = 6.5
-                                        dispatch = 208
-                                    elseif dispatch < 209 then
-                                        StopDeploy()
+                                elseif dispatch < 126 then
+                                    dispatch = if u3070.InfAmmo == true then 127 else 126
+                                else
+                                    EquippedItem.Ammo = math.max(0, ClipSize - 1)
+                                    u67:NotifySlotChanged(EquippedItem.Slot, EquippedItem)
 
-                                        dispatch = if not v8 then 222 else 209
-                                    else
-                                        dispatch = if not (v4 <= Magnitude) then 222 else 210
-                                    end
-                                elseif dispatch < 211 then
-                                    v14 = not at(v8)
-                                    dispatch = if v14 then 214 else 211
-                                elseif dispatch < 212 then
-                                    dispatch = if u3070.FriendlyFire == true then 213 else 212
-                                else
-                                    v14 = false
-                                    dispatch = 214
+                                    dispatch = 127
                                 end
-                            elseif dispatch < 216 then
-                                if dispatch < 214 then
-                                    v14 = true
-                                    dispatch = 214
-                                elseif dispatch < 215 then
-                                    dispatch = if not v7 then 216 else 215
-                                else
-                                    v15 = u2109.PredictMeleeHit(v7, "Knife", v10, HITBOX_UPPER_TORSO, v5 + v9 * v4, v5, v9, v8, u3176[v8], u1322 % 65536, ho(v8), v14)
-                                    dispatch = 217
-                                end
-                            elseif dispatch < 218 then
-                                if dispatch < 217 then
-                                    v15 = false
-                                    dispatch = 217
-                                else
-     
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=27 offset=401381 range=400281-402481 -----
-12:33:31 -- [PB SPREAD STATE]	ak
-                                                        else
-                                                            dispatch5 = 251
-                                                        end
-                                                    elseif not (dispatch5 < 252) then
-                                                        dispatch5 = if not at(i15) then 254 else 253
-                                                    elseif not i15.Parent then
-                                                        break
-                                                    else
-                                                        dispatch5 = 252
-                                                    end
-                                                elseif dispatch5 < 255 then
-                                                    if not (dispatch5 < 254) then
-                                                        v18 = da.IsDead[i14]
-                                                        dispatch5 = if v18 then 258 else 255
-                                                    elseif u3070.FriendlyFire ~= true then
-                                                        break
-                                                    else
-                                                        dispatch5 = 254
-                                                    end
-                                                elseif dispatch5 < 256 then
-                                                    dispatch5 = if (da.Health[i14] or 100) <= 0 then
-                                                        257
-                                                    else
-                                                        256
-                                                else
-                                                    v18 = not (dispatch5 < 257)
-                                                    dispatch5 = 258
-                                                end
-                                            elseif dispatch5 < 263 then
-                                                if dispatch5 < 260 then
-                                                    if not (dispatch5 <
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=28 offset=414353 range=413253-415453 -----
-12:33:31 -- [PB SPREAD STATE]	              u1982.CreateTaserZap(v14, v13)
-
-                        dispatch = if not v9 then 306 else 298
-                    end
-                elseif dispatch < 443 then
-                    if dispatch < 353 then
-                        if dispatch < 326 then
-                            if dispatch < 313 then
-                                if dispatch < 306 then
-                                    if dispatch < 303 then
-                                        if dispatch < 301 then
-                                            PredictMeleeHit_2 = u2109.PredictMeleeHit
-                                            v19 = v4 + LookVector_2 * v7
-                                            v24 = u3176[v9]
-                                            v25 = u1322 % 65536
-                                            v26 = ho(v9)
-                                            v27 = not at(v9)
-                                            dispatch = if v27 then 304 else 301
-                                        elseif dispatch < 302 then
-                                            dispatch = if u3070.FriendlyFire == true then 303 else 302
-                                        else
-                                            v27 = false
-                                            dispatch = 304
-                                        end
-                                    elseif dispatch < 304 then
-                                        v27 = true
-                                        dispatch = 304
-                                    elseif dispatch < 305 then
-                                        dispatch = if not PredictMeleeHit_2(v10, "Zeus", false, HITBOX_UPPER_TORSO_2, v19, v4, LookVector_2, v9, v24, v25, v26, v27) then
-                                            306
-                                        else
-                                            305
+                            elseif dispatch < 133 then
+                                if dispatch < 130 then
+                                    if dispatch < 128 then
+                    
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #8 keys=InfAmmo range=415505-416285 ---
+12:55:18 -- [PB MOD TRACE] then
+                                        v13 = u3070
+                                        dispatch = if not v13 then 310 else 307
+                                    elseif dispatch < 308 then
+                                        dispatch = if u3070.InfAmmo == true then 309 else 308
                                     else
-                                        v2 = v10
-                                        v3 = HITBOX_UPPER_TORSO_2
-                                        dispatch = 306
+                                        v13 = false
+                                        dispatch = 310
                                     end
-                                elseif dispatch < 309 then
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=31 offset=425520 range=424420-426620 -----
-12:33:31 -- [PB SPREAD STATE]	 v10 = v55.Inaccuracy.Stand[v5]
-                                dispatch = if v10 then 347 else 345
-                            else
-                                v10 = v55.Inaccuracy.Stand[1]
-                                dispatch = if v10 then 347 else 346
-                            end
-                        elseif dispatch < 349 then
-                            if dispatch < 347 then
-                                v10 = 0.003
-                                dispatch = 347
-                            elseif dispatch < 348 then
-                                dispatch = if not (u1428 < v10) then 349 else 348
-                            else
-                                u1428 = v10
-                                dispatch = 349
-                            end
-                        elseif dispatch < 351 then
-                            if dispatch < 350 then
+                                elseif dispatch < 311 then
+                                    if dispatch < 310 then
+                                        v13 = true
+                                        dispatch = 310
+                                    else
+                                  
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #9 keys=NoSpread,NoSpread range=425262-426472 ---
+12:55:18 -- [PB MOD TRACE]               if dispatch < 350 then
                                 Walk = u2958.IsActionDown("Walk")
                                 v15 = u1958.GetInaccuracy(u1428, v55, v5, v13, v9, v11, u1302, Walk)
                                 dispatch = if not u3070.NoSpread then 351 else 350
@@ -677,30 +222,9 @@ do
                                         v14 = 0
                                         dispatch = 355
                                     elseif dispatch < 355 then
-                                        v14 = u1958.GetSpread(v55, v5, v8, u1302)
-                                        dispatch = 355
-                                    else
-       
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=33 offset=449540 range=448440-450640 -----
-12:33:31 -- [PB SPREAD STATE]	                      end
-
-                            dispatch = 438
-                        else
-                            dispatch = if not (v17 < 1) then 440 else 439
-                        end
-                    elseif dispatch < 441 then
-                        if dispatch < 440 then
-                            v17 = 1
-                            dispatch = 440
-                        else
-                            v17 = Position_2 + LookVector_3 * v17 - v13
-                            Magnitude_4 = v17.Magnitude
-                            dispatch = if not (Magnitude_4 > 0.001) then 442 else 441
-                        end
-                    elseif dispatch < 442 then
-                        v11 = v17 / Magnitude_4
-                        v44 = math.asin((math.clamp(v11.Y, -1, 1)))
-                        v60 = math.atan2(-v11.X, -v11.Z)
+                                        v
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #10 keys=NoSpread range=449282-450062 ---
+12:55:18 -- [PB MOD TRACE] n2(-v11.X, -v11.Z)
                         dispatch = 442
                     else
                         v17 = u1958.SpreadSeed(v7, u2775, v60, v44)
@@ -716,81 +240,9 @@ do
                                         v19 = 0
                                         v20 = 0
                                         dispatch = 445
-                                    elseif dispatch < 445 then
-                                        v21, v22 = u1958.CalculateSpreadOffset(v18, v15, v14)
-                                        v19 = v21
-                                        v20 = v22
-                                        dispatch = 445
-                                    else
-                                        v18 = math.cos(v44)
-                                        v17 = math.sin(v44)
-                                        v15 = math.cos(v60)
-                                        v14 = math.sin(v60)
-  
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=34 offset=452498 range=451398-453598 -----
-12:33:31 -- [PB SPREAD STATE]	               else
-                                    v16.origin = v13
-                                    v16.direction = Unit_3
-                                    v16.teleported = false
-                                    dispatch = if v16.hitbox_id == 1 then 450 else 449
-                                end
-                            elseif dispatch < 452 then
-                                if dispatch < 450 then
-                                    v25 = false
-                                    dispatch = 451
-                                elseif dispatch < 451 then
-                                    v25 = true
-                                    dispatch = 451
-                                else
-                                    v16.high_priority = v25
-                                    u2061.FireAimbotEvent("aim_fire", v16)
-
-                                    dispatch = 452
-                                end
-                            elseif dispatch < 454 then
-                                if dispatch < 453 then
-                                    dispatch = if u3070.InfWallbang == true then 454 else 453
-                                else
-                                    v20 = false
-                                    dispatch = 455
-                                end
-                            elseif dispatch < 455 then
-                                v20 = true
-                                dispatch = 455
-                            else
-                                v19 = u2085.TraceBulletPath(v13, Unit_3, v9, v55.Damage or 0, v55.RangeModifier or 1, v55.PenetrationPower or 0, u2462, v20)
-                                dispatch = if not v20 then 457 else 456
-                            end
-                        elseif dispatch < 463 then
-                            if dispatch < 459 then
-                                if dispatch < 457 then
-                                    maxReach = v9
-                                    dispatch = 458
-                                elseif dispatch < 458 then
-                                    maxReach = v19.maxReach
-                                    dispatch = 458
-                  
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=36 offset=476719 range=475619-477819 -----
-12:33:31 -- [PB SPREAD STATE]	a.RecentShots
-                            v15 = u1322 % 512
-                            v16 = {}
-                            dispatch = if not rageShotData then 557 else 556
-                        else
-                            hitchance_2 = rageShotData.hitchance
-                            dispatch = if hitchance_2 then 558 else 557
-                        end
-                    elseif dispatch < 558 then
-                        hitchance_2 = nil
-                        dispatch = 558
-                    else
-                        v16.hitchance = hitchance_2
-                        v16.inacc = v6
-                        RecentShots[v15] = v16
-                        dispatch = 559
-                    end
-                elseif dispatch < 562 then
-                    if dispatch < 560 then
-                        Ye(EquippedItem)
+                     
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #11 keys=InfAmmo range=476461-477241 ---
+12:55:18 -- [PB MOD TRACE] m)
 
                         dispatch = 560
                     else
@@ -811,84 +263,9 @@ do
                     dispatch = if dispatch < 563 then
                         if not ((EquippedItem.Ammo or 0) <= 0) then 565 else 563
                     else
-                        if not (0 < (EquippedItem.Reserve or 0)) then 565 else 564
-                end
-            end
-        end
-
-        u17.ExecutePrimaryFire = YI
-
-        u60.InputBegan:Connect(function(a1, a2)
-            -- Line: 4
-            -- upvalues: u60 (val), u1400 (upval), da (upval), u1345 (upval), u1344 (upval), LocalPlayer (upval)
-            -- upvalues: u64 (upval), u3132 (upval), u2958 (upval), u63 (upval), u17 (upval), u1323 (upval)
-            -- upvalues: KeyToSlot (val), Yh (val), hP (val), YI (val), YR (val), u2414 (upval), u67 (upval)
-            -- upvalues: u1934 (upval), u1322 (upval), u1310 (up
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=37 offset=509441 range=508341-510541 -----
-12:33:31 -- [PB SPREAD STATE]	), u1273 (upval), u1274 (upval), u68 (upval), PlaySpatial (val)
-            -- upvalues: u3134 (upval), u1286 (upval), u1287 (upval), u1288 (upval), u1302 (upval), u1428 (upval)
-            -- upvalues: u1934 (upval), u1322 (upval), u1310 (upval), u1311 (upval)
-            if u1272 > 0 then
-                return
-            end
-
-            u1272 = 1
-            u1275 = a3 + 0.03
-            u1273 = false
-            u1274 = 0
-
-            if u68 then
-                u68:StopLayer(4)
-            end
-
-            PlaySpatial("scope", u3134 or Vector3.new(u1286, u1287, u1288), 0.9)
-
-            if a2 and a2.Inaccuracy then
-                local v1 = u1302 and a2.Inaccuracy.Duck[2] or a2.Inaccuracy.Stand[2]
-
-                if v1 < u1428 then
-                    u1428 = v1
-                end
-            end
-
-            u1934.SendWeaponAction(4, a1, u1322, u1310, u1311, 1)
-        end
-
-        u1703.Heartbeat:Connect(function()
-            -- Line: 4
-            -- upvalues: LocalPlayer (upval), u64 (upval), u3132 (upval), da (upval), u17 (upval), u67 (upval)
-            -- upvalues: u3070 (upval), u1271 (upval), u1430 (upval), u1302 (upval), u1287 (upval), u1286 (upval)
-            -- upvalues: u1288 (upval), u3189 (upval), u3134 (upval), at (upval), ho (val), u3176 (upval), u3179 (upval)
-            -- upvalues: u3184 (upval), u2061 (upval), u65 (val), u70 (val), u75 (val), u80 (val), u85 (val), u88 (val)
-            -- upvalues: u2010 (upval), u2486 (upval), u1310 (upval), u1311 (upval), u2586 (upval), u1301 (upval)
-            -- upvalues: u1305 (upval), u2958 (upval), u1303 (upval), CurrentCamera (upval), u2538 (upval)
-            -- upvalues: u1313 (upval), u1314 (upval), u1315 (upval), u1316 (upval), u1317 (upval), u1318 (upval)
-            -- upvalues: YI (val), u152 (ref), u1958 (upval), u1267 (upval), eh (upval), u1272 (upval), u1296 (upval)
-            -- upvalues: u1297 (upval), u1298 (upval), u1428 (upval), GetEffectiveMinDmgValue (val), u90 (ref), YM (val)
-            -- upvalues: u1275 (upval), CalculateHitchance (val), u89 (ref)
-            local Ammo, Attribute, AutoStop, AutoStopOptions, AutoStop_2, CFrame_2, CurrentRagebotTargetSlot,
-           
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=38 offset=516482 range=515382-517582 -----
-12:33:31 -- [PB SPREAD STATE]	                             if dispatch < 20 then
-                                        if not (dispatch < 19) then
-                                            u17.CurrentRagebotTargetSlot = nil
-                                            return
-                                        end
-
-                                        u17.RagebotWantsAutoStop = false
-                                        dispatch = if u17.Knifebot then 20 else 19
-                                    elseif dispatch < 21 then
-                                        dispatch = if EquippedItem.Id == "Zeus" then 22 else 21
-                                    else
-                                        v2 = false
-                                        dispatch = 23
-                                    end
-                                elseif dispatch < 24 then
-                                    if dispatch < 23 then
-                                        v2 = true
-                                        dispatch = 23
-                                    else
-                                        v1 = u3070
+                        if not (0 < (EquippedItem.Reserve or
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #12 keys=InfAmmo range=516455-517235 ---
+12:55:18 -- [PB MOD TRACE]                   v1 = u3070
                                         dispatch = if not v1 then 27 else 24
                                     end
                                 elseif dispatch < 25 then
@@ -902,35 +279,26 @@ do
                                     dispatch = if dispatch < 28 then
                                         if not v2 then 31 else 28
                                     else
-                                        if v1 then 31 else 29
-                                else
-                                    if not (dispatch < 30) then
-                                        u17.CurrentRagebotTargetSlot = nil
-                                        return
-                                    end
+                     
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #13 keys=RapidFire range=517850-518630 ---
+12:55:18 -- [PB MOD TRACE]                   end
 
-                                    di
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=41 offset=552727 range=551627-553827 -----
-12:33:31 -- [PB SPREAD STATE]	hen 141 else 139
-                                        else
-                                            if v35 then 141 else 140
-                                    elseif dispatch < 137 then
-                                        v35 = true
-                                        dispatch = 137
-                                    else
-                                        dispatch = if not v24 then 141 else 138
-                                    end
-                                elseif dispatch < 142 then
-                                    if not (dispatch < 141) then
-                                        u17.RagebotWantsAutoStop = false
-                                        u17.CurrentRagebotTargetSlot = nil
-
-                                        return
-                                    end
-
-                                    dispatch = if not ((v24.ClipSize or 0) <= 0) then 142 else 141
-                                elseif dispatch < 143 then
-                                    Ammo = EquippedItem.Ammo or 0
+                                v1 = os.clock()
+                                dispatch = if not (v1 < u1271) then 33 else 32
+                            elseif dispatch < 34 then
+                                dispatch = if not u3070.RapidFire then 35 else 34
+                            elseif dispatch < 35 then
+                                v24 = 0.04
+                                dispatch = 38
+                            else
+                                dispatch = if not v2 then 37 else 36
+                            end
+                        elseif dispatch < 118 then
+                            if dispatch < 45 then
+                                if dispatch < 40 then
+                                    if not (dispatch < 38) then
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #14 keys=InfAmmo range=552643-553423 ---
+12:55:18 -- [PB MOD TRACE]  = EquippedItem.Ammo or 0
                                     dispatch = if not u3070 then 146 else 143
                                 else
                                     dispatch = if dispatch < 144 then
@@ -944,33 +312,9 @@ do
                                         u17.RagebotWantsAutoStop = false
                                         u17.CurrentRagebotTargetSlot = nil
 
-                                        return
-                                    end
-
-                                    dispatch = if not u1267 then 149 else 148
-                                elseif dispatch < 146 then
-                                    EquippedItem.Ammo = v24.ClipSize or 10
-                                    Ammo = EquippedItem.Ammo
-                                    dispat
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=43 offset=557326 range=556226-558426 -----
-12:33:31 -- [PB SPREAD STATE]	                                v4, v5, v6, v7 = u17.GetEffectiveVelocity()
-                                v59 = v4
-                                v60 = v5
-                                v61 = v6
-                                v3 = v7
-                                dispatch = 161
-                            else
-                                if not (dispatch < 162) then
-                                    u17.RagebotWantsAutoStop = false
-                                    return
-                                end
-
-                                v4 = math.sqrt(v59 * v59 + v61 * v61)
-                                v61 = u2958.IsActionDown("Walk")
-                                v59 = os.clock()
-                                dispatch = if not (v59 < u1271) then 163 else 162
-                            end
-                        elseif dispatch < 167 then
+   
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #15 keys=RapidFire range=557068-557848 ---
+12:55:18 -- [PB MOD TRACE]      elseif dispatch < 167 then
                             if dispatch < 165 then
                                 if dispatch < 164 then
                                     v6 = v24.FireRate or 0.25
@@ -985,1471 +329,15 @@ do
                             else
                                 v5 = v6 * v7
                                 AutoStopOptions = u17.AutoStopOptions
-                                v7 = math.clamp(v4 / 300, 0.035, 0.075)
-                                dispatch = if not u17.AutoStop then 170 else 167
-                            end
-                        elseif dispatch < 169 then
-                            dispatch = if dispatch < 168 then
-                                if not AutoStopOptions then 170 else 168
-                            else
-                                if not AutoStopOptions.Early then 170 else 169
-                        elseif dispatch < 170 then
-                            v8 = v7
-                            dispatch = 
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=44 offset=564832 range=563732-565932 -----
-12:33:31 -- [PB SPREAD STATE]	                                if v46 then 208 else 203
-                                else
-                                    if not u17.AutoScope then 208 else 204
-                        elseif dispatch < 200 then
-                            dispatch = if not (v9 < v10) then 208 else 200
-                        else
-                            v9 = v10
-                            dispatch = 208
-                        end
-                    elseif dispatch < 206 then
-                        if dispatch < 205 then
-                            dispatch = if not u1302 then 206 else 205
-                        else
-                            v10 = v24.Inaccuracy.Duck[2]
-                            dispatch = if v10 then 207 else 206
-                        end
-                    elseif dispatch < 207 then
-                        v10 = v24.Inaccuracy.Stand[2]
+                                v7 
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #16 keys=NoSpread,NoSpread range=564574-566148 ---
+12:55:18 -- [PB MOD TRACE] 10 = v24.Inaccuracy.Stand[2]
                         dispatch = 207
                     elseif dispatch < 208 then
                         v9 = v10
                         dispatch = 208
                     else
                         dispatch = if not u3070.NoSpread then 210 else 209
-                    end
-                elseif dispatch < 282 then
-                    if dispatch < 245 then
-                        if dispatch < 227 then
-                            if dispatch < 218 then
-                                if dispatch < 213 then
-                                    if dispatch < 211 then
-                                        v10 = if dispatch < 210 then
-                                            0
-                                        else
-                                            u1958.GetInaccuracy(v9, v24, v57, v4, v60, v3, u1302, v61)
-                                        dispatch = 211
-                                    elseif dispatch < 212 then
-                                        dispatch = if not u3070.NoSpread then 213 else 212
-                                    else
-                                        v60 = 0
-                                        dispatch = 214
-                                    end
-                                elseif dispatch < 215 then
-                               
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=46 offset=576918 range=575818-578018 -----
-12:33:31 -- [PB SPREAD STATE]	ot v32 then 263 else 259
-                            else
-                                v32 = v25
-                                dispatch = if not v32 then 263 else 260
-                            end
-                        elseif dispatch < 261 then
-                            dispatch = if v4 > 1.8 then 262 else 261
-                        else
-                            v32 = not (dispatch < 262)
-                            dispatch = 263
-                        end
-                    elseif dispatch < 272 then
-                        if dispatch < 267 then
-                            dispatch = if dispatch < 265 then
-                                if dispatch < 264 then
-                                    if v7 then 277 else 264
-                                else
-                                    if not (u17.Hitchance <= v30) then 277 else 265
-                            else
-                                if dispatch < 266 then
-                                    if v32 then 277 else 266
-                                else
-                                    if not u3070 then 268 else 267
-                        elseif dispatch < 269 then
-                            dispatch = if dispatch < 268 then
-                                if u3070.InfAmmo == true then 269 else 268
-                            else
-                                if not (0 < (EquippedItem.Ammo or 0)) then 277 else 269
-                        elseif dispatch < 270 then
-                            dispatch = if not v25 then 272 else 270
-                        elseif dispatch < 271 then
-                            dispatch = if not (v4 <= 1.8) then 272 else 271
-                        else
-                            u17.RagebotWantsAutoStop = false
-                            dispatch = 272
-                        end
-                    elseif dispatch < 277 then
-                        if dispatch < 274 then
-                            if dispatch < 273 then
-                                dispatch = if not v23 then 274 else 273
-                            else
-                                u89 = v23
-                                u17.LastRagebotSlotId = v23
-         
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=49 offset=579766 range=578666-580866 -----
-12:33:31 -- [PB SPREAD STATE]	23, v26)
-
-                            dispatch = 293
-                        end
-                    elseif dispatch < 279 then
-                        dispatch = if dispatch < 278 then
-                            if not u17.AutoStop then 291 else 278
-                        else
-                            if not v25 then 291 else 279
-                    elseif dispatch < 280 then
-                        dispatch = if not u3070.NoSpread then 281 else 280
-                    else
-                        v27 = if dispatch < 281 then
-                            0
-                        else
-                            u1958.GetInaccuracy(v9, v24, v57, 0, 0, v3, u1302, v61)
-                        dispatch = 282
-                    end
-                elseif dispatch < 318 then
-                    if dispatch < 300 then
-                        if dispatch < 291 then
-                            if dispatch < 286 then
-                                if dispatch < 284 then
-                                    if dispatch < 283 then
-                                        dispatch = if not u3070.NoSpread then 284 else 283
-                                    else
-                                        v33 = 0
-                                        dispatch = 285
-                                    end
-                                elseif dispatch < 285 then
-                                    v33 = u1958.GetSpread(v24, v57, true, u1302)
-                                    dispatch = 285
-                                else
-                                    v34 = CalculateHitchance
-                                    Hitchance_2 = u17.Hitchance
-                                    dispatch = if v31 == true then 287 else 286
-                                end
-                            elseif dispatch < 288 then
-                                v53 = not (dispatch < 287)
-                                dispatch = 288
-                            elseif dispatch < 289 then
-                                v34 = v34(v16, v8, v29, v28, v27, v33, v12, v17, v18, v19, v20, v21, v22, v15, Hitchance_2, v24, v53, v26)
-                                dispatch = if not (u17.Hitch
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=50 offset=587881 range=586781-588981 -----
-12:33:31 -- [PB SPREAD STATE]	ch < 324 then
-                            if dispatch < 323 then
-                                dispatch = if v18.Distance < 0.5 then 325 else 323
-                            else
-                                v17 = Vector3.new(u1286 + v23 * v20, u1287, u1288 + v22 * v20)
-                                v16 = u1958.GetBulletMuzzleOrigin(v17, v11)
-                                CurrentRagebotTargetSlot = u17.CurrentRagebotTargetSlot
-                                dispatch = if not u2061.GetTarget(v16, v12, v24, v14, 0.05, v60, true, CurrentRagebotTargetSlot) then
-                                    325
-                                else
-                                    324
-                            end
-                        elseif dispatch < 325 then
-                            YM(EquippedItem.Id, v24, v59)
-
-                            dispatch = 325
-                        else
-                            dispatch = if dispatch < 326 then
-                                if not v26 then 354 else 326
-                            else
-                                if not u3070.NoSpread then 328 else 327
-                        end
-                    elseif dispatch < 331 then
-                        if dispatch < 329 then
-                            v15 = if dispatch < 328 then
-                                0
-                            else
-                                u1958.GetInaccuracy(v9, v24, v57, 0, 0, v3, u1302, v61)
-                            dispatch = 329
-                        elseif dispatch < 330 then
-                            dispatch = if not u3070.NoSpread then 331 else 330
-                        else
-                            v10 = 0
-                            dispatch = 332
-                        end
-                    elseif dispatch < 333 then
-                        if dispatch < 332 then
-                            v10 = u1958.GetSpread(v24, v57, true, u1302)
-                            dispatch = 332
-                        else
-                            v7 = u2486(Vector3.new(u1286, u1287 + 1, u1288), (Vector3.new(v23 * v21, 0, v22 * v21)))
-                            dispatch = if not v7 then 335 else 333
-  
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=52 offset=608068 range=606968-609168 -----
-12:33:31 -- [PB SPREAD STATE]	5454e-05
-            local c = u1451.c
-            local d = u1451.d
-            local v2 = (if not (d >= -127) then 0 else if not (d <= 127) then 0 else d)
-                * 0.024736950028266088
-            local f = u1451.f
-            local v3 = if f == nil then v2 else f * 0.024736950028266088
-            local g = u1451.g
-            local v4 = Vector3.new(u1286, u1287, u1288)
-
-            g(v1, (if not (c >= -127) then 0 else if not (c <= 127) then 0 else c) * 0.012368475014133044, nil, v3, v4, false, true)
-
-            u17.LaggedRealTwist = v2
-            u2058.State.LaggedRealTwist = v2
-        end
-
-        u17.UnchokeFakeLag = hs
-        u17.FlushChokedPackets = hs
-        u2058.UnchokeFakeLag = hs
-
-        if da then
-            da.UnchokeFakeLag = hs
-        end
-    end)()
-
-    ;(function()
-        -- Line: 4
-        -- upvalues: u2316 (val), u17 (ref), u1305 (ref), u1286 (ref), u1288 (ref), u2958 (val), u1451 (val)
-        -- upvalues: u2272 (val), FIXED_DT (val), u67 (ref), u1958 (val), u1430 (ref), u1271 (ref), u1269 (ref)
-        -- upvalues: u1268 (ref), u1275 (ref), u3070 (val), u1267 (ref), u1428 (ref), u1302 (ref), u1303 (ref)
-        -- upvalues: u1287 (ref), u1311 (ref), u1310 (ref)
-        local u0 = false
-
-        function u17.GetEffectiveVelocity() -- Line: 4; upvalues: u2316 (upval)
-            local v1 = u2316.GetVel()
-            return v1.X, v1.Y, v1.Z, u2316.IsOnGround()
-        end
-
-        function u17.CancelDoubleTapCharge(a1) -- Line: 4; upvalues: u0 (ref), u17 (upval), u2316 (upval)
-            u0 = false
-            u17.DoubleTapIsCharging = false
-            u17.DoubleTapChargedTicks = 0
-
-            u2316.ResetDTState()
-        end
-
-        function u1451.s(a1)
-            -- Line: 4
-            -- upvalues: u17 (upval), u1305 (upval), u1286 (upval), u1288 (upval), u2958 (upval)
-            if a1 then
-                return false
-            end
-
-            if u17.DoubleTap and u17.DoubleTapActive then
-                if u17.PeekAssist
-                    and u17.PeekAssistActive
-                    and u17.PeekAssistOrigin
-                    and not u1305 then
-                    local PeekAssistOrigin = u17.PeekAssistOrigi
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=53 offset=611128 range=610028-612228 -----
-12:33:31 -- [PB SPREAD STATE]	       return true
-            end
-
-            return false
-        end
-
-        function u17.ShiftWeaponTimersForDT(a1, a2)
-            -- Line: 4
-            -- upvalues: u2272 (upval), FIXED_DT (upval), u67 (upval), u1958 (upval), u1430 (upval), u1271 (upval)
-            -- upvalues: u1269 (upval), u1268 (upval), u0 (ref), u1275 (upval)
-            local v1 = (math.clamp(a1 or u2272.GetEffectiveTicks(), 1, 16)) * FIXED_DT
-            local v2 = u67 and u67:GetEquippedItem()
-            local v3 = v2 and u1958.Weapons[v2.Id]
-
-            if v2 and v2.Id == "Deagle" then
-                u1430 = u1430 - v1
-                u1271 = u1271 - v1
-                u1269 = u1269 - v1
-                u1268 = u1268 - v1
-
-                if a2 then
-                    local FireRate = v3 and v3.FireRate or 0.25
-                    u1430 = math.min(u1430, (os.clock()) - FireRate - 0.001)
-                    u0 = true
-                end
-            end
-
-            u1275 = u1275 - v1
-        end
-
-        function u1451.n(a1)
-            -- Line: 4
-            -- upvalues: u0 (ref), u67 (upval), u3070 (upval), u1267 (upval), u1271 (upval), u1958 (upval), u17 (upval)
-            -- upvalues: u2316 (upval), u2958 (upval), u1428 (upval), u1302 (upval), u1303 (upval), u1286 (upval)
-            -- upvalues: u1287 (upval), u1288 (upval), u1311 (upval), u1310 (upval)
-            if not u0 then
-                return
-            end
-
-            u0 = false
-            local EquippedItem = u67 and u67:GetEquippedItem()
-
-            if EquippedItem and EquippedItem.Id == "Deagle" then
-                local GetEffectiveMinDmg, GetRagebotTarget, Unit, X, Y, Z, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10,
-                    v11, v12, v13, v14, v15, v16, v17
-                local v18 = EquippedItem.Ammo or 0
-                local v19 = u3070 and u3070.InfAmmo == true
-                local v20 = os.clock()
-
-                if v18 > 0 then
-                    if not u1267 and u1271 <= v20 then
-                        v14 = u1958.Weapons[EquippedItem.Id]
-                        v15 = false
-
-                        if u17.Ragebot and u17.ExecutePrimaryFire and v14 then
-                           
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=57 offset=613336 range=612236-614436 -----
-12:33:31 -- [PB SPREAD STATE]	ebotTarget = u17.GetRagebotTarget
-                            GetEffectiveMinDmg = u17.GetEffectiveMinDmg
-                            v17 = GetEffectiveMinDmg and GetEffectiveMinDmg() or u17.MinDmgValue or 0
-                            v16 = u2316.GetVel()
-                            X = v16.X
-                            Y = v16.Y
-                            Z = v16.Z
-                            v3 = u2316.IsOnGround()
-                            v4 = math.sqrt(X * X + Z * Z)
-                            v2 = (if not v14.Speed then
-                                15.962
-                            else
-                                v14.Speed[1] or v14.Speed[1] or 15.962)
-                                * 0.34
-                            v1 = v3 and v4 <= math.max(1.8, v2)
-                            v2 = u2958.IsActionDown("Walk")
-                            v5 = if not u3070.NoSpread then
-                                u1958.GetInaccuracy(u1428, v14, 1, v4, Y, v3, u1302, v2)
-                            else
-                                0
-                            v4 = if not u3070.NoSpread then
-                                u1958.GetSpread(v14, 1, v1, u1302)
-                            else
-                                0
-                            v2 = u1958.GetBulletMuzzleOrigin(Vector3.new(u1286, u1287, u1288), if not a1 then u1303 else 0)
-
-                            if GetRagebotTarget then
-                                v6, v7, v8, v9, v10, v11, v12, v13 = GetRagebotTarget(v2, 350, v14, v17, v5, v4)
-
-                                if v6 and v7 and v8 and v9 and v10 and v11 and v12 and v13 then
-                                    Unit = (v6 - v2).Unit
-                                    u17.ExecutePrimaryFire(math.clamp(math.asin((math.clamp(Unit.Y, -1, 1))), -1.55, 1.55), (math.atan2(-Unit.X, -Unit.Z)))
-
-                                    v15 = true
-                                end
-                            end
-                        end
-
-                        if not v15
-                            and u17.ExecutePrimaryFire
-                            and u2958.IsActionDown("PrimaryAttack") then
-                            u17.Execu
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=58 offset=615595 range=614495-616695 -----
-12:33:31 -- [PB SPREAD STATE]	                  end
-                elseif v19 and not u1267 and u1271 <= v20 then
-                    v14 = u1958.Weapons[EquippedItem.Id]
-                    v15 = false
-
-                    if u17.Ragebot and u17.ExecutePrimaryFire and v14 then
-                        GetRagebotTarget = u17.GetRagebotTarget
-                        GetEffectiveMinDmg = u17.GetEffectiveMinDmg
-                        v17 = GetEffectiveMinDmg and GetEffectiveMinDmg() or u17.MinDmgValue or 0
-                        v16 = u2316.GetVel()
-                        X = v16.X
-                        Y = v16.Y
-                        Z = v16.Z
-                        v3 = u2316.IsOnGround()
-                        v4 = math.sqrt(X * X + Z * Z)
-                        v2 = (if not v14.Speed then
-                            15.962
-                        else
-                            v14.Speed[1] or v14.Speed[1] or 15.962)
-                            * 0.34
-                        v1 = v3 and v4 <= math.max(1.8, v2)
-                        v2 = u2958.IsActionDown("Walk")
-                        v5 = if not u3070.NoSpread then
-                            u1958.GetInaccuracy(u1428, v14, 1, v4, Y, v3, u1302, v2)
-                        else
-                            0
-                        v4 = if not u3070.NoSpread then
-                            u1958.GetSpread(v14, 1, v1, u1302)
-                        else
-                            0
-                        v2 = u1958.GetBulletMuzzleOrigin(Vector3.new(u1286, u1287, u1288), if not a1 then u1303 else 0)
-
-                        if GetRagebotTarget then
-                            v6, v7, v8, v9, v10, v11, v12, v13 = GetRagebotTarget(v2, 350, v14, v17, v5, v4)
-
-                            if v6 and v7 and v8 and v9 and v10 and v11 and v12 and v13 then
-                                Unit = (v6 - v2).Unit
-                                u17.ExecutePrimaryFire(math.clamp(math.asin((math.clamp(Unit.Y, -1, 1))), -1.55, 1.55), (math.atan2(-Unit.X, -Unit.Z)))
-
-                                v15 = true
-                            end
-                        end
-                    end
-
-                    if not v15 and u17.ExecutePrimar
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=61 offset=622344 range=621244-623444 -----
-12:33:31 -- [PB SPREAD STATE]	6.25
-                                        and (math.abs(Y - Position.Y)) <= 4.5 then
-                                        return true
-                                    end
-                                end
-                            end
-                        end
-                    end
-                end
-            end
-
-            return false
-        end
-
-        u1703.RenderStepped:Connect(function(a1)
-            -- Line: 4
-            -- upvalues: u63 (upval), u2316 (upval), LocalPlayer (upval), u64 (upval), u3132 (upval), da (upval)
-            -- upvalues: u12 (ref), u1296 (upval), u1297 (upval), u1298 (upval), u1323 (upval), u1273 (upval)
-            -- upvalues: u1272 (upval), u1274 (upval), u1267 (upval), u17 (upval), u1451 (upval), u1675 (upval)
-            -- upvalues: u1793 (upval), u2958 (upval), u2980 (upval), u11 (ref), u1301 (upval), u1305 (upval), u13 (ref)
-            -- upvalues: u1310 (upval), u1311 (upval), u3068 (upval), u1306 (upval), u1308 (upval), u1286 (upval)
-            -- upvalues: u1288 (upval), u67 (upval), u1958 (upval), u1271 (upval), u3070 (upval), u1430 (upval)
-            -- upvalues: u3002 (upval), u3024 (upval), u3046 (upval), u1645 (upval), hg (val), u2157 (upval)
-            -- upvalues: u2729 (upval), CL_INPUT (val), u1289 (upval), u1290 (upval), u1291 (upval), u1287 (upval)
-            -- upvalues: u1303 (upval), u1292 (upval), u1304 (upval), u1302 (upval), u1307 (upval), u1309 (upval)
-            -- upvalues: u1322 (upval), u2224 (upval), FIXED_DT (upval), u2180 (upval), u17_2 (ref), u16 (ref)
-            -- upvalues: u14 (ref), v (upval), u15 (ref), eh (upval), u3165 (upval), DUCK_BOX (upval), STAND_BOX (upval)
-            -- upvalues: u3134 (upval), u1270 (upval), u1269 (upval), u1268 (upval), u1428 (upval), u1429 (upval)
-            -- upvalues: u68 (upval), PlaySpatial (val), u1934 (upval), u2058 (upval), u3171 (upval)
-            if u63 and u2316.IsInitialized() then
-                local Attribute = LocalPlayer:GetAttribute("Team")
-                local v1 = true
-
-                if LocalPlayer:GetAttribute("IsDead") ~= true then
-                    v1 = (LocalPlayer:GetAttribute("Health") or 0) <= 
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=62 offset=632783 range=631683-633883 -----
-12:33:31 -- [PB SPREAD STATE]	                     if u17.AutoStop and not v15 and u17.Ragebot then
-                            local EquippedItem = u67 and u67:GetEquippedItem()
-                            v3 = EquippedItem and u1958.Weapons[EquippedItem.Id]
-
-                            if v3
-                                and v3.Type ~= "Melee"
-                                and v3.Type ~= "Grenade"
-                                and v3.Category ~= "Grenade" then
-                                v4 = os.clock()
-
-                                if 0 < (EquippedItem.Ammo or 0)
-                                    and not u1267
-                                    and u1271 <= v4
-                                    and u17.RagebotWantsAutoStop then
-                                    local v18
-                                    local AutoStopOptions = u17.AutoStopOptions
-                                    v5 = true
-
-                                    if AutoStopOptions.MoveBetweenShoots then
-                                        v6 = (v3.FireRate or 0.25)
-                                            * (if not u3070.RapidFire then 1 else 0.1)
-                                        v7 = math.sqrt(u1296 * u1296 + u1298 * u1298)
-                                        v18 = AutoStopOptions.Early
-                                            and math.clamp(v7 / 300, 0.035, 0.075)
-                                            or 0.02
-
-                                        if v4 - u1430 < v6 - v18 then
-                                            v5 = false
-                                        end
-                                    end
-
-                                    if not u1301 and not AutoStopOptions.IfAir then
-                                        v5 = false
-                                    end
-
-                                    if v5 then
-                                        v6 = math.sqrt(u1296 * u1296 + u1298 * u1298)
-
-                                        if not AutoStopOptions.FullStop or not (v6 > 0.8) then
-                                            v12 = false
-                                            MoveBackward = false
-                                          
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=63 offset=637458 range=636358-638558 -----
-12:33:31 -- [PB SPREAD STATE]	             v3, v4 = u2316.GetDTStats()
-                        local u649 = false
-
-                        if u17.DoubleTap == true then
-                            u649 = false
-
-                            if u17.DoubleTapActive == true then
-                                u649 = v4 <= v3
-                            end
-                        end
-
-                        v4 = u1451.s(v1)
-                        v3 = u1310
-                        v2 = u1311
-                        local u696 = u1310
-                        v15 = u67 and u67:GetEquippedItem()
-                        v1 = v15 and u1958.Weapons[v15.Id]
-                        v6 = if not v15 then
-                            1
-                        else
-                            if not u1645(v15.Id) then 1 else if not (u1272 > 0) then 1 else 2
-                        v15 = v1
-                            and v1.Speed
-                                and v1.Speed[v6]
-                                    and v1.Speed[1] and v1.Speed[v6] / v1.Speed[1]
-                            or 1
-                        v6 = if not u3070 then 1 else if not u3070.X2Bhop then 1 else 2
-                        v1 = hg()
-                        v7 = u2157.GetSharedParams()
-                        local u743 = false
-                        local v23 = u2729
-
-                        if u2316.Step(
-                            a1,
-                            v21,
-                            v13,
-                            u238,
-                            v10,
-                            if not u133 then Crouch or v11 else false,
-                            u157,
-                            v4,
-                            v15,
-                            v6,
-                            v9,
-                            u89,
-                            v1,
-                            v3,
-                            v2,
-                            0,
-                            nil,
-                            v7,
-                            v23,
-                            CL_INPUT,
-                            function(a1)
-                                -- Line: 4
-                                -- upvalues: u1289 (upval)
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=65 offset=639996 range=638896-641096 -----
-12:33:31 -- [PB SPREAD STATE]	alues: u1305 (upval), u1306 (upval), u1307 (upval), u1308 (upval), u1309 (upval)
-                                -- upvalues: u1322 (upval), u119 (val), u13 (upval), u237 (ref), u238 (ref), u470 (ref)
-                                -- upvalues: u649 (val), u696 (ref), u17 (upval), u2224 (upval), u743 (ref), u89 (val)
-                                -- upvalues: Crouch (val), FIXED_DT (upval), u2180 (upval), da (upval), u17_2 (upval)
-                                -- upvalues: u16 (upval), u14 (upval), v (upval), u15 (upval), u157 (val), u1310 (upval)
-                                -- upvalues: u1311 (upval), u67 (upval), eh (upval), u1272 (upval), u3165 (upval)
-                                -- upvalues: LocalPlayer (upval), u133 (val), DUCK_BOX (upval), STAND_BOX (upval)
-                                -- upvalues: u3134 (upval), u1267 (upval), u1270 (upval), u1269 (upval), u1958 (upval)
-                                -- upvalues: u1268 (upval), u1645 (upval), u1428 (upval), u1429 (upval), u1430 (upval)
-                                -- upvalues: u1273 (upval), u1274 (upval), u3070 (upval), u1271 (upval), u68 (upval)
-                                -- upvalues: PlaySpatial (upval), u1934 (upval), u2058 (upval), u3171 (upval)
-                                local EquippedItem, Id, LaggedFeetYaw, LaggedPitch, LaggedRealTwist, v1, v2, v3, v4,
-                                    v5, v6
-                                local v7 = u1287
-                                local v8 = u1288
-                                u1289 = u1286
-                                u1290 = v7
-                                u1291 = v8
-                                u1451.p = u1303
-                                u1292 = u1304
-                                local X = a1.pos.X
-                                local Y = a1.pos.Y
-                                local Z = a1.pos.Z
-                                u1286 = X
-                                u1287 = Y
-                                u1288 = Z
-                                local X_2 = a1.vel.X
-                                local Y_2 = a1.vel.Y
-                                local Z_2 = a1.vel.Z
-                           
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=66 offset=658579 range=657479-659679 -----
-12:33:31 -- [PB SPREAD STATE]	 EquippedItem_4 = u67:GetEquippedItem()
-
-                                    if not EquippedItem_4 or not u1645(EquippedItem_4.Id) or u1267 then
-                                        u1273 = false
-                                        u1274 = 0
-                                    else
-                                        v5 = EquippedItem_4.Ammo or 0
-
-                                        if not (v5 <= 0) then
-                                            local FireRate, v11
-                                            v5 = eh.Weapons[EquippedItem_4.Id]
-
-                                            if not v5 then
-                                                FireRate = 1.25
-                                            else
-                                                FireRate = v5.FireRate
-
-                                                if not FireRate then
-                                                    FireRate = 1.25
-                                                end
-                                            end
-
-                                            if not u3070.RapidFire then
-                                                v11 = 1
-                                            else
-                                                v11 = 0.1
-                                            end
-
-                                            if FireRate * v11 <= v9 - u1430 then
-                                                if u1271 <= v9 then
-                                                    if not (u1274 > 0) then
-                                                        v2 = 1
-                                                    else
-                                                        v2 = u1274
-
-                                                        if not v2 then
-                                                            v2 = 1
-                                                        end
-                                                    end
-
-                                                    u1272 = v2
-                                                    u1273 = false
-                                                    u1274 = 0
-
-        
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=67 offset=862959 range=861859-864059 -----
-12:33:31 -- [PB SPREAD STATE]	 end
-                    elseif dispatch < 687 then
-                        v9 = u46
-                        local dispatchExit11 = nil
-
-                        for i12 = 1, v9 do
-                            u42[i12] = nil
-                            u45[i12] = nil
-                        end
-
-                        dispatch = 687
-                    else
-                        if not (dispatch < 688) then
-                            return
-                        end
-
-                        u46 = 0
-                        dispatch = 688
-                    end
-                end
-            end
-        )
-    end)()
-
-    ;(function() -- Line: 4; upvalues: u1748 (val), u2514 (val)
-        require(u1748:WaitForChild("as")).Init(u2514)
-    end)()
-
-    ;(function()
-        -- Line: 4
-        -- upvalues: u1748 (val), u2818 (ref), u2841 (ref), u67 (ref), u1272 (ref), u2610 (ref), u2682 (ref)
-        -- upvalues: u2658 (ref), u1428 (ref), u1296 (ref), u1297 (ref), u1298 (ref), u1301 (ref), u17 (ref)
-        -- upvalues: u1302 (ref), LocalPlayer (val), u64 (ref), u3132 (ref), da (val), u3070 (val)
-        local ff = require(u1748:WaitForChild("ff"))
-        u2818 = ff.ApplyConfig
-        u2841 = ff.GetConfig
-
-        ff.Init({
-            GetEquippedItem = function() -- Line: 4; upvalues: u67 (upval)
-                if u67 then
-                    return (u67:GetEquippedItem())
-                end
-
-                return nil
-            end,
-            GetScopeLevel = function() -- Line: 4; upvalues: u1272 (upval)
-                return u1272
-            end,
-            GetThirdpersonDistance = function() -- Line: 4; upvalues: u2610 (upval)
-                if u2610 then
-                    return (u2610())
-                end
-
-                return 0
-            end,
-            GetScopeConfig = function() -- Line: 4; upvalues: u2682 (upval)
-                if u2682 then
-                    return (u2682())
-                end
-
-                return false
-            end,
-            GetBaseFOV = function() -- Line: 4; upvalues: u2658 (upval)
-                if u2658 then
-                    return (u2658())
-                end
-
-                return 70
-       
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:u3070 token=u3070 occurrence=68 offset=865832 range=864732-866932 -----
-12:33:31 -- [PB SPREAD STATE]	 v8
-                end
-
-                return v1, v2, v3, v4
-            end,
-            IsCrouching = function() -- Line: 4; upvalues: u1302 (upval)
-                return u1302
-            end,
-            IsDead = function() -- Line: 4; upvalues: LocalPlayer (upval), u64 (upval), u3132 (upval), da (upval)
-                local Attribute = LocalPlayer:GetAttribute("Team")
-                local v1 = true
-
-                if LocalPlayer:GetAttribute("IsDead") ~= true then
-                    v1 = (LocalPlayer:GetAttribute("Health") or 0) <= 0
-                end
-
-                local v2 = Attribute == "Spectator"
-                local v3 = u64
-
-                if not v3 then
-                    if u3132 == nil then
-                        v3 = v1 or v2
-                    else
-                        v3 = true
-
-                        if da.IsDead[u3132] ~= true then
-                            v3 = v1 or v2
-                        end
-                    end
-                end
-
-                return v3
-            end,
-            IsNoSpread = function() -- Line: 4; upvalues: u3070 (upval)
-                return u3070 and u3070.NoSpread == true
-            end,
-            GetHvHCombat = function() -- Line: 4; upvalues: u17 (upval)
-                return u17
-            end,
-        })
-    end)()
-
-    ;(function()
-        -- Line: 4
-        -- upvalues: u1748 (val), u1310 (ref), u1311 (ref), u17 (ref), u2414 (val), LocalPlayer (val), u64 (ref)
-        -- upvalues: u3132 (ref), da (val), u63 (ref), u67 (ref), u1272 (ref), u1273 (ref), u1274 (ref), u2610 (ref)
-        -- upvalues: u2658 (ref), u1323 (ref), u1934 (val), u1322 (ref)
-        (require((u1748:WaitForChild("ew")))).Init({
-            GetCamAngles = function() -- Line: 4; upvalues: u1310 (upval), u1311 (upval)
-                return u1310, u1311
-            end,
-            SetCamAngles = function(a1, a2) -- Line: 4; upvalues: u1310 (upval), u1311 (upval)
-                u1310 = a1
-                u1311 = a2
-            end,
-            ExecutePrimaryFire = function(a1, a2) -- Line: 4; upvalues: u17 (upval)
-                if u17 and u17.ExecutePrimaryFire then
-                    u17.ExecutePrimar
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:NoSpread token=NoSpread occurrence=1 offset=21847 range=20747-22947 -----
-12:33:31 -- [PB SPREAD STATE]	and u1934.SendSetKarambit then
-            u1934.SendSetKarambit(v1)
-        end
-
-        if u67 and u68 then
-            local EquippedItem = u67:GetEquippedItem()
-
-            if EquippedItem and EquippedItem.Id == "Knife" then
-                if u69 and u1887 then
-                    u1887(u69, "Knife")
-                end
-
-                u68:StopLayer(4)
-                u68:StopLayer(3)
-
-                if v1 then
-                    u68:PlayAnim("ButterflyHold", true)
-                    u68:PlayAnim("ButterflyEquip", true)
-
-                    return
-                end
-
-                Ru()
-            end
-        end
-    end
-
-    function u17.SetButterfly(a1) -- Line: 4; upvalues: Rq (val)
-        Rq()
-    end
-
-    ;(LocalPlayer:GetAttributeChangedSignal("Karambit")):Connect(Ru)
-    ;(LocalPlayer:GetAttributeChangedSignal("Butterfly")):Connect(Rq)
-    Ru()
-    Rq()
-end
-
-da.SetKarambit = u17.SetKarambit
-u2514.SetKarambit = u17.SetKarambit
-da.SetButterfly = u17.SetButterfly
-u2514.SetButterfly = u17.SetButterfly
-
-if u2058 then
-    u2058.HvHCombat = u17
-end
-
-local u3070 = {
-    NoSpread = false,
-    RapidFire = false,
-    UnhitableHitboxes = false,
-    AlwaysResolve = false,
-    InfWallbang = false,
-    InfAmmo = false,
-    X2Bhop = false,
-}
-u17.AdminModifiers = u3070
-
-do
-    local function v15(a1) -- Line: 4
-        return {
-            Enabled = a1,
-            Ragebot = true,
-            SilentAim = true,
-            AutoScope = true,
-            AutoStop = true,
-            AutoStopOptions = {Early = true, IfAir = false, FullStop = true, MoveBetweenShoots = false},
-            DoubleTap = false,
-            DoubleTapActive = false,
-            DoubleTapKey = "NONE",
-            DoubleTapMode = "Toggle",
-            TargetSelection = "Highest damage",
-            Hitchance = 50,
-            MinDmg = false,
-            MinDmgValue = 10,
-            OverrideMinDmg = false,
-            OverrideMinDmgActive = false,
-            OverrideMinDmgKey = "NONE",
-            OverrideMinDmgMode = "Toggle",
-            OverrideMinDmgValue = 20,
-            BAim = false,
-            BAimActive = false,
-            BAimKey = "NONE",
-            BAimMode = "Always",
-     
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:NoSpread token=NoSpread occurrence=2 offset=312886 range=311786-313986 -----
-12:33:31 -- [PB SPREAD STATE]	nd
-                    end
-
-                    if _Window.OnConfigListUpdated then
-                        pcall(_Window.OnConfigListUpdated)
-                    end
-                end
-            end
-        )
-
-        u1452.RegisterHandler(
-            SV_SYNC_CROSSHAIR,
-            function(a1, a2) -- Line: 4; upvalues: ReadSyncCrosshair (val), es (val), u2818 (upval)
-                if a2 < 3 then
-                    return
-                end
-
-                local v1 = ReadSyncCrosshair(a1)
-
-                if v1 ~= "" then
-                    local v2 = es.Deserialize(v1)
-
-                    if u2818 then
-                        u2818(v2)
-                    end
-                end
-            end
-        )
-
-        u1452.RegisterHandler(
-            SV_ADMIN_SYNC,
-            function(a1, a2)
-                -- Line: 4
-                -- upvalues: ReadAdminSync (val), u3070 (upval), u2085 (upval), LocalPlayer (upval)
-                if a2 < 2 then
-                    return
-                end
-
-                local v1, v2, v3, v4 = ReadAdminSync(a1)
-                u3070.NoSpread = bit32.band(v1, 1) ~= 0
-                u3070.FriendlyFire = bit32.band(v1, 512) ~= 0
-                u3070.RapidFire = bit32.band(v1, 2) ~= 0
-                u3070.UnhitableHitboxes = bit32.band(v1, 4) ~= 0
-                u3070.AlwaysResolve = bit32.band(v1, 8) ~= 0
-                u3070.InfWallbang = bit32.band(v1, 16) ~= 0
-                u3070.InfAmmo = bit32.band(v1, 32) ~= 0
-                u3070.X2Bhop = bit32.band(v1, 64) ~= 0
-
-                u2085.SetInfWallbang(u3070.InfWallbang)
-                LocalPlayer:SetAttribute("EffectiveMods", v1)
-                LocalPlayer:SetAttribute("AdminRole", v4)
-                LocalPlayer:SetAttribute("ServerVisualizers", v2)
-                LocalPlayer:SetAttribute("AdminStateMask", v3)
-            end
-        )
-
-        u1452.RegisterHandler(
-            SV_ANNOUNCE,
-            function(a1, a2) -- Line: 4; upvalues: ReadServerAnnounce (val), di (val)
-                if a2 < 6 then
-                    return
-                end
-
-                local v1, v2, v3, v4, v5 = ReadServerAnnounce(a1)
-
-                if v5 ~= "" an
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:NoSpread token=NoSpread occurrence=3 offset=425526 range=424426-426626 -----
-12:33:31 -- [PB SPREAD STATE]	 v55.Inaccuracy.Stand[v5]
-                                dispatch = if v10 then 347 else 345
-                            else
-                                v10 = v55.Inaccuracy.Stand[1]
-                                dispatch = if v10 then 347 else 346
-                            end
-                        elseif dispatch < 349 then
-                            if dispatch < 347 then
-                                v10 = 0.003
-                                dispatch = 347
-                            elseif dispatch < 348 then
-                                dispatch = if not (u1428 < v10) then 349 else 348
-                            else
-                                u1428 = v10
-                                dispatch = 349
-                            end
-                        elseif dispatch < 351 then
-                            if dispatch < 350 then
-                                Walk = u2958.IsActionDown("Walk")
-                                v15 = u1958.GetInaccuracy(u1428, v55, v5, v13, v9, v11, u1302, Walk)
-                                dispatch = if not u3070.NoSpread then 351 else 350
-                            else
-                                v15 = 0
-                                v6 = 0
-                                dispatch = 352
-                            end
-                        elseif dispatch < 352 then
-                            v6 = v15
-                            dispatch = 352
-                        else
-                            dispatch = if not u3070.NoSpread then 354 else 353
-                        end
-                    elseif dispatch < 380 then
-                        if dispatch < 366 then
-                            if dispatch < 359 then
-                                if dispatch < 356 then
-                                    if dispatch < 354 then
-                                        v14 = 0
-                                        dispatch = 355
-                                    elseif dispatch < 355 then
-                                        v14 = u1958.GetSpread(v55, v5, v8, u1302)
-                                        dispatch = 355
-                                    else
-             
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:NoSpread token=NoSpread occurrence=5 offset=449546 range=448446-450646 -----
-12:33:31 -- [PB SPREAD STATE]	                end
-
-                            dispatch = 438
-                        else
-                            dispatch = if not (v17 < 1) then 440 else 439
-                        end
-                    elseif dispatch < 441 then
-                        if dispatch < 440 then
-                            v17 = 1
-                            dispatch = 440
-                        else
-                            v17 = Position_2 + LookVector_3 * v17 - v13
-                            Magnitude_4 = v17.Magnitude
-                            dispatch = if not (Magnitude_4 > 0.001) then 442 else 441
-                        end
-                    elseif dispatch < 442 then
-                        v11 = v17 / Magnitude_4
-                        v44 = math.asin((math.clamp(v11.Y, -1, 1)))
-                        v60 = math.atan2(-v11.X, -v11.Z)
-                        dispatch = 442
-                    else
-                        v17 = u1958.SpreadSeed(v7, u2775, v60, v44)
-                        v18 = u1958.UniformRandomStream(v17)
-                        dispatch = if not u3070.NoSpread then 444 else 443
-                    end
-                elseif dispatch < 512 then
-                    if dispatch < 470 then
-                        if dispatch < 456 then
-                            if dispatch < 449 then
-                                if dispatch < 446 then
-                                    if dispatch < 444 then
-                                        v19 = 0
-                                        v20 = 0
-                                        dispatch = 445
-                                    elseif dispatch < 445 then
-                                        v21, v22 = u1958.CalculateSpreadOffset(v18, v15, v14)
-                                        v19 = v21
-                                        v20 = v22
-                                        dispatch = 445
-                                    else
-                                        v18 = math.cos(v44)
-                                        v17 = math.sin(v44)
-                                        v15 = math.cos(v60)
-                                        v14 = math.sin(v60)
-        
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:NoSpread token=NoSpread occurrence=6 offset=564838 range=563738-565938 -----
-12:33:31 -- [PB SPREAD STATE]	                          if v46 then 208 else 203
-                                else
-                                    if not u17.AutoScope then 208 else 204
-                        elseif dispatch < 200 then
-                            dispatch = if not (v9 < v10) then 208 else 200
-                        else
-                            v9 = v10
-                            dispatch = 208
-                        end
-                    elseif dispatch < 206 then
-                        if dispatch < 205 then
-                            dispatch = if not u1302 then 206 else 205
-                        else
-                            v10 = v24.Inaccuracy.Duck[2]
-                            dispatch = if v10 then 207 else 206
-                        end
-                    elseif dispatch < 207 then
-                        v10 = v24.Inaccuracy.Stand[2]
-                        dispatch = 207
-                    elseif dispatch < 208 then
-                        v9 = v10
-                        dispatch = 208
-                    else
-                        dispatch = if not u3070.NoSpread then 210 else 209
-                    end
-                elseif dispatch < 282 then
-                    if dispatch < 245 then
-                        if dispatch < 227 then
-                            if dispatch < 218 then
-                                if dispatch < 213 then
-                                    if dispatch < 211 then
-                                        v10 = if dispatch < 210 then
-                                            0
-                                        else
-                                            u1958.GetInaccuracy(v9, v24, v57, v4, v60, v3, u1302, v61)
-                                        dispatch = 211
-                                    elseif dispatch < 212 then
-                                        dispatch = if not u3070.NoSpread then 213 else 212
-                                    else
-                                        v60 = 0
-                                        dispatch = 214
-                                    end
-                                elseif dispatch < 215 then
-                                    i
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:NoSpread token=NoSpread occurrence=8 offset=579099 range=577999-580199 -----
-12:33:31 -- [PB SPREAD STATE]	otId = v23
-                                u17.CurrentRagebotTargetSlot = v23
-                                dispatch = 274
-                            end
-                        elseif dispatch < 275 then
-                            dispatch = if u17.SilentAim then 276 else 275
-                        elseif dispatch < 276 then
-                            u1311 = math.clamp(v29, -u2586, u2586)
-                            CurrentCamera.CFrame = u2538(Vector3.new(u1286, u1287, u1288), u1311, v28, 0, v11, u1313, u1314, u1315, u1316, u1317, u1318)
-                            dispatch = 276
-                        else
-                            YI(v29, v28, v23, v26)
-
-                            dispatch = 293
-                        end
-                    elseif dispatch < 279 then
-                        dispatch = if dispatch < 278 then
-                            if not u17.AutoStop then 291 else 278
-                        else
-                            if not v25 then 291 else 279
-                    elseif dispatch < 280 then
-                        dispatch = if not u3070.NoSpread then 281 else 280
-                    else
-                        v27 = if dispatch < 281 then
-                            0
-                        else
-                            u1958.GetInaccuracy(v9, v24, v57, 0, 0, v3, u1302, v61)
-                        dispatch = 282
-                    end
-                elseif dispatch < 318 then
-                    if dispatch < 300 then
-                        if dispatch < 291 then
-                            if dispatch < 286 then
-                                if dispatch < 284 then
-                                    if dispatch < 283 then
-                                        dispatch = if not u3070.NoSpread then 284 else 283
-                                    else
-                                        v33 = 0
-                                        dispatch = 285
-                                    end
-                                elseif dispatch < 285 then
-                                    v33 = u1958.GetSpread(v24, v57, true, u1302)
-                                    dispatch = 285
-                          
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:NoSpread token=NoSpread occurrence=10 offset=587887 range=586787-588987 -----
-12:33:31 -- [PB SPREAD STATE]	24 then
-                            if dispatch < 323 then
-                                dispatch = if v18.Distance < 0.5 then 325 else 323
-                            else
-                                v17 = Vector3.new(u1286 + v23 * v20, u1287, u1288 + v22 * v20)
-                                v16 = u1958.GetBulletMuzzleOrigin(v17, v11)
-                                CurrentRagebotTargetSlot = u17.CurrentRagebotTargetSlot
-                                dispatch = if not u2061.GetTarget(v16, v12, v24, v14, 0.05, v60, true, CurrentRagebotTargetSlot) then
-                                    325
-                                else
-                                    324
-                            end
-                        elseif dispatch < 325 then
-                            YM(EquippedItem.Id, v24, v59)
-
-                            dispatch = 325
-                        else
-                            dispatch = if dispatch < 326 then
-                                if not v26 then 354 else 326
-                            else
-                                if not u3070.NoSpread then 328 else 327
-                        end
-                    elseif dispatch < 331 then
-                        if dispatch < 329 then
-                            v15 = if dispatch < 328 then
-                                0
-                            else
-                                u1958.GetInaccuracy(v9, v24, v57, 0, 0, v3, u1302, v61)
-                            dispatch = 329
-                        elseif dispatch < 330 then
-                            dispatch = if not u3070.NoSpread then 331 else 330
-                        else
-                            v10 = 0
-                            dispatch = 332
-                        end
-                    elseif dispatch < 333 then
-                        if dispatch < 332 then
-                            v10 = u1958.GetSpread(v24, v57, true, u1302)
-                            dispatch = 332
-                        else
-                            v7 = u2486(Vector3.new(u1286, u1287 + 1, u1288), (Vector3.new(v23 * v21, 0, v22 * v21)))
-                            dispatch = if not v7 then 335 else 333
-        
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:NoSpread token=NoSpread occurrence=12 offset=613126 range=612026-614226 -----
-12:33:31 -- [PB SPREAD STATE]	                       v14 = u1958.Weapons[EquippedItem.Id]
-                        v15 = false
-
-                        if u17.Ragebot and u17.ExecutePrimaryFire and v14 then
-                            GetRagebotTarget = u17.GetRagebotTarget
-                            GetEffectiveMinDmg = u17.GetEffectiveMinDmg
-                            v17 = GetEffectiveMinDmg and GetEffectiveMinDmg() or u17.MinDmgValue or 0
-                            v16 = u2316.GetVel()
-                            X = v16.X
-                            Y = v16.Y
-                            Z = v16.Z
-                            v3 = u2316.IsOnGround()
-                            v4 = math.sqrt(X * X + Z * Z)
-                            v2 = (if not v14.Speed then
-                                15.962
-                            else
-                                v14.Speed[1] or v14.Speed[1] or 15.962)
-                                * 0.34
-                            v1 = v3 and v4 <= math.max(1.8, v2)
-                            v2 = u2958.IsActionDown("Walk")
-                            v5 = if not u3070.NoSpread then
-                                u1958.GetInaccuracy(u1428, v14, 1, v4, Y, v3, u1302, v2)
-                            else
-                                0
-                            v4 = if not u3070.NoSpread then
-                                u1958.GetSpread(v14, 1, v1, u1302)
-                            else
-                                0
-                            v2 = u1958.GetBulletMuzzleOrigin(Vector3.new(u1286, u1287, u1288), if not a1 then u1303 else 0)
-
-                            if GetRagebotTarget then
-                                v6, v7, v8, v9, v10, v11, v12, v13 = GetRagebotTarget(v2, 350, v14, v17, v5, v4)
-
-                                if v6 and v7 and v8 and v9 and v10 and v11 and v12 and v13 then
-                                    Unit = (v6 - v2).Unit
-                                    u17.ExecutePrimaryFire(math.clamp(math.asin((math.clamp(Unit.Y, -1, 1))), -1.55, 1.55), (math.atan2(-Unit.X, -Unit.Z)))
-
-                                    v15 = true
-                                end
-                            end
-                   
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:NoSpread token=NoSpread occurrence=14 offset=615601 range=614501-616701 -----
-12:33:31 -- [PB SPREAD STATE]	            end
-                elseif v19 and not u1267 and u1271 <= v20 then
-                    v14 = u1958.Weapons[EquippedItem.Id]
-                    v15 = false
-
-                    if u17.Ragebot and u17.ExecutePrimaryFire and v14 then
-                        GetRagebotTarget = u17.GetRagebotTarget
-                        GetEffectiveMinDmg = u17.GetEffectiveMinDmg
-                        v17 = GetEffectiveMinDmg and GetEffectiveMinDmg() or u17.MinDmgValue or 0
-                        v16 = u2316.GetVel()
-                        X = v16.X
-                        Y = v16.Y
-                        Z = v16.Z
-                        v3 = u2316.IsOnGround()
-                        v4 = math.sqrt(X * X + Z * Z)
-                        v2 = (if not v14.Speed then
-                            15.962
-                        else
-                            v14.Speed[1] or v14.Speed[1] or 15.962)
-                            * 0.34
-                        v1 = v3 and v4 <= math.max(1.8, v2)
-                        v2 = u2958.IsActionDown("Walk")
-                        v5 = if not u3070.NoSpread then
-                            u1958.GetInaccuracy(u1428, v14, 1, v4, Y, v3, u1302, v2)
-                        else
-                            0
-                        v4 = if not u3070.NoSpread then
-                            u1958.GetSpread(v14, 1, v1, u1302)
-                        else
-                            0
-                        v2 = u1958.GetBulletMuzzleOrigin(Vector3.new(u1286, u1287, u1288), if not a1 then u1303 else 0)
-
-                        if GetRagebotTarget then
-                            v6, v7, v8, v9, v10, v11, v12, v13 = GetRagebotTarget(v2, 350, v14, v17, v5, v4)
-
-                            if v6 and v7 and v8 and v9 and v10 and v11 and v12 and v13 then
-                                Unit = (v6 - v2).Unit
-                                u17.ExecutePrimaryFire(math.clamp(math.asin((math.clamp(Unit.Y, -1, 1))), -1.55, 1.55), (math.atan2(-Unit.X, -Unit.Z)))
-
-                                v15 = true
-                            end
-                        end
-                    end
-
-                    if not v15 and u17.ExecutePrimaryFire 
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:NoSpread token=NoSpread occurrence=16 offset=865788 range=864688-866888 -----
-12:33:31 -- [PB SPREAD STATE]	            v3 = v7
-                    v4 = v8
-                end
-
-                return v1, v2, v3, v4
-            end,
-            IsCrouching = function() -- Line: 4; upvalues: u1302 (upval)
-                return u1302
-            end,
-            IsDead = function() -- Line: 4; upvalues: LocalPlayer (upval), u64 (upval), u3132 (upval), da (upval)
-                local Attribute = LocalPlayer:GetAttribute("Team")
-                local v1 = true
-
-                if LocalPlayer:GetAttribute("IsDead") ~= true then
-                    v1 = (LocalPlayer:GetAttribute("Health") or 0) <= 0
-                end
-
-                local v2 = Attribute == "Spectator"
-                local v3 = u64
-
-                if not v3 then
-                    if u3132 == nil then
-                        v3 = v1 or v2
-                    else
-                        v3 = true
-
-                        if da.IsDead[u3132] ~= true then
-                            v3 = v1 or v2
-                        end
-                    end
-                end
-
-                return v3
-            end,
-            IsNoSpread = function() -- Line: 4; upvalues: u3070 (upval)
-                return u3070 and u3070.NoSpread == true
-            end,
-            GetHvHCombat = function() -- Line: 4; upvalues: u17 (upval)
-                return u17
-            end,
-        })
-    end)()
-
-    ;(function()
-        -- Line: 4
-        -- upvalues: u1748 (val), u1310 (ref), u1311 (ref), u17 (ref), u2414 (val), LocalPlayer (val), u64 (ref)
-        -- upvalues: u3132 (ref), da (val), u63 (ref), u67 (ref), u1272 (ref), u1273 (ref), u1274 (ref), u2610 (ref)
-        -- upvalues: u2658 (ref), u1323 (ref), u1934 (val), u1322 (ref)
-        (require((u1748:WaitForChild("ew")))).Init({
-            GetCamAngles = function() -- Line: 4; upvalues: u1310 (upval), u1311 (upval)
-                return u1310, u1311
-            end,
-            SetCamAngles = function(a1, a2) -- Line: 4; upvalues: u1310 (upval), u1311 (upval)
-                u1310 = a1
-                u1311 = a2
-            end,
-            ExecutePrimaryFire = function(a1, a2) -- Line: 4; upvalues: u17 (upval)
-                if u17 and u17.ExecutePrimaryFir
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:shot-spread token=CalculateSpreadOffset occurrence=1 offset=450166 range=448966-451366 -----
-12:33:31 -- [PB SPREAD STATE]	tude
-                            dispatch = if not (Magnitude_4 > 0.001) then 442 else 441
-                        end
-                    elseif dispatch < 442 then
-                        v11 = v17 / Magnitude_4
-                        v44 = math.asin((math.clamp(v11.Y, -1, 1)))
-                        v60 = math.atan2(-v11.X, -v11.Z)
-                        dispatch = 442
-                    else
-                        v17 = u1958.SpreadSeed(v7, u2775, v60, v44)
-                        v18 = u1958.UniformRandomStream(v17)
-                        dispatch = if not u3070.NoSpread then 444 else 443
-                    end
-                elseif dispatch < 512 then
-                    if dispatch < 470 then
-                        if dispatch < 456 then
-                            if dispatch < 449 then
-                                if dispatch < 446 then
-                                    if dispatch < 444 then
-                                        v19 = 0
-                                        v20 = 0
-                                        dispatch = 445
-                                    elseif dispatch < 445 then
-                                        v21, v22 = u1958.CalculateSpreadOffset(v18, v15, v14)
-                                        v19 = v21
-                                        v20 = v22
-                                        dispatch = 445
-                                    else
-                                        v18 = math.cos(v44)
-                                        v17 = math.sin(v44)
-                                        v15 = math.cos(v60)
-                                        v14 = math.sin(v60)
-                                        v21 = Vector3.new(-v14 * v18, v17, -v15 * v18)
-                                        v22 = Vector3.new(v15, 0, -v14)
-                                        v24 = Vector3.new(-v14 * -v17, v18, -v15 * -v17)
-                                        Unit_3 = (v21 + v22 * v19 + v24 * v20).Unit
-                                        dispatch = if not v16 then 452 else 446
-                                    end
-                                elseif dispatch < 447 then
-                                    dispatch = if not u2061 then 452 else 447
-                                elseif dispatch < 448 then
-                                    dispatch = if not u2061.FireAimbotEvent then
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:shot-spread token=GetSpread occurrence=1 offset=61577 range=60377-62777 -----
-12:33:31 -- [PB SPREAD STATE]	sInspect", C4 = "C4Inspect"}
-    local u1586 = {}
-    local v20 = nil
-    local v21 = nil
-
-    for i6, i7 in eh.Weapons, v20, v21 do
-        v1 = i7.Animations
-
-        if v1 then
-            if not u3211[i6] and v1.Shoot then
-                u3211[i6] = v1.Shoot
-            end
-
-            if not u3212[i6] and v1.Inspect then
-                u3212[i6] = v1.Inspect
-            end
-
-            if not u1586[i6] and v1.Reload then
-                u1586[i6] = v1.Reload
-            end
-        end
-    end
-
-    local u1266 = {}
-    local u1267 = false
-    local u1268 = 0
-    local u1269 = 0
-    local u1270 = false
-    local u1271 = 0
-    local u1272 = 0
-    local u1273 = false
-    local u1274 = 0
-    local u1275 = 0
-
-    function da.GetEquippedItem() -- Line: 4; upvalues: u67 (ref)
-        if u67 then
-            return (u67:GetEquippedItem())
-        end
-
-        return nil
-    end
-
-    function da.GetScopeLevel() -- Line: 4; upvalues: u1272 (ref)
-        return u1272
-    end
-
-    function da.GetLocalFeetYaw() -- Line: 4; upvalues: u3165 (ref)
-        return u3165
-    end
-
-    function da.GetIsReloading() -- Line: 4; upvalues: u1267 (ref)
-        return u1267
-    end
-
-    function da.GetSpreadSalt() -- Line: 4; upvalues: u2775 (ref)
-        return u2775
-    end
-
-    function da.GetLocalTick() -- Line: 4
-        return clientTick
-    end
-
-    local u1286 = 0
-    local u1287 = 10
-    local u1288 = 0
-    local u1289 = 0
-    local u1290 = 10
-    local u1291 = 0
-    local u1292 = 0
-    local u1293 = 0
-    local u1294 = 0
-    local u1295 = 0
-    local u1296 = 0
-    local u1297 = 0
-    local u1298 = 0
-
-    local function ao(a1) -- Line: 4; upvalues: u2316 (val), u1296 (ref), u1298 (ref)
-        u2316.ApplyDamageTag(a1)
-
-        u1296 = u1296 * a1
-        u1298 = u1298 * a1
-    end
-
-    local u1301 = false
-    local u1302 = false
-    local u1303 = 0
-    local u1304 = 0
-    local u1305 = false
-    local u1306 = 0
-    local u1307 = 0
-    local u1308 = 0
-    local u1309 = 0
-    local u1310 = 0
-    local u1311 = 0
-    local u1313 = 0
-    local u1314 = 0
-    local u1315 = 0
-    local u1316 = 0
-    local u1317 = 0
-    local u1318 = 0
-    local u1319 = 0
-    local u1320 = 0
-    local u1321 = 0
-    local u1322 = 0
-    local u1323 = false
-    u63 = false
-    u64 = false
-    local u1326 = false
-    local u1327 = false
-    local bs = require((u1748:WaitForChild("bs")))
-
-    local 
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:shot-spread token=GetSpread occurrence=2 offset=426488 range=425288-427688 -----
-12:33:31 -- [PB SPREAD STATE]	tch < 350 then
-                                Walk = u2958.IsActionDown("Walk")
-                                v15 = u1958.GetInaccuracy(u1428, v55, v5, v13, v9, v11, u1302, Walk)
-                                dispatch = if not u3070.NoSpread then 351 else 350
-                            else
-                                v15 = 0
-                                v6 = 0
-                                dispatch = 352
-                            end
-                        elseif dispatch < 352 then
-                            v6 = v15
-                            dispatch = 352
-                        else
-                            dispatch = if not u3070.NoSpread then 354 else 353
-                        end
-                    elseif dispatch < 380 then
-                        if dispatch < 366 then
-                            if dispatch < 359 then
-                                if dispatch < 356 then
-                                    if dispatch < 354 then
-                                        v14 = 0
-                                        dispatch = 355
-                                    elseif dispatch < 355 then
-                                        v14 = u1958.GetSpread(v55, v5, v8, u1302)
-                                        dispatch = 355
-                                    else
-                                        v13 = false
-                                        dispatch = if u17.FakeDuck ~= true then 360 else 356
-                                    end
-                                elseif dispatch < 357 then
-                                    v13 = false
-                                    dispatch = if u17.FakeDuckActive ~= true then 360 else 357
-                                elseif dispatch < 358 then
-                                    v13 = u1301
-                                    dispatch = if not v13 then 360 else 358
-                                else
-                                    v13 = not u1305
-                                    dispatch = if not v13 then 360 else 359
-                                end
-                            elseif dispatch < 362 then
-                                if dispatch < 360 then
-                                    v13 = not u2958.IsActionDown("Jump")
-                                    dispatch = 360
-                                elseif dispatch < 361 then
-           
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:shot-spread token=GetSpread occurrence=3 offset=566013 range=564813-567213 -----
-12:33:31 -- [PB SPREAD STATE]	 dispatch = if not u3070.NoSpread then 210 else 209
                     end
                 elseif dispatch < 282 then
                     if dispatch < 245 then
@@ -2473,27 +361,26 @@ do
                                         v60 = u1958.GetSpread(v24, v57, v8, u1302)
                                         dispatch = 214
                                     else
-                                        v8 = false
-                                        dispatch = if u17.FakeDuck ~= true then 219 else 215
-                                    end
-                                elseif dispatch < 216 then
-                                    v8 = false
-                                    dispatch = if u17.FakeDuckActive ~= true then 219 else 216
-                                elseif dispatch < 217 then
-                                    v8 = u1301
-                                    dispatch = if not v8 then 219 else 217
+             
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #17 keys=InfAmmo range=576832-577612 ---
+12:55:18 -- [PB MOD TRACE] 6
                                 else
-                                    v8 = not u1305
-                                    dispatch = if not v8 then 219 else 218
-                                end
-                            elseif dispatch < 222 then
-                                if dispatch < 220 then
-                                    if dispatch < 219 then
-                                        v8 = not u2958.IsActionDown("Jump")
-                                        dispatch = 219
-         
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:shot-spread token=GetSpread occurrence=4 offset=580090 range=578890-581290 -----
-12:33:31 -- [PB SPREAD STATE]	.AutoStop then 291 else 278
+                                    if not u3070 then 268 else 267
+                        elseif dispatch < 269 then
+                            dispatch = if dispatch < 268 then
+                                if u3070.InfAmmo == true then 269 else 268
+                            else
+                                if not (0 < (EquippedItem.Ammo or 0)) then 277 else 269
+                        elseif dispatch < 270 then
+                            dispatch = if not v25 then 272 else 270
+                        elseif dispatch < 271 then
+                            dispatch = if not (v4 <= 1.8) then 272 else 271
+                        else
+                            u17.RagebotWantsAutoStop = false
+                            di
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #18 keys=NoSpread,NoSpread range=578835-580288 ---
+12:55:18 -- [PB MOD TRACE] h < 278 then
+                            if not u17.AutoStop then 291 else 278
                         else
                             if not v25 then 291 else 279
                     elseif dispatch < 280 then
@@ -2521,31 +408,9 @@ do
                                     dispatch = 285
                                 else
                                     v34 = CalculateHitchance
-                                    Hitchance_2 = u17.Hitchance
-                                    dispatch = if v31 == true then 287 else 286
-                                end
-                            elseif dispatch < 288 then
-                                v53 = not (dispatch < 287)
-                                dispatch = 288
-                            elseif dispatch < 289 then
-                                v34 = v34(v16, v8, v29, v28, v27, v33, v12, v17, v18, v19, v20, v21, v22, v15, Hitchance_2, v24, v53, v26)
-                                dispatch = if not (u17.Hitchance <= v34) then 290 else 289
-                            else
-                                if dispatch < 290 then
-                                    u17.RagebotWantsAutoStop = true
-                                else
-                                    u17.RagebotWantsAutoStop = false
-                                end
-
-                                dispatch = 293
-                            end
-               
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:shot-spread token=GetSpread occurrence=5 offset=588691 range=587491-589891 -----
-12:33:31 -- [PB SPREAD STATE]	         end
-                        elseif dispatch < 325 then
-                            YM(EquippedItem.Id, v24, v59)
-
-                            dispatch = 325
+                     
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #19 keys=NoSpread,NoSpread range=587623-588910 ---
+12:55:18 -- [PB MOD TRACE]                dispatch = 325
                         else
                             dispatch = if dispatch < 326 then
                                 if not v26 then 354 else 326
@@ -2571,41 +436,25 @@ do
                             dispatch = 332
                         else
                             v7 = u2486(Vector3.new(u1286, u1287 + 1, u1288), (Vector3.new(v23 * v21, 0, v22 * v21)))
-                            dispatch = if not v7 then 335 else 333
-                        end
-                    elseif dispatch < 334 then
-                        dispatch = if not (v7.Distance < v21) then 335 else 334
-                    else
-                        v35 = if dispatch < 335 then math.max(0, v7.Distance - 0.25) else v21
-                        dispatch = 336
-                    end
-                elseif dispatch < 345 then
-                    if not (dispatch < 340) then
-                        dispatch = if dispatch < 342 then
-                            if dispatch < 341 then
-                                if not v37 then 354 else 341
-                            else
-                                if not v38 then 354 else 342
-                        else
-                            if dispatch < 343 then
-                                if not v39 then 354 else 343
-                            else
-                                if dispatch <
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:shot-spread token=GetSpread occurrence=6 offset=613394 range=612194-614594 -----
-12:33:31 -- [PB SPREAD STATE]	14 then
+  
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #20 keys=InfAmmo range=611618-612398 ---
+12:55:18 -- [PB MOD TRACE]            local GetEffectiveMinDmg, GetRagebotTarget, Unit, X, Y, Z, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10,
+                    v11, v12, v13, v14, v15, v16, v17
+                local v18 = EquippedItem.Ammo or 0
+                local v19 = u3070 and u3070.InfAmmo == true
+                local v20 = os.clock()
+
+                if v18 > 0 then
+                    if not u1267 and u1271 <= v20 then
+                        v14 = u1958.Weapons[EquippedItem.Id]
+                        v15 = false
+
+                        if u17.Ragebot and u17.ExecutePrimaryFire and v14 then
                             GetRagebotTarget = u17.GetRagebotTarget
                             GetEffectiveMinDmg = u17.GetEffectiveMinDmg
-                            v17 = GetEffectiveMinDmg and GetEffectiveMinDmg() or u17.MinDmgValue or 0
-                            v16 = u2316.GetVel()
-                            X = v16.X
-                            Y = v16.Y
-                            Z = v16.Z
-                            v3 = u2316.IsOnGround()
-                            v4 = math.sqrt(X * X + Z * Z)
-                            v2 = (if not v14.Speed then
-                                15.962
-                            else
-                                v14.Speed[1] or v14.Speed[1] or 15.962)
+                            v17 = GetEffectiveMinDmg and GetE
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #21 keys=NoSpread,NoSpread range=612862-613858 ---
+12:55:18 -- [PB MOD TRACE]            v14.Speed[1] or v14.Speed[1] or 15.962)
                                 * 0.34
                             v1 = v3 and v4 <= math.max(1.8, v2)
                             v2 = u2958.IsActionDown("Walk")
@@ -2622,40 +471,9 @@ do
                             if GetRagebotTarget then
                                 v6, v7, v8, v9, v10, v11, v12, v13 = GetRagebotTarget(v2, 350, v14, v17, v5, v4)
 
-                                if v6 and v7 and v8 and v9 and v10 and v11 and v12 and v13 then
-                                    Unit = (v6 - v2).Unit
-                                    u17.ExecutePrimaryFire(math.clamp(math.asin((math.clamp(Unit.Y, -1, 1))), -1.55, 1.55), (math.atan2(-Unit.X, -Unit.Z)))
-
-                                    v15 = true
-                                end
-                            end
-                        end
-
-                        if not v15
-                            and u17.ExecutePrimaryFire
-                            and u2958.IsActionDown("PrimaryAttack") then
-                            u17.ExecutePrimaryFire(u1311, u1310)
-                        end
-                    end
-                elseif v19 and not u1267 and u1271 <= v20 then
-               
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:shot-spread token=GetSpread occurrence=7 offset=615849 range=614649-617049 -----
-12:33:31 -- [PB SPREAD STATE]	        v15 = false
-
-                    if u17.Ragebot and u17.ExecutePrimaryFire and v14 then
-                        GetRagebotTarget = u17.GetRagebotTarget
-                        GetEffectiveMinDmg = u17.GetEffectiveMinDmg
-                        v17 = GetEffectiveMinDmg and GetEffectiveMinDmg() or u17.MinDmgValue or 0
-                        v16 = u2316.GetVel()
-                        X = v16.X
-                        Y = v16.Y
-                        Z = v16.Z
-                        v3 = u2316.IsOnGround()
-                        v4 = math.sqrt(X * X + Z * Z)
-                        v2 = (if not v14.Speed then
-                            15.962
-                        else
-                            v14.Speed[1] or v14.Speed[1] or 15.962)
+                                if v6 and v7 and v8 and v9 and v10 and v11 and v1
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #22 keys=NoSpread,NoSpread range=615337-616317 ---
+12:55:18 -- [PB MOD TRACE]                            v14.Speed[1] or v14.Speed[1] or 15.962)
                             * 0.34
                         v1 = v3 and v4 <= math.max(1.8, v2)
                         v2 = u2958.IsActionDown("Walk")
@@ -2673,391 +491,3779 @@ do
                             v6, v7, v8, v9, v10, v11, v12, v13 = GetRagebotTarget(v2, 350, v14, v17, v5, v4)
 
                             if v6 and v7 and v8 and v9 and v10 and v11 and v12 and v13 then
-                                Unit = (v6 - v2).Unit
-                                u17.ExecutePrimaryFire(math.clamp(math.asin((math.clamp(Unit.Y, -1, 1))), -1.55, 1.55), (math.atan2(-Unit.X, -Unit.Z)))
+             
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #23 keys=RapidFire range=632525-633305 ---
+12:55:18 -- [PB MOD TRACE] Options
+                                    v5 = true
 
-                                v15 = true
-                            end
+                                    if AutoStopOptions.MoveBetweenShoots then
+                                        v6 = (v3.FireRate or 0.25)
+                                            * (if not u3070.RapidFire then 1 else 0.1)
+                                        v7 = math.sqrt(u1296 * u1296 + u1298 * u1298)
+                                        v18 = AutoStopOptions.Early
+                                            and math.clamp(v7 / 300, 0.035, 0.075)
+                                            or 0.02
+
+                                        if v4 - u1430 < v6 - v18 then
+                                            v5 = false
+                                        end
+                                   
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #24 keys=RapidFire range=658321-659101 ---
+12:55:18 -- [PB MOD TRACE]              if not FireRate then
+                                                    FireRate = 1.25
+                                                end
+                                            end
+
+                                            if not u3070.RapidFire then
+                                                v11 = 1
+                                            else
+                                                v11 = 0.1
+                                            end
+
+                                            if FireRate * v11 <= v9 - u1430 then
+                                                if u1271 <= v9 then
+                                                    if not (u1274 > 0) then
+                                                        v2 = 1
+      
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #25 keys=NoSpread range=865524-866304 ---
+12:55:18 -- [PB MOD TRACE]                     v3 = true
+
+                        if da.IsDead[u3132] ~= true then
+                            v3 = v1 or v2
                         end
                     end
-
-                    if not v15 and u17.ExecutePrimaryFire and u2958.IsActionDown("PrimaryAttack") then
-                        u17.ExecutePrimaryFire(u1311, u1310)
-                    end
                 end
-            end
-        end
+
+                return v3
+            end,
+            IsNoSpread = function() -- Line: 4; upvalues: u3070 (upval)
+                return u3070 and u3070.NoSpread == true
+            end,
+            GetHvHCombat = function() -- Line: 4; upvalues: u17 (upval)
+                return u17
+            end,
+        })
     end)()
 
     ;(function()
         -- Line: 4
-        -- upvalues: u1748 (val), ft (val), u1451 (val), u2316 (val), LocalPlayer (val), u1703 (val), u63 (ref)
-        --
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:shot-spread token=UpdateAccuracyPenalty occurrence=1 offset=657066 range=655866-658266 -----
-12:33:31 -- [PB SPREAD STATE]	                      end
+        -- upvalues: u1748 (val), u1310 (ref), u1311 (ref), u17 (ref), u2414 (val), LocalPlayer (val), u64 (ref)
+        -- upvalues: u3132 (ref), da (val), u63 (ref), u67 (ref), u1272 (ref), u1273 (ref), u1274 (ref
+12:55:18 -- [PB MOD TRACE] HITS_TRUNCATED Players.ink_lov2.PlayerScripts.cf omittedAtLeast=162
+12:55:18 -- [PB MOD TRACE] PROGRESS 5/184 Players.ink_lov2.PlayerScripts.cn reason=priority-live-cn
+12:55:18 -- [PB MOD TRACE] PROGRESS 6/184 Players.ink_lov2.PlayerScripts.cz reason=priority-live-cz
+12:55:18 -- [PB MOD TRACE] SOURCE_MATCH Players.ink_lov2.PlayerScripts.cz bytes=181065 totalHits=4 displayed=4
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cz #1 keys=ammo,clip range=61053-61972 ---
+12:55:18 -- [PB MOD TRACE]  "nospread"},
+        {id = 3, bit = 2, name = "rapid fire"},
+        {id = 4, bit = 4, name = "unhitable hitboxes"},
+        {id = 5, bit = 8, name = "always resolve"},
+        {id = 6, bit = 16, name = "inf wallbang"},
+        {id = 7, bit = 32, name = "inf ammo"},
+        {id = 8, bit = 64, name = "x2 bhop"},
+        {id = 9, bit = 128, name = "fpv he"},
+        {id = 26, bit = 256, name = "noclip"},
+        {id = 28, bit = 512, name = "friendly fire"},
+        {id = 29, bit = 1024, name = "minify"},
+    }
+    local u12 = LocalPlayer
+    local u13 = {}
+    local u14 = {}
+    local u15_2 = {}
+    local u16 = nil
+    local u17 = nil
+    local u18 = nil
+    local u19 = nil
+    local u20 = nil
+    local u21 = nil
+    local u22_2 = nil
+    local u23 = nil
 
-                                if u1267 then
-                                    v9 = os.clock()
+    local function Ob(a1) -- Line: 4
+        local v1 = a1:GetAttribute("Health") or 0
 
-                                    if u1268 <= v9 then
-                                        u1267 = false
-                                        u1268 = 0
-                                        u1269 = 0
-                                        u1270 = false
-                                    end
-                                end
+        if not (a1:GetAttribute("IsDead") == true) and not (v1 <= 0
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cz #2 keys=clip range=71550-72330 ---
+12:55:18 -- [PB MOD TRACE]  do
+            v1 = u15_2[j.id]
 
-                                local EquippedItem_3 = u67:GetEquippedItem()
+            if v1 and v1.Set then
+                v2 = bit32.band(v3, j.bit) ~= 0
 
-                                if not EquippedItem_3 then
-                                    u1428 = 0
-                                    u1429 = 0
-                                else
-                                    v10 = u1958.Weapons[EquippedItem_3.Id]
-
-                                    if v10 then
-                                        if not u1645(EquippedItem_3.Id) or not (u1272 > 0) then
-                                            v5 = 1
-                                        else
-                                            v5 = 2
-                                        end
-
-                                        v6, v2 = u1958.UpdateAccuracyPenalty(u1428, u1429, v10, v5, u1305, u1301, u1302, FIXED_DT, u1430, os.clock())
-                                        u1428 = v6
-                                        u1429 = v2
-                                    end
-                                end
-
-                                if u1273 then
-                                    v9 = os.clock()
-                                    local EquippedItem_4 = u67:GetEquippedItem()
-
-                                    if not EquippedItem_4 or not u1645(EquippedItem_4.Id) or u1267 then
-                                        u1273 = false
-                                        u1274 = 0
-                                    else
-                                        v5 = EquippedItem_4.Ammo or 0
-
-                                        if not (v5 <= 0) then
-                                            local FireRate, v11
-                                            v5 = eh.Weapons[EquippedItem_4.Id]
-
-                                            if not v5 then
-                                                FireRate = 1.25
-                                            else
-                                                F
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:network token=FireServer occurrence=1 offset=218693 range=217543-219843 -----
-12:33:31 -- [PB SPREAD STATE]	                u3205(u3134.Parent, true)
-
-                        if u3134.Parent:IsA("PVInstance") then
-                            u3134.Parent:PivotTo(v4)
-                        end
-                    end
+                if j.id == 26 and typeof(u12) == "Instance" and u12:IsA("Player") then
+                    v2 = v2 or u12:GetAttribute("AdminNoclip") == true
                 end
 
-                if u69 then
-                    u3205(u69, true)
-                    u69:PivotTo((CFrame.new(u1286, u1287 + 3, u1288)) * (CFrame.Angles(0, u1310, 0)))
-                    u2414.ApplyArms()
-                    u2414.ApplyWeapon()
+                if j.id == 29 and typeof(u12) == "Instance" and u12:IsA("Player") then
+                    v2 = v2 or u12:GetAttribute("AdminMinify") == true
                 end
 
-                if u17 then
-                    if u17.ResetDeltaSentCache then
-                        u17.ResetDeltaSentCache()
-                    end
-
-                    u17.DoubleTapChargedTicks = 0
-                    u17.DoubleTapIsCharging = false
-                    u17.DoubleTapShifting = false
-                    u17.DoubleTapRechargeCooldownTicks = 14
-
-                    if u17.ResetPeekAssist then
-                        u17.ResetPeekAssist()
-                    end
-
-                    if u17.ResetFakeLagQueue then
-                        u17.ResetFakeLagQueue()
-                    end
-                end
-
-                u2752.FireServer(u2752, WriteWorldSync(u2980, u3002, u3024))
-                u2795(true, true)
+                v1.Set(v2, false)
             end
-        )
+        end
 
-        u1452.RegisterHandler(
-            SV_BACKPACK_SYNC,
-            function(a1, a2) -- Line: 4; upvalues: u67 (upval), da (upval)
-                if a2 < 3 then
+        if u16 and u16.Instance then
+            v3 = false
+
+            if u12 == LocalPlayer then
+                v3 = u108 == 2
+            end
+
+            u16.Instance.Visible = v3
+
+            if v3 then
+                v4 = true
+
+      
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cz #3 keys=clip range=133580-134360 ---
+12:55:18 -- [PB MOD TRACE]   u609.Position = UDim2.new(0, 0, 0, 112)
+        u609.BackgroundColor3 = Color3.fromRGB(20, 20, 22)
+        u609.Font = RobotoMono
+        u609.TextSize = 11
+        u609.TextColor3 = Color3.fromRGB(240, 240, 240)
+        u609.PlaceholderText = "e.g. cheater clip id / note"
+        u609.Text = ""
+        u609.TextXAlignment = Enum.TextXAlignment.Left
+        u609.ClearTextOnFocus = false
+        u609.Parent = Frame
+        v11 = Color3.fromRGB(50, 50, 50)
+
+        u55.addStroke(u609, v11 or Color3.fromRGB(255, 255, 255), 1)
+
+        local Frame_2 = Instance.new("Frame")
+        Frame_2.Size = UDim2.new(1, 0, 0, 148)
+        Frame_2.Position = UDim2.new(0, 0, 0, 80)
+        Frame_2.BackgroundTransparency = 1
+        Frame_2.Visible = false
+        Frame_2.Parent = Frame_
+12:55:18 -- [PB MOD TRACE] PROGRESS 7/184 Players.ink_lov2.PlayerScripts.dg reason=priority-live-dg
+12:55:18 -- [PB MOD TRACE] SOURCE_MATCH Players.ink_lov2.PlayerScripts.dg bytes=454028 totalHits=59 displayed=36
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.dg #1 keys=Clip range=14244-15024 ---
+12:55:18 -- [PB MOD TRACE] (upval), u279 (upval)
+        local TextLabel
+        local Frame = Instance.new("Frame")
+        Frame.Name = tostring(a2)
+        Frame.AnchorPoint = Vector2.new(1, 0)
+        Frame.AutoLocalize = false
+        Frame.BackgroundTransparency = 1
+        Frame.ClipsDescendants = true
+        Frame.Position = UDim2.fromScale(1, 0)
+        Frame.Size = UDim2.fromScale(0.167, 1)
+        Frame.ZIndex = 9
+        local UIPageLayout = Instance.new("UIPageLayout")
+        UIPageLayout.Name = "UIPageLayout"
+        UIPageLayout.Circular = true
+        UIPageLayout.FillDirection = Enum.FillDirection.Vertical
+        UIPageLayout.HorizontalAlignment = Enum.HorizontalAlignment.Right
+        UIPageLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+        UIPageLayout.TouchInpu
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.dg #2 keys=Ammo,Ammo range=21624-22691 ---
+12:55:18 -- [PB MOD TRACE] ageLabel_2.ZIndex = 3
+    ImageLabel_2.Visible = false
+    local UIScale_3 = Instance.new("UIScale")
+    UIScale_3.Scale = 1.35
+    UIScale_3.Parent = ImageLabel_2
+    ImageLabel_2.Parent = Frame_2
+    local Frame_3 = Instance.new("Frame")
+    Frame_3.Name = "Ammo"
+    Frame_3.AnchorPoint = Vector2.new(0, 0.5)
+    Frame_3.BackgroundTransparency = 1
+    Frame_3.Position = UDim2.fromScale(0.775, 0.5)
+    Frame_3.Size = UDim2.fromScale(0.2, 0.9)
+    Frame_3.Parent = u336
+    local TextLabel_3 = Instance.new("TextLabel")
+    TextLabel_3.Name = "AmmoLeftText"
+    TextLabel_3.AnchorPoint = Vector2.new(0, 0.5)
+    TextLabel_3.BackgroundTransparency = 1
+    TextLabel_3.FontFace = u124
+    TextLabel_3.Position = UDim2.fromScale(0, 0.5)
+    TextLabel_3.Size = UDim2.fromScale(0.5, 1)
+    TextLabel_3.Text = "10"
+    TextLabel_3.TextColor3 = u279
+    TextLabel_3.TextScaled = true
+    TextLabel_3.ZIndex = 9
+    TextLabel_3.Parent = Frame_3
+    local ImageLabel_3 = Instance.new("ImageLabel")
+    ImageLabel_3.Name = "AMBlur"
+    ImageLabel_3.AnchorPoint = Vector2.new(
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.dg #3 keys=Ammo,Ammo,Ammo,Ammo range=22948-24846 ---
+12:55:18 -- [PB MOD TRACE] 5)
+    ImageLabel_3.Size = UDim2.fromScale(1, 1)
+    ImageLabel_3.ScaleType = Enum.ScaleType.Fit
+    ImageLabel_3.Visible = false
+    ImageLabel_3.ZIndex = 1
+    ImageLabel_3.Parent = Frame_3
+    local Frame_9 = Instance.new("Frame")
+    Frame_9.Name = "StoredAmmo"
+    Frame_9.AnchorPoint = Vector2.new(1, 0.5)
+    Frame_9.BackgroundTransparency = 1
+    Frame_9.Position = UDim2.fromScale(1, 0.5)
+    Frame_9.Size = UDim2.fromScale(0.5, 0.9)
+    Frame_9.Parent = Frame_3
+    local Frame_10 = Instance.new("Frame")
+    Frame_10.Name = "AmmoLine"
+    Frame_10.AnchorPoint = Vector2.new(1, 0.5)
+    Frame_10.BackgroundColor3 = u279
+    Frame_10.BackgroundTransparency = 0.6
+    Frame_10.BorderSizePixel = 0
+    Frame_10.Position = UDim2.fromScale(0, 0.5)
+    Frame_10.Size = UDim2.fromScale(0.025, 0.5)
+    Frame_10.Parent = Frame_9
+    local TextLabel_4 = Instance.new("TextLabel")
+    TextLabel_4.Name = "AmmoRightText"
+    TextLabel_4.AnchorPoint = Vector2.new(0, 0.5)
+    TextLabel_4.BackgroundTransparency = 1
+    TextLabel_4.FontFace = u124
+    TextLabel_4.Position = UDim2.fromScale(0, 0.5)
+    TextLabel_4.Size = UDim2.fromScale(0.4, 0.5)
+    TextLabel_4.Text = "90"
+    TextLabel_4.TextColor3 = u279
+    TextLabel_4.TextScaled = true
+    TextLabel_4.ZIndex = 9
+    TextLabel_4.Parent = Frame_9
+    local ImageLabel_4 = Instance.new("ImageLabel")
+    ImageLabel_4.Name = "AmmoIcon"
+    ImageLabel_4.AnchorPoint = Vector2.new(0, 0.5)
+    ImageLabel_4.BackgroundTransparency = 1
+    ImageLabel_4.Image = "rbxassetid://98690031947493"
+    ImageLabel_4.Position = UDim2.fromScale(0.5, 0.5)
+    ImageLabel_4.ScaleType = Enum.ScaleType.Fit
+    ImageLabel_4.Size = UDim2.fromScale(0.3, 0.5)
+    ImageLabel_4.ZIndex = 2
+    ImageLabel_4.Parent = Frame_9
+    local TouchEnabled_2 = u23.TouchEnabled
+        and (not u23.KeyboardEnabled or not u23.MouseEnabled)
+    local Frame_4 = Instance.new("Frame")
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.dg #4 keys=Clip,Clip,Ammo,Clip,Clip,Clip,Clip,Ammo,Clip,Clip,Clip,Ammo,Clip,Clip,Clip,Ammo,Ammo range=55151-58044 ---
+12:55:18 -- [PB MOD TRACE]         XC(5, EquippedSlot == 5)
+
+        local EquippedItem = LocalInventory:GetEquippedItem()
+
+        if not EquippedItem then
+            Frame_3.Visible = false
+            return
+        end
+
+        local v1 = u62.Weapons[EquippedItem.Id]
+        local ClipSize = v1 and v1.ClipSize or 0
+
+        u500(EquippedItem.Ammo or 0, EquippedItem.Reserve or 0, ClipSize)
+    end
+
+    ;(LocalPlayer:GetAttributeChangedSignal("Karambit")):Connect(u491)
+    ;(LocalPlayer:GetAttributeChangedSignal("Butterfly")):Connect(u491)
+
+    LocalInventory:AddSlotListener(function(a1, a2)
+        -- Line: 4
+        -- upvalues: XC (val), LocalInventory (val), u62 (upval), u500 (upval)
+        local v1
+        XC(v1, (if a1 ~= 7 then if a1 ~= 6 then a1 else 4 else 3) == LocalInventory:GetEquippedSlot())
+
+        local EquippedItem = LocalInventory:GetEquippedItem()
+
+        if EquippedItem then
+            local ClipSize, v2
+
+            if EquippedItem.Slot == v1 then
+                v2 = u62.Weapons[EquippedItem.Id]
+                ClipSize = v2 and v2.ClipSize or 0
+
+                u500(EquippedItem.Ammo or 0, EquippedItem.Reserve or 0, ClipSize)
+            elseif v1 ~= 3 then
+                if v1 == 4 and EquippedItem.Slot == 6 then
+                    v2 = u62.Weapons[EquippedItem.Id]
+                    ClipSize = v2 and v2.ClipSize or 0
+
+                    u500(EquippedItem.Ammo or 0, EquippedItem.Reserve or 0, ClipSize)
+                end
+            elseif EquippedItem.Slot == 7 or v1 == 4 and EquippedItem.Slot == 6 then
+                v2 = u62.Weapons[EquippedItem.Id]
+                ClipSize = v2 and v2.ClipSize or 0
+
+                u500(EquippedItem.Ammo or 0, EquippedItem.Reserve or 0, ClipSize)
+            end
+        end
+    end)
+
+    LocalInventory:AddEquippedListener(function(a1, a2, a3)
+        -- Line: 4
+        -- upvalues: XC (val), u62 (upval), u500 (upval), Frame_3 (val)
+        local v1 = if a2 ~= 7 then if a2 ~= 6 then a2 else 4 else 3
+        local v2 = if a1 ~= 7 then if a1 ~= 6 then a1 else 4 else 3
+
+        if v1 > 0 and v1 ~= v2 then
+            XC(v1, false)
+        end
+
+        if v2 > 0 then
+            XC(v2, true)
+        end
+
+        if not a3 then
+            Frame_3.Visible = false
+            return
+        end
+
+        v2 = u62.Weapons[a3.Id]
+        local ClipSize = v2 and v2.ClipSize or 0
+
+        u500(a3.Ammo or 0, a3.Reserve or 0, ClipSize)
+    end)
+
+    u491()
+
+    u69.OnLocalInventorySynced = u491
+    u117.OnClientEvent:Connect(function(a1) -- Line: 4; upvalues: SV_BACKPACK_SYNC (upval), u491 (upval)
+        if typeof(a1) == "buffer" and not ((buffer.len(a1)) < 1) then
+            if (buffer.readu8(a1, 0)) == SV_BACKPACK_SYNC and 3 <= (buffer.len(a1)) then
+                u491()
+            end
+        end
+    end)
+
+    function u69.OnLocalVitalsChanged(a1, a2, a3, a4) -- Line: 4; upvalues: u498 (upval), u499 (up
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.dg #5 keys=Ammo range=72726-73506 ---
+12:55:18 -- [PB MOD TRACE]  not LocalInventory:GetItem(5) then
+            LocalInventory:SetItem(
+                5,
+                {
+                    Id = "C4",
+                    Name = "C4",
+                    Slot = 5,
+                    Category = "C4",
+                    Ammo = 1,
+                    Reserve = 0,
+                }
+            )
+        elseif not v1 and LocalInventory:GetItem(5) then
+            LocalInventory:SetItem(5, nil)
+        end
+
+        u491()
+        Xb()
+    end
+
+    ;(LocalPlayer:GetAttributeChangedSignal("InPlantZone")):Connect(Xb)
+    ;(LocalPlayer:GetAttributeChangedSignal("Team")):Connect(Xb)
+    ;(LocalPlayer:GetAttributeChangedSignal("CanPlant")):Connect(Xb)
+    ;(LocalPlayer:GetAttributeChangedSignal("HasBomb")):Connect(XV)
+    ;(LocalPlayer:GetA
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.dg #6 keys=NoSpread,NoSpread,NoSpread,NoSpread range=448192-450168 ---
+12:55:18 -- [PB MOD TRACE] ction XN(a1)
+        -- Line: 4
+        -- upvalues: u111 (val), u354 (ref), u37 (val), u315 (val), u73 (val), u67 (val), u335 (val), u79 (val)
+        -- upvalues: Xf (val)
+        if u111.Visible and u354 ~= a1 then
+            u354 = a1
+            u37.SendNoSpreadVote(a1)
+
+            u315.TextColor3 = if not a1 then u67 else u73
+            u335.TextColor3 = if not a1 then u79 else u67
+
+            Xf()
+        end
+    end
+
+    u315.Activated:Connect(function()
+        -- Line: 4
+        -- upvalues: u111 (val), u354 (ref), u37 (val), u315 (val), u73 (val), u335 (val), u67 (val), Xf (val)
+        if u111.Visible then
+            if u354 == true then
+                return
+            end
+
+            u354 = true
+            u37.SendNoSpreadVote(true)
+
+            u315.TextColor3 = u73
+            u335.TextColor3 = u67
+
+            Xf()
+        end
+    end)
+
+    u335.Activated:Connect(function()
+        -- Line: 4
+        -- upvalues: u111 (val), u354 (ref), u37 (val), u315 (val), u67 (val), u335 (val), u79 (val), Xf (val)
+        if u111.Visible then
+            if u354 == false then
+                return
+            end
+
+            u354 = false
+            u37.SendNoSpreadVote(false)
+
+            u315.TextColor3 = u67
+            u335.TextColor3 = u79
+
+            Xf()
+        end
+    end)
+
+    local function XI() -- Line: 4; upvalues: u25 (val), u13 (val), u271 (val), u295 (val)
+        local v1 = u25 and u25:GetAttribute("NoSpreadVote")
+        local v2 = 0
+        local v3 = 0
+
+        if v1 and #v1 > 0 then
+            local success, err = pcall(u13.JSONDecode, u13, v1)
+
+            if success and typeof(err) == "table" then
+                v2 = err.yes or 0
+                v3 = err.no or 0
+            end
+        end
+
+        u271.Text = "YES: " .. tostring(v2)
+        u295.Text = "NO: " .. tostring(v3)
+    end
+
+    local function XF()
+        -- Line: 4
+        -- upvalues: u354 (ref), u271 (val), u295 (val), u315 (val), u55 (val
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.dg #7 keys=NoSpread,NoSpread,NoSpread range=451106-452812 ---
+12:55:18 -- [PB MOD TRACE]         Xf()
+
+        ;(u48.tween(
+            u111,
+            u49,
+            {Position = UDim2.fromScale(-0.25, 0.5)}
+        )).Completed:Connect(function() -- Line: 4; upvalues: u25 (upval), u111 (upval)
+            if not u25 or u25:GetAttribute("RoundNoSpreadVoteActive") ~= true then
+                u111.Visible = false
+            end
+        end)
+    end
+
+    u11.InputBegan:Connect(function(a1, a2)
+        -- Line: 4
+        -- upvalues: u111 (val), u354 (ref), u37 (val), u315 (val), u73 (val), u335 (val), u67 (val), Xf (val)
+        -- upvalues: u79 (val)
+        if not a2 and u111.Visible then
+            if a1.KeyCode == Enum.KeyCode.F1 then
+                if not u111.Visible or u354 == true then
                     return
                 end
 
-                u67:Deserialize(a1, 1)
+                u354 = true
+                u37.SendNoSpreadVote(true)
 
-                if da.OnLocalInventorySynced then
-                    da.OnLocalInventorySynced()
+                u315.TextColor3 = u73
+                u335.TextColor3 = u67
+
+                Xf()
+
+                return
+            end
+
+            if a1.KeyCode == Enum.KeyCode.F2 and u111.Visible then
+                if u354 == false then
+                    return
                 end
+
+                u354 = false
+                u37.SendNoSpreadVote(false)
+
+                u315.TextColor3 = u67
+                u335.TextColor3 = u79
+
+                Xf()
+            end
+        end
+    end)
+
+    u315.MouseEnter:Connect(function() -- Line: 4; upvalues: u354 (ref), u315 (val), u73 (val)
+        if u354 == nil then
+            u315.TextColor3 = u73
+        end
+    end)
+
+    u315.MouseLeave:Connect(function() -- Line: 4; upvalues: u354 (ref), u315 (val), u55 (val)
+        if u354 == nil then
+            u315.TextColor3 = u55
+        end
+    end)
+
+    u3
+12:55:18 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.dg #8 keys=NoSpread,NoSpread,NoSpread,NoSpread range=452966-454028 ---
+12:55:18 -- [PB MOD TRACE]       end
+    end)
+
+    u335.MouseLeave:Connect(function() -- Line: 4; upvalues: u354 (ref), u335 (val), u55 (val)
+        if u354 == nil then
+            u335.TextColor3 = u55
+        end
+    end)
+
+    if u25 then
+        (u25:GetAttributeChangedSignal("RoundNoSpreadVoteActive")):Connect(function()
+            -- Line: 4
+            -- upvalues: u25 (val), XF (val), Xe (val)
+            if u25:GetAttribute("RoundNoSpreadVoteActive") == true then
+                XF()
+                return
+            end
+
+            Xe()
+        end)
+
+        ;(u25:GetAttributeChangedSignal("NoSpreadVote")):Connect(XI)
+
+        ;(u25:GetAttributeChangedSignal("State")):Connect(function()
+            -- Line: 4
+            -- upvalues: u25 (val), u111 (val), Xe (val)
+            if u25:GetAttribute("State") ~= "Preparation" and u111.Visible then
+                Xe()
+            end
+        end)
+
+        if u25:GetAttribute("RoundNoSpreadVoteActive") == true
+            and u25:GetAttribute("State") == "Preparation" then
+            XF()
+        end
+    end
+end)()
+12:55:18 -- [PB MOD TRACE] HITS_TRUNCATED Players.ink_lov2.PlayerScripts.dg omittedAtLeast=23
+12:55:18 -- [PB MOD TRACE] PROGRESS 8/184 StarterPlayer.StarterPlayerScripts.ac reason=priority-template-ac
+12:55:18 -- [PB MOD TRACE] SOURCE_MATCH StarterPlayer.StarterPlayerScripts.ac bytes=4835 totalHits=1 displayed=1
+12:55:18 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.ac #1 keys=reload range=4518-4835 ---
+12:55:18 -- [PB MOD TRACE] 15 (val)
+    local v1
+    local v2 = table.create(12)
+    local v3 = #u16
+
+    for i = 1, v3, 12 do
+        table.clear(v2)
+
+        v1 = math.min(i + 12 - 1, #u16)
+
+        for j = i, v1 do
+            table.insert(v2, u16[j])
+        end
+
+        pcall(u15.PreloadAsync, u15, v2)
+        task.wait(0.05)
+    end
+end)
+12:55:18 -- [PB MOD TRACE] PROGRESS 9/184 StarterPlayer.StarterPlayerScripts.ax reason=priority-template-ax
+12:55:18 -- [PB MOD TRACE] PROGRESS 10/184 StarterPlayer.StarterPlayerScripts.bx reason=priority-template-bx
+12:55:18 -- [PB MOD TRACE] PROGRESS 11/184 StarterPlayer.StarterPlayerScripts.cf reason=priority-template-cf
+12:55:18 -- [PB MOD TRACE] SOURCE_MATCH StarterPlayer.StarterPlayerScripts.cf bytes=871620 totalHits=198 displayed=36
+12:55:18 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #1 keys=NoSpread,RapidFire,InfAmmo,AdminModifiers range=21587-22538 ---
+12:55:18 -- [PB MOD TRACE] al("Butterfly")):Connect(Rq)
+    Ru()
+    Rq()
+end
+
+da.SetKarambit = u17.SetKarambit
+u2514.SetKarambit = u17.SetKarambit
+da.SetButterfly = u17.SetButterfly
+u2514.SetButterfly = u17.SetButterfly
+
+if u2058 then
+    u2058.HvHCombat = u17
+end
+
+local u3070 = {
+    NoSpread = false,
+    RapidFire = false,
+    UnhitableHitboxes = false,
+    AlwaysResolve = false,
+    InfWallbang = false,
+    InfAmmo = false,
+    X2Bhop = false,
+}
+u17.AdminModifiers = u3070
+
+do
+    local function v15(a1) -- Line: 4
+        return {
+            Enabled = a1,
+            Ragebot = true,
+            SilentAim = true,
+            AutoScope = true,
+            AutoStop = true,
+            AutoStopOptions = {Early = true, IfAir = false, FullStop = true, MoveBetweenShoots = false},
+            DoubleTap = false,
+            DoubleTapActive = false,
+            DoubleTapKey = "NONE",
+            DoubleTapMode = "Toggle",
+            TargetSelection = "Highest damage",
+  
+12:55:18 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #2 keys=NoSpread,RapidFire,InfAmmo range=312626-313767 ---
+12:55:18 -- [PB MOD TRACE] 4
+                -- upvalues: ReadAdminSync (val), u3070 (upval), u2085 (upval), LocalPlayer (upval)
+                if a2 < 2 then
+                    return
+                end
+
+                local v1, v2, v3, v4 = ReadAdminSync(a1)
+                u3070.NoSpread = bit32.band(v1, 1) ~= 0
+                u3070.FriendlyFire = bit32.band(v1, 512) ~= 0
+                u3070.RapidFire = bit32.band(v1, 2) ~= 0
+                u3070.UnhitableHitboxes = bit32.band(v1, 4) ~= 0
+                u3070.AlwaysResolve = bit32.band(v1, 8) ~= 0
+                u3070.InfWallbang = bit32.band(v1, 16) ~= 0
+                u3070.InfAmmo = bit32.band(v1, 32) ~= 0
+                u3070.X2Bhop = bit32.band(v1, 64) ~= 0
+
+                u2085.SetInfWallbang(u3070.InfWallbang)
+                LocalPlayer:SetAttribute("EffectiveMods", v1)
+                LocalPlayer:SetAttribute("AdminRole", v4)
+                LocalPlayer:SetAttribute("ServerVisualizers", v2)
+                LocalPlayer:SetAttribute("AdminStateMask", v3)
             end
         )
 
         u1452.RegisterHandler(
-            SV_WEAPON_ACTION,
-            function(a1, a2)
-                -- Line: 4
-                -- upvalues: ReadServerWeaponAction (val), EnumToId (upval), u3189 (upval), u3134 (upval), u3132 (upval)
-                -- upvalues: da (upval), u1272 (upval), u67 (upval), u1645 (upval), u1273 (upval), u1274 (upval)
-                -- upvalues: PlaySpatial (val), u3179 (upval), u2512 (upval), ft (upval), u1452 (upval), u3212 (upval)
-                -- upvalues: u1586 (upval), PlaySequence (val), u3176 (upval), u1887 (upval), u30 (val)
-                local v1
+            SV_ANNOUNCE,
+            function(a1, a2) -- Line: 4; up
+12:55:18 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #3 keys=adminModifiers range=332772-333552 ---
+12:55:18 -- [PB MOD TRACE]          if u67 then
+                    return (u67:GetEquippedItem())
+                end
 
-                if a2 < 5 then
-    
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:network token=FireServer occurrence=2 offset=498840 range=497690-499990 -----
-12:33:31 -- [PB SPREAD STATE]	n 115 else 114
-                    else
-                        WeaponDropSwap = v4:FindFirstChild("WeaponDropSwap")
-                        dispatch = 115
-                    end
-                elseif not (dispatch < 119) then
-                    if not (dispatch < 121) then
-                        if not (dispatch < 122) then
-                            return
+                return nil
+            end,
+            worldBulletRaycast = u2486,
+            worldBulletRayParams = u2462,
+            hvhCombat = u17,
+            adminModifiers = u3070,
+            clientState = da,
+        })
+
+        local PredictDamage = u2061.PredictDamage
+        local CalculateHitchance = u2061.CalculateHitchance
+        local GetEffectiveMinDmgValue = u2061.GetEffectiveMinDmgValue
+        u17.PredictDamage = PredictDamage
+        u17.CalculateHitchance = CalculateHitchance
+
+        function u17.GetRagebotTarget(a1, a2, a3, a4, a5, a6, a7, a8) -- Line: 4; upvalues: u2061 (upval)
+            return u2061.GetTarget(a1, a2, a3, a4, a5, a6, a7, a8)
+       
+12:55:18 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #4 keys=RapidFire range=343986-344766 ---
+12:55:18 -- [PB MOD TRACE] seif dispatch < 30 then
+                                        FireRate = 0.25
+                                        dispatch = 30
+                                    elseif dispatch < 31 then
+                                        dispatch = if not u3070.RapidFire then 32 else 31
+                                    else
+                                        FireRate = FireRate * 0.1
+                                        dispatch = 32
+                                    end
+                                elseif dispatch < 35 then
+                                    if dispatch < 33 then
+                                        dispatch = if not (v44 - u1430 < FireRate) then 34 else 33
+                                    elseif dispatch < 34 then
+                 
+12:55:18 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #5 keys=InfAmmo range=347691-348471 ---
+12:55:18 -- [PB MOD TRACE]                       dispatch = if not v58 then 52 else 49
+                                end
+                            elseif dispatch < 51 then
+                                if dispatch < 50 then
+                                    dispatch = if u3070.InfAmmo == true then 51 else 50
+                                else
+                                    v58 = false
+                                    dispatch = 52
+                                end
+                            elseif dispatch < 52 then
+                                v58 = true
+                                dispatch = 52
+                            else
+                                dispatch = if not u68 then 56 else 53
+                            end
+                        elseif dispatch 
+12:55:18 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #6 keys=InfAmmo range=366177-366957 ---
+12:55:18 -- [PB MOD TRACE]                                ClipSize = EquippedItem.Ammo or 0
+                                            dispatch = if not u3070 then 119 else 116
+                                        else
+                                            dispatch = if u3070.InfAmmo ~= true then 119 else 117
+                                        end
+                                    elseif dispatch < 118 then
+                                        dispatch = if not (ClipSize <= 0) then 119 else 118
+                                    elseif dispatch < 119 then
+                                        EquippedItem.Ammo = v55.ClipSize
+                                        ClipSize = v55.ClipSize
+                                        dispatch = 119
+                                 
+12:55:18 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #7 keys=InfAmmo range=367959-368739 ---
+12:55:18 -- [PB MOD TRACE]                   else
+                                        dispatch = if not u3070 then 126 else 125
+                                    end
+                                elseif dispatch < 126 then
+                                    dispatch = if u3070.InfAmmo == true then 127 else 126
+                                else
+                                    EquippedItem.Ammo = math.max(0, ClipSize - 1)
+                                    u67:NotifySlotChanged(EquippedItem.Slot, EquippedItem)
+
+                                    dispatch = 127
+                                end
+                            elseif dispatch < 133 then
+                                if dispatch < 130 then
+                                    if dispatch < 128 then
+                    
+12:55:18 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #8 keys=InfAmmo range=415509-416289 ---
+12:55:18 -- [PB MOD TRACE] then
+                                        v13 = u3070
+                                        dispatch = if not v13 then 310 else 307
+                                    elseif dispatch < 308 then
+                                        dispatch = if u3070.InfAmmo == true then 309 else 308
+                                    else
+                                        v13 = false
+                                        dispatch = 310
+                                    end
+                                elseif dispatch < 311 then
+                                    if dispatch < 310 then
+                                        v13 = true
+                                        dispatch = 310
+                                    else
+                                  
+12:55:18 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #9 keys=NoSpread,NoSpread range=425266-426476 ---
+12:55:18 -- [PB MOD TRACE]               if dispatch < 350 then
+                                Walk = u2958.IsActionDown("Walk")
+                                v15 = u1958.GetInaccuracy(u1428, v55, v5, v13, v9, v11, u1302, Walk)
+                                dispatch = if not u3070.NoSpread then 351 else 350
+                            else
+                                v15 = 0
+                                v6 = 0
+                                dispatch = 352
+                            end
+                        elseif dispatch < 352 then
+                            v6 = v15
+                            dispatch = 352
+                        else
+                            dispatch = if not u3070.NoSpread then 354 else 353
                         end
+                    elseif dispatch < 380 then
+                        if dispatch < 366 then
+                            if dispatch < 359 then
+                                if dispatch < 356 then
+                                    if dispatch < 354 then
+                                        v14 = 0
+                                        dispatch = 355
+                                    elseif dispatch < 355 then
+                                        v
+12:55:18 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #10 keys=NoSpread range=449286-450066 ---
+12:55:18 -- [PB MOD TRACE] n2(-v11.X, -v11.Z)
+                        dispatch = 442
+                    else
+                        v17 = u1958.SpreadSeed(v7, u2775, v60, v44)
+                        v18 = u1958.UniformRandomStream(v17)
+                        dispatch = if not u3070.NoSpread then 444 else 443
+                    end
+                elseif dispatch < 512 then
+                    if dispatch < 470 then
+                        if dispatch < 456 then
+                            if dispatch < 449 then
+                                if dispatch < 446 then
+                                    if dispatch < 444 then
+                                        v19 = 0
+                                        v20 = 0
+                                        dispatch = 445
+                     
+12:55:18 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #11 keys=InfAmmo range=476465-477245 ---
+12:55:18 -- [PB MOD TRACE] m)
 
-                        return
+                        dispatch = 560
+                    else
+                        dispatch = if dispatch < 561 then
+                            if not u17.AutoReload then 565 else 561
+                        else
+                            if u3070.InfAmmo then 565 else 562
+                    end
+                elseif not (dispatch < 564) then
+                    if not (dispatch < 565) then
+                        return true
                     end
 
-                    if dispatch < 120 then
-                        dispatch = if not u29 then 121 else 120
-                    else
-                        u29(WeaponDropSwap, v5)
+                    task.defer(YR)
 
-                        dispatch = 121
-                    end
-                elseif dispatch < 117 then
-                    dispatch = if dispatch < 116 then
-                        if not WeaponDropSwap then 122 else 116
-                    else
-                        if u28 ~= WeaponDropSwap then 118 else 117
-                elseif dispatch < 118 then
-                    dispatch = if u29 then 119 else 118
+                    dispatch = 565
                 else
-                    u28 = WeaponDropSwap
-                    u29 = WeaponDropSwap.FireServer
-                    dispatch = 119
-                end
-            end
-        end)
+                    dispatch = if dispatch < 563 then
+                        if not ((EquippedItem.Ammo or 0) <= 0) then 565 else 563
+                    else
+                        if not (0 < (EquippedItem.Reserve or
+12:55:18 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #12 keys=InfAmmo range=516459-517239 ---
+12:55:18 -- [PB MOD TRACE]                   v1 = u3070
+                                        dispatch = if not v1 then 27 else 24
+                                    end
+                                elseif dispatch < 25 then
+                                    dispatch = if u3070.InfAmmo == true then 26 else 25
+                                else
+                                    v1 = not (dispatch < 26)
+                                    dispatch = 27
+                                end
+                            elseif dispatch < 31 then
+                                if dispatch < 29 then
+                                    dispatch = if dispatch < 28 then
+                                        if not v2 then 31 else 28
+                                    else
+                     
+12:55:18 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #13 keys=RapidFire range=517854-518634 ---
+12:55:18 -- [PB MOD TRACE]                   end
 
-        u60.InputEnded:Connect(function(a1, a2)
-            -- Line: 4
-            -- upvalues: u2958 (upval), LocalPlayer (upval), u1934 (upval), u1322 (upval), u1310 (upval), u1311 (upval)
-            -- upvalues: u68 (upval)
-            if a1.UserInputType == u2958.PrimaryAttack then
-                if LocalPlayer:GetAttribute("IsPlanting") == true then
-                    u1934.SendWeaponAction(6, "C4", u1322, u1310, u1311)
+                                v1 = os.clock()
+                                dispatch = if not (v1 < u1271) then 33 else 32
+                            elseif dispatch < 34 then
+                                dispatch = if not u3070.RapidFire then 35 else 34
+                            elseif dispatch < 35 then
+                                v24 = 0.04
+                                dispatch = 38
+                            else
+                                dispatch = if not v2 then 37 else 36
+                            end
+                        elseif dispatch < 118 then
+                            if dispatch < 45 then
+                                if dispatch < 40 then
+                                    if not (dispatch < 38) then
+12:55:18 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #14 keys=InfAmmo range=552647-553427 ---
+12:55:18 -- [PB MOD TRACE]  = EquippedItem.Ammo or 0
+                                    dispatch = if not u3070 then 146 else 143
+                                else
+                                    dispatch = if dispatch < 144 then
+                                        if u3070.InfAmmo ~= true then 146 else 144
+                                    else
+                                        if not (Ammo <= 0) then 146 else 145
+                                end
+                            elseif dispatch < 149 then
+                                if not (dispatch < 147) then
+                                    if not (dispatch < 148) then
+                                        u17.RagebotWantsAutoStop = false
+                                        u17.CurrentRagebotTargetSlot = nil
 
-                    if u68 then
-                        u68:StopAnim("C4Plant")
-                        u68:PlayAnim("C4Hold", true)
+   
+12:55:18 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #15 keys=RapidFire range=557072-557852 ---
+12:55:18 -- [PB MOD TRACE]      elseif dispatch < 167 then
+                            if dispatch < 165 then
+                                if dispatch < 164 then
+                                    v6 = v24.FireRate or 0.25
+                                    dispatch = if not u3070.RapidFire then 165 else 164
+                                else
+                                    v7 = 0.1
+                                    dispatch = 166
+                                end
+                            elseif dispatch < 166 then
+                                v7 = 1
+                                dispatch = 166
+                            else
+                                v5 = v6 * v7
+                                AutoStopOptions = u17.AutoStopOptions
+                                v7 
+12:55:18 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #16 keys=NoSpread,NoSpread range=564578-566152 ---
+12:55:18 -- [PB MOD TRACE] 10 = v24.Inaccuracy.Stand[2]
+                        dispatch = 207
+                    elseif dispatch < 208 then
+                        v9 = v10
+                        dispatch = 208
+                    else
+                        dispatch = if not u3070.NoSpread then 210 else 209
+                    end
+                elseif dispatch < 282 then
+                    if dispatch < 245 then
+                        if dispatch < 227 then
+                            if dispatch < 218 then
+                                if dispatch < 213 then
+                                    if dispatch < 211 then
+                                        v10 = if dispatch < 210 then
+                                            0
+                                        else
+                                            u1958.GetInaccuracy(v9, v24, v57, v4, v60, v3, u1302, v61)
+                                        dispatch = 211
+                                    elseif dispatch < 212 then
+                                        dispatch = if not u3070.NoSpread then 213 else 212
+                                    else
+                                        v60 = 0
+                                        dispatch = 214
+                                    end
+                                elseif dispatch < 215 then
+                                    if dispatch < 214 then
+                                        v60 = u1958.GetSpread(v24, v57, v8, u1302)
+                                        dispatch = 214
+                                    else
+             
+12:55:18 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #17 keys=InfAmmo range=576836-577616 ---
+12:55:18 -- [PB MOD TRACE] 6
+                                else
+                                    if not u3070 then 268 else 267
+                        elseif dispatch < 269 then
+                            dispatch = if dispatch < 268 then
+                                if u3070.InfAmmo == true then 269 else 268
+                            else
+                                if not (0 < (EquippedItem.Ammo or 0)) then 277 else 269
+                        elseif dispatch < 270 then
+                            dispatch = if not v25 then 272 else 270
+                        elseif dispatch < 271 then
+                            dispatch = if not (v4 <= 1.8) then 272 else 271
+                        else
+                            u17.RagebotWantsAutoStop = false
+                            di
+12:55:18 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #18 keys=NoSpread,NoSpread range=578839-580292 ---
+12:55:18 -- [PB MOD TRACE] h < 278 then
+                            if not u17.AutoStop then 291 else 278
+                        else
+                            if not v25 then 291 else 279
+                    elseif dispatch < 280 then
+                        dispatch = if not u3070.NoSpread then 281 else 280
+                    else
+                        v27 = if dispatch < 281 then
+                            0
+                        else
+                            u1958.GetInaccuracy(v9, v24, v57, 0, 0, v3, u1302, v61)
+                        dispatch = 282
+                    end
+                elseif dispatch < 318 then
+                    if dispatch < 300 then
+                        if dispatch < 291 then
+                            if dispatch < 286 then
+                                if dispatch < 284 then
+                                    if dispatch < 283 then
+                                        dispatch = if not u3070.NoSpread then 284 else 283
+                                    else
+                                        v33 = 0
+                                        dispatch = 285
+                                    end
+                                elseif dispatch < 285 then
+                                    v33 = u1958.GetSpread(v24, v57, true, u1302)
+                                    dispatch = 285
+                                else
+                                    v34 = CalculateHitchance
+                     
+12:55:18 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #19 keys=NoSpread,NoSpread range=587627-588914 ---
+12:55:18 -- [PB MOD TRACE]                dispatch = 325
+                        else
+                            dispatch = if dispatch < 326 then
+                                if not v26 then 354 else 326
+                            else
+                                if not u3070.NoSpread then 328 else 327
+                        end
+                    elseif dispatch < 331 then
+                        if dispatch < 329 then
+                            v15 = if dispatch < 328 then
+                                0
+                            else
+                                u1958.GetInaccuracy(v9, v24, v57, 0, 0, v3, u1302, v61)
+                            dispatch = 329
+                        elseif dispatch < 330 then
+                            dispatch = if not u3070.NoSpread then 331 else 330
+                        else
+                            v10 = 0
+                            dispatch = 332
+                        end
+                    elseif dispatch < 333 then
+                        if dispatch < 332 then
+                            v10 = u1958.GetSpread(v24, v57, true, u1302)
+                            dispatch = 332
+                        else
+                            v7 = u2486(Vector3.new(u1286, u1287 + 1, u1288), (Vector3.new(v23 * v21, 0, v22 * v21)))
+  
+12:55:18 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #20 keys=InfAmmo range=611622-612402 ---
+12:55:18 -- [PB MOD TRACE]            local GetEffectiveMinDmg, GetRagebotTarget, Unit, X, Y, Z, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10,
+                    v11, v12, v13, v14, v15, v16, v17
+                local v18 = EquippedItem.Ammo or 0
+                local v19 = u3070 and u3070.InfAmmo == true
+                local v20 = os.clock()
+
+                if v18 > 0 then
+                    if not u1267 and u1271 <= v20 then
+                        v14 = u1958.Weapons[EquippedItem.Id]
+                        v15 = false
+
+                        if u17.Ragebot and u17.ExecutePrimaryFire and v14 then
+                            GetRagebotTarget = u17.GetRagebotTarget
+                            GetEffectiveMinDmg = u17.GetEffectiveMinDmg
+                            v17 = GetEffectiveMinDmg and GetE
+12:55:18 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #21 keys=NoSpread,NoSpread range=612866-613862 ---
+12:55:18 -- [PB MOD TRACE]            v14.Speed[1] or v14.Speed[1] or 15.962)
+                                * 0.34
+                            v1 = v3 and v4 <= math.max(1.8, v2)
+                            v2 = u2958.IsActionDown("Walk")
+                            v5 = if not u3070.NoSpread then
+                                u1958.GetInaccuracy(u1428, v14, 1, v4, Y, v3, u1302, v2)
+                            else
+                                0
+                            v4 = if not u3070.NoSpread then
+                                u1958.GetSpread(v14, 1, v1, u1302)
+                            else
+                                0
+                            v2 = u1958.GetBulletMuzzleOrigin(Vector3.new(u1286, u1287, u1288), if not a1 then u1303 else 0)
+
+                            if GetRagebotTarget then
+                                v6, v7, v8, v9, v10, v11, v12, v13 = GetRagebotTarget(v2, 350, v14, v17, v5, v4)
+
+                                if v6 and v7 and v8 and v9 and v10 and v11 and v1
+12:55:18 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #22 keys=NoSpread,NoSpread range=615341-616321 ---
+12:55:18 -- [PB MOD TRACE]                            v14.Speed[1] or v14.Speed[1] or 15.962)
+                            * 0.34
+                        v1 = v3 and v4 <= math.max(1.8, v2)
+                        v2 = u2958.IsActionDown("Walk")
+                        v5 = if not u3070.NoSpread then
+                            u1958.GetInaccuracy(u1428, v14, 1, v4, Y, v3, u1302, v2)
+                        else
+                            0
+                        v4 = if not u3070.NoSpread then
+                            u1958.GetSpread(v14, 1, v1, u1302)
+                        else
+                            0
+                        v2 = u1958.GetBulletMuzzleOrigin(Vector3.new(u1286, u1287, u1288), if not a1 then u1303 else 0)
+
+                        if GetRagebotTarget then
+                            v6, v7, v8, v9, v10, v11, v12, v13 = GetRagebotTarget(v2, 350, v14, v17, v5, v4)
+
+                            if v6 and v7 and v8 and v9 and v10 and v11 and v12 and v13 then
+             
+12:55:18 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #23 keys=RapidFire range=632529-633309 ---
+12:55:18 -- [PB MOD TRACE] Options
+                                    v5 = true
+
+                                    if AutoStopOptions.MoveBetweenShoots then
+                                        v6 = (v3.FireRate or 0.25)
+                                            * (if not u3070.RapidFire then 1 else 0.1)
+                                        v7 = math.sqrt(u1296 * u1296 + u1298 * u1298)
+                                        v18 = AutoStopOptions.Early
+                                            and math.clamp(v7 / 300, 0.035, 0.075)
+                                            or 0.02
+
+                                        if v4 - u1430 < v6 - v18 then
+                                            v5 = false
+                                        end
+                                   
+12:55:18 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #24 keys=RapidFire range=658325-659105 ---
+12:55:18 -- [PB MOD TRACE]              if not FireRate then
+                                                    FireRate = 1.25
+                                                end
+                                            end
+
+                                            if not u3070.RapidFire then
+                                                v11 = 1
+                                            else
+                                                v11 = 0.1
+                                            end
+
+                                            if FireRate * v11 <= v9 - u1430 then
+                                                if u1271 <= v9 then
+                                                    if not (u1274 > 0) then
+                                                        v2 = 1
+      
+12:55:18 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #25 keys=NoSpread range=865528-866308 ---
+12:55:18 -- [PB MOD TRACE]                     v3 = true
+
+                        if da.IsDead[u3132] ~= true then
+                            v3 = v1 or v2
+                        end
                     end
                 end
-            elseif a1.KeyCode == Enum.KeyCode.E
-                and LocalPlayer:GetAttribute("IsPlanting") == true then
-                u1934.SendWeaponAction(6, "C4", u1322, u1310, u1311)
 
-                if u68 then
-                    u68:StopAnim("C4Plant")
-                    u68:PlayAnim("C4Hold", true)
+                return v3
+            end,
+            IsNoSpread = function() -- Line: 4; upvalues: u3070 (upval)
+                return u3070 and u3070.NoSpread == true
+            end,
+            GetHvHCombat = function() -- Line: 4; upvalues: u17 (upval)
+                return u17
+            end,
+        })
+    end)()
+
+    ;(function()
+        -- Line: 4
+        -- upvalues: u1748 (val), u1310 (ref), u1311 (ref), u17 (ref), u2414 (val), LocalPlayer (val), u64 (ref)
+        -- upvalues: u3132 (ref), da (val), u63 (ref), u67 (ref), u1272 (ref), u1273 (ref), u1274 (ref
+12:55:18 -- [PB MOD TRACE] HITS_TRUNCATED StarterPlayer.StarterPlayerScripts.cf omittedAtLeast=162
+12:55:18 -- [PB MOD TRACE] PROGRESS 12/184 StarterPlayer.StarterPlayerScripts.cn reason=priority-template-cn
+12:55:18 -- [PB MOD TRACE] PROGRESS 13/184 StarterPlayer.StarterPlayerScripts.cz reason=priority-template-cz
+12:55:19 -- [PB MOD TRACE] SOURCE_MATCH StarterPlayer.StarterPlayerScripts.cz bytes=181069 totalHits=4 displayed=4
+12:55:19 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cz #1 keys=ammo,clip range=61057-61976 ---
+12:55:19 -- [PB MOD TRACE]  "nospread"},
+        {id = 3, bit = 2, name = "rapid fire"},
+        {id = 4, bit = 4, name = "unhitable hitboxes"},
+        {id = 5, bit = 8, name = "always resolve"},
+        {id = 6, bit = 16, name = "inf wallbang"},
+        {id = 7, bit = 32, name = "inf ammo"},
+        {id = 8, bit = 64, name = "x2 bhop"},
+        {id = 9, bit = 128, name = "fpv he"},
+        {id = 26, bit = 256, name = "noclip"},
+        {id = 28, bit = 512, name = "friendly fire"},
+        {id = 29, bit = 1024, name = "minify"},
+    }
+    local u12 = LocalPlayer
+    local u13 = {}
+    local u14 = {}
+    local u15_2 = {}
+    local u16 = nil
+    local u17 = nil
+    local u18 = nil
+    local u19 = nil
+    local u20 = nil
+    local u21 = nil
+    local u22_2 = nil
+    local u23 = nil
+
+    local function Ob(a1) -- Line: 4
+        local v1 = a1:GetAttribute("Health") or 0
+
+        if not (a1:GetAttribute("IsDead") == true) and not (v1 <= 0
+12:55:19 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cz #2 keys=clip range=71554-72334 ---
+12:55:19 -- [PB MOD TRACE]  do
+            v1 = u15_2[j.id]
+
+            if v1 and v1.Set then
+                v2 = bit32.band(v3, j.bit) ~= 0
+
+                if j.id == 26 and typeof(u12) == "Instance" and u12:IsA("Player") then
+                    v2 = v2 or u12:GetAttribute("AdminNoclip") == true
                 end
+
+                if j.id == 29 and typeof(u12) == "Instance" and u12:IsA("Player") then
+                    v2 = v2 or u12:GetAttribute("AdminMinify") == true
+                end
+
+                v1.Set(v2, false)
+            end
+        end
+
+        if u16 and u16.Instance then
+            v3 = false
+
+            if u12 == LocalPlayer then
+                v3 = u108 == 2
             end
 
-            if a1.KeyCode == Enum.KeyCode.E then
-                if LocalPlayer:GetAttribute("IsD
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT cf:network token=GetReliableEvent occurrence=1 offset=7925 range=6775-9075 -----
-12:33:31 -- [PB SPREAD STATE]	Camera then
-            CurrentCamera.CameraType = Enum.CameraType.Scriptable
-            local v1 = u2538(a1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-            CurrentCamera.CFrame = v1
-            CurrentCamera.Focus = v1
+            u16.Instance.Visible = v3
+
+            if v3 then
+                v4 = true
+
+      
+12:55:19 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cz #3 keys=clip range=133584-134364 ---
+12:55:19 -- [PB MOD TRACE]   u609.Position = UDim2.new(0, 0, 0, 112)
+        u609.BackgroundColor3 = Color3.fromRGB(20, 20, 22)
+        u609.Font = RobotoMono
+        u609.TextSize = 11
+        u609.TextColor3 = Color3.fromRGB(240, 240, 240)
+        u609.PlaceholderText = "e.g. cheater clip id / note"
+        u609.Text = ""
+        u609.TextXAlignment = Enum.TextXAlignment.Left
+        u609.ClearTextOnFocus = false
+        u609.Parent = Frame
+        v11 = Color3.fromRGB(50, 50, 50)
+
+        u55.addStroke(u609, v11 or Color3.fromRGB(255, 255, 255), 1)
+
+        local Frame_2 = Instance.new("Frame")
+        Frame_2.Size = UDim2.new(1, 0, 0, 148)
+        Frame_2.Position = UDim2.new(0, 0, 0, 80)
+        Frame_2.BackgroundTransparency = 1
+        Frame_2.Visible = false
+        Frame_2.Parent = Frame_
+12:55:19 -- [PB MOD TRACE] PROGRESS 14/184 StarterPlayer.StarterPlayerScripts.dg reason=priority-template-dg
+12:55:19 -- [PB MOD TRACE] SOURCE_MATCH StarterPlayer.StarterPlayerScripts.dg bytes=454032 totalHits=59 displayed=36
+12:55:19 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.dg #1 keys=Clip range=14248-15028 ---
+12:55:19 -- [PB MOD TRACE] (upval), u279 (upval)
+        local TextLabel
+        local Frame = Instance.new("Frame")
+        Frame.Name = tostring(a2)
+        Frame.AnchorPoint = Vector2.new(1, 0)
+        Frame.AutoLocalize = false
+        Frame.BackgroundTransparency = 1
+        Frame.ClipsDescendants = true
+        Frame.Position = UDim2.fromScale(1, 0)
+        Frame.Size = UDim2.fromScale(0.167, 1)
+        Frame.ZIndex = 9
+        local UIPageLayout = Instance.new("UIPageLayout")
+        UIPageLayout.Name = "UIPageLayout"
+        UIPageLayout.Circular = true
+        UIPageLayout.FillDirection = Enum.FillDirection.Vertical
+        UIPageLayout.HorizontalAlignment = Enum.HorizontalAlignment.Right
+        UIPageLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+        UIPageLayout.TouchInpu
+12:55:19 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.dg #2 keys=Ammo,Ammo range=21628-22695 ---
+12:55:19 -- [PB MOD TRACE] ageLabel_2.ZIndex = 3
+    ImageLabel_2.Visible = false
+    local UIScale_3 = Instance.new("UIScale")
+    UIScale_3.Scale = 1.35
+    UIScale_3.Parent = ImageLabel_2
+    ImageLabel_2.Parent = Frame_2
+    local Frame_3 = Instance.new("Frame")
+    Frame_3.Name = "Ammo"
+    Frame_3.AnchorPoint = Vector2.new(0, 0.5)
+    Frame_3.BackgroundTransparency = 1
+    Frame_3.Position = UDim2.fromScale(0.775, 0.5)
+    Frame_3.Size = UDim2.fromScale(0.2, 0.9)
+    Frame_3.Parent = u336
+    local TextLabel_3 = Instance.new("TextLabel")
+    TextLabel_3.Name = "AmmoLeftText"
+    TextLabel_3.AnchorPoint = Vector2.new(0, 0.5)
+    TextLabel_3.BackgroundTransparency = 1
+    TextLabel_3.FontFace = u124
+    TextLabel_3.Position = UDim2.fromScale(0, 0.5)
+    TextLabel_3.Size = UDim2.fromScale(0.5, 1)
+    TextLabel_3.Text = "10"
+    TextLabel_3.TextColor3 = u279
+    TextLabel_3.TextScaled = true
+    TextLabel_3.ZIndex = 9
+    TextLabel_3.Parent = Frame_3
+    local ImageLabel_3 = Instance.new("ImageLabel")
+    ImageLabel_3.Name = "AMBlur"
+    ImageLabel_3.AnchorPoint = Vector2.new(
+12:55:19 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.dg #3 keys=Ammo,Ammo,Ammo,Ammo range=22952-24850 ---
+12:55:19 -- [PB MOD TRACE] 5)
+    ImageLabel_3.Size = UDim2.fromScale(1, 1)
+    ImageLabel_3.ScaleType = Enum.ScaleType.Fit
+    ImageLabel_3.Visible = false
+    ImageLabel_3.ZIndex = 1
+    ImageLabel_3.Parent = Frame_3
+    local Frame_9 = Instance.new("Frame")
+    Frame_9.Name = "StoredAmmo"
+    Frame_9.AnchorPoint = Vector2.new(1, 0.5)
+    Frame_9.BackgroundTransparency = 1
+    Frame_9.Position = UDim2.fromScale(1, 0.5)
+    Frame_9.Size = UDim2.fromScale(0.5, 0.9)
+    Frame_9.Parent = Frame_3
+    local Frame_10 = Instance.new("Frame")
+    Frame_10.Name = "AmmoLine"
+    Frame_10.AnchorPoint = Vector2.new(1, 0.5)
+    Frame_10.BackgroundColor3 = u279
+    Frame_10.BackgroundTransparency = 0.6
+    Frame_10.BorderSizePixel = 0
+    Frame_10.Position = UDim2.fromScale(0, 0.5)
+    Frame_10.Size = UDim2.fromScale(0.025, 0.5)
+    Frame_10.Parent = Frame_9
+    local TextLabel_4 = Instance.new("TextLabel")
+    TextLabel_4.Name = "AmmoRightText"
+    TextLabel_4.AnchorPoint = Vector2.new(0, 0.5)
+    TextLabel_4.BackgroundTransparency = 1
+    TextLabel_4.FontFace = u124
+    TextLabel_4.Position = UDim2.fromScale(0, 0.5)
+    TextLabel_4.Size = UDim2.fromScale(0.4, 0.5)
+    TextLabel_4.Text = "90"
+    TextLabel_4.TextColor3 = u279
+    TextLabel_4.TextScaled = true
+    TextLabel_4.ZIndex = 9
+    TextLabel_4.Parent = Frame_9
+    local ImageLabel_4 = Instance.new("ImageLabel")
+    ImageLabel_4.Name = "AmmoIcon"
+    ImageLabel_4.AnchorPoint = Vector2.new(0, 0.5)
+    ImageLabel_4.BackgroundTransparency = 1
+    ImageLabel_4.Image = "rbxassetid://98690031947493"
+    ImageLabel_4.Position = UDim2.fromScale(0.5, 0.5)
+    ImageLabel_4.ScaleType = Enum.ScaleType.Fit
+    ImageLabel_4.Size = UDim2.fromScale(0.3, 0.5)
+    ImageLabel_4.ZIndex = 2
+    ImageLabel_4.Parent = Frame_9
+    local TouchEnabled_2 = u23.TouchEnabled
+        and (not u23.KeyboardEnabled or not u23.MouseEnabled)
+    local Frame_4 = Instance.new("Frame")
+12:55:19 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.dg #4 keys=Clip,Clip,Ammo,Clip,Clip,Clip,Clip,Ammo,Clip,Clip,Clip,Ammo,Clip,Clip,Clip,Ammo,Ammo range=55155-58048 ---
+12:55:19 -- [PB MOD TRACE]         XC(5, EquippedSlot == 5)
+
+        local EquippedItem = LocalInventory:GetEquippedItem()
+
+        if not EquippedItem then
+            Frame_3.Visible = false
+            return
         end
+
+        local v1 = u62.Weapons[EquippedItem.Id]
+        local ClipSize = v1 and v1.ClipSize or 0
+
+        u500(EquippedItem.Ammo or 0, EquippedItem.Reserve or 0, ClipSize)
     end
 
-    if v14 then
-        v14(function() -- Line: 4; upvalues: LocalPlayer (val), Rk (val)
-            local Characters = workspace:FindFirstChild("Characters")
-            local Character = Characters and Characters:FindFirstChild(LocalPlayer.Name)
-                or LocalPlayer.Character
-            local _localCollide = Character and Character:FindFirstChild("Collide") or localCollide
-            local v1 = if LocalPlayer:GetAttribute("Team") ~= "T" then
-                Vector3.new(-224.47000122070312, 838, -542.9000244140625)
-            else
-                Vector3.new(-334.1199951171875, 845, -759.4299926757812)
+    ;(LocalPlayer:GetAttributeChangedSignal("Karambit")):Connect(u491)
+    ;(LocalPlayer:GetAttributeChangedSignal("Butterfly")):Connect(u491)
 
-            Rk(if not _localCollide then v1 else if not ((math.abs(_localCollide.Position.Y)) < 5000) then v1 else _localCollide.Position)
-        end)
-    end
-end
+    LocalInventory:AddSlotListener(function(a1, a2)
+        -- Line: 4
+        -- upvalues: XC (val), LocalInventory (val), u62 (upval), u500 (upval)
+        local v1
+        XC(v1, (if a1 ~= 7 then if a1 ~= 6 then a1 else 4 else 3) == LocalInventory:GetEquippedSlot())
 
-local u2180 = require(u1748:WaitForChild("ds"))
-u2180.Init()
+        local EquippedItem = LocalInventory:GetEquippedItem()
 
-local u2729 = u1934.GetUnreliableEvent()
-local u2752 = u1934.GetReliableEvent()
-local u2775 = 0
-local u2818 = nil
-local u2841 = nil
-local u2864 = nil
-local u2887 = nil
-local da = require(u1748:WaitForChild("da"))
+        if EquippedItem then
+            local ClipSize, v2
 
-function da.OnLocalJumped(a1) -- Line: 4; upvalues: u2180 (val)
-    if u2180 and u2180.OnLocalPlayerJump then
-        u2180.OnLocalPlayerJump(a1)
-    end
-end
+            if EquippedItem.Slot == v1 then
+                v2 = u62.Weapons[EquippedItem.Id]
+                ClipSize = v2 and v2.ClipSize or 0
 
-function da.OnLocalLanded(a1) -- Line: 4; upvalues: u2180 (val)
-    if u2180 and u2180.OnLocalPlayerLand then
-        u2180.OnLocalPlayerLand(a1)
-    end
-end
+                u500(EquippedItem.Ammo or 0, EquippedItem.Reserve or 0, ClipSize)
+            elseif v1 ~= 3 then
+                if v1 == 4 and EquippedItem.Slot == 6 then
+                    v2 = u62.Weapons[EquippedItem.Id]
+                    ClipSize = v2 and v2.ClipSize or 0
 
-local EnumToId = eh.EnumToId
-local IdToEnum = eh.IdToEnum
-local u2958 = require(u1748:WaitForChild("en"))
-local u2980 = true
-local u3002 = false
-local u3024 = true
-local u3046 = false
-local u3068 = false
-local u409 = false
-local u410 = 0
+                    u500(EquippedItem.Ammo or 0, EquippedItem.Reserve or 0, ClipSize)
+                end
+            elseif EquippedItem.Slot == 7 or v1 == 4 and EquippedItem.Slot == 6 then
+                v2 = u62.Weapons[EquippedItem.Id]
+                ClipSize = v2 and v2.ClipSize or 0
 
-u2316.SetMovementOptions(u2980, u3002, u3024, u3046, u3068)
-
-local u419 = false
-local u420 = nil
-
-local function RB(a1)
-    -- Line: 4
-    -- upvalues: u419 (ref), u2058 (val), u409 (ref), u410 (ref), u17 (ref), u3024 (ref), u3046 (ref), u2316 (val)
-    -- upvalues: u2980 (ref), u3002 (ref), u3068 (ref), u420 (ref), u1934 (val)
-    local v1, v2, v3
-    u419 = false
-    local v4 = if not u2058 or u2058.Overrides.Yaw == nil then
-        u4
-12:33:31 -- [PB SPREAD STATE]	PROGRESS	20/246	decompiled=21	failures=0	hits=0
-12:33:31 -- [PB SPREAD STATE]	PROGRESS	40/246	decompiled=41	failures=0	hits=0
-12:33:31 -- [PB SPREAD STATE]	HIT ReplicatedStorage.SharedEngine.df bytes=12255 tokens=NoSpread,GetReliableEvent,GetUnreliableEvent,FireServer,InvokeServer
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT ReplicatedStorage.SharedEngine.df token=NoSpread occurrence=1 offset=5593 range=4893-6293 -----
-12:33:31 -- [PB SPREAD STATE]	ireServer_2 (val), dx (val), create (val), OP_CL_SELECT_TEAM (val)
-    -- upvalues: writeu8 (val)
-    local v1 = os.clock()
-
-    if u361 > 0 and v1 - u361 < 1 then
-        return
-    end
-
-    u361 = v1
-    v1 = u203[a1]
-
-    if v1 then
-        FireServer_2(dx, v1)
-        return
-    end
-
-    v1 = create(2)
-    writeu8(v1, 0, OP_CL_SELECT_TEAM)
-    writeu8(v1, 1, a1)
-    FireServer_2(dx, v1)
-end
-
-local u365 = {
-    de_mirage = 1,
-    mirage = 1,
-    de_dust2 = 2,
-    dust2 = 2,
-    dustii = 2,
-}
-
-function u289.SendMapVote(a1) -- Line: 4; upvalues: u365 (val), u301 (val), FireServer_2 (val), dx (val)
-    FireServer_2(dx, (u301.WriteMapVote(u365[string.lower(a1)] or 1)))
-end
-
-function u289.SendNoSpreadVote(a1) -- Line: 4; upvalues: u301 (val), FireServer_2 (val), dx (val)
-    FireServer_2(dx, (u301.WriteMapVote(if not a1 then 10 else 11)))
-end
-
-function u289.SendSetKarambit(a1)
-    -- Line: 4
-    -- upvalues: create (val), OP_CL_SET_KARAMBIT (val), writeu8 (val), FireServer_2 (val), dx (val)
-    local v1 = create(2)
-    writeu8(v1, 0, OP_CL_SET_KARAMBIT)
-    writeu8(v1, 1, if not a1 then 0 else 1)
-    FireServer_2(dx, v1)
-end
-
-function u289.SendSaveConfig(a1, a2) -- Line: 4; upvalues: u301 (val), FireServer_2 (val), dx (val)
-    FireServer_2(dx, (u301.WriteClientSaveConfig(a1, a2)))
-end
-
-function u289.SendLoadConfig(a1)
-    -- Line: 4
-    -- upvalues: create (val), OP_CL_LOAD_CONFI
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT ReplicatedStorage.SharedEngine.df token=GetReliableEvent occurrence=1 offset=10689 range=9989-11389 -----
-12:33:31 -- [PB SPREAD STATE]	hen
-        AdminModeration = ex:FindFirstChild("AdminModeration")
-
-        if not AdminModeration then
-            AdminModeration = ex:WaitForChild("AdminModeration", 3)
+                u500(EquippedItem.Ammo or 0, EquippedItem.Reserve or 0, ClipSize)
+            end
         end
-    end
-
-    if not AdminModeration then
-        return false, "Network remote AdminModeration not found"
-    end
-
-    local success, err = pcall(function() -- Line: 4; upvalues: AdminModeration (val), a1 (val)
-        return AdminModeration:InvokeServer(a1)
     end)
 
-    if not success then
-        return false, (tostring(err))
+    LocalInventory:AddEquippedListener(function(a1, a2, a3)
+        -- Line: 4
+        -- upvalues: XC (val), u62 (upval), u500 (upval), Frame_3 (val)
+        local v1 = if a2 ~= 7 then if a2 ~= 6 then a2 else 4 else 3
+        local v2 = if a1 ~= 7 then if a1 ~= 6 then a1 else 4 else 3
+
+        if v1 > 0 and v1 ~= v2 then
+            XC(v1, false)
+        end
+
+        if v2 > 0 then
+            XC(v2, true)
+        end
+
+        if not a3 then
+            Frame_3.Visible = false
+            return
+        end
+
+        v2 = u62.Weapons[a3.Id]
+        local ClipSize = v2 and v2.ClipSize or 0
+
+        u500(a3.Ammo or 0, a3.Reserve or 0, ClipSize)
+    end)
+
+    u491()
+
+    u69.OnLocalInventorySynced = u491
+    u117.OnClientEvent:Connect(function(a1) -- Line: 4; upvalues: SV_BACKPACK_SYNC (upval), u491 (upval)
+        if typeof(a1) == "buffer" and not ((buffer.len(a1)) < 1) then
+            if (buffer.readu8(a1, 0)) == SV_BACKPACK_SYNC and 3 <= (buffer.len(a1)) then
+                u491()
+            end
+        end
+    end)
+
+    function u69.OnLocalVitalsChanged(a1, a2, a3, a4) -- Line: 4; upvalues: u498 (upval), u499 (up
+12:55:19 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.dg #5 keys=Ammo range=72730-73510 ---
+12:55:19 -- [PB MOD TRACE]  not LocalInventory:GetItem(5) then
+            LocalInventory:SetItem(
+                5,
+                {
+                    Id = "C4",
+                    Name = "C4",
+                    Slot = 5,
+                    Category = "C4",
+                    Ammo = 1,
+                    Reserve = 0,
+                }
+            )
+        elseif not v1 and LocalInventory:GetItem(5) then
+            LocalInventory:SetItem(5, nil)
+        end
+
+        u491()
+        Xb()
     end
 
-    if typeof(err) == "table" then
-        return err.success == true, (tostring(err.message or ""))
+    ;(LocalPlayer:GetAttributeChangedSignal("InPlantZone")):Connect(Xb)
+    ;(LocalPlayer:GetAttributeChangedSignal("Team")):Connect(Xb)
+    ;(LocalPlayer:GetAttributeChangedSignal("CanPlant")):Connect(Xb)
+    ;(LocalPlayer:GetAttributeChangedSignal("HasBomb")):Connect(XV)
+    ;(LocalPlayer:GetA
+12:55:19 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.dg #6 keys=NoSpread,NoSpread,NoSpread,NoSpread range=448196-450172 ---
+12:55:19 -- [PB MOD TRACE] ction XN(a1)
+        -- Line: 4
+        -- upvalues: u111 (val), u354 (ref), u37 (val), u315 (val), u73 (val), u67 (val), u335 (val), u79 (val)
+        -- upvalues: Xf (val)
+        if u111.Visible and u354 ~= a1 then
+            u354 = a1
+            u37.SendNoSpreadVote(a1)
+
+            u315.TextColor3 = if not a1 then u67 else u73
+            u335.TextColor3 = if not a1 then u79 else u67
+
+            Xf()
+        end
     end
 
-    return false, "Unexpected server response"
+    u315.Activated:Connect(function()
+        -- Line: 4
+        -- upvalues: u111 (val), u354 (ref), u37 (val), u315 (val), u73 (val), u335 (val), u67 (val), Xf (val)
+        if u111.Visible then
+            if u354 == true then
+                return
+            end
+
+            u354 = true
+            u37.SendNoSpreadVote(true)
+
+            u315.TextColor3 = u73
+            u335.TextColor3 = u67
+
+            Xf()
+        end
+    end)
+
+    u335.Activated:Connect(function()
+        -- Line: 4
+        -- upvalues: u111 (val), u354 (ref), u37 (val), u315 (val), u67 (val), u335 (val), u79 (val), Xf (val)
+        if u111.Visible then
+            if u354 == false then
+                return
+            end
+
+            u354 = false
+            u37.SendNoSpreadVote(false)
+
+            u315.TextColor3 = u67
+            u335.TextColor3 = u79
+
+            Xf()
+        end
+    end)
+
+    local function XI() -- Line: 4; upvalues: u25 (val), u13 (val), u271 (val), u295 (val)
+        local v1 = u25 and u25:GetAttribute("NoSpreadVote")
+        local v2 = 0
+        local v3 = 0
+
+        if v1 and #v1 > 0 then
+            local success, err = pcall(u13.JSONDecode, u13, v1)
+
+            if success and typeof(err) == "table" then
+                v2 = err.yes or 0
+                v3 = err.no or 0
+            end
+        end
+
+        u271.Text = "YES: " .. tostring(v2)
+        u295.Text = "NO: " .. tostring(v3)
+    end
+
+    local function XF()
+        -- Line: 4
+        -- upvalues: u354 (ref), u271 (val), u295 (val), u315 (val), u55 (val
+12:55:19 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.dg #7 keys=NoSpread,NoSpread,NoSpread range=451110-452816 ---
+12:55:19 -- [PB MOD TRACE]         Xf()
+
+        ;(u48.tween(
+            u111,
+            u49,
+            {Position = UDim2.fromScale(-0.25, 0.5)}
+        )).Completed:Connect(function() -- Line: 4; upvalues: u25 (upval), u111 (upval)
+            if not u25 or u25:GetAttribute("RoundNoSpreadVoteActive") ~= true then
+                u111.Visible = false
+            end
+        end)
+    end
+
+    u11.InputBegan:Connect(function(a1, a2)
+        -- Line: 4
+        -- upvalues: u111 (val), u354 (ref), u37 (val), u315 (val), u73 (val), u335 (val), u67 (val), Xf (val)
+        -- upvalues: u79 (val)
+        if not a2 and u111.Visible then
+            if a1.KeyCode == Enum.KeyCode.F1 then
+                if not u111.Visible or u354 == true then
+                    return
+                end
+
+                u354 = true
+                u37.SendNoSpreadVote(true)
+
+                u315.TextColor3 = u73
+                u335.TextColor3 = u67
+
+                Xf()
+
+                return
+            end
+
+            if a1.KeyCode == Enum.KeyCode.F2 and u111.Visible then
+                if u354 == false then
+                    return
+                end
+
+                u354 = false
+                u37.SendNoSpreadVote(false)
+
+                u315.TextColor3 = u67
+                u335.TextColor3 = u79
+
+                Xf()
+            end
+        end
+    end)
+
+    u315.MouseEnter:Connect(function() -- Line: 4; upvalues: u354 (ref), u315 (val), u73 (val)
+        if u354 == nil then
+            u315.TextColor3 = u73
+        end
+    end)
+
+    u315.MouseLeave:Connect(function() -- Line: 4; upvalues: u354 (ref), u315 (val), u55 (val)
+        if u354 == nil then
+            u315.TextColor3 = u55
+        end
+    end)
+
+    u3
+12:55:19 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.dg #8 keys=NoSpread,NoSpread,NoSpread,NoSpread range=452970-454032 ---
+12:55:19 -- [PB MOD TRACE]       end
+    end)
+
+    u335.MouseLeave:Connect(function() -- Line: 4; upvalues: u354 (ref), u335 (val), u55 (val)
+        if u354 == nil then
+            u335.TextColor3 = u55
+        end
+    end)
+
+    if u25 then
+        (u25:GetAttributeChangedSignal("RoundNoSpreadVoteActive")):Connect(function()
+            -- Line: 4
+            -- upvalues: u25 (val), XF (val), Xe (val)
+            if u25:GetAttribute("RoundNoSpreadVoteActive") == true then
+                XF()
+                return
+            end
+
+            Xe()
+        end)
+
+        ;(u25:GetAttributeChangedSignal("NoSpreadVote")):Connect(XI)
+
+        ;(u25:GetAttributeChangedSignal("State")):Connect(function()
+            -- Line: 4
+            -- upvalues: u25 (val), u111 (val), Xe (val)
+            if u25:GetAttribute("State") ~= "Preparation" and u111.Visible then
+                Xe()
+            end
+        end)
+
+        if u25:GetAttribute("RoundNoSpreadVoteActive") == true
+            and u25:GetAttribute("State") == "Preparation" then
+            XF()
+        end
+    end
+end)()
+12:55:19 -- [PB MOD TRACE] HITS_TRUNCATED StarterPlayer.StarterPlayerScripts.dg omittedAtLeast=23
+12:55:19 -- [PB MOD TRACE] PROGRESS 15/184 Players.ink_lov2.PlayerScripts.RbxCharacterSounds.AtomicBinding reason=loaded-game-module
+12:55:19 -- [PB MOD TRACE] PROGRESS 16/184 ReplicatedStorage.SharedEngine.ab reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] PROGRESS 17/184 ReplicatedStorage.SharedEngine.ad reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] PROGRESS 18/184 ReplicatedStorage.SharedEngine.ap reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] PROGRESS 19/184 ReplicatedStorage.SharedEngine.as reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] PROGRESS 20/184 ReplicatedStorage.SharedEngine.at reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] PROGRESS 21/184 ReplicatedStorage.SharedEngine.av reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.av bytes=1596 totalHits=2 displayed=2
+12:55:19 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.av #1 keys=Clip,Clip range=1138-1596 ---
+12:55:19 -- [PB MOD TRACE]  = cv.GetHealthshootConfig,
+    CreateHitMarker = cv.CreateHitMarker,
+    CreateHitGhost = cv.CreateHitGhost,
+    CreateHitEffect = cv.CreateHitEffect,
+    CreateDamageIndicator = cv.CreateDamageIndicator,
+    TriggerHealthshoot = cv.TriggerHealthshoot,
+    IsClipInstance = v2.IsClipInstance,
+    CreateBulletHole = v2.CreateBulletHole,
+    CreateKnifeCut = v2.CreateKnifeCut,
+    ShowClientShot = v2.ShowClientShot,
+    ShowServerShot = v2.ShowServerShot,
+}
+12:55:19 -- [PB MOD TRACE] PROGRESS 22/184 ReplicatedStorage.SharedEngine.av.cj reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] PROGRESS 23/184 ReplicatedStorage.SharedEngine.av.cv reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] PROGRESS 24/184 ReplicatedStorage.SharedEngine.av.fe reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] PROGRESS 25/184 ReplicatedStorage.SharedEngine.av.fy reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.av.fy bytes=16279 totalHits=6 displayed=6
+12:55:19 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.av.fy #1 keys=Clip,Clip,clip,Clip,clip,Clip range=9752-10921 ---
+12:55:19 -- [PB MOD TRACE] .Chips
+    Chips.Color = ColorSequence.new(v5)
+
+    Chips:Emit(4)
 end
 
-function u289.GetReliableEvent() -- Line: 4; upvalues: dx (val)
-    return dx
+local function d(a1) -- Line: 4
+    local Name
+    local Parent = a1
+
+    while Parent do
+        if Parent == workspace then
+            break
+        end
+
+        if Parent:GetAttribute("Clip") == true then
+            return true
+        end
+
+        Name = Parent.Name
+
+        if Name ~= "Clip"
+            and Name ~= "clip"
+            and string.find(Name, "Clip", 1, true) == nil
+            and string.find(Name, "clip", 1, true) == nil then
+            Parent = Parent.Parent
+            continue
+        end
+
+        return true
+    end
+
+    return false
 end
 
-function u289.GetUnreliableEvent() -- Line: 4; upvalues: u503 (val)
-    return u503
+u19.IsClipInstance = d
+
+local function Y(a1) -- Line: 4
+    if typeof(a1) == "EnumItem" then
+        return a1.Name
+    end
+
+    if typeof(a1) == "string" and a1 ~= "" then
+        return a1
+    end
+
+    return "Concrete"
 end
 
-u289.OP_CL_INPUT = OP_CL_INPUT
-u289.OP_CL_EQUIP = OP_CL_EQUIP
-u289.OP_CL_WEAPON_ACTION = OP_CL_WEAPON_ACTION
-u289.OP_CL_WORLD_SYNC = OP_CL_WORLD_SYNC
-u289.OP_CL_READY = OP_CL_READY
-u289.OP_CL_MOVE_CONFIG = OP_CL_MOVE_CONFIG
-u289.OP_CL_SELECT_TEAM = OP_CL_SELECT_TEAM
-u289.OP_CL_BUY = OP_CL_BUY
-u289.OP_CL_ADMIN_HANDSHAKE = OP_CL_ADMIN_HANDSHAKE
-u289.OP_CL_ADMIN_COMMAND = OP_CL_ADMIN_COMMAND
-u289.OP_CL_ADMIN_ANNOUNCE = OP_CL_ADMIN_ANNOUNCE
-u289.OP_CL_PING_REPORT = OP_CL_PING_REPORT
-u289.OP_CL_SPECTATE_TARGET = OP_CL_SPECTATE_TARGET
-u289.OP_
-12:33:31 -- [PB SPREAD STATE]	----- CONTEXT ReplicatedStorage.SharedEngine.df token=FireServer occurrence=1 offset=1839 range=1139-2539 -----
-12:33:31 -- [PB SPREAD STATE]	T_KARAMBIT
+local function X(a1, a2, a3, a4, a5) -- Line: 4; upvalues: u112 (val), R (val), u113 (ref), new (val), u48 (val)
+    if #u112 == 0 then
+        R()
+    end
+
+    local v1 = u112[u113]
+
+    if not v1 then
+        return nil
+    end
+
+    u113 = u113 % 64 + 1
+    local v2 = math.rad((math.random(0, 360)
+12:55:19 -- [PB MOD TRACE] PROGRESS 26/184 ReplicatedStorage.SharedEngine.ax reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.ax bytes=10252 totalHits=7 displayed=7
+12:55:19 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ax #1 keys=Ammo,Ammo range=1101-1929 ---
+12:55:19 -- [PB MOD TRACE]             end,
+            SetItem = function(a1, a2, a3) -- Line: 4; upvalues: u4 (val)
+                if not (a2 < 1) and not (a1.State.MaxSlots < a2) then
+                    if a3 then
+                        a3.Slot = a2
+
+                        if a3.Ammo == nil then
+                            a3.Ammo = 0
+                        end
+
+                        if a3.Reserve == nil then
+                            a3.Reserve = 0
+                        end
+                    end
+
+                    a1.State.Slots[a2] = a3
+
+                    if a1.OnSlotChanged then
+                        a1.OnSlotChanged(a2, a3)
+                    end
+
+                    local v1 = #u4
+
+                    for i = 1, v1 do
+                        u4[i](a2, a3)
+                    end
+
+                    if a1.State.Equip
+12:55:19 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ax #2 keys=Ammo range=3701-4481 ---
+12:55:19 -- [PB MOD TRACE]   end
+
+                return false
+            end,
+            Unequip = function(self) -- Line: 4
+                return self:EquipSlot(0)
+            end,
+            Serialize = function(a1, a2) -- Line: 4; upvalues: writeu8 (upval)
+                local Ammo, Reserve, v1, v2
+                local v3 = if a2 == nil then 4 else a2
+                local v4 = 0
+                local v5 = 3
+                local v6 = a1
+
+                for i = 1, a1.State.MaxSlots do
+                    v2 = v6.State.Slots[i]
+
+                    if v2 then
+                        v4 = v4 + 1
+                        v5 = v5 + (#v2.Id + 5 + 1 + #v2.Name + 1 + #v2.Category)
+                    end
+                end
+
+                local v7 = buffer.create(v5)
+                local v8 
+12:55:19 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ax #3 keys=Ammo,Ammo,Ammo range=4766-5602 ---
+12:55:19 -- [PB MOD TRACE]   local MaxSlots_2 = v6.State.MaxSlots
+
+                for j = 1, MaxSlots_2 do
+                    v5 = v6.State.Slots[j]
+
+                    if v5 then
+                        writeu8(v7, v8, j)
+
+                        v1 = v8 + 1
+                        Ammo = v5.Ammo
+
+                        writeu8(v7, v1, Ammo or 0)
+
+                        v1 = v8 + 2
+                        Reserve = v5.Reserve
+
+                        buffer.writeu16(v7, v1, Reserve or 0)
+
+                        v8 = v8 + 4
+                        v4 = #v5.Id
+
+                        writeu8(v7, v8, v4)
+
+                        v8 = v8 + 1
+                        buffer.writestring(v7, v8, v5.Id, v4)
+
+                        v8 = v8 + v4
+                        v4 = #v5.Name
+
+                        writeu8(v7, v8, v4)
+
+                        v8
+12:55:19 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ax #4 keys=Ammo range=8202-8982 ---
+12:55:19 -- [PB MOD TRACE] buffer.readstring(v14, v13, v8)
+                    v13 = v13 + v8
+                    v8 = {
+                        Id = v4,
+                        Name = v5,
+                        Slot = v1,
+                        Category = v6,
+                        Ammo = v2,
+                        Reserve = v3,
+                    }
+                    v15.State.Slots[v1] = v8
+
+                    if v15.OnSlotChanged then
+                        v15.OnSlotChanged(v1, v8)
+                    end
+
+                    v7 = #u4
+
+                    for j = 1, v7 do
+                        u4[j](v1, v8)
+                    end
+                end
+
+                v13 = v10
+
+                if 0 < v15.PredictedEquippedSlot then
+                    if v10 == v15.PredictedEquippedS
+12:55:19 -- [PB MOD TRACE] PROGRESS 27/184 ReplicatedStorage.SharedEngine.ay reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.ay bytes=52471 totalHits=5 displayed=5
+12:55:19 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ay #1 keys=Clip,Clip,clip,clip,Clip range=22876-24101 ---
+12:55:19 -- [PB MOD TRACE]  return false
+    end
+
+    local v1 = u57[a1]
+
+    if v1 ~= nil then
+        return v1
+    end
+
+    local v2 = false
+    local Parent = a1
+
+    while Parent do
+        if Parent == _workspace then
+            break
+        end
+
+        if Parent:GetAttribute("Clip") == true then
+            v2 = true
+            break
+        end
+
+        Name = Parent.Name
+
+        if Name ~= "Clip" and Name ~= "clip" then
+            if string.find(string.lower(Name), "clip", 1, true) == nil then
+                Parent = Parent.Parent
+                continue
+            end
+
+            v2 = true
+            break
+        end
+
+        v2 = true
+        break
+    end
+
+    u57[a1] = v2
+
+    return v2
+end
+
+u43.IsClipInstance = f
+local Map = _workspace:FindFirstChild("Map")
+
+_workspace.ChildAdded:Connect(function(a1) -- Line: 4; upvalues: Map (ref)
+    if a1.Name == "Map" then
+        Map = a1
+    end
+end)
+
+_workspace.ChildRemoved:Connect(function(a1) -- Line: 4; upvalues: Map (ref), _workspace (val)
+    if a1 == Map then
+        Map = _workspace:FindFirstChild("Map")
+    end
+end)
+
+u43.CS_STEP_STUDS = 0.2776
+u43.MAX_PENETRATION_DISTANCE = 6.246
+u43.PENETRATION_LOSS_DIVISOR = 0.1156
+u43.MIN_PENETRATION_START_DIST = 208.2
+u43.
+12:55:19 -- [PB MOD TRACE] PROGRESS 28/184 ReplicatedStorage.SharedEngine.az reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] PROGRESS 29/184 ReplicatedStorage.SharedEngine.b reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] PROGRESS 30/184 ReplicatedStorage.SharedEngine.bb reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] PROGRESS 31/184 ReplicatedStorage.SharedEngine.bb.bu reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] PROGRESS 32/184 ReplicatedStorage.SharedEngine.bb.c reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] PROGRESS 33/184 ReplicatedStorage.SharedEngine.bb.er reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bb.er bytes=97605 totalHits=16 displayed=16
+12:55:19 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bb.er #1 keys=adminModifiers,adminModifiers,adminModifiers,adminModifiers range=4109-5102 ---
+12:55:19 -- [PB MOD TRACE] 179 (val), u189 (val), u198 (val), new (val)
+    local solverCtx = u74.solverCtx
+
+    if a1 and solverCtx then
+        local v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17
+        local hvhCombat = solverCtx.hvhCombat
+        local adminModifiers = solverCtx.adminModifiers
+        local worldBulletRaycast = solverCtx.worldBulletRaycast
+        local worldBulletRayParams = solverCtx.worldBulletRayParams
+        local v18 = adminModifiers and adminModifiers.InfWallbang == true
+        local Awall = hvhCombat and (hvhCombat.Awall or hvhCombat.Autowall)
+        local v19 = false
+
+        if a4 ~= nil then
+            v19 = false
+
+            if a7 ~= nil then
+                v19 = false
+
+                if a8 ~= nil then
+                    v19 = false
+
+                    if a9 ~= nil then
+                        v19 = false
+
+                        if a10 ~= nil then
+                            v19 = false
+
+                            if a11 ~= nil then
+
+12:55:19 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bb.er #2 keys=adminModifiers range=12247-13027 ---
+12:55:19 -- [PB MOD TRACE] a18)
+    -- Line: 4
+    -- upvalues: u74 (val), new (val), u51 (val), sqrt (val), u101 (val), u105 (val), u44 (val)
+    local Hitchance, Hitparts, Position, SimulateBulletRayToTarget, SimulateBulletRayToTarget_2, X, X_2, X_3, Y, Y_2,
+        Y_3, Z, Z_2, Z_3, adminModifiers, clientState, collideToSlot, hvhCombat, solverCtx, v1, v2, v3, v4, v5, v6,
+        v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28,
+        v29, v30, worldBulletRayParams, worldBulletRaycast
+    local dispatch = 0
+
+    while true do
+        if dispatch < 29 then
+            if dispatch < 14 then
+                if dispatch < 7 then
+                    if dispatch < 3 then
+                        if dispatch < 1 then
+                            
+12:55:19 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bb.er #3 keys=adminModifiers,adminModifiers range=13505-14312 ---
+12:55:19 -- [PB MOD TRACE]   return 0
+                        else
+                            clientState = solverCtx.clientState
+                            collideToSlot = solverCtx.collideToSlot
+                            hvhCombat = solverCtx.hvhCombat
+                            adminModifiers = solverCtx.adminModifiers
+                            worldBulletRaycast = solverCtx.worldBulletRaycast
+                            worldBulletRayParams = solverCtx.worldBulletRayParams
+                            dispatch = if not collideToSlot then 6 else 5
+                        end
+                    elseif dispatch < 6 then
+                        v1 = collideToSlot[a1]
+                        dispatch = if v1 then 7 else 6
+                    else
+                        v1 = a1:GetAttribute("SlotId")
+                 
+12:55:19 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bb.er #4 keys=adminModifiers,adminModifiers range=15172-16159 ---
+12:55:19 -- [PB MOD TRACE]               v6 = new(-v5 * v2, v3, -v4 * v2)
+                    v7 = new(v4, 0, -v5)
+                    v8 = new(-v5 * -v3, v2, -v4 * -v3)
+                    dispatch = if not a14 then 17 else 13
+                else
+                    dispatch = if not adminModifiers then 15 else 14
+                end
+            elseif dispatch < 21 then
+                if dispatch < 17 then
+                    if dispatch < 15 then
+                        dispatch = if adminModifiers.InfWallbang == true then 17 else 15
+                    else
+                        if not (dispatch < 16) then
+                            return 0
+                        end
+
+                        dispatch = if not u51.IsPathBlockedByNoWallbang(a2, a14) then 17 else 16
+                    end
+                elseif dispatch < 19 then
+                    if dispatch < 18 then
+                        v9 = worldBulletRaycast(a2, v6 * a7)
+                        v10 = a7
+                        v11 
+12:55:19 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bb.er #5 keys=adminModifiers,adminModifiers range=17940-18881 ---
+12:55:19 -- [PB MOD TRACE]         elseif dispatch < 44 then
+            if dispatch < 36 then
+                if dispatch < 32 then
+                    if dispatch < 30 then
+                        SimulateBulletRayToTarget = u51.SimulateBulletRayToTarget
+                        v17 = adminModifiers
+                        dispatch = if not v17 then 33 else 30
+                    elseif dispatch < 31 then
+                        dispatch = if adminModifiers.InfWallbang == true then 32 else 31
+                    else
+                        v17 = false
+                        dispatch = 33
+                    end
+                elseif not (dispatch < 34) then
+                    if not (dispatch < 35) then
+                        return 0
+                    end
+
+                    dispatch = if not (v16 < 1) then 36 else 35
+                elseif dispatch < 33 then
+                    v17 = true
+                    dispatch = 33
+                else
+ 
+12:55:19 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bb.er #6 keys=adminModifiers,adminModifiers,NoSpread range=19230-20104 ---
+12:55:19 -- [PB MOD TRACE] ch < 39 then
+                    return 0
+                else
+                    v10 = v5
+                    dispatch = 40
+                end
+            elseif dispatch < 42 then
+                dispatch = if dispatch < 41 then
+                    if not adminModifiers then 43 else 41
+                else
+                    if not adminModifiers.NoSpread then 43 else 42
+            elseif dispatch < 43 then
+                return 100
+            else
+                Hitparts = hvhCombat
+                dispatch = if not Hitparts then 45 else 44
+            end
+        elseif dispatch < 51 then
+            if dispatch < 47 then
+                if dispatch < 45 then
+                    Hitparts = hvhCombat.Hitparts
+                    dispatch = 45
+                elseif dispatch < 46 then
+                    Hitchance = a15
+                    dispatch = if 
+12:55:19 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bb.er #7 keys=adminModifiers,adminModifiers range=26418-27376 ---
+12:55:19 -- [PB MOD TRACE] se 77
+                                elseif dispatch2 < 78 then
+                                    SimulateBulletRayToTarget_2 = u51.SimulateBulletRayToTarget
+                                    v29 = a2 + v19 * v26
+                                    v30 = adminModifiers
+                                    dispatch2 = if not v30 then 81 else 78
+                                else
+                                    dispatch2 = if adminModifiers.InfWallbang == true then 80 else 79
+                                end
+                            elseif dispatch2 < 90 then
+                                if dispatch2 < 84 then
+                                    if dispatch2 < 81 then
+                                        v30 = not (dispatch2 < 80)
+                                        dispatch2 = 81
+                                    elseif dispatch2 < 82 then
+                                        v27, v28 = SimulateBulletRayToTarget_2(a
+12:55:19 -- [PB MOD TRACE] PROGRESS 34/184 ReplicatedStorage.SharedEngine.bb.fr reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] PROGRESS 35/184 ReplicatedStorage.SharedEngine.be reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.be bytes=28540 totalHits=19 displayed=19
+12:55:19 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.be #1 keys=Clip,clip,Clip,clip range=9462-12610 ---
+12:55:19 -- [PB MOD TRACE] al)
+                            if u82 then
+                                u82 = false
+                                B()
+                            end
+                        end)
+                    end
+                end
+            elseif a1.Name == "Clip" then
+                v1 = false
+
+                for j in u59 do
+                    if j ~= a1 and a1:IsDescendantOf(j) then
+                        v1 = true
+                        break
+                    end
+                end
+
+                if not v1 and not u59[a1] then
+                    u59[a1] = true
+                    table.insert(u58, a1)
+
+                    if not u82 then
+                        u82 = true
+                        task.defer(function() -- Line: 4; upvalues: u82 (upval), B (upval)
+                            if u82 then
+                                u82 = false
+                                B()
+                            end
+                        end)
+                    end
+                end
+            elseif a1.Name == "clip" then
+                v1 = false
+
+                for k in u59 do
+                    if k ~= a1 and a1:IsDescendantOf(k) then
+                        v1 = true
+                        break
+                    end
+                end
+
+                if not v1 and not u59[a1] then
+                    u59[a1] = true
+                    table.insert(u58, a1)
+
+                    if not u82 then
+                        u82 = true
+                        task.defer(function() -- Line: 4; upvalues: u82 (upval), B (upval)
+                            if u82 then
+                                u82 = false
+                                B()
+                            end
+                        end)
+                    end
+                end
+            elseif a1:GetAttribute("Clip") == true then
+                v1 = false
+
+                for n in u59 do
+                    if n ~= a1 and a1:IsDescendantOf(n) then
+                        v1 = true
+                        break
+                    end
+                end
+
+                if not v1 and not u59[a1] then
+                    u59[a1] = true
+                    table.insert(u58, a1)
+
+                    if not u82 then
+                        u82 = true
+                        task.defer(function() -- Line: 4; upvalues: u82 (upval), B (upval)
+                            if u82 then
+                                u82 = false
+                                B()
+                            end
+                        end)
+                    end
+                end
+            elseif a1.Name:find("clip", 1, true) then
+                v1 = false
+
+                for m in u59 do
+                    if m ~= a1 and a1:IsDescendantOf(m) then
+                        v1 = true
+                        break
+                    end
+                end
+
+                if not v1 and not u59[a1] then
+                    u59[a1] = true
+                    table.insert(u58, a1)
+
+                    if not u82 then
+                        u82 = true
+                        task.defer(function() -- Line: 4; upvalues: u82 (u
+12:55:19 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.be #2 keys=Clip,clip,clip,Clip,Clip,clip,Clip,clip range=13070-17211 ---
+12:55:19 -- [PB MOD TRACE]        and not a1:GetAttribute("KeepQuery") then
+            Map = _workspace:FindFirstChild("Map")
+
+            if Map and a1:IsDescendantOf(Map) then
+                a1.CanQuery = false
+            end
+        end
+
+        return
+    end
+
+    if a1.Name ~= "Clips"
+        and a1.Name ~= "clips"
+        and not a1.Name:find("clip", 1, true)
+        and not a1.Name:find("Clip", 1, true) then
+        if a1:IsA("BasePart") then
+            if a1.Name == "CLIP" then
+                v1 = false
+
+                for i5 in u59 do
+                    if i5 ~= a1 and a1:IsDescendantOf(i5) then
+                        v1 = true
+                        break
+                    end
+                end
+
+                if not v1 and not u59[a1] then
+                    u59[a1] = true
+                    table.insert(u58, a1)
+
+                    if not u82 then
+                        u82 = true
+                        task.defer(function() -- Line: 4; upvalues: u82 (upval), B (upval)
+                            if u82 then
+                                u82 = false
+                                B()
+                            end
+                        end)
+                    end
+                end
+            elseif a1.Name == "Clip" then
+                v1 = false
+
+                for i6 in u59 do
+                    if i6 ~= a1 and a1:IsDescendantOf(i6) then
+                        v1 = true
+                        break
+                    end
+                end
+
+                if not v1 and not u59[a1] then
+                    u59[a1] = true
+                    table.insert(u58, a1)
+
+                    if not u82 then
+                        u82 = true
+                        task.defer(function() -- Line: 4; upvalues: u82 (upval), B (upval)
+                            if u82 then
+                                u82 = false
+                                B()
+                            end
+                        end)
+                    end
+                end
+            elseif a1.Name == "clip" then
+                v1 = false
+
+                for i7 in u59 do
+                    if i7 ~= a1 and a1:IsDescendantOf(i7) then
+                        v1 = true
+                        break
+                    end
+                end
+
+                if not v1 and not u59[a1] then
+                    u59[a1] = true
+                    table.insert(u58, a1)
+
+                    if not u82 then
+                        u82 = true
+                        task.defer(function() -- Line: 4; upvalues: u82 (upval), B (upval)
+                            if u82 then
+                                u82 = false
+                                B()
+                            end
+                        end)
+                    end
+                end
+            elseif a1:GetAttribute("Clip") == true then
+                v1 = false
+
+                for i8 in u59 do
+                    if i8 ~= a1 and a1:IsDescendantOf(i8) then
+                        v1 = true
+                        break
+                    end
+                end
+
+                if not v1 and not u59[a1] then
+                    u59[a1] = true
+                    table.insert(u58, a1)
+
+                    if not u82 then
+                        u82 = true
+                        task.defer(function() -- Line: 4; upvalues: u82 (upval), B (upval)
+                            if u82 then
+                                u82 = false
+                                B()
+                            end
+                        end)
+                    end
+                end
+            elseif a1.Name:find("clip", 1, true) then
+                v1 = false
+
+                for i9 in u59 do
+                    if i9 ~= a1 and a1:IsDescendantOf(i9) then
+                        v1 = true
+                        break
+                    end
+                end
+
+                if not v1 and not u59[a1] then
+                    u59[a1] = true
+                    table.insert(u58, a1)
+
+                    if not u82 then
+                        u82 = true
+                        task.defer(function() -- Line: 4; upvalues: u82
+12:55:19 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.be #3 keys=Clip,Clip,clip,clip,Clip range=22866-23860 ---
+12:55:19 -- [PB MOD TRACE]   local v1 = u118[a1]
+
+    if v1 ~= nil then
+        return v1
+    end
+
+    local v2 = false
+    local Parent = a1
+
+    while Parent do
+        if Parent == _workspace then
+            break
+        end
+
+        if u59[Parent] ~= true and Parent:GetAttribute("Clip") ~= true then
+            Name = Parent.Name
+
+            if Name ~= "Clip" and Name ~= "clip" and Name ~= "CLIP" then
+                if not Name:find("clip", 1, true)
+                    and not Name:find("Clip", 1, true)
+                    and not Name:find("CLIP", 1, true) then
+                    Parent = Parent.Parent
+                    continue
+                end
+
+                v2 = true
+                break
+            end
+
+            v2 = true
+            break
+        end
+
+        v2 = true
+        break
+    end
+
+    u118[a1] = v2
+
+    return v2
+end
+
+local function mv(a1, a2) -- Line: 4; upvalues: _workspace (val), u31 (val), me (val)
+    local v1 = a1
+    local v2 = _workspace.Raycast(_workspace, v1, a
+12:55:19 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.be #4 keys=Clip,Clip range=27744-28540 ---
+12:55:19 -- [PB MOD TRACE] ction() -- Line: 4; upvalues: u19 (val)
+        return u19
+    end,
+    GetFloorParams = function() -- Line: 4; upvalues: u37 (val)
+        return u37
+    end,
+    GetCameraParams = function() -- Line: 4; upvalues: u42 (val)
+        return u42
+    end,
+    GetClipInstances = mg,
+    GetToolInstances = mx,
+    IsClipInstance = me,
+}
+
+local function mG()
+    -- Line: 4
+    -- upvalues: K (val), Q (val), s (val), W (val), mR (val), mD (val), mk (val), mU (val), mw (val), mZ (val)
+    -- upvalues: mE (val), mg (val), mx (val), mv (val), me (val)
+    return K, Q, s, W, mR, mD, mk, mU, mw, mZ, mE, mg, mx, mv, me
+end
+
+local v4 = {
+    __metatable = "The metatable is locked",
+    __call = function(a1) -- Line: 4; upvalues: mG (val)
+        return mG()
+    end,
+}
+
+setmetatable(v3, v4)
+
+return v3
+12:55:19 -- [PB MOD TRACE] PROGRESS 36/184 ReplicatedStorage.SharedEngine.bf reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] PROGRESS 37/184 ReplicatedStorage.SharedEngine.bj reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] PROGRESS 38/184 ReplicatedStorage.SharedEngine.bl reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] PROGRESS 39/184 ReplicatedStorage.SharedEngine.bl.bh reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bl.bh bytes=80008 totalHits=3 displayed=3
+12:55:19 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bl.bh #1 keys=clip,clip,Clip range=1084-1963 ---
+12:55:19 -- [PB MOD TRACE] v3[15]
+        end
+    end
+end
+
+local function B(a1) -- Line: 4; upvalues: u17 (val)
+    local v1
+    local Parent = a1
+
+    while Parent do
+        if Parent == u17 then
+            break
+        end
+
+        v1 = string.lower(Parent.Name)
+
+        if v1 ~= "clip"
+            and string.find(v1, "clip", 1, true) == nil
+            and Parent:GetAttribute("Clip") ~= true then
+            Parent = Parent.Parent
+            continue
+        end
+
+        return true
+    end
+
+    return false
+end
+
+local function U(a1) -- Line: 4; upvalues: u90 (ref), B (val)
+    if u90 then
+        return u90(a1)
+    end
+
+    return (B(a1))
+end
+
+local u98 = {}
+local u99 = 0
+
+local function u(a1) -- Line: 4; upvalues: u98 (val), u90 (ref), B (val), u99 (ref), clear (val)
+    if not a1 then
+        return false
+    end
+
+    local v1 = u98[a1]
+
+    if v1 ~= nil then
+        return v1
+    end
+12:55:19 -- [PB MOD TRACE] PROGRESS 40/184 ReplicatedStorage.SharedEngine.bl.n reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] PROGRESS 41/184 ReplicatedStorage.SharedEngine.bo reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] PROGRESS 42/184 ReplicatedStorage.SharedEngine.bs reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] PROGRESS 43/184 ReplicatedStorage.SharedEngine.bs.ao reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.ao bytes=18470 totalHits=5 displayed=5
+12:55:19 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.ao #1 keys=Clip range=5390-6170 ---
+12:55:19 -- [PB MOD TRACE] turn v1
+end
+
+function u12.createRow(a1, a2, a3, a4, a5) -- Line: 4; upvalues: u12 (val)
+    local create = u12.create
+    local v1 = {Active = true, Name = a3 .. a2}
+    local v2 = a5 and UDim2.new(1, 0, 0, a4) or UDim2.new(1, 0, 0, 0)
+    v1.Size = v2
+    v1.ClipsDescendants = not a5
+    v1.Visible = a5
+    v1.Parent = a1.Items
+
+    return create("Frame", v1)
+end
+
+function u12.tween(a1, a2, a3) -- Line: 4; upvalues: u5 (val)
+    local v1 = u5.TweenService:Create(a1, a2, a3)
+    v1:Play()
+
+    return v1
+end
+
+function u12.bindHover(a1, a2, a3, a4) -- Line: 4
+    local v1 = a1.MouseEnter:Connect(a2)
+    local v2 = a1.MouseLeave:Connect(a3)
+
+    if a4 then
+        a4:Add(v1)
+        a4:Add(v2)
+    end
+
+    return v1, v2
+end
+
+function u12.isPointInside(a1, a2, a3) -- Line: 4
+12:55:19 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.ao #2 keys=Clip,Clip,Clip,Clip range=13015-14569 ---
+12:55:19 -- [PB MOD TRACE]  = if a5 ~= nil then a5 else true
+
+    if a1._visTween then
+        a1._visTween:Cancel()
+
+        a1._visTween = nil
+    end
+
+    if a1.Visible then
+        a2.Visible = true
+
+        if not v1 then
+            a2.Size = UDim2.new(1, 0, 0, a3)
+            a2.ClipsDescendants = false
+
+            return
+        end
+
+        a2.ClipsDescendants = true
+        local u45 = u5.TweenService:Create(
+            a2,
+            u5.VISIBILITY_TWEEN_INFO,
+            {Size = UDim2.new(1, 0, 0, a3)}
+        )
+        a1._visTween = u45
+
+        u45.Completed:Connect(function() -- Line: 4; upvalues: a1 (val), u45 (val), a2 (val)
+            if a1._visTween == u45 then
+                a1._visTween = nil
+
+                if a1.Visible then
+                    a2.ClipsDescendants = false
+                end
+            end
+        end)
+
+        u45:Play()
+
+        return
+    end
+
+    if a6 then
+        a6()
+    end
+
+    if not v1 then
+        a2.Size = UDim2.new(1, 0, 0, 0)
+        a2.Visible = false
+
+        return
+    end
+
+    a2.ClipsDescendants = true
+    local u83 = u5.TweenService:Create(
+        a2,
+        u5.VISIBILITY_TWEEN_INFO,
+        {Size = UDim2.new(1, 0, 0, 0)}
+    )
+    a1._visTween = u83
+
+    u83.Completed:Connect(function() -- Line: 4; upvalues: a1 (val), u83 (val), a2 (val)
+        if a1._visTween == u83 then
+            a1._visTween = nil
+
+            if not a1.Visible then
+                a2.Visible = false
+            end
+        end
+    end)
+
+    u83:Play()
+end
+
+function u12.attachVisibility(a1, a2, a3) -- Line: 4; upv
+12:55:19 -- [PB MOD TRACE] PROGRESS 44/184 ReplicatedStorage.SharedEngine.bs.ar reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] PROGRESS 45/184 ReplicatedStorage.SharedEngine.bs.bc reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] PROGRESS 46/184 ReplicatedStorage.SharedEngine.bs.bw reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] PROGRESS 47/184 ReplicatedStorage.SharedEngine.bs.bz.aa reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] PROGRESS 48/184 ReplicatedStorage.SharedEngine.bs.bz.bk reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] PROGRESS 49/184 ReplicatedStorage.SharedEngine.bs.bz.dc reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] PROGRESS 50/184 ReplicatedStorage.SharedEngine.bs.bz.dk reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] PROGRESS 51/184 ReplicatedStorage.SharedEngine.bs.ck reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.ck bytes=103150 totalHits=3 displayed=3
+12:55:19 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.ck #1 keys=Clip range=19905-20685 ---
+12:55:19 -- [PB MOD TRACE] le = not v6
+            local Sidebar = Window.Sidebar
+            v2 = if not v5 then UDim2.new(0, 146, 1, -2) else UDim2.new(0, 143, 0, 149)
+            Sidebar.Size = v2
+            Window.Sidebar.Position = UDim2.new(0, 1, 0, 1)
+            Window.Sidebar.ClipsDescendants = not v5
+            local UICorner_2 = Window.Sidebar:FindFirstChildOfClass("UICorner")
+
+            if UICorner_2 then
+                UICorner_2.CornerRadius = UDim.new(0, if not v5 then 2 else 5)
+            end
+        end
+
+        if Window.LinoriaHeader then
+            Window.LinoriaHeader.Visible = v6
+        end
+
+        if Window.LinoriaTabIndicator then
+            Window.LinoriaTabIndicator.Visible = v6
+            Window.LinoriaTabIndicator.BackgroundColor3 = u54.PrimaryColor
+        e
+12:55:19 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.ck #2 keys=Clip range=47319-48099 ---
+12:55:19 -- [PB MOD TRACE] omaticSize.X,
+            TextColor3 = u54.TextPrimary,
+            TextXAlignment = Enum.TextXAlignment.Center,
+            Parent = v4,
+        }
+    )
+    local v7 = u68.create(
+        "Frame",
+        {
+            BackgroundTransparency = 0,
+            ClipsDescendants = true,
+            Active = false,
+            Corner = 2,
+            Size = UDim2.new(0, 146, 1, -2),
+            Position = UDim2.new(0, 1, 0, 1),
+            BackgroundColor3 = u54.Sidebar,
+            Stroke = {Name = "SidebarStroke", Color = u54.SidebarStroke},
+            Parent = u1653,
+        }
+    )
+    local v8 = v7:FindFirstChild("SidebarStroke")
+    local v9 = u68.create(
+        "Frame",
+        {
+            BackgroundTransparency = 0,
+            ZIndex = 5,
+            Active = fa
+12:55:19 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.ck #3 keys=Clip range=58628-59408 ---
+12:55:19 -- [PB MOD TRACE]  v25.Text = Subtitle
+    v25.TextColor3 = u54.TextMuted
+    v25.Font = Enum.Font.Gotham
+    v25.Parent = v19
+    local v26 = create_29("TextLabel", v25)
+    local v27 = u68.create(
+        "Frame",
+        {
+            BackgroundTransparency = 0,
+            ClipsDescendants = false,
+            Active = true,
+            Corner = 2,
+            Size = UDim2.new(1, -154, 1, -2),
+            Position = UDim2.new(0, 153, 0, 1),
+            BackgroundColor3 = u54.Content,
+            Stroke = {Name = "ContentStroke", Color = u54.ContentStroke},
+            Parent = u1653,
+        }
+    )
+    local v28 = v27:FindFirstChild("ContentStroke")
+    local v29 = u68.create(
+        "ImageLabel",
+        {
+            Image = "rbxassetid://81787065786753",
+            ImageTranspar
+12:55:19 -- [PB MOD TRACE] PROGRESS 52/184 ReplicatedStorage.SharedEngine.bs.cr reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.cr bytes=46032 totalHits=6 displayed=6
+12:55:19 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.cr #1 keys=Clip range=2709-3489 ---
+12:55:19 -- [PB MOD TRACE]   }
+    )
+    local Position = u80.Position
+
+    if Library.ApplyUIScaleTo then
+        Library:ApplyUIScaleTo(u80)
+    end
+
+    local v5 = u24.create(
+        "Frame",
+        {
+            LayoutOrder = 1,
+            BackgroundTransparency = 0,
+            ClipsDescendants = true,
+            Active = true,
+            ZIndex = 6001,
+            Corner = 2,
+            Size = UDim2.new(0, 0, 0, 22),
+            AutomaticSize = Enum.AutomaticSize.X,
+            BackgroundColor3 = u12.Content,
+            Stroke = u12.CardStroke,
+            Theme = {BackgroundColor3 = "Content"},
+            Parent = u80,
+        }
+    )
+    local UIStroke_2 = v5:FindFirstChildOfClass("UIStroke")
+
+    u12.bind(UIStroke_2, "Color", "CardStroke")
+
+    local v6 = u24.create(
+        "Fram
+12:55:19 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.cr #2 keys=Clip range=12347-13127 ---
+12:55:19 -- [PB MOD TRACE]                a1.KeyBadge.Size = UDim2.new(0, v2, 0, v5)
+                local KeyBadge_3 = a1.KeyBadge
+                local Accent = if not a2 then u12.Content else u12.Accent
+                KeyBadge_3.BackgroundColor3 = Accent
+                a1.KeyBadge.ClipsDescendants = not a2
+
+                if a1.KeyTopLine then
+                    a1.KeyTopLine.Visible = not a2
+                    a1.KeyTopLine.BackgroundColor3 = u12.Accent
+                end
+
+                if a1.KeyCorner then
+                    a1.KeyCorner.CornerRadius = UDim.new(0, if not a2 then 2 else 4)
+                end
+
+                if a1.KeyStroke then
+                    a1.KeyStroke.Enabled = not a2
+                    a1.KeyStroke.Color = u12.CardStroke
+                end
+
+             
+12:55:19 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.cr #3 keys=Clip range=15310-16090 ---
+12:55:19 -- [PB MOD TRACE]           local ModeBadge_2 = a1.ModeBadge
+                local Accent_2 = if not a2 then u12.Content else u12.Accent
+                ModeBadge_2.BackgroundColor3 = Accent_2
+                a1.ModeBadge.BackgroundTransparency = 0
+                a1.ModeBadge.ClipsDescendants = not a2
+
+                if a1.ModeTopLine then
+                    a1.ModeTopLine.Visible = not a2
+                    a1.ModeTopLine.BackgroundColor3 = u12.Accent
+                end
+
+                if a1.ModeCorner then
+                    a1.ModeCorner.CornerRadius = UDim.new(0, if not a2 then 2 else 4)
+                end
+
+                if a1.ModeStroke then
+                    a1.ModeStroke.Enabled = not a2
+                    a1.ModeStroke.Color = u12.CardStroke
+                end
+
+     
+12:55:19 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.cr #4 keys=Clip range=20967-21747 ---
+12:55:19 -- [PB MOD TRACE]   v10 = v12
+                        else
+                            v10 = v11
+                        end
+
+                        v9 = v10 + 4
+                        v5 = max(20, v9)
+                        create = u24.create
+                        v8 = {ClipsDescendants = false, Active = true, ZIndex = 6001, Corner = 2}
+                        Flag = j.Flag or j.Name or "Item"
+                        v8.Name = "KeybindRow_" .. Flag
+                        v8.Size = UDim2.new(0, 0, 0, 20)
+                        v8.AutomaticSize = Enum.AutomaticSize.X
+                        v8.Stroke = u12.CardStroke
+                        v8.Padding = {0, 0}
+                        v8.List = {
+                            3,
+                            Enum.FillDirection.Horizonta
+12:55:19 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.cr #5 keys=Clip range=22349-23129 ---
+12:55:19 -- [PB MOD TRACE] C, u302)
+
+                        v11 = u24.create(
+                            "Frame",
+                            {
+                                LayoutOrder = 1,
+                                BackgroundTransparency = 0,
+                                ClipsDescendants = true,
+                                ZIndex = 6002,
+                                Corner = 2,
+                                Size = UDim2.new(0, v4, 0, 20),
+                                BackgroundColor3 = u12.Content,
+                                Visible = v28,
+                                Stroke = u12.CardStroke,
+                                Parent = v6,
+                            }
+                        )
+                        v12 = v11:FindFirstChildOfClass("UICorner")
+    
+12:55:19 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.cr #6 keys=Clip range=26367-27147 ---
+12:55:19 -- [PB MOD TRACE]         )
+                        v21 = u24.create(
+                            "Frame",
+                            {
+                                LayoutOrder = 3,
+                                BackgroundTransparency = 0,
+                                ClipsDescendants = true,
+                                ZIndex = 6002,
+                                Corner = 2,
+                                Size = UDim2.new(0, v5, 0, 20),
+                                BackgroundColor3 = u12.Content,
+                                Stroke = u12.CardStroke,
+                                Parent = v6,
+                            }
+                        )
+                        v22 = v21:FindFirstChildOfClass("UICorner")
+                        v23 = v21:FindFirstChildOfC
+12:55:19 -- [PB MOD TRACE] PROGRESS 53/184 ReplicatedStorage.SharedEngine.bs.cy reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] PROGRESS 54/184 ReplicatedStorage.SharedEngine.bs.dj.ak reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.ak bytes=17781 totalHits=1 displayed=1
+12:55:19 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.ak #1 keys=Clip range=1386-2166 ---
+12:55:19 -- [PB MOD TRACE] k() -- Line: 4
+        end
+    end
+
+    local v5 = v1.Visible ~= false
+    local v6 = v1.IgnoreConfig == true
+    local Cleaner = a1.Tab.Window.Cleaner
+    local Library = a1.Tab.Window.Library
+    local v7 = u20.createRow(a1, u9, "SliderRow_", 30, v5)
+    v7.ClipsDescendants = false
+    local v8 = u20.create(
+        "TextLabel",
+        {
+            Active = true,
+            Size = UDim2.new(1, -70, 0, 12),
+            Position = UDim2.new(0, 8, 0, 0),
+            Text = v2,
+            TextColor3 = u13.TextSecondary,
+            Parent = v7,
+        }
+    )
+    local u145 = u20.create(
+        "TextBox",
+        {
+            ClearTextOnFocus = false,
+            Active = true,
+            Size = UDim2.new(0, 60, 0, 12),
+            Position = UDim2.new(1, -68, 0, 0
+12:55:19 -- [PB MOD TRACE] PROGRESS 55/184 ReplicatedStorage.SharedEngine.bs.dj.bg reason=SharedEngine
+12:55:19 -- [PB MOD TRACE] PROGRESS 56/184 ReplicatedStorage.SharedEngine.bs.dj.bq reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.bq bytes=179150 totalHits=1 displayed=1
+12:55:20 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.bq #1 keys=Clip range=7837-8617 ---
+12:55:20 -- [PB MOD TRACE]         {
+            Active = true,
+            Size = UDim2.new(1, 0, 0, v7),
+            Visible = v8,
+            Parent = a1.Items,
+        }
+    )
+    local u77 = u27.create(
+        "Frame",
+        {
+            BackgroundTransparency = 0,
+            ClipsDescendants = true,
+            Active = true,
+            Corner = 4,
+            Size = UDim2.new(1, -16, 1, -4),
+            Position = UDim2.new(0, 8, 0, 2),
+            BackgroundColor3 = u20.Card,
+            Stroke = u20.CardStroke,
+            Parent = u55,
+        }
+    )
+    local v9 = u27.create(
+        "TextButton",
+        {
+            Text = "",
+            ZIndex = 25,
+            Active = true,
+            Size = UDim2.new(1, 0, 1, 0),
+            Parent = u77,
+        }
+    )
+    local v10 = 
+12:55:20 -- [PB MOD TRACE] PROGRESS 57/184 ReplicatedStorage.SharedEngine.bs.dj.bv reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.bv bytes=2499 totalHits=1 displayed=1
+12:55:20 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.bv #1 keys=Clip range=869-1649 ---
+12:55:20 -- [PB MOD TRACE] lignment.Left
+                else
+                    Enum.TextXAlignment.Right
+        else
+            Enum.TextXAlignment.Center
+    local Height = v1.Height or (if not string.find(Text, "\n") then 18 else 28)
+    local create = u13.create
+    local v4 = {ClipsDescendants = true, Active = true}
+    local v5 = v3 and UDim2.new(1, 0, 0, Height) or UDim2.new(1, 0, 0, 0)
+    v4.Size = v5
+    v4.Visible = v3
+    v4.Parent = a1.Items
+    v2 = create("Frame", v4)
+    local create_2 = u13.create
+    v4 = {Size = UDim2.new(1, -16, 1, 0), Position = UDim2.new(0, 8, 0, 0), Text = Text}
+    local Color = v1.Color or u6.TextSecondary
+    v4.TextColor3 = Color
+    local TextSize = v1.TextSize or v1.Size or 12
+    v4.TextSize = TextSize
+    v4.Font = Enum.Font.Gotham
+    v4.TextXAl
+12:55:20 -- [PB MOD TRACE] PROGRESS 58/184 ReplicatedStorage.SharedEngine.bs.dj.ca reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.ca bytes=22559 totalHits=1 displayed=1
+12:55:20 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.ca #1 keys=Clip range=692-1472 ---
+12:55:20 -- [PB MOD TRACE] t Callback then
+        function Callback() -- Line: 4
+        end
+    end
+
+    local v4 = v1.Visible ~= false
+    local v5 = v1.IgnoreConfig == true
+    local Cleaner = a1.Tab.Window.Cleaner
+    local v6 = ao.createRow(a1, u9 or v2, "Toggle_", 21, v4)
+    v6.ClipsDescendants = false
+    v6.Active = false
+    local v7 = ao.create(
+        "TextButton",
+        {Text = "", ZIndex = 1, Size = UDim2.new(1, -110, 1, 0), Parent = v6}
+    )
+    local create_2 = ao.create
+    local v8 = {
+        BackgroundTransparency = 0,
+        Corner = 1,
+        Size = UDim2.new(0, 10, 0, 10),
+        Position = UDim2.new(0, 8, 0.5, -5),
+    }
+    local ItemActive = v3 and u13.ItemActive or u13.ItemBackground
+    v8.BackgroundColor3 = ItemActive
+    v8.Stroke = u13.ItemStroke
+    v8.Paren
+12:55:20 -- [PB MOD TRACE] PROGRESS 59/184 ReplicatedStorage.SharedEngine.bs.dj.co reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.co bytes=74730 totalHits=2 displayed=2
+12:55:20 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.co #1 keys=Clip range=5414-6194 ---
+12:55:20 -- [PB MOD TRACE]  255)
+end
+
+local function o(a1, a2, a3, a4, a5, a6)
+    -- Line: 4
+    -- upvalues: u24 (val), u17 (val), clamp (val), round (val), u10 (val)
+    local u112
+    local v1 = u24.create(
+        "Frame",
+        {
+            Name = "SpeedSliderRow",
+            ClipsDescendants = false,
+            Active = true,
+            Size = UDim2.new(1, 0, 0, 26),
+            Position = UDim2.new(0, 0, 0, a2),
+            ZIndex = a5,
+            Parent = a1,
+        }
+    )
+
+    u24.create(
+        "TextLabel",
+        {
+            Name = "SpeedTitle",
+            Text = "Speed",
+            TextSize = 11,
+            Active = true,
+            Size = UDim2.new(1, -50, 0, 12),
+            TextColor3 = u17.TextSecondary,
+            ZIndex = a5,
+            Parent = v1,
+        }
+
+12:55:20 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.co #2 keys=Clip range=23163-23943 ---
+12:55:20 -- [PB MOD TRACE] 3 = a3 and a1.Type == "Dropdown"
+
+    if not a3 then
+        local create = u24.create
+        local v14 = {Active = true, Name = "ColorpickerRow_" .. u10_2}
+        v1 = v6 and UDim2.new(1, 0, 0, 21) or UDim2.new(1, 0, 0, 0)
+        v14.Size = v1
+        v14.ClipsDescendants = not v6
+        v14.Visible = v6
+        v14.Parent = Section.Items
+        v11 = create("Frame", v14)
+        v12 = u24.create(
+            "TextLabel",
+            {
+                TextSize = 12,
+                Active = true,
+                Size = UDim2.new(1, -70, 1, 0),
+                Position = UDim2.new(0, 8, 0, 0),
+                Text = v3,
+                TextColor3 = u17.TextSecondary,
+                Font = Enum.Font.Gotham,
+                Parent = v11,
+            }
+        )
+     
+12:55:20 -- [PB MOD TRACE] PROGRESS 60/184 ReplicatedStorage.SharedEngine.bs.dj.cp reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] PROGRESS 61/184 ReplicatedStorage.SharedEngine.bs.dj.cq reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] PROGRESS 62/184 ReplicatedStorage.SharedEngine.bs.dj.dl reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.dl bytes=16072 totalHits=1 displayed=1
+12:55:20 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.dl #1 keys=Clip range=2359-3139 ---
+12:55:20 -- [PB MOD TRACE]     local Cleaner = v1.Tab.Window.Cleaner
+    local Library = v1.Tab.Window.Library
+    local create = u21.create
+    local v8 = {Active = true, Name = "Hitparts_" .. v6}
+    v3 = v7 and UDim2.new(1, 0, 0, 260) or UDim2.new(1, 0, 0, 0)
+    v8.Size = v3
+    v8.ClipsDescendants = not v7
+    v8.Visible = v7
+    v8.Parent = v1.Items
+    v2 = create("Frame", v8)
+    local u230 = u21.create(
+        "Frame",
+        {
+            Active = true,
+            Size = UDim2.new(0, 192, 0, 240),
+            Position = UDim2.new(0.5, -96, 0, 10),
+            Parent = v2,
+        }
+    )
+    v8 = u21.create(
+        "TextLabel",
+        {
+            Text = "L",
+            TextSize = 13,
+            Size = UDim2.new(0, 18, 0, 18),
+            Position = UDim2.new(0, 8, 0, 8),
+       
+12:55:20 -- [PB MOD TRACE] PROGRESS 63/184 ReplicatedStorage.SharedEngine.bs.dj.dz reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] PROGRESS 64/184 ReplicatedStorage.SharedEngine.bs.dj.ee reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] PROGRESS 65/184 ReplicatedStorage.SharedEngine.bs.dj.ei reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.ei bytes=8304 totalHits=1 displayed=1
+12:55:20 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.ei #1 keys=Clip range=531-1311 ---
+12:55:20 -- [PB MOD TRACE] end
+    local v4 = v1.Visible ~= false
+    local Cleaner = a1.Tab.Window.Cleaner
+    local v5 = u20.createRow(a1, v2:gsub("%s+", ""), "ListRow_", v3, v4)
+    local v6 = u20.create(
+        "Frame",
+        {
+            BackgroundTransparency = 0,
+            ClipsDescendants = true,
+            Active = true,
+            Corner = 2,
+            Size = UDim2.new(1, -16, 1, -2),
+            Position = UDim2.new(0, 8, 0, 1),
+            BackgroundColor3 = u13.ListBackground,
+            Stroke = u13.ListStroke,
+            Parent = v5,
+        }
+    )
+    local v7 = v6:FindFirstChildOfClass("UIStroke")
+    local v8 = u20.create(
+        "ScrollingFrame",
+        {
+            Active = true,
+            List = 2,
+            Size = UDim2.new(1, 0, 1, 0),
+            ScrollB
+12:55:20 -- [PB MOD TRACE] PROGRESS 66/184 ReplicatedStorage.SharedEngine.bs.dj.ej reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.ej bytes=11432 totalHits=1 displayed=1
+12:55:20 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.ej #1 keys=Clip range=1861-2641 ---
+12:55:20 -- [PB MOD TRACE] nd
+
+    local u544 = v15
+
+    if u544 then
+        u544 = true
+
+        if not (u449 >= 4) then
+            u544 = 175 < v14 + v3
+        end
+    end
+
+    v14 = if not u544 then 22 else 36
+    local v16 = ao.createRow(a1, u559, "DropletRow_", v14, v1)
+    v16.ClipsDescendants = false
+    local u539 = nil
+    local v17 = {
+        BackgroundTransparency = 0,
+        Active = true,
+        Corner = 2,
+        BackgroundColor3 = u13.DropletBackground,
+        Stroke = u13.DropletStroke,
+        Parent = v16,
+    }
+
+    if u544 then
+        u539 = ao.create(
+            "TextLabel",
+            {
+                Active = true,
+                Size = UDim2.new(1, -16, 0, 12),
+                Position = UDim2.new(0, 8, 0, 0),
+                Text = v8,
+                TextColo
+12:55:20 -- [PB MOD TRACE] PROGRESS 67/184 ReplicatedStorage.SharedEngine.bs.dj.fk reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.fk bytes=26396 totalHits=1 displayed=1
+12:55:20 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.fk #1 keys=Clip range=8887-9667 ---
+12:55:20 -- [PB MOD TRACE]              u395 = os.clock()
+                end
+
+                u391 = false
+                u392 = false
+            end
+        end))
+    )
+
+    local u476 = u20.create(
+        "ScrollingFrame",
+        {
+            ScrollBarThickness = 0,
+            ClipsDescendants = false,
+            Active = true,
+            List = 4,
+            Size = UDim2.new(1, 0, 0, 0),
+            Position = UDim2.new(0, 0, 0, 26),
+            AutomaticSize = Enum.AutomaticSize.Y,
+            ScrollBarImageColor3 = u13.TextMuted,
+            AutomaticCanvasSize = Enum.AutomaticSize.Y,
+            ZIndex = v4 + 11,
+            Padding = {0, 6, 0, 0},
+            Parent = u277,
+        }
+    )
+    local UIListLayout = u476:FindFirstChildOfClass("UIListLayout")
+    local v11 = {
+      
+12:55:20 -- [PB MOD TRACE] PROGRESS 68/184 ReplicatedStorage.SharedEngine.bs.dj.fz reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.fz bytes=32108 totalHits=1 displayed=1
+12:55:20 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.fz #1 keys=Clip range=12113-12893 ---
+12:55:20 -- [PB MOD TRACE] = UDim2.new(1, -16, 1, -74)
+    u532.Position = UDim2.new(0, 8, 0, 66)
+    u532.BackgroundColor3 = u33.Content
+    u532.BackgroundTransparency = 0
+    u532.BorderSizePixel = 0
+    u532.Text = ""
+    u532.AutoButtonColor = false
+    u532.Active = true
+    u532.ClipsDescendants = true
+    u532.Parent = u46
+
+    u40.addCorner(u532, 4)
+
+    local u567 = u40.addStroke(u532, u33.CardStroke, 1)
+    local u572 = u40.create(
+        "ScrollingFrame",
+        {}
+    )
+    u572.Name = "ConsoleScroll"
+    u572.Size = UDim2.new(1, 0, 1, 0)
+    u572.BackgroundTransparency = 1
+    u572.BorderSizePixel = 0
+    u572.ScrollBarThickness = 5
+    u572.ScrollBarImageColor3 = u33.ListScrollbar
+    u572.ScrollBarImageTransparency = 0
+    u572.BottomImage = "rbxasset://textures/ui/Scroll/scroll-
+12:55:20 -- [PB MOD TRACE] PROGRESS 69/184 ReplicatedStorage.SharedEngine.bs.dj.g reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.g bytes=96462 totalHits=27 displayed=27
+12:55:20 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.g #1 keys=Clip range=12126-12906 ---
+12:55:20 -- [PB MOD TRACE] = UDim2.new(1, -16, 1, -90)
+    u491.Position = UDim2.new(0, 8, 0, 66)
+    u491.BackgroundColor3 = u37.Content
+    u491.BackgroundTransparency = 0
+    u491.BorderSizePixel = 0
+    u491.Text = ""
+    u491.AutoButtonColor = false
+    u491.Active = true
+    u491.ClipsDescendants = true
+    u491.Parent = u46
+
+    u44.addCorner(u491, 4)
+
+    local u526 = u44.addStroke(u491, u37.CardStroke, 1)
+    local u531 = u44.create(
+        "ScrollingFrame",
+        {}
+    )
+    u531.Name = "CodeScroll"
+    u531.Size = UDim2.new(1, 0, 1, 0)
+    u531.BackgroundTransparency = 1
+    u531.BorderSizePixel = 0
+    u531.ScrollBarThickness = 5
+    u531.ScrollBarImageColor3 = u37.ListScrollbar
+    u531.ScrollBarImageTransparency = 0
+    u531.BottomImage = "rbxasset://textures/ui/Scroll/scroll-mid
+12:55:20 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.g #2 keys=Clip range=17628-18408 ---
+12:55:20 -- [PB MOD TRACE] ackgroundTransparency = 1
+        v5.TextColor3 = u37.TextPrimary
+        v5.TextXAlignment = Enum.TextXAlignment.Left
+        v5.TextYAlignment = Enum.TextYAlignment.Center
+        v5.Font = Code
+        v5.TextSize = 13
+        v5.RichText = true
+        v5.ClipsDescendants = false
+        v5.ZIndex = 2
+        v5.Parent = v1
+        u739[i] = {
+            lastSelSt = -1,
+            lastSelEn = -1,
+            f = v1,
+            nB = v3,
+            n = v4,
+            t = v5,
+            s = v2,
+            wd = {},
+        }
+    end
+
+    local u859 = u44.create(
+        "Frame",
+        {}
+    )
+    u859.Name = "GutterSeparator"
+    u859.Size = UDim2.new(0, 1, 1, 0)
+    u859.Position = UDim2.new(0, 38, 0, 0)
+    u859.BackgroundColor3 = u37.CardStroke
+    u859.Back
+12:55:20 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.g #3 keys=clip,clip,clip,clip,clip,clip,clip,clip,clip,clip,clip range=48611-50645 ---
+12:55:20 -- [PB MOD TRACE] u735 = -1
+
+        nk()
+
+        u628.BackgroundColor3 = fromRGB(255, 200, 80)
+        u662.Text = "Modified"
+
+        ni()
+    end
+
+    local function Sa() -- Line: 4; upvalues: Sf (val), u662 (val), u628 (val), fromRGB (upval), u560 (val)
+        local read_clipboard = syn and syn.read_clipboard or getclipboard
+
+        if read_clipboard then
+            local success, err = pcall(read_clipboard)
+
+            if success and type(err) == "string" and err ~= "" then
+                Sf(err)
+
+                u662.Text = "Pasted from clipboard!"
+                u628.BackgroundColor3 = fromRGB(120, 220, 140)
+
+                return
+            end
+        end
+
+        u560:CaptureFocus()
+
+        u662.Text = "Hold code to Paste"
+        u628.BackgroundColor3 = fromRGB(240, 180, 60)
+    end
+
+    local function SZ()
+        -- Line: 4
+        -- upvalues: u712 (ref), u710 (ref), u713 (ref), u711 (ref), u736 (ref), u708 (ref), u730 (ref), u560 (val)
+        -- upvalues: u662 (val), u628 (val), fromRGB (upval)
+        local u15
+        local v1 = true
+
+        if u712 == u710 then
+            v1 = u713 ~= u711
+        end
+
+        if not v1 then
+            if not u736 then
+                u736 = table.concat(u708, "\n")
+            end
+
+            u15 = u736
+        else
+            u15 = getSelectedText()
+        end
+
+        if u15 and u15 ~= "" then
+            local write_clipboard = syn and syn.write_clipboard or setclipboard
+
+            if write_clipboard then
+                pcall(write_clipboard, u15)
+            end
+
+            pcall(function() -- Line: 4; upvalues: u730 (upval), u560 (upval), u15 (val)
+                u730 = true
+                u560.Text = u15
+                u560.SelectionStart = 1
+                u560.CursorPosition = #u15 + 1
+
+                task.delay(
+                    0.1,
+                    function() -- Line: 4; upvalues: u730 (upval)
+                        u730 = false
+                    end
+                )
+            end)
+
+            local v2 = true
+
+      
+12:55:20 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.g #4 keys=clip,clip,clip,clip,clip range=67854-68771 ---
+12:55:20 -- [PB MOD TRACE]          end
+                end
+
+                if v1 ~= "" then
+                    u730 = true
+                    u560.Text = v1
+                    u560.SelectionStart = 1
+                    u560.CursorPosition = #v1 + 1
+                    local write_clipboard = syn and syn.write_clipboard or setclipboard
+
+                    if write_clipboard then
+                        pcall(write_clipboard, v1)
+                    end
+
+                    task.delay(
+                        0.1,
+                        function() -- Line: 4; upvalues: u730 (upval)
+                            u730 = false
+                        end
+                    )
+                end
+
+                return
+            end
+
+            if v8 and a1.KeyCode == Enum.KeyCode.X then
+                v1 = true
+
+                if u712 == u710 then
+                    v1 = u713 ~= u711
+                end
+
+                if 
+12:55:20 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.g #5 keys=clip,clip,clip,clip,clip,clip,clip,clip,clip range=69764-71627 ---
+12:55:20 -- [PB MOD TRACE]     v5 = (u708[v1] or ""):sub(v2 + 1, v4)
+                    end
+
+                    u730 = true
+                    u560.Text = v5
+                    u560.SelectionStart = 1
+                    u560.CursorPosition = #v5 + 1
+                    local write_clipboard_2 = syn and syn.write_clipboard or setclipboard
+
+                    if write_clipboard_2 then
+                        pcall(write_clipboard_2, v5)
+                    end
+
+                    task.delay(
+                        0.1,
+                        function() -- Line: 4; upvalues: u730 (upval)
+                            u730 = false
+                        end
+                    )
+
+                    nK()
+                    nC()
+
+                    u722 = x((u708[u710] or ""):sub(1, u711))
+                    u736 = nil
+
+                    nN()
+                    ny()
+
+                    u734 = 0
+                    u735 = -1
+
+                    nk()
+
+                    u628.BackgroundColor3 = fromRGB(255, 200, 80)
+                    u662.Text = "Modified"
+
+                    ni()
+                end
+
+                return
+            end
+
+            if v8 and a1.KeyCode == Enum.KeyCode.V then
+                local _getclipboard = getclipboard
+
+                if _getclipboard then
+                    local success_3, err = pcall(_getclipboard)
+
+                    if success_3 and type(err) == "string" and err ~= "" then
+                        local v9
+                        u730 = true
+
+                        nK()
+                        nC()
+
+                        v4 = string.split(((err:gsub("\r\n", "\n")):gsub("\r", "\n")):gsub("\t", "    "), "\n")
+                        v5 = u708[u710] or ""
+                        v6 = v5:sub(1, u711)
+                        local v10 = v5:sub(u711 + 1)
+
+                        if #v4 ~= 1 then
+    
+12:55:20 -- [PB MOD TRACE] PROGRESS 70/184 ReplicatedStorage.SharedEngine.bs.dj.j reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] PROGRESS 71/184 ReplicatedStorage.SharedEngine.bs.dj.o reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.o bytes=68555 totalHits=2 displayed=2
+12:55:20 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.o #1 keys=Clip range=4270-5050 ---
+12:55:20 -- [PB MOD TRACE] (val), u14 (upval)
+        return Library and Library.Theme or u14
+    end
+
+    local Theme = Library and Library.Theme or u14
+    local v7 = if not u1023 then "DropdownRow_" else "DropdownToggleRow_"
+    local v8 = u21.createRow(a1, u1028, v7, 42, v5)
+    v8.ClipsDescendants = not u1023
+    local v9 = u21.create(
+        "TextLabel",
+        {
+            TextSize = 12,
+            Active = true,
+            Size = UDim2.new(1, -16, 0, 14),
+            Position = UDim2.new(0, 8, 0, 0),
+            Text = Name,
+            TextColor3 = Theme.TextSecondary,
+            Font = Enum.Font.Gotham,
+            Parent = v8,
+        }
+    )
+    local v10 = {
+        BackgroundTransparency = 0,
+        Active = true,
+        Corner = 2,
+        Size = UDim2.new(1, -16, 0, 22),
+  
+12:55:20 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.o #2 keys=Clip range=11322-12102 ---
+12:55:20 -- [PB MOD TRACE] opdownToggleOverlay_") .. u1028,
+            Size = UDim2.new(1, 0, 1, 0),
+            ZIndex = u660,
+            Parent = Window.Gui,
+        }
+    )
+    local u1104 = u21.create(
+        "Frame",
+        {
+            BackgroundTransparency = 1,
+            ClipsDescendants = true,
+            Active = true,
+            Visible = false,
+            Corner = 3,
+            Name = (if not u1023 then "DropdownPopup_" else "DropdownTogglePopup_") .. u1028,
+            Size = UDim2.new(0, 0, 0, 0),
+            BackgroundColor3 = Theme.DropdownPopupBackground,
+            ZIndex = u660 + 10,
+            Stroke = Theme.DropdownPopupStroke,
+            Parent = Window.Gui,
+        }
+    )
+    local u1109 = u1104:FindFirstChildOfClass("UIStroke")
+    u1109.Transparency = 1
+
+   
+12:55:20 -- [PB MOD TRACE] PROGRESS 72/184 ReplicatedStorage.SharedEngine.bs.dm reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] PROGRESS 73/184 ReplicatedStorage.SharedEngine.bs.dn reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dn bytes=41107 totalHits=3 displayed=3
+12:55:20 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dn #1 keys=Clip range=2931-3711 ---
+12:55:20 -- [PB MOD TRACE]    }
+    )
+    local Position = u80.Position
+
+    if Library.ApplyUIScaleTo then
+        Library:ApplyUIScaleTo(u80)
+    end
+
+    local v5 = ao.create(
+        "Frame",
+        {
+            LayoutOrder = 1,
+            BackgroundTransparency = 0,
+            ClipsDescendants = true,
+            Active = true,
+            ZIndex = 6001,
+            Corner = 2,
+            Size = UDim2.new(0, 0, 0, 22),
+            AutomaticSize = Enum.AutomaticSize.X,
+            BackgroundColor3 = u11.Card,
+            Stroke = u11.CardStroke,
+            Theme = {BackgroundColor3 = "Card"},
+            Parent = u80,
+        }
+    )
+    local UIStroke_2 = v5:FindFirstChildOfClass("UIStroke")
+
+    u11.bind(UIStroke_2, "Color", "CardStroke")
+
+    local v6 = ao.create(
+        "Frame",
+   
+12:55:20 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dn #2 keys=Clip range=15065-15845 ---
+12:55:20 -- [PB MOD TRACE] a1 (val), Cleaner (val), q (val)
+        -- upvalues: u319 (val), Library (val), u50 (upval), LocalPlayer (upval), u375 (ref), u5 (upval), u374 (val)
+        -- upvalues: R (val)
+        local v1 = ao.create(
+            "Frame",
+            {
+                ClipsDescendants = false,
+                Active = true,
+                ZIndex = 6001,
+                Corner = 2,
+                Name = "SpectatorRow_" .. tostring(a1_2.UserId),
+                Size = UDim2.new(0, 0, 0, 20),
+                AutomaticSize = Enum.AutomaticSize.X,
+                Stroke = u11.CardStroke,
+                Padding = {0, 0},
+                List = {
+                    3,
+                    Enum.FillDirection.Horizontal,
+                    nil,
+                    Enum.VerticalAlignme
+12:55:20 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dn #3 keys=Clip range=16157-16937 ---
+12:55:20 -- [PB MOD TRACE] stLayout = v1:FindFirstChildOfClass("UIListLayout")
+
+        u17.bind(u80, v1, a1, Cleaner, q, u319)
+
+        local v4 = ao.create(
+            "Frame",
+            {
+                LayoutOrder = 1,
+                BackgroundTransparency = 0,
+                ClipsDescendants = true,
+                ZIndex = 6002,
+                Corner = 2,
+                Size = UDim2.new(0, 20, 0, 20),
+                BackgroundColor3 = u11.Background,
+                Stroke = u11.CardStroke,
+                Parent = v1,
+            }
+        )
+        local v5 = v4:FindFirstChildOfClass("UICorner")
+        local v6 = v4:FindFirstChildOfClass("UIStroke")
+        local v7 = Library:AddGlow(v4, 4, 0.7, u11.Accent)
+        v7.ZIndex = 6001
+
+        Library:SetGlowVisibility(v7, false)
+
+ 
+12:55:20 -- [PB MOD TRACE] PROGRESS 74/184 ReplicatedStorage.SharedEngine.bs.du reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] PROGRESS 75/184 ReplicatedStorage.SharedEngine.bs.ey reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] PROGRESS 76/184 ReplicatedStorage.SharedEngine.bs.fc reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] PROGRESS 77/184 ReplicatedStorage.SharedEngine.bs.fi reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] PROGRESS 78/184 ReplicatedStorage.SharedEngine.bs.fj reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.fj bytes=494578 totalHits=2 displayed=2
+12:55:20 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.fj #1 keys=Reload,Clip range=7573-9107 ---
+12:55:20 -- [PB MOD TRACE] nsparency = 259,
+    Misc_BuyBot = 260,
+    Misc_BuyBot_SlotMain = 261,
+    Misc_BuyBot_SlotSecondary = 262,
+    Misc_BuyBot_SlotOther = 263,
+    ESP_Layout = 264,
+    FakeLag_Enabled = 132,
+    FakeLag_Limit = 133,
+    FakeLag_Variability = 134,
+    Misc_AutoReload = 135,
+    Misc_Hitlogs = 136,
+    Misc_Knifebot = 137,
+    Misc_PreserveKillfeed = 138,
+    Movement_FakeDuck = 140,
+    Movement_FakeDuckKey = 141,
+    Movement_FastLadder = 142,
+    Movement_FastStop = 143,
+    Movement_FastStop_InAir = 144,
+    Movement_WasdStrafe = 145,
+    Remove_Scope_Overlay = 146,
+    Scope_x1_scale = 147,
+    Scope_x2_scale = 148,
+    Settings_ConfigName = 149,
+    Settings_Glow = 150,
+    Settings_Hitlogs = 151,
+    Settings_Keybinds = 152,
+    Settings_LuaName = 153,
+    Settings_MenuBind = 154,
+    Settings_PreserveKillfeed = 155,
+    Settings_PrimaryColor = 254,
+    Settings_SecondaryColor = 255,
+    Settings_UIScale = 156,
+    Settings_Watermark = 157,
+    Settings_WatermarkElements = 158,
+    Thirdperson_ClipCamera = 159,
+    Thirdperson_Distance = 160,
+    Thirdperson_Keybind = 161,
+    Thirdperson_Master = 162,
+    ca = 163,
+    VM_CustomArms = 164,
+    VM_CustomArms_Color = 165,
+    VM_CustomArms_Material = 166,
+    VM_CustomArms_Transparency = 167,
+    VM_CustomWeapon = 168,
+    VM_CustomWeapon_Color = 169,
+    VM_CustomWeapon_Material = 170,
+    VM_CustomWeapon_Transparency = 171,
+    VM_NoBob = 172,
+    VM_NoRecoil = 173,
+    VM_Offset_X = 174,
+    VM_Offset_Y = 175,
+    VM_Offset_Z = 176,
+    Vis_BulletTracer
+12:55:20 -- [PB MOD TRACE] PROGRESS 79/184 ReplicatedStorage.SharedEngine.bs.fo reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] PROGRESS 80/184 ReplicatedStorage.SharedEngine.bs.fu reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] PROGRESS 81/184 ReplicatedStorage.SharedEngine.bs.i reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] PROGRESS 82/184 ReplicatedStorage.SharedEngine.bs.m reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.m bytes=28110 totalHits=1 displayed=1
+12:55:20 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.m #1 keys=Clip range=1954-2734 ---
+12:55:20 -- [PB MOD TRACE] Y.Offset - 10
+            end
+
+            Position = UDim2.new(0.5, Offset, 0.5, v2)
+        else
+            Position = UDim2.new(0, 14, 0, 52)
+        end
+    end
+
+    local create_2 = u23.create
+    local v3 = {
+        BackgroundTransparency = 0,
+        ClipsDescendants = true,
+        Active = true,
+        ZIndex = 5000,
+        Corner = 2,
+    }
+    local v4 = TouchEnabled and Vector2.new(0, 0) or Vector2.new(0, 1)
+    v3.AnchorPoint = v4
+    v3.Position = Position
+    v3.Size = UDim2.new(0, 0, 0, 24)
+    v3.BackgroundColor3 = u11.Content
+    v3.Visible = u10
+    v3.Stroke = u11.CardStroke
+    v3.Theme = {BackgroundColor3 = "Content"}
+    v3.Parent = u26
+    local u144 = create_2("Frame", v3)
+    local Position_2 = u144.Position
+
+    if Library.ApplyUIScaleTo th
+12:55:20 -- [PB MOD TRACE] PROGRESS 83/184 ReplicatedStorage.SharedEngine.bs.r reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] PROGRESS 84/184 ReplicatedStorage.SharedEngine.bs.x reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] PROGRESS 85/184 ReplicatedStorage.SharedEngine.cc reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] PROGRESS 86/184 ReplicatedStorage.SharedEngine.cg reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] PROGRESS 87/184 ReplicatedStorage.SharedEngine.cs reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] PROGRESS 88/184 ReplicatedStorage.SharedEngine.cx reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] PROGRESS 89/184 ReplicatedStorage.SharedEngine.da reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.da bytes=7834 totalHits=3 displayed=3
+12:55:20 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.da #1 keys=Ammo range=211-991 ---
+12:55:20 -- [PB MOD TRACE] aitForChild("ep"))
+local v1 = require(script.Parent:WaitForChild("bb"))
+local u31 = require(script.Parent:WaitForChild("ax")).New(9)
+
+u31:SetItem(
+    3,
+    {
+        Id = "Knife",
+        Name = "Knife",
+        Slot = 3,
+        Category = "Melee",
+        Ammo = 0,
+        Reserve = 0,
+    }
+)
+
+u31:EquipSlot(3)
+
+local u45 = create(257, 100)
+local u50 = create(257, 0)
+local u55 = create(257, false)
+local u60 = create(257, false)
+local u65 = create(257, false)
+local u70 = create(257, 1)
+local u75 = create(257, 0)
+local v2 = create(257, 0)
+local v3 = create(257, 0)
+local v4 = create(257, 0)
+local v5 = create(257, 0)
+local v6 = create(257, false)
+local v7 = create(257, 0)
+local v8 = create(257, "CT")
+local v9 = create(257, false)
+local v10 = create(257, false)
+local v11 
+12:55:20 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.da #2 keys=Reload,GetSpread range=2291-3092 ---
+12:55:20 -- [PB MOD TRACE] ySlotId = 0
+u167.SetMySlotId = nil
+u167.LocalInventory = u31
+u167.OnLocalInventorySynced = nil
+
+function u167.GetEquippedItem() -- Line: 4; upvalues: u31 (val)
+    return u31:GetEquippedItem()
+end
+
+u167.GetScopeLevel = nil
+u167.GetLocalFeetYaw = nil
+u167.GetIsReloading = nil
+u167.GetSpreadSalt = nil
+u167.GetLocalTick = nil
+u167.AntiAimEngine = u11
+u167.AntiAimOverrides = u11.Overrides
+u167.ResetAntiAimOverrides = nil
+u167.FakeLagChoking = false
+u167.FakeDuckRollback = false
+u167.UnchokeFakeLag = u11.UnchokeFakeLag
+u167.RageEngine = v1
+u167.Cash = 16000
+u167.InBuyZone = false
+u167.PreserveKillfeed = false
+u167.SetPreserveKillfeed = nil
+u167.HitlogsEnabled = true
+u167.SetHitlogsEnabled = nil
+u167.GlowEnabled = true
+u167.SetGlowEnabled = nil
+u167.OnHitlog = nil
+u167.OnMisslog = nil
+u167.Predict
+12:55:20 -- [PB MOD TRACE] PROGRESS 90/184 ReplicatedStorage.SharedEngine.db reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.db bytes=34373 totalHits=10 displayed=10
+12:55:20 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.db #1 keys=OP_CL_WEAPON_ACTION,OP_CL_WEAPON_ACTION,SV_ADMIN_SYNC,SV_ADMIN_SYNC range=1667-3138 ---
+12:55:20 -- [PB MOD TRACE] Enums.WEAPON_C4
+local ID_TO_WEAPON = Enums.ID_TO_WEAPON
+local WEAPON_TO_ID = Enums.WEAPON_TO_ID
+local MAP_ID_TO_ENUM = Enums.MAP_ID_TO_ENUM
+local MAP_ENUM_TO_ID = Enums.MAP_ENUM_TO_ID
+local OP_CL_INPUT = OP.OP_CL_INPUT
+local OP_CL_EQUIP = OP.OP_CL_EQUIP
+local OP_CL_WEAPON_ACTION = OP.OP_CL_WEAPON_ACTION
+local OP_CL_WORLD_SYNC = OP.OP_CL_WORLD_SYNC
+local OP_CL_READY = OP.OP_CL_READY
+local OP_CL_MOVE_CONFIG = OP.OP_CL_MOVE_CONFIG
+local OP_CL_SELECT_TEAM = OP.OP_CL_SELECT_TEAM
+local OP_CL_BUY = OP.OP_CL_BUY
+local OP_CL_SAVE_CONFIG = OP.OP_CL_SAVE_CONFIG
+local OP_CL_LOAD_CONFIG = OP.OP_CL_LOAD_CONFIG
+local OP_CL_FETCH_CONFIGS = OP.OP_CL_FETCH_CONFIGS
+local OP_CL_DELETE_CONFIG = OP.OP_CL_DELETE_CONFIG
+local OP_CL_SAVE_CROSSHAIR = OP.OP_CL_SAVE_CROSSHAIR
+local OP_CL_FETCH_CROSSHAIR = OP.OP_CL_FETCH_CROSSHAIR
+local OP_CL_ADMIN_HANDSHAKE = OP.OP_CL_ADMIN_HANDSHAKE
+local OP_CL_ADMIN_COMMAND = OP.OP_CL_ADMIN_COMMAND
+local OP_SV_ADMIN_SYNC = OP.OP_SV_ADMIN_SYNC
+local OP_CL_ADMIN_ANNOUNCE = OP.OP_CL_ADMIN_ANNOUNCE
+local OP_CL_PING_REPORT = OP.OP_CL_PING_REPORT
+local OP_CL_SPECTATE_TARGET = OP.OP_CL_SPECTATE_TARGET
+local OP_CL_MAP_VOTE = OP.OP_CL_MAP_VOTE
+local OP_CL_SET_KARAMBIT = OP.OP_CL_SET_KARAMBIT
+local OP_CL_SET_CLANTAG = OP.OP_CL_SET_CLANTAG
+local OP_SV_SNAPSHOT = OP.OP_SV_SNAPSHOT
+local OP_SV_SPAWN = OP.OP_SV_SPAWN
+local OP_SV_BACKPACK_SYNC = OP.OP_SV_BACKPACK_SYNC
+local OP_SV_WEAPON_ACTION = OP.OP_SV_WEAPON_ACTION
+local OP_SV_HIT_NOTIFY = OP.OP_SV_HIT
+12:55:20 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.db #2 keys=WriteClientWeaponAction range=5651-6431 ---
+12:55:20 -- [PB MOD TRACE] 11, a12, a13, a14, a15)
+    -- Line: 4
+    -- upvalues: ID_TO_WEAPON (val), dy (val), d (val)
+    local v1 = 0
+
+    if typeof(a2) == "number" then
+        v1 = a2
+    elseif typeof(a2) == "string" then
+        v1 = ID_TO_WEAPON[a2] or 0
+    end
+
+    return dy.WriteClientWeaponAction(d, a1, v1, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15)
+end
+
+local function cM(a1) -- Line: 4
+    local v1, v2, v3
+    local v4 = buffer.len(a1)
+
+    if v4 < 9 then
+        return 0, 0, 0, 0, 0, 0, nil, nil, nil, nil, false, nil, 0
+    end
+
+    local v5 = buffer.readu16(a1, 1)
+    local v6 = buffer.readu16(a1, 3)
+    local v7 = buffer.readi16(a1, 5)
+    local v8 = buffer.readu8(a1, 7)
+    local v9 = bit32.band(v8, 127)
+    local v10 = bit32.band(v8, 128) ~= 0
+    local v11 = buff
+12:55:20 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.db #3 keys=WriteClientWeaponAction range=19298-20078 ---
+12:55:20 -- [PB MOD TRACE] end
+
+        if u233 then
+            u228 = u233.FireServer
+            u231 = u233.FireClient
+        end
+    end
+end
+
+v2 = {
+    Opcodes = dy.Opcodes,
+    Enums = dy.Enums,
+    Pool = {Alloc = d, Acquire = d},
+    Packets = {
+        Combat = {
+            WriteClientWeaponAction = cS,
+            ReadClientWeaponAction = cM,
+            WriteServerWeaponAction = cm,
+            ReadServerWeaponAction = ck,
+            WriteWeaponAction = cS,
+            ReadWeaponAction = ck,
+            WriteHitNotify = cp,
+            ReadHitNotify = cQ,
+            WriteMissNotify = ci,
+            ReadMissNotify = cG,
+            WriteBulletImpact = cI,
+            ReadBulletImpact = cu,
+            WriteEquip = co,
+        },
+        Movement = {WriteMoveConfig = cl, ReadMoveCon
+12:55:20 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.db #4 keys=SV_ADMIN_SYNC,SV_ADMIN_SYNC,ReadAdminSync range=27924-29094 ---
+12:55:20 -- [PB MOD TRACE]  buffer.writeu8(v1, 0, OP_CL_ADMIN_COMMAND)
+                buffer.writeu8(v1, 1, a1)
+                buffer.writeu8(v1, 2, a2)
+
+                return v1
+            end,
+            WriteAdminSync = function(a1, a2, a3, a4) -- Line: 4; upvalues: d (val), OP_SV_ADMIN_SYNC (val)
+                local v1 = d(6)
+                buffer.writeu8(v1, 0, OP_SV_ADMIN_SYNC)
+                buffer.writeu8(v1, 1, a1)
+
+                local v2 = if not a2 then 0 else 1
+                buffer.writeu8(v1, 2, v2)
+                buffer.writeu16(v1, 3, a3)
+                buffer.writeu8(v1, 5, a4 or 0)
+
+                return v1
+            end,
+            ReadAdminSync = function(a1) -- Line: 4
+                local v1 = buffer.readu8(a1, 1)
+                local v2 = buffer.readu8(a1, 2) ~= 0
+                local v3 = buffer.readu16(a1, 3)
+
+                if 6 <= (buffer.len(a1)) then
+                    return v1, v2, v3, (buffer.readu8(a1, 5))
+                end
+
+                return v1, v2, v3, 0
+            end,
+            WriteAdminAnnounce = function(a1, a2, a3, a4) -- Line: 4; upvalues: dy (val)
+                return dy.WriteAdminAnnounce(a1, a2, a3, a
+12:55:20 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.db #5 keys=WriteClientWeaponAction range=31067-31847 ---
+12:55:20 -- [PB MOD TRACE] ,
+        WriteSpawnPacket = cg,
+        ReadSpawnPacket = ca,
+        WriteSpawn = cg,
+        ReadSpawn = ca,
+        WritePlayerRespawn = cL,
+        ReadPlayerRespawn = cw,
+        WriteServerWeaponAction = cm,
+        ReadServerWeaponAction = ck,
+        WriteClientWeaponAction = cS,
+        ReadClientWeaponAction = cM,
+        WriteHitNotify = cp,
+        ReadHitNotify = cQ,
+        WriteMissNotify = ci,
+        ReadMissNotify = cG,
+        WriteBulletImpact = cI,
+        ReadBulletImpact = cu,
+        WriteBuyPacket = cB,
+        ReadBuyPacket = cP,
+        WriteServerAnnounce = Yn,
+        ReadServerAnnounce = YJ,
+    },
+    Client = {
+        Send = function(a1, a2) -- Line: 4; upvalues: Ya (val), u228 (ref), u233 (ref), u227 (ref), u232 (ref)
+            Ya()
+
+
+12:55:20 -- [PB MOD TRACE] PROGRESS 91/184 ReplicatedStorage.SharedEngine.df reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.df bytes=12255 totalHits=5 displayed=5
+12:55:20 -- [PB MOD TRACE] FULL_SOURCE_BEGIN ReplicatedStorage.SharedEngine.df
+12:55:20 -- [PB MOD TRACE] -- Script path: game:GetService("ReplicatedStorage").SharedEngine.df
+-- Decompile time: 7.41 ms
+
+local dx, u503, v1, v2, v3
+local writeu8 = buffer.writeu8
+local create = buffer.create
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Parent = script.Parent or ReplicatedStorage:WaitForChild("SharedEngine")
+local u554 = require(Parent:WaitForChild("t"))
+local u301 = require(Parent:WaitForChild("dy"))
+local u344 = require(Parent:WaitForChild("eh"))
+local db = require(Parent:WaitForChild("db"))
+local OP = u301.OP
+local OP_CL_EQUIP = OP.OP_CL_EQUIP
+local OP_CL_SELECT_TEAM = OP.OP_CL_SELECT_TEAM
+local OP_CL_BUY = OP.OP_CL_BUY
+local OP_CL_LOAD_CONFIG = OP.OP_CL_LOAD_CONFIG
+local OP_CL_FETCH_CONFIGS = OP.OP_CL_FETCH_CONFIGS
+local OP_CL_DELETE_CONFIG = OP.OP_CL_DELETE_CONFIG
+local OP_CL_FETCH_CROSSHAIR = OP.OP_CL_FETCH_CROSSHAIR
+local OP_CL_ADMIN_HANDSHAKE = OP.OP_CL_ADMIN_HANDSHAKE
+local OP_CL_ADMIN_COMMAND = OP.OP_CL_ADMIN_COMMAND
+local OP_CL_PING_REPORT = OP.OP_CL_PING_REPORT
+local OP_CL_SPECTATE_TARGET = OP.OP_CL_SPECTATE_TARGET
+local OP_CL_MAP_VOTE = OP.OP_CL_MAP_VOTE
+local OP_CL_SET_KARAMBIT = OP.OP_CL_SET_KARAMBIT
 local OP_CL_SET_CLANTAG = OP.OP_CL_SET_CLANTAG
 local ex = ReplicatedStorage:FindFirstChild("ex")
 
@@ -3141,1542 +4347,956 @@ local u156 = {}
 
 for k = 0, 9 do
     v2 = create(2)
-    writeu8(v2
-12:33:32 -- [PB SPREAD STATE]	HIT ReplicatedStorage.SharedEngine.db bytes=34373 tokens=FireServer
-12:33:32 -- [PB SPREAD STATE]	----- CONTEXT ReplicatedStorage.SharedEngine.db token=FireServer occurrence=1 offset=19205 range=18505-19905 -----
-12:33:32 -- [PB SPREAD STATE]	ocal function Ya()
+    writeu8(v2, 0, OP_CL_EQUIP)
+    writeu8(v2, 1, k)
+
+    u156[k] = v2
+end
+
+local u203 = {}
+
+for n = 1, 4 do
+    v3 = create(2)
+    writeu8(v3, 0, OP_CL_SELECT_TEAM)
+    writeu8(v3, 1, n)
+
+    u203[n] = v3
+end
+
+local u247 = create(1)
+writeu8(u247, 0, OP_CL_FETCH_CONFIGS)
+
+local u270 = create(1)
+writeu8(u270, 0, OP_CL_FETCH_CROSSHAIR)
+
+local u289 = {}
+
+function u289.SendWorldSync(a1, a2, a3, a4, a5)
     -- Line: 4
-    -- upvalues: u232 (ref), u233 (ref), u21 (val), u227 (ref), u229 (ref), u230 (ref), u228 (ref), u231 (ref)
-    if u232 and u233 then
+    -- upvalues: u301 (val), V (val), FireServer_2 (val), dx (val)
+    FireServer_2(dx, (u301.WriteWorldSyncRequest(V, a1, a2, a3, a4, a5)))
+end
+
+function u289.SendReady(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11)
+    -- Line: 4
+    -- upvalues: u301 (val), V (val), FireServer_2 (val), dx (val)
+    FireServer_2(dx, (u301.WriteClientReadyPacket(V, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11)))
+end
+
+function u289.SendMoveConfig(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16)
+    -- Line: 4
+    -- upvalues: u301 (val), V (val), FireServer_2 (val), dx (val)
+    FireServer_2(dx, (u301.WriteClientMoveConfig(V, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16)))
+end
+
+function u289.SendEquip(a1)
+    -- Line: 4
+    -- upvalues: u156 (val), create (val), OP_CL_EQUIP (val), writeu8 (val), FireServer_2 (val), dx (val)
+    local v1 = math.clamp(a1, 0, 9)
+    local v2 = u156[v1]
+
+    if not v2 then
+        v2 = create(2)
+        writeu8(v2, 0, OP_CL_EQUIP)
+        writeu8(v2, 1, v1)
+    end
+
+    FireServer_2(dx, v2)
+end
+
+function u289.SendWeaponAction(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15)
+    -- Line: 4
+    -- upvalues: u344 (val), u301 (val), V (val), FireServer_2 (val), dx (val)
+    local v1 = 0
+
+    if typeof(a2) == "number" then
+        v1 = a2
+    elseif typeof(a2) == "string" then
+        v1 = u344.GetEnumById(a2)
+    end
+
+    FireServer_2(dx, (u301.WriteClientWeaponAction(V, a1, v1, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15)))
+end
+
+function u289.SendBuy(a1)
+    -- Line: 4
+    -- upvalues: create (val), OP_CL_BUY (val), writeu8 (val), FireServer_2 (val), dx (val)
+    local v1 = #a1
+    local v2 = create(v1 + 2)
+
+    writeu8(v2, 0, OP_CL_BUY)
+    writeu8(v2, 1, v1)
+    buffer.writestring(v2, 2, a1, v1)
+    FireServer_2(dx, v2)
+end
+
+local u361 = 0
+
+function u289.SendSelectTeam(a1)
+    -- Line: 4
+    -- upvalues: u361 (ref), u203 (val), FireServer_2 (val), dx (val), create (val), OP_CL_SELECT_TEAM (val)
+    -- upvalues: writeu8 (val)
+    local v1 = os.clock()
+
+    if u361 > 0 and v1 - u361 < 1 then
         return
     end
 
-    local v1 = nil
-
-    for i, j in u21:GetChildren() do
-        if j.Name ~= "Network" and j.Name ~= "Net" and not j.Name:match("^Net_") then
-            continue
-        end
-
-        v1 = j
-        break
-    end
-
-    if not v1 then
-        v1 = u21:WaitForChild("ex", 5)
-    end
+    u361 = v1
+    v1 = u203[a1]
 
     if v1 then
-        u232 = v1:FindFirstChild("Reliable") or v1:WaitForChild("Reliable", 5)
-        u233 = v1:FindFirstChild("Unreliable") or v1:WaitForChild("Unreliable", 5)
-
-        if u232 then
-            u227 = u232.FireServer
-            u229 = u232.FireClient
-            u230 = u232.FireAllClients
-        end
-
-        if u233 then
-            u228 = u233.FireServer
-            u231 = u233.FireClient
-        end
+        FireServer_2(dx, v1)
+        return
     end
+
+    v1 = create(2)
+    writeu8(v1, 0, OP_CL_SELECT_TEAM)
+    writeu8(v1, 1, a1)
+    FireServer_2(dx, v1)
 end
 
-v2 = {
-    Opcodes = dy.Opcodes,
-    Enums = dy.Enums,
-    Pool = {Alloc = d, Acquire = d},
-    Packets = {
-        Combat = {
-            WriteClientWeaponAction = cS,
-            ReadClientWeaponAction = cM,
-            WriteServerWeaponAction = cm,
-            ReadServerWeaponAction = ck,
-            WriteWeaponAction = cS,
-            ReadWeaponAction = ck,
-            WriteHitNotify = cp,
-            ReadHitNotify = cQ,
-            WriteMissNotify = ci,
-            ReadMissNoti
-12:33:32 -- [PB SPREAD STATE]	PROGRESS	60/246	decompiled=61	failures=0	hits=2
-12:33:32 -- [PB SPREAD STATE]	PROGRESS	80/246	decompiled=81	failures=0	hits=2
-12:33:32 -- [PB SPREAD STATE]	HIT ReplicatedStorage.SharedEngine.ff bytes=23826 tokens=NoSpread
-12:33:32 -- [PB SPREAD STATE]	----- CONTEXT ReplicatedStorage.SharedEngine.ff token=NoSpread occurrence=1 offset=18071 range=17371-18771 -----
-12:33:32 -- [PB SPREAD STATE]	+ v12 * v12)
-                v12 = u58.HasScope(v6.Id)
-                v1 = 0.01 < a1.GetThirdpersonDistance()
-                v6 = a1.GetScopeConfig()
-                local v14 = a1.GetScopeLevel()
-                local CurrentCamera = workspace.CurrentCamera
+local u365 = {
+    de_mirage = 1,
+    mirage = 1,
+    de_dust2 = 2,
+    dust2 = 2,
+    dustii = 2,
+}
 
-                if v5 and v14 > 0 and v12 and not v1 and not v6 and CurrentCamera then
-                    if not u169.Visible then
-                        u169.Visible = true
-                        u439 = 1
-                    end
+function u289.SendMapVote(a1) -- Line: 4; upvalues: u365 (val), u301 (val), FireServer_2 (val), dx (val)
+    FireServer_2(dx, (u301.WriteMapVote(u365[string.lower(a1)] or 1)))
+end
 
-                    if u23.Visible then
-                        u23.Visible = false
-                    end
+function u289.SendNoSpreadVote(a1) -- Line: 4; upvalues: u301 (val), FireServer_2 (val), dx (val)
+    FireServer_2(dx, (u301.WriteMapVote(if not a1 then 10 else 11)))
+end
 
-                    local Walk = u44.IsActionDown("Walk")
-                    local v15 = a1.IsNoSpread()
-                    v8 = if not v15 then
-                        u51.GetInaccuracy(a1.GetAccuracyPenalty(), Weapons, 2, v3, v2, v13, a1.IsCrouching(), Walk)
-                    else
-                        0
-                    v7 = Weapons.Inaccuracy
-                        and Weapons.Inaccuracy.Stand and Weapons.Inaccuracy.Stand[2]
-                        or 0.003
-                    local AltFunction = Weapons.AltFunction and Weapons.AltFunction.Zoom
-                    v9 = math.max(if not (v14 > 1) then AltFunction and AltFunction.First or 40 else AltFunction and AltFunction.Second or 15, 25)
-                    v10 = if not v15 then math.max(v8 - v7, 0) * 320 else 0
-        
-12:33:32 -- [PB SPREAD STATE]	----- CONTEXT ReplicatedStorage.SharedEngine.ff token=NoSpread occurrence=2 offset=22222 range=21522-22922 -----
-12:33:32 -- [PB SPREAD STATE]	
-                        u438 = Gap_2
-                        v7 = u72.Length * 0.5
-                        Top.Position = UDim2.new(0.5, 0, 0.5, -Gap_2 - v7)
-                        Bottom.Position = UDim2.new(0.5, 0, 0.5, Gap_2 + v7)
-                        Left.Position = UDim2.new(0.5, -Gap_2 - v7, 0.5, 0)
-                        Right.Position = UDim2.new(0.5, Gap_2 + v7, 0.5, 0)
+function u289.SendSetKarambit(a1)
+    -- Line: 4
+    -- upvalues: create (val), OP_CL_SET_KARAMBIT (val), writeu8 (val), FireServer_2 (val), dx (val)
+    local v1 = create(2)
+    writeu8(v1, 0, OP_CL_SET_KARAMBIT)
+    writeu8(v1, 1, if not a1 then 0 else 1)
+    FireServer_2(dx, v1)
+end
 
-                        if u72.ImageId ~= "" then
-                            ImageLabel.Size = UDim2.fromOffset(u72.ImageSize, u72.ImageSize)
+function u289.SendSaveConfig(a1, a2) -- Line: 4; upvalues: u301 (val), FireServer_2 (val), dx (val)
+    FireServer_2(dx, (u301.WriteClientSaveConfig(a1, a2)))
+end
+
+function u289.SendLoadConfig(a1)
+    -- Line: 4
+    -- upvalues: create (val), OP_CL_LOAD_CONFIG (val), writeu8 (val), FireServer_2 (val), dx (val)
+    local v1 = math.clamp(#a1, 1, 32)
+    local v2 = create(v1 + 2)
+
+    writeu8(v2, 0, OP_CL_LOAD_CONFIG)
+    writeu8(v2, 1, v1)
+    buffer.writestring(v2, 2, a1, v1)
+    FireServer_2(dx, v2)
+end
+
+function u289.SendDeleteConfig(a1)
+    -- Line: 4
+    -- upvalues: create (val), OP_CL_DELETE_CONFIG (val), writeu8 (val), FireServer_2 (val), dx (val)
+    local v1 = math.clamp(#a1, 1, 24)
+    local v2 = create(v1 + 2)
+
+    writeu8(v2, 0, OP_CL_DELETE_CONFIG)
+    writeu8(v2, 1, v1)
+    buffer.writestring(v2, 2, a1, v1)
+    FireServer_2(dx, v2)
+end
+
+function u289.SendFetchConfigs() -- Line: 4; upvalues: u247 (val), FireServer_2 (val), dx (val)
+    FireServer_2(dx, u247)
+end
+
+function u289.SendSaveCrosshair(a1) -- Line: 4; upvalues: u301 (val), FireServer_2 (val), dx (val)
+    FireServer_2(dx, (u301.WriteClientSaveCrosshair(a1)))
+end
+
+function u289.SendFetchCrosshair() -- Line: 4; upvalues: u270 (val), FireServer_2 (val), dx (val)
+    FireServer_2(dx, u270)
+end
+
+function u289.SendAdminHandshake()
+    -- Line: 4
+    -- upvalues: create (val), OP_CL_ADMIN_HANDSHAKE (val), writeu8 (val), FireServer_2 (val), dx (val)
+    local v1 = create(1)
+    writeu8(v1, 0, OP_CL_ADMIN_HANDSHAKE)
+    FireServer_2(dx, v1)
+end
+
+function u289.SendAdminCommand(a1, a2, a3)
+    -- Line: 4
+    -- upvalues: create (val), OP_CL_ADMIN_COMMAND (val), writeu8 (val), FireServer_2 (val), dx (val)
+    local v1 = a3 or 0
+    local v2 = create(12)
+
+    writeu8(v2, 0, OP_CL_ADMIN_COMMAND)
+    writeu8(v2, 1, a1)
+    writeu8(v2, 2, a2)
+    writeu8(v2, 3, if v1 ~= 0 then 1 else 0)
+    buffer.writef64(v2, 4, v1)
+    FireServer_2(dx, v2)
+end
+
+function u289.SendAdminAnnounce(a1, a2, a3, a4) -- Line: 4; upvalues: u301 (val), FireServer_2 (val), dx (val)
+    FireServer_2(dx, (u301.WriteAdminAnnounce(a1, a2, a3, a4)))
+end
+
+function u289.SendPingReport(a1)
+    -- Line: 4
+    -- upvalues: create (val), OP_CL_PING_REPORT (val), writeu8 (val), FireServer_2 (val), dx (val)
+    local v1 = create(3)
+    writeu8(v1, 0, OP_CL_PING_REPORT)
+
+    local v2 = math.clamp(math.floor((tonumber(a1)) or 0), 0, 999)
+    buffer.writeu16(v1, 1, v2)
+    FireServer_2(dx, v1)
+end
+
+function u289.SendSpectateTarget(a1)
+    -- Line: 4
+    -- upvalues: create (val), OP_CL_SPECTATE_TARGET (val), writeu8 (val), FireServer_2 (val), dx (val)
+    local v1 = create(9)
+    writeu8(v1, 0, OP_CL_SPECTATE_TARGET)
+
+    local v2 = tonumber(a1)
+    buffer.writef64(v1, 1, v2 or 0)
+    FireServer_2(dx, v1)
+end
+
+local function M(a1, a2) -- Line: 4
+    if a1 == "" then
+        return ""
+    end
+
+    local v1 = utf8.offset(a1, a2 + 1)
+
+    if v1 then
+        return (string.sub(a1, 1, v1 - 1))
+    end
+
+    return a1
+end
+
+function u289.SendClantag(a1)
+    -- Line: 4
+    -- upvalues: create (val), OP_CL_SET_CLANTAG (val), writeu8 (val), FireServer_2 (val), dx (val)
+    local v1, v2
+    local v3 = if not a1 then "" else tostring(a1)
+
+    if v3 ~= "" then
+        v2 = utf8.offset(v3, 33)
+        v1 = if not v2 then v3 else string.sub(v3, 1, v2 - 1)
+    else
+        v1 = ""
+    end
+
+    v3 = #v1
+    v2 = math.clamp(v3, 0, 96)
+
+    if v2 < v3 then
+        local v4 = v1
+
+        if v4 ~= "" then
+            local v5 = utf8.offset(v4, 25)
+            v1 = if not v5 then v4 else string.sub(v4, 1, v5 - 1)
+        else
+            v1 = ""
+        end
+
+        v2 = #v1
+    end
+
+    v3 = create(v2 + 2)
+    writeu8(v3, 0, OP_CL_SET_CLANTAG)
+    writeu8(v3, 1, v2)
+
+    if v2 > 0 then
+        buffer.writestring(v3, 2, v1, v2)
+    end
+
+    FireServer_2(dx, v3)
+end
+
+function u289.InvokeAdminModeration(a1) -- Line: 4; upvalues: ex (val)
+    local AdminModeration = ex
+
+    if AdminModeration then
+        AdminModeration = ex:FindFirstChild("AdminModeration")
+
+        if not AdminModeration then
+            AdminModeration = ex:WaitForChild("AdminModeration", 3)
+        end
+    end
+
+    if not AdminModeration then
+        return false, "Network remote AdminModeration not found"
+    end
+
+    local success, err = pcall(function() -- Line: 4; upvalues: AdminModeration (val), a1 (val)
+        return AdminModeration:InvokeServer(a1)
+    end)
+
+    if not success then
+        return false, (tostring(err))
+    end
+
+    if typeof(err) == "table" then
+        return err.success == true, (tostring(err.message or ""))
+    end
+
+    return false, "Unexpected server response"
+end
+
+function u289.GetReliableEvent() -- Line: 4; upvalues: dx (val)
+    return dx
+end
+
+function u289.GetUnreliableEvent() -- Line: 4; upvalues: u503 (val)
+    return u503
+end
+
+u289.OP_CL_INPUT = OP_CL_INPUT
+u289.OP_CL_EQUIP = OP_CL_EQUIP
+u289.OP_CL_WEAPON_ACTION = OP_CL_WEAPON_ACTION
+u289.OP_CL_WORLD_SYNC = OP_CL_WORLD_SYNC
+u289.OP_CL_READY = OP_CL_READY
+u289.OP_CL_MOVE_CONFIG = OP_CL_MOVE_CONFIG
+u289.OP_CL_SELECT_TEAM = OP_CL_SELECT_TEAM
+u289.OP_CL_BUY = OP_CL_BUY
+u289.OP_CL_ADMIN_HANDSHAKE = OP_CL_ADMIN_HANDSHAKE
+u289.OP_CL_ADMIN_COMMAND = OP_CL_ADMIN_COMMAND
+u289.OP_CL_ADMIN_ANNOUNCE = OP_CL_ADMIN_ANNOUNCE
+u289.OP_CL_PING_REPORT = OP_CL_PING_REPORT
+u289.OP_CL_SPECTATE_TARGET = OP_CL_SPECTATE_TARGET
+u289.OP_SV_ANNOUNCE = OP_SV_ANNOUNCE
+u289.Net = db
+u289.Opcodes = db.Opcodes
+u289.Packets = db.Packets
+u289.Pool = db.Pool
+u289.SendReliable = db.Client.SendReliable
+u289.SendUnreliable = db.Client.SendUnreliable
+
+table.freeze(u289)
+
+local u540 = debug.info(1, "s")
+local v4 = {}
+local v5 = {
+    __metatable = "The metatable is locked",
+    __index = function(a1, a2) -- Line: 4; upvalues: u554 (val), u540 (val), u289 (val)
+        if not u554.IsTrusted(u540, true) then
+            error("[SEC_VIOLATION] Access to NetworkClient." .. (tostring(a2)) .. " rejected: unauthorized caller context")
+        end
+
+        return u289[a2]
+    end,
+    __newindex = function(a1, a2, a3) -- Line: 4
+        error("[SEC_VIOLATION] NetworkClient is immutable")
+    end,
+    __tostring = function() -- Line: 4
+        return "NetworkClient"
+    end,
+}
+
+setmetatable(v4, v5)
+
+return v4
+12:55:20 -- [PB MOD TRACE] FULL_SOURCE_END ReplicatedStorage.SharedEngine.df
+12:55:20 -- [PB MOD TRACE] PROGRESS 92/184 ReplicatedStorage.SharedEngine.di reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.di bytes=12215 totalHits=1 displayed=1
+12:55:20 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.di #1 keys=Clip range=4209-4989 ---
+12:55:20 -- [PB MOD TRACE] ame")
+    v1.Name = "Banner"
+    v1.AnchorPoint = Vector2.new(0.5, 0)
+    v1.Position = UDim2.new(0.5, 0, 0, -160)
+    v1.AutomaticSize = Enum.AutomaticSize.Y
+    v1.BackgroundColor3 = u32
+    v1.BackgroundTransparency = 0.05
+    v1.BorderSizePixel = 0
+    v1.ClipsDescendants = true
+    v1.Visible = false
+    v1.Parent = ScreenGui
+    u76 = v1
+    local UICorner = Instance.new("UICorner")
+    UICorner.CornerRadius = UDim.new(0, 7)
+    UICorner.Parent = v1
+    local UIStroke = Instance.new("UIStroke")
+    UIStroke.Name = "BorderStroke"
+    UIStroke.Thickness = 1
+    UIStroke.Color = u38
+    UIStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+    UIStroke.Parent = v1
+    u77 = UIStroke
+    local Frame = Instance.new("Frame")
+    Frame.Name = "Content"
+    Frame.Size = U
+12:55:20 -- [PB MOD TRACE] PROGRESS 93/184 ReplicatedStorage.SharedEngine.ds reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] PROGRESS 94/184 ReplicatedStorage.SharedEngine.ds.aw reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] PROGRESS 95/184 ReplicatedStorage.SharedEngine.ds.d reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] PROGRESS 96/184 ReplicatedStorage.SharedEngine.ds.dt reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] PROGRESS 97/184 ReplicatedStorage.SharedEngine.ds.fb reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] PROGRESS 98/184 ReplicatedStorage.SharedEngine.ds.fd reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] PROGRESS 99/184 ReplicatedStorage.SharedEngine.dw reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] PROGRESS 100/184 ReplicatedStorage.SharedEngine.dy reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.dy bytes=10269 totalHits=4 displayed=4
+12:55:20 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.dy #1 keys=OP_CL_WEAPON_ACTION,SV_ADMIN_SYNC range=38-1281 ---
+12:55:20 -- [PB MOD TRACE] icatedStorage").SharedEngine.dy
+-- Decompile time: 4.44 ms
+
+local round = math.round
+local writei16 = buffer.writei16
+local writeu8 = buffer.writeu8
+local clamp = math.clamp
+local v1 = {
+    OP = {
+        OP_CL_INPUT = 168,
+        OP_CL_EQUIP = 126,
+        OP_CL_WEAPON_ACTION = 167,
+        OP_CL_WORLD_SYNC = 32,
+        OP_CL_READY = 30,
+        OP_CL_MOVE_CONFIG = 64,
+        OP_CL_SELECT_TEAM = 211,
+        OP_CL_BUY = 53,
+        OP_CL_SAVE_CONFIG = 190,
+        OP_CL_LOAD_CONFIG = 195,
+        OP_CL_FETCH_CONFIGS = 187,
+        OP_CL_DELETE_CONFIG = 122,
+        OP_CL_SAVE_CROSSHAIR = 97,
+        OP_CL_FETCH_CROSSHAIR = 163,
+        OP_CL_ADMIN_HANDSHAKE = 43,
+        OP_CL_ADMIN_COMMAND = 169,
+        OP_SV_ADMIN_SYNC = 13,
+        OP_CL_ADMIN_ANNOUNCE = 121,
+        OP_CL_PING_REPORT = 238,
+        OP_CL_SPECTATE_TARGET = 12,
+        OP_CL_MAP_VOTE = 15,
+        OP_CL_SET_KARAMBIT = 193,
+        OP_CL_SET_CLANTAG = 38,
+        OP_SV_SNAPSHOT = 217,
+        OP_SV_SPAWN = 59,
+        OP_SV_BACKPACK_SYNC = 153,
+        OP_SV_WEAPON_ACTION = 125,
+        OP_SV_HIT_NOTIFY = 71,
+        OP_SV_FULL_PLAYER_STATE = 137,
+        OP_SV_PLAYER_RESPAWN = 196,
+        OP_SV_CONFIG_RESPONSE = 120,
+        OP_SV_USER_CONFIGS = 60,
+12:55:20 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.dy #2 keys=SV_ADMIN_SYNC range=2458-3238 ---
+12:55:20 -- [PB MOD TRACE] SV_USER_CONFIGS = 60,
+        SV_MISS_NOTIFY = 91,
+        SV_BULLET_IMPACT = 113,
+        SV_ANNOUNCE = 164,
+        SV_VISUALIZER_HITBOXES = 62,
+        SV_VISUALIZER_BULLET = 180,
+        SV_SYNC_CROSSHAIR = 184,
+        SV_VISUALIZER_LAGCOMP = 17,
+        SV_ADMIN_SYNC = 13,
+    },
+    Enums = {
+        WEAPON_NONE = 0,
+        WEAPON_KNIFE = 1,
+        WEAPON_DEAGLE = 2,
+        WEAPON_SCOUT = 3,
+        WEAPON_HE = 4,
+        WEAPON_MOLOTOV = 5,
+        WEAPON_ZEUS = 6,
+        WEAPON_C4 = 7,
+        WEAPON_G3SG1 = 8,
+        WEAPON_TEC9 = 9,
+        WEAPON_AWP = 10,
+        WEAPON_R8 = 11,
+        ID_TO_WEAPON = {
+            Knife = 1,
+            Deagle = 2,
+            Scout = 3,
+            HE = 4,
+            Molotov = 5,
+            Zeus = 6,
+            C4 
+12:55:20 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.dy #3 keys=WriteClientWeaponAction range=6859-7639 ---
+12:55:20 -- [PB MOD TRACE] en 0 else a15), -20, 20)
+        buffer.writei8(v1, 9, v2)
+
+        v2 = clamp(round(if typeof(a16) ~= "number" then 0 else a16), -15, 15)
+        buffer.writei8(v1, 10, v2)
+        writeu8(v1, 11, if a17 ~= true then 0 else 1)
+
+        return v1
+    end,
+    WriteClientWeaponAction = function(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16)
+        -- Line: 4
+        -- upvalues: writeu8 (val), round (val), clamp (val), writei16 (val)
+        local v1 = false
+
+        if a11 ~= nil then
+            v1 = false
+
+            if a12 ~= nil then
+                v1 = a13 ~= nil
+            end
+        end
+
+        local v2 = v1 and a15 ~= nil
+        local v3 = a1(if not v2 then if not v1 then 16 else 28 else 31)
+
+        writeu8(v3, 0, 167)
+
+        loc
+12:55:20 -- [PB MOD TRACE] PROGRESS 101/184 ReplicatedStorage.SharedEngine.e reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] PROGRESS 102/184 ReplicatedStorage.SharedEngine.ea reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] PROGRESS 103/184 ReplicatedStorage.SharedEngine.ea.au reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] PROGRESS 104/184 ReplicatedStorage.SharedEngine.ea.ba reason=SharedEngine
+12:55:20 -- [PB MOD TRACE] PROGRESS 105/184 ReplicatedStorage.SharedEngine.ea.y reason=SharedEngine
+12:55:21 -- [PB MOD TRACE] PROGRESS 106/184 ReplicatedStorage.SharedEngine.ed reason=SharedEngine
+12:55:21 -- [PB MOD TRACE] PROGRESS 107/184 ReplicatedStorage.SharedEngine.ed.ai reason=SharedEngine
+12:55:21 -- [PB MOD TRACE] PROGRESS 108/184 ReplicatedStorage.SharedEngine.ed.eg reason=SharedEngine
+12:55:21 -- [PB MOD TRACE] PROGRESS 109/184 ReplicatedStorage.SharedEngine.ed.eq reason=SharedEngine
+12:55:21 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.ed.eq bytes=23459 totalHits=1 displayed=1
+12:55:21 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ed.eq #1 keys=Reload range=9992-10772 ---
+12:55:21 -- [PB MOD TRACE] hen
+                    v1 = true
+
+                    if find(a1, "Attack") == nil then
+                        v1 = true
+
+                        if find(a1, "Fire") == nil then
+                            v1 = true
+
+                            if find(a1, "Reload") == nil then
+                                v1 = true
+
+                                if find(a1, "Throw") == nil then
+                                    v1 = find(a1, "Plant") ~= nil
+                                end
+                            end
                         end
                     end
-
-                    return
                 end
-
-                local Gap_3 = u72.Gap
-
-                if not a1.IsNoSpread() and CurrentCamera then
-                    v8 = if not v12 then 1 else if not (v14 > 0) then 1 else 2
-                    local Walk_2 = u44.IsActionDown("Walk")
-                    v10 = u51.GetInaccuracy(a1.GetAccuracyPenalty(), Weapons, v8, v3, v2, v13, a1.IsCrouching(), Walk_2)
-                    v9 = v13 and v3 <= 1.8
-                    v9 = v10 + u51.GetSpread(Weapons, v8, v9, a1.IsCrouching())
-                    v10 = CurrentCamera.ViewportSize.Y * 0.5
-                    v11 = math.tan((math.rad(CurrentCamera.FieldOfView)) * 0.5)
-                    Gap_3 = (math.clamp(v9 * v10 / v11, 0, v10))
-                        + ((Weapons.CrosshairMinDistance or 4) - 4)
-          
-12:33:32 -- [PB SPREAD STATE]	PROGRESS	100/246	decompiled=101	failures=0	hits=3
-12:33:32 -- [PB SPREAD STATE]	HIT ReplicatedStorage.SharedEngine.p.ce.w bytes=132091 tokens=NoSpread,SpreadSeed
-12:33:32 -- [PB SPREAD STATE]	----- CONTEXT ReplicatedStorage.SharedEngine.p.ce.w token=NoSpread occurrence=1 offset=13144 range=12444-13844 -----
-12:33:32 -- [PB SPREAD STATE]	p((v4.Position - a1).Magnitude / Magnitude, 0, 1)
-    local v6 = resolvePlayer(v4.Instance) or resolveSlot(v4.Instance)
-
-    return v5, v6, v4.Position, v4.Normal
-end
-
-u188.trace_line = u188.line
-
-function u122.trace_line(a1, a2) -- Line: 4; upvalues: u188 (val)
-    return u188.line(a1, a2)
-end
-
-function u122.get_server_info() -- Line: 4; upvalues: u24 (val), ClientState (val), getEngineDelta (val)
-    local v1
-    local GameStats = u24:FindFirstChild("GameStats")
-    local v2 = GameStats and GameStats:GetAttribute("Map") or "de_mirage"
-    local v3 = false
-
-    if not GameStats then
-        if ClientState
-            and ClientState.AdminModifiers
-            and ClientState.AdminModifiers.NoSpread == true then
-            v3 = true
-        end
-    elseif GameStats:GetAttribute("NoSpreadRound") == true
-        or ClientState
-            and ClientState.AdminModifiers and ClientState.AdminModifiers.NoSpread == true then
-        v3 = true
-    end
-
-    local v4 = 64
-
-    if getEngineDelta then
-        v1 = getEngineDelta()
-
-        if v1 and v1 > 0 then
-            v4 = math.round(1 / v1)
+            end
         end
     end
-
-    v1 = {}
-    v1.tickrate = v4
-    v1.spread = not v3
-    v1.nospread = v3
-    v1.no_spread = v3
-    v1.map = v2
-    v1.map_name = v2
-    v1.state = GameStats and GameStats:GetAttribute("State") or "Warmup"
 
     return v1
 end
 
-function u122.is_typing() -- Line: 4; upvalues:
-12:33:32 -- [PB SPREAD STATE]	----- CONTEXT ReplicatedStorage.SharedEngine.p.ce.w token=SpreadSeed occurrence=1 offset=36058 range=35358-36758 -----
-12:33:32 -- [PB SPREAD STATE]	 = 0,
-        magnitude = 0,
-        magnitude_variance = 0,
-    }
-end
-
-function u316.get_seed(a1)
-    -- Line: 4
-    -- upvalues: WeaponMath (val), isLocalTarget (val), resolvePlayer (val), getLocalTick (val), ClientState (val)
-    -- upvalues: getLocalAngles (val), u316 (val)
-    local v1
-
-    if WeaponMath then
-        if a1 ~= nil and not isLocalTarget(a1, resolvePlayer(a1)) then
-            v1 = u316.get_recoil(a1)
-            return v1 and v1.seed or 0
-        end
-
-        v1 = getLocalTick()
-        local v2 = ClientState and ClientState.GetSpreadSalt and ClientState.GetSpreadSalt()
-            or 0
-        local v3, v4 = getLocalAngles()
-        local success, err = pcall(WeaponMath.SpreadSeed, v1, v2, v4, v3)
-
-        if success and type(err) == "number" then
-            return err
-        end
-    end
-
-    v1 = u316.get_recoil(a1)
-
-    return v1 and v1.seed or 0
-end
-
-if type(u316) == "table" and not table.isfrozen(u316) then
-    table.freeze(u316)
-end
-
-local u370 = {}
-
-function u370.get_velocity(a1)
-    -- Line: 4
-    -- upvalues: isLocalTarget (val), resolvePlayer (val), getLocalVel (val), STATIC_ENTITY_API (val)
-    if a1 ~= nil and not isLocalTarget(a1, resolvePlayer(a1)) then
-        return STATIC_ENTITY_API.get_player_velocity(a1)
-    end
-
-    return getLocalVel()
-end
-
-function u370.get_speed(a1, a2) -- Line: 4; upvalues: u370 (val)
-    local v1 = u370.get_velocity
-12:33:33 -- [PB SPREAD STATE]	HIT ReplicatedStorage.SharedEngine.p.ce.ag bytes=38968 tokens=InvokeServer
-12:33:33 -- [PB SPREAD STATE]	----- CONTEXT ReplicatedStorage.SharedEngine.p.ce.ag token=InvokeServer occurrence=1 offset=4366 range=3666-5066 -----
-12:33:33 -- [PB SPREAD STATE]	       if not v3 then
-                return {
-                    Success = false,
-                    StatusCode = 503,
-                    StatusMessage = "Service Unavailable",
-                    Body = "",
-                    Error = "LuaHttpProxy RemoteFunction is unavailable on server",
-                    Headers = {},
-                }
-            end
-
-            local v4 = {Url = Url}
-            local Method = a1.Method or a1.method or "GET"
-            v4.Method = Method
-            local Headers = a1.Headers or a1.headers
-            v4.Headers = Headers
-            local Body = a1.Body or a1.body or a1.data
-            v4.Body = Body
-            local success, err = pcall(v3.InvokeServer, v3, v4)
-
-            if not success then
-                return {
-                    Success = false,
-                    StatusCode = 500,
-                    StatusMessage = "Internal Client Error",
-                    Body = "",
-                    Headers = {},
-                    Error = tostring(err),
-                }
-            end
-
-            if type(err) ~= "table" then
-                return {
-                    Success = false,
-                    StatusCode = 502,
-                    StatusMessage = "Bad Gateway",
-                    Body = "",
-                    Error = "Server returned invalid response structure",
-                    Headers = {},
-           
-12:33:33 -- [PB SPREAD STATE]	HIT ReplicatedStorage.SharedEngine.p.ae bytes=15876 tokens=FireServer,InvokeServer
-12:33:33 -- [PB SPREAD STATE]	----- CONTEXT ReplicatedStorage.SharedEngine.p.ae token=FireServer occurrence=1 offset=230 range=1-930 -----
-12:33:33 -- [PB SPREAD STATE]	-- Script path: game:GetService("ReplicatedStorage").SharedEngine.p.ae
--- Decompile time: 5.07 ms
-
-local find = string.find
-local v1 = {
-    BLOCKED_METHODS = table.freeze({}),
-    BLOCKED_REMOTE_METHODS = table.freeze({
-        FireServer = true,
-        fireServer = true,
-        InvokeServer = true,
-        invokeServer = true,
-        Fire = true,
-        fire = true,
-        Invoke = true,
-        invoke = true,
-    }),
-    BLOCKED_CLASSES = table.freeze({}),
-    BLOCKED_SERVICES = table.freeze({}),
-    AnalyzeTokens = function(a1) -- Line: 4
-        return true, nil
-    end,
-    AnalyzeAst = function(a1) -- Line: 4
-        return true, nil
-    end,
-    AnalyzeSource = function(a1) -- Line: 4
-        return true, nil
-    end,
-}
-
-local function m(a1) -- Line: 4; upvalues: find (val)
-    if #a1 ~= 0 and not (#a1 > 262144) then
-        local v1 = true
-
-        if find(a1, "SoundId", 1, true) == nil then
-           
-12:33:33 -- [PB SPREAD STATE]	HIT ReplicatedStorage.SharedEngine.p.de bytes=3917 tokens=InvokeServer
-12:33:33 -- [PB SPREAD STATE]	----- CONTEXT ReplicatedStorage.SharedEngine.p.de token=InvokeServer occurrence=1 offset=3196 range=2496-3896 -----
-12:33:33 -- [PB SPREAD STATE]	nabled == true) then
-        if a2 then
-            _pcall(a2, a1)
-        end
-
-        return
-    end
-
-    u26.FilterSync(a1)
-
-    local v1 = u31[a1]
-
-    if v1 ~= nil and v1 ~= a1 then
-        a2(v1)
-        return
-    end
-
-    v1 = u33[a1]
-
-    if v1 then
-        table.insert(v1, a2)
-        return
-    end
-
-    local u31_2 = {a2}
-    u33[a1] = u31_2
-
-    spawn(function()
-        -- Line: 4
-        -- upvalues: L (upval), _pcall (upval), a1 (val), u32 (upval), u31 (upval), u33 (upval), u31_2 (val)
-        local v1, v2
-        local u1 = L()
-        local v3 = nil
-
-        if u1 then
-            v1, v2 = _pcall(function() -- Line: 4; upvalues: u1 (val), a1 (upval)
-                return u1:InvokeServer(a1)
-            end)
-
-            if v1 and type(v2) == "string" then
-                v3 = v2
-            end
-        end
-
-        v1 = v3 or a1
-
-        if u32 < 10000 then
-            u32 = u32 + 1
-            u31[a1] = v1
-        end
-
-        u33[a1] = nil
-        v2 = #u31_2
-
-        for i = 1, v2 do
-            v3 = u31_2[i]
-            _pcall(v3, v1)
-        end
-    end)
-end
-
-function u26.SanitizeSync(a1, a2) -- Line: 4; upvalues: u26 (val), _pcall (val)
-    if not (u26.Enabled == true) then
-        if a2 then
-            _pcall(a2, a1)
-        end
-
-        return a1
-    end
-
-    local v1 = u26.FilterSync(a1)
-
-    if a2 then
-        u26.FilterAsync(a1, a2)
-    end
-
-    retu
-12:33:33 -- [PB SPREAD STATE]	HIT ReplicatedStorage.SharedEngine.et bytes=37562 tokens=GetReliableEvent
-12:33:33 -- [PB SPREAD STATE]	----- CONTEXT ReplicatedStorage.SharedEngine.et token=GetReliableEvent occurrence=1 offset=2746 range=2046-3446 -----
-12:33:33 -- [PB SPREAD STATE]	 0.88),
-        }
-        v3[i] = v2
-    end
-
-    return v3
-end
-
-function u131.Init(a1)
-    -- Line: 4
-    -- upvalues: u17 (val), u52 (val), u75 (val), u24 (val), fromRGB (val), T (val), TAB_Y (val), GRADS (val)
-    -- upvalues: COLORS (val), TAB_H (val), TWEENS (val), FONTS (val), ASSETS (val), u66 (val), u59 (val), u83 (val)
-    -- upvalues: u91 (val), u99 (val), u107 (val), u115 (val), u123 (val), by (val), u131 (val), u25 (val), u16 (val)
-    local Frame_6, v1, v2
-    local LocalPlayer = u17.LocalPlayer
-
-    if not LocalPlayer then
-        LocalPlayer = u17.PlayerAdded:Wait()
-    end
-
-    local v3 = LocalPlayer:WaitForChild("PlayerGui")
-    local reliableEvent = a1.reliableEvent or u52.GetReliableEvent()
-    local PenabloxMainMenuGui = v3:FindFirstChild("PenabloxMainMenuGui")
-
-    if PenabloxMainMenuGui then
-        PenabloxMainMenuGui:Destroy()
-    end
-
-    local PenabloxMainMenuPreview = v3:FindFirstChild("PenabloxMainMenuPreview")
-
-    if PenabloxMainMenuPreview then
-        PenabloxMainMenuPreview:Destroy()
-    end
-
-    local u38 = u75.createBlurSystem()
-    local ScreenGui = Instance.new("ScreenGui")
-    ScreenGui.Name = "PenabloxMainMenuGui"
-    ScreenGui.IgnoreGuiInset = true
-    ScreenGui.ScreenInsets = Enum.ScreenInsets.None
-    ScreenGui.ResetOnSpawn = false
-    ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-    ScreenGui.DisplayOrder = 100
-    ScreenGui.P
-12:33:33 -- [PB SPREAD STATE]	PROGRESS	120/246	decompiled=121	failures=0	hits=8
-12:33:33 -- [PB SPREAD STATE]	HIT ReplicatedStorage.SharedEngine.et.ci bytes=42054 tokens=FireServer
-12:33:33 -- [PB SPREAD STATE]	----- CONTEXT ReplicatedStorage.SharedEngine.et.ci token=FireServer occurrence=1 offset=10580 range=9880-11280 -----
-12:33:33 -- [PB SPREAD STATE]	 Enum.FillDirection.Horizontal
-        v3.VerticalAlignment = Enum.VerticalAlignment.Center
-        v3.SortOrder = Enum.SortOrder.LayoutOrder
-        v3.Padding = UDim.new(0, 6)
-        v3.Parent = u433
-
-        local function O(a1) -- Line: 4; upvalues: ReplicatedStorage (upval)
-            local ex = ReplicatedStorage:FindFirstChild("ex")
-            local InventoryPacketEvent = if not ex then nil else ex:FindFirstChild("InventoryPacketEvent")
-
-            if InventoryPacketEvent and InventoryPacketEvent:IsA("RemoteEvent") then
-                local v1 = buffer.create(2)
-                buffer.writeu8(v1, 0, 6)
-                buffer.writeu8(v1, 1, a1)
-                InventoryPacketEvent.FireServer(InventoryPacketEvent, v1)
-            end
-        end
-
-        local function Z()
-            -- Line: 4
-            -- upvalues: u34 (upval), localPlayer (val), ImageLabel_2 (val), u245 (val), u317 (val), u405 (val)
-            -- upvalues: COLORS (val)
-            local v1 = u34.GetPlayerMedal(localPlayer)
-            u34.ApplyToVisual(ImageLabel_2, v1)
-            u245.SetMedal(v1)
-
-            local v2 = u34.Get(v1)
-
-            if v2 then
-                u317.Color = v2.RarityColor
-                u317.Transparency = 0.25
-                u405.TextColor3 = v2.RarityColor:Lerp(COLORS.WHITE, 0.48)
-
-                return
-            end
-
-            u317.Color = COLORS.WHITE
-    
-12:33:33 -- [PB SPREAD STATE]	----- CONTEXT ReplicatedStorage.SharedEngine.et.ci token=FireServer occurrence=2 offset=39650 range=38950-40350 -----
-12:33:33 -- [PB SPREAD STATE]	            else
-                "CLIENT DAMAGE PREDICTION: ENABLED"
-            MenuTheme.playTween(
-                u1139,
-                TWEENS.T02,
-                {TextTransparency = if not v1 then 0.46 else 0.06}
-            )
-
-            local ex = ReplicatedStorage:FindFirstChild("ex")
-            local InventoryPacketEvent = if not ex then nil else ex:FindFirstChild("InventoryPacketEvent")
-
-            if InventoryPacketEvent and InventoryPacketEvent:IsA("RemoteEvent") then
-                v1 = buffer.create(2)
-                buffer.writeu8(v1, 0, 7)
-
-                local v3 = if not v2 then 0 else 1
-                buffer.writeu8(v1, 1, v3)
-                InventoryPacketEvent.FireServer(InventoryPacketEvent, v1)
-            end
-
-            MenuTheme.showMenuNotify(Home, if not v2 then "Client Damage Prediction: DISABLED" else "Client Damage Prediction: ENABLED", if not v2 then COLORS.MUTED else COLORS.WHITE)
-        end)
-
-        ;(localPlayer:GetAttributeChangedSignal("ClientDamagePrediction")):Connect(function()
-            -- Line: 4
-            -- upvalues: localPlayer (val), u1139 (val), MenuTheme (val), TWEENS (val)
-            local v1
-            u1139.Text = if not (localPlayer:GetAttribute("ClientDamagePrediction") == true) then
-                "CLIENT DAMAGE PREDICTION: DISABLED"
-            else
-                "CLIENT DAMAGE PREDICTION: ENABLED"
-
-   
-12:33:33 -- [PB SPREAD STATE]	HIT ReplicatedStorage.SharedEngine.et.dv bytes=30090 tokens=noSpread
-12:33:33 -- [PB SPREAD STATE]	----- CONTEXT ReplicatedStorage.SharedEngine.et.dv token=noSpread occurrence=1 offset=14379 range=13679-15079 -----
-12:33:33 -- [PB SPREAD STATE]	         v6 = nil
-
-                            for k, n in j.playerList, v5, v6 do
-                                if type(n) == "table" and n.userId then
-                                    v8 = {
-                                        userId = tonumber(n.userId) or 0,
-                                        name = tostring(n.name or "Player"),
-                                        displayName = tostring(n.displayName or n.name or "Player"),
-                                    }
-                                    insert(v3, v8)
-                                end
-                            end
-                        end
-
-                        v4 = true
-
-                        if j.noSpread ~= true then
-                            v4 = v2 and v14
-                        end
-
-                        v5 = tostring(j.name or "Server #" .. i)
-                        v1 = if not v4 then
-                            v5
-                        else
-                            if string.find(v5, "^%[NS%]") then v5 else "[NS] " .. v5
-                        v7 = {
-                            maxPlayers = 20,
-                            id = tostring(j.id or j.jobId),
-                            name = v1,
-                            map = if not v2 then tostring(j.map or "de_mirage") else v13,
-                            ping = if not v2 then tonumber(j.ping) or 45 else v11,
-    
-12:33:33 -- [PB SPREAD STATE]	HIT ReplicatedStorage.SharedEngine.et.by bytes=23930 tokens=FireServer
-12:33:33 -- [PB SPREAD STATE]	----- CONTEXT ReplicatedStorage.SharedEngine.et.by token=FireServer occurrence=1 offset=21174 range=20474-21874 -----
-12:33:33 -- [PB SPREAD STATE]	       TextButton_2.Text = if price ~= 0 then "BUY" else "CLAIM"
-                TextButton.Visible = true
-            end)
-        end
-
-        task.spawn(function()
-            -- Line: 4
-            -- upvalues: ReplicatedStorage (upval), u774 (ref), u775 (ref), userInventoryItems (val), i (val), a2 (val)
-            -- upvalues: ITEM_DEFINITIONS (val), a1 (val), COLORS (val)
-            local InventoryPacketEvent
-            local ex = ReplicatedStorage:WaitForChild("ex", 10)
-
-            if not (if not ex then nil else ex:WaitForChild("InventoryPacketEvent", 10)) then
-                return
-            end
-
-            u774 = InventoryPacketEvent
-            u775 = InventoryPacketEvent.FireServer
-
-            InventoryPacketEvent.OnClientEvent:Connect(function(a1_2)
-                -- Line: 4
-                -- upvalues: userInventoryItems (upval), i (upval), a2 (upval), ITEM_DEFINITIONS (upval), a1 (upval)
-                -- upvalues: COLORS (upval)
-                local v1, v2, v3, v4, v5, v6, v7
-
-                if typeof(a1_2) ~= "buffer" then
-                    return
-                end
-
-                local v8 = buffer.len(a1_2)
-
-                if v8 < 2 then
-                    return
-                end
-
-                local v9 = buffer.readu8(a1_2, 0)
-
-                if v9 ~= 1 then
-                    if v9 == 2 then
-                        if v8 < 7 then
-  
-12:33:33 -- [PB SPREAD STATE]	HIT ReplicatedStorage.SharedEngine.bb.er bytes=97605 tokens=NoSpread
-12:33:33 -- [PB SPREAD STATE]	----- CONTEXT ReplicatedStorage.SharedEngine.bb.er token=NoSpread occurrence=1 offset=19584 range=18884-20284 -----
-12:33:33 -- [PB SPREAD STATE]	                 v15, v16 = SimulateBulletRayToTarget(a2, a14, a16, worldBulletRayParams, v17)
-                    dispatch = if not v15 then 35 else 34
-                end
-            elseif dispatch < 40 then
-                if dispatch < 37 then
-                    v10 = v11 + 2
-                    dispatch = 40
-                elseif dispatch < 39 then
-                    return 0
-                else
-                    v10 = v5
-                    dispatch = 40
-                end
-            elseif dispatch < 42 then
-                dispatch = if dispatch < 41 then
-                    if not adminModifiers then 43 else 41
-                else
-                    if not adminModifiers.NoSpread then 43 else 42
-            elseif dispatch < 43 then
-                return 100
-            else
-                Hitparts = hvhCombat
-                dispatch = if not Hitparts then 45 else 44
-            end
-        elseif dispatch < 51 then
-            if dispatch < 47 then
-                if dispatch < 45 then
-                    Hitparts = hvhCombat.Hitparts
-                    dispatch = 45
-                elseif dispatch < 46 then
-                    Hitchance = a15
-                    dispatch = if Hitchance then 49 else 46
-                else
-                    dispatch = if not hvhCombat then 48 else 47
-                end
-            elseif dispatch < 49 then
-           
-12:33:33 -- [PB SPREAD STATE]	HIT ReplicatedStorage.SharedEngine.fh bytes=15262 tokens=CalculateSpreadOffset,SpreadSeed
-12:33:33 -- [PB SPREAD STATE]	----- CONTEXT ReplicatedStorage.SharedEngine.fh token=CalculateSpreadOffset occurrence=1 offset=5797 range=5097-6497 -----
-12:33:33 -- [PB SPREAD STATE]	2(v5, 0, v4)
-
-        v5 = u62
-        local v6 = v3 * (buffer.readf32(v5, 0))
-        v4 = u62
-
-        buffer.writef32(v4, 0, v6)
-
-        v4 = u62
-        local v7 = (buffer.readf32(v4, 0)) + a1
-        v6 = u62
-
-        buffer.writef32(v6, 0, v7)
-
-        return (buffer.readf32(u62, 0))
-    end
-end
-
-function u48.GetSpread(a1, a2, a3, a4) -- Line: 4
-    if a1 and a1.Spread then
-        local v1 = a1.Spread[a2] or a1.Spread[1] or 0.001
-
-        if a3 then
-            if a4 then
-                return v1 * 0.55
-            end
-
-            return v1 * 0.75
-        end
-
-        if a4 then
-            return v1 * 0.85
-        end
-
-        return v1
-    end
-
-    return 0.001
-end
-
-function u48.CalculateSpreadOffset(a1, a2, a3) -- Line: 4; upvalues: u40 (val), u104 (val)
-    if not u40.IsTrusted(u104, true) then
-        return 999999, 999999
-    end
-
-    local v1 = a1(0, 1) * a2
-    local v2 = a1(0, 6.283185307179586)
-    local v3 = a1(0, 6.283185307179586)
-    local v4 = a1(0, 1) * a3
-
-    return v1 * math.cos(v2) + v4 * math.cos(v3), v1 * math.sin(v2) + v4 * math.sin(v3)
-end
-
-local function g(a1, a2, a3, a4, a5) -- Line: 4; upvalues: clamp (val)
-    if a3 == a2 then
-        return a4
-    end
-
-    local v1 = clamp((a1 - a2) / (a3 - a2), 0, 1)
-
-    return a4 + (a5 - a4) * v1
-end
-
-function u48.UpdateAccuracyPenalty(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10)
-    -- Line: 4
-    -- upvalu
-12:33:33 -- [PB SPREAD STATE]	----- CONTEXT ReplicatedStorage.SharedEngine.fh token=SpreadSeed occurrence=1 offset=1704 range=1004-2404 -----
-12:33:33 -- [PB SPREAD STATE]	hickness = 0.8, Solid = true},
-    Glass = {PenetrationModifier = 0.95, MaxThickness = 5, Solid = true},
-    Default = {PenetrationModifier = 0.5, MaxThickness = 1.5, Solid = true},
-}
-u48.Weapons = v3.Weapons
-local u62 = buffer.create(4)
-
-function u48.f32(a1) -- Line: 4; upvalues: u62 (val)
-    buffer.writef32(u62, 0, a1)
-    return (buffer.readf32(u62, 0))
-end
-
-local v4 = os.clock()
-v2 = v4 - v4
-local u72 = floor(v2) + 2654435769
-local u76 = floor(v2) + 34283
-local u80 = floor(v2) + 49843
-local u84 = floor(v2) + 16807
-local u88 = floor(v2) + 127773
-local u92 = floor(v2) + 2836
-local u96 = floor(v2) + 2147483647
-local u100 = floor(v2) + 67108864
-local u104 = debug.info(1, "s")
-
-function u48.SpreadSeed(a1, a2, a3, a4)
-    -- Line: 4
-    -- upvalues: u40 (val), u104 (val), floor (val), bxor (val), u72 (val), rshift (val), u76 (val), u80 (val)
-    -- upvalues: clamp (val)
-    if not u40.IsTrusted(u104, true) then
-        return (math.random(1, 256))
-    end
-
-    local v1 = bxor(bxor(floor(a1 or 0) % 65536, a2 or 0), u72)
-    local v2 = (bxor(v1, (rshift(v1, 16)))) * u76 % 4294967296
-    v1 = (bxor(v2, (rshift(v2, 13)))) * u80 % 4294967296
-    v2 = bxor(v1, (rshift(v1, 16)))
-
-    if a3 ~= nil and a4 ~= nil then
-        local v3 = math.round((a3 % 6.283185307179586 + 6.283185307179586) % 6.283185307179586 * 10430.219195527361)
-            % 65535
-        local v4 = (clamp(math.round(
-12:33:33 -- [PB SPREAD STATE]	PROGRESS	140/246	decompiled=141	failures=0	hits=13
-12:33:33 -- [PB SPREAD STATE]	PROGRESS	160/246	decompiled=161	failures=0	hits=13
-12:33:33 -- [PB SPREAD STATE]	HIT ReplicatedStorage.SharedEngine.ev.dd.u bytes=22329 tokens=FireServer
-12:33:33 -- [PB SPREAD STATE]	----- CONTEXT ReplicatedStorage.SharedEngine.ev.dd.u token=FireServer occurrence=1 offset=16060 range=15360-16760 -----
-12:33:33 -- [PB SPREAD STATE]	 bit32.bor(v13, FLAG_SHIFT)
-                end
-
-                if v12.wantCharge then
-                    v13 = bit32.bor(v13, FLAG_DT_CHARGE)
-                end
-
-                if v12.wantRelease then
-                    v13 = bit32.bor(v13, FLAG_DT_RELEASE)
-                end
-
-                if v12.hasPitch then
-                    v13 = bit32.bor(v13, FLAG_HAS_PITCH)
-                end
-
-                if v12.autoStopAir then
-                    v13 = bit32.bor(v13, FLAG_AUTOSTOP_AIR)
-                end
-
-                u112[v7] = v13
-                u117[v7] = v12.dirByte
-                u122[v7] = v12.pitchByte
-            end
-        end
-
-        if v7 > 0 then
-            v42.FireServer(v42, (u16.PackInputCmd(v41, v7, u72, u112, u117, u122, SPAWN_POS_2, v38, v39, v40, fakeTwistRad)))
-        end
-    end
-
-    return v35
-end
-
-local function xI(a1, a2)
-    -- Line: 4
-    -- upvalues: u73 (ref), u107 (val), HISTORY_SIZE (val), u79 (ref), u77 (ref), u78 (ref), u74 (ref), TICK_RATE (val)
-    -- upvalues: u72 (ref), u76 (ref)
-    local v1
-    u73 = a1
-    local v2 = u107[a1 % HISTORY_SIZE + 1]
-
-    if v2 and v2.tick == a1 and 0 < v2.sentTime then
-        v1 = math.clamp(os.clock() - v2.sentTime, 0.001, 1)
-
-        if not u79 then
-            u77 = v1
-            u78 = v1
-            u79 = true
-        else
-            u77 = u77 * 0.9 + v1 * 0.1
-            u78 = u78 * 0.
-12:33:33 -- [PB SPREAD STATE]	HIT ReplicatedStorage.SharedEngine.em.cm bytes=37297 tokens=FireServer
-12:33:33 -- [PB SPREAD STATE]	----- CONTEXT ReplicatedStorage.SharedEngine.em.cm token=FireServer occurrence=1 offset=16303 range=15603-17003 -----
-12:33:33 -- [PB SPREAD STATE]	turn
-                    end
-                end
-            end
-        end
-
-        local function I(a1) -- Line: 4; upvalues: ReplicatedStorage (upval)
-            local ex = ReplicatedStorage:FindFirstChild("ex")
-            local InventoryPacketEvent = ex and ex:FindFirstChild("InventoryPacketEvent")
-
-            if not InventoryPacketEvent then
-                return
-            end
-
-            local v1 = math.min(#a1, 64)
-            local v2 = buffer.create(v1 + 2)
-
-            buffer.writeu8(v2, 0, 5)
-            buffer.writeu8(v2, 1, v1)
-
-            if v1 > 0 then
-                buffer.writestring(v2, 2, (string.sub(a1, 1, v1)))
-            end
-
-            InventoryPacketEvent.FireServer(InventoryPacketEvent, v2)
-        end
-
-        v2:CreateButtonPair(
+function u7.isCrouchAnim(a1) -- Line: 4; upvalues: find (val)
+    local v1 = false
+
+    if a1 ~= nil then
+        v1 = find(a1, "C
+12:55:21 -- [PB MOD TRACE] PROGRESS 110/184 ReplicatedStorage.SharedEngine.ed.k reason=SharedEngine
+12:55:21 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.ed.k bytes=67673 totalHits=6 displayed=6
+12:55:21 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ed.k #1 keys=Reload range=12594-13374 ---
+12:55:21 -- [PB MOD TRACE]                     RightShoulder = cf(0.15, -0.05, -0.2, -10, 22, 85),
+                    LeftShoulder = cf(-0.15, -0.15, -0.4, 2, -38, -86),
+                    RightGrip = deagleSpinPose(1080),
+                },
+            },
+        },
+    },
+    DeagleReload = {
+        Loop = false,
+        FadeOut = 0.06,
+        Priority = PRIORITY_ACTION2,
+        Keyframes = {
             {
-                Name = "Set autoload",
-                Callback = function() -- Line: 4; upvalues: u17 (ref), u16 (ref), u32 (upval), I (val), u26 (val)
-                    local v1
-                    local Text = u17 and u17.Input and u17.Input.Text or u16
-
-                    if (Text and Text:match("^%s*(.-)%s*$") or "") == "" then
-                        u32:Notification({Title = "Autoload", Text = "Select a config first!", Duration = 3})
-                        return
-                    end
-
-                    I(v1)
-
-                    if u26 and u26.SetItemBadge then
-                        
-12:33:33 -- [PB SPREAD STATE]	----- CONTEXT ReplicatedStorage.SharedEngine.em.cm token=FireServer occurrence=2 offset=17896 range=17196-18596 -----
-12:33:33 -- [PB SPREAD STATE]	             Text = string.format("Set autoload to '%s'", v1),
-                    })
-                end,
+                Duration = 0.18,
+                Wait = 0,
+                Easing = E_SINE_OUT,
+                Poses = {
+                    RightShoulder = cf(0.14, 0.02, -0.18, -14, 26, 92),
+                    LeftShoulder = cf(-0.18, -0.26, -0.28, 8, -26, -60),
+                },
             },
             {
-                Name = "Clear autoload",
-                Callback = function() -- Line: 4; upvalues: ReplicatedStorage (upval), u26 (val), u32 (upval)
-                    local ex = ReplicatedStorage:FindFirstChild("ex")
-                    local InventoryPacketEvent = ex and ex:FindFirstChild("InventoryPacketEvent")
-
-                    if InventoryPacketEvent then
-                        local v1 = buffer.create(2)
-                        buffer.writeu8(v1, 0, 5)
-                        buffer.writeu8(v1, 1, 0)
-                        InventoryPacketEvent.FireServer(InventoryPacketEvent, v1)
-                    end
-
-                    if u26 and u26.SetItemBadge then
-                        u26:SetItemBadge(nil, nil)
-                    end
-
-                    u32:Notification({Title = "Autoload", Text = "Cleared autoload config", Duration = 2})
-                end,
-            }
-        )
-
-        local u93 = v2:CreateTextBox({Name = "Config Code", Placeholder = "config_code"})
-
-        function u32.OnShareCodeUpdated(a1) -- Line: 4
-            if setclipboard then
-                pcall(setclipboard, a1)
-            end
-        end
-
-        local u96 = {
-            ["й"] = "q",
-            ["ц"] = "w",
-            ["у"] = "e",
-         
-12:33:33 -- [PB SPREAD STATE]	PROGRESS	180/246	decompiled=181	failures=0	hits=15
-12:33:34 -- [PB SPREAD STATE]	PROGRESS	200/246	decompiled=201	failures=0	hits=15
-12:33:34 -- [PB SPREAD STATE]	PROGRESS	220/246	decompiled=219	failures=2	hits=15
-12:33:34 -- [PB SPREAD STATE]	HIT StarterPlayer.StarterPlayerScripts.dg bytes=454032 tokens=NoSpread,GetReliableEvent,GetUnreliableEvent,FireServer
-12:33:34 -- [PB SPREAD STATE]	----- CONTEXT StarterPlayer.StarterPlayerScripts.dg token=NoSpread occurrence=1 offset=448456 range=447756-449156 -----
-12:33:34 -- [PB SPREAD STATE]	n
-                    v1 = true
-
-                    if LocalPlayer:GetAttribute("IsAdminPanelOpen") ~= true then
-                        v1 = LocalPlayer:GetAttribute("IsTabCursor") == true
-                    end
-                end
-            end
-
-            if not v1 then
-                u11.MouseBehavior = Enum.MouseBehavior.LockCenter
-                u11.MouseIconEnabled = false
-            end
-        end
-    end
-
-    local function XN(a1)
-        -- Line: 4
-        -- upvalues: u111 (val), u354 (ref), u37 (val), u315 (val), u73 (val), u67 (val), u335 (val), u79 (val)
-        -- upvalues: Xf (val)
-        if u111.Visible and u354 ~= a1 then
-            u354 = a1
-            u37.SendNoSpreadVote(a1)
-
-            u315.TextColor3 = if not a1 then u67 else u73
-            u335.TextColor3 = if not a1 then u79 else u67
-
-            Xf()
-        end
-    end
-
-    u315.Activated:Connect(function()
-        -- Line: 4
-        -- upvalues: u111 (val), u354 (ref), u37 (val), u315 (val), u73 (val), u335 (val), u67 (val), Xf (val)
-        if u111.Visible then
-            if u354 == true then
-                return
-            end
-
-            u354 = true
-            u37.SendNoSpreadVote(true)
-
-            u315.TextColor3 = u73
-            u335.TextColor3 = u67
-
-            Xf()
-        end
-    end)
-
-    u335.Activated:Connect(function()
-        -- Line: 4
-        -- upvalues: u111 (va
-12:33:34 -- [PB SPREAD STATE]	----- CONTEXT StarterPlayer.StarterPlayerScripts.dg token=GetReliableEvent occurrence=1 offset=1717 range=1017-2417 -----
-12:33:34 -- [PB SPREAD STATE]	WaitForChild("PlayerGui")
-local SharedEngine = u21:WaitForChild("SharedEngine")
-local u48 = require(SharedEngine:WaitForChild("at"))
-local u55 = require(SharedEngine:WaitForChild("ax"))
-local u62 = require(SharedEngine:WaitForChild("fh"))
-local u69 = require(SharedEngine:WaitForChild("da"))
-local u76 = require(SharedEngine:WaitForChild("en"))
-local u83 = require(SharedEngine:WaitForChild("df"))
-local u90 = require(SharedEngine:WaitForChild("eh"))
-
-require((SharedEngine:WaitForChild("ft")))
-
-local u104 = require(SharedEngine:WaitForChild("fl"))
-local fv = require(SharedEngine:WaitForChild("fv"))
-local SV_BACKPACK_SYNC = u83.Opcodes.SV_BACKPACK_SYNC
-
-u83.GetUnreliableEvent()
-
-local u117 = u83.GetReliableEvent()
-local FireServer = u117.FireServer
-local u124 = Font.new("rbxassetid://12187375422", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-local u130 = Font.new("rbxassetid://12187375422", Enum.FontWeight.SemiBold, Enum.FontStyle.Normal)
-local u136 = Font.new("rbxassetid://12187375422", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
-local u142 = Font.new("rbxasset://fonts/families/Oswald.json", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
-local u143 = {
-    Knife = "rbxassetid://70960871195271",
-    Karambit = "rbxassetid://120751722413293",
-    Butterfly = "rbxassetid://111124636691005",
-    Balisong = "rbxassetid://111124636691005",
-    Deagle = "rbxassetid://130484320728025",
- 
-12:33:34 -- [PB SPREAD STATE]	HIT StarterPlayer.StarterPlayerScripts.cz bytes=181069 tokens=InvokeServer
-12:33:34 -- [PB SPREAD STATE]	----- CONTEXT StarterPlayer.StarterPlayerScripts.cz token=InvokeServer occurrence=1 offset=175433 range=174733-176133 -----
-12:33:34 -- [PB SPREAD STATE]	   end
-
-        local function Op(a1) -- Line: 4; upvalues: u22 (upval), u223 (val), OV (val)
-            local MedalAdminAction = (u22:FindFirstChild("ex") or u22):FindFirstChild("MedalAdminAction")
-            local u17 = if not MedalAdminAction then
-                nil
-            else
-                if not MedalAdminAction:IsA("RemoteFunction") then nil else MedalAdminAction
-
-            if not u17 then
-                u223.Text = "MedalAdminAction remote missing"
-                return
-            end
-
-            u223.Text = "Loading..."
-            task.spawn(function() -- Line: 4; upvalues: u17 (val), a1 (val), OV (upval), u223 (upval)
-                local success, err = pcall(u17.InvokeServer, u17, "get", a1)
-
-                if success then
-                    OV(err)
-                    return
-                end
-
-                u223.Text = "Invoke error"
-            end)
-        end
-
-        v2.MouseButton1Click:Connect(function() -- Line: 4; upvalues: u57 (val), u22 (upval), u223 (val), OV (val)
-            local v1 = tonumber(u57.Text)
-
-            if v1 and v1 > 0 then
-                local u7 = math.floor(v1)
-                local MedalAdminAction = (u22:FindFirstChild("ex") or u22):FindFirstChild("MedalAdminAction")
-                local u24 = if not MedalAdminAction then
-                    nil
-                else
-                    if not MedalAdminAction
-12:33:34 -- [PB SPREAD STATE]	----- CONTEXT StarterPlayer.StarterPlayerScripts.cz token=InvokeServer occurrence=3 offset=177519 range=176819-178219 -----
-12:33:34 -- [PB SPREAD STATE]	= "Invalid UserId"
-        end)
-
-        u320.MouseButton1Click:Connect(function() -- Line: 4; upvalues: u1 (ref), u22 (upval), OV (val)
-            if u1 <= 0 then
-                return
-            end
-
-            local MedalAdminAction = (u22:FindFirstChild("ex") or u22):FindFirstChild("MedalAdminAction")
-            local u18 = if not MedalAdminAction then
-                nil
-            else
-                if not MedalAdminAction:IsA("RemoteFunction") then nil else MedalAdminAction
-
-            if not u18 then
-                return
-            end
-
-            task.spawn(function() -- Line: 4; upvalues: u18 (val), u1 (upval), OV (upval)
-                local success, err = pcall(u18.InvokeServer, u18, "give_star", u1)
-
-                if success then
-                    OV(err)
-                end
-            end)
-        end)
-
-        u348.MouseButton1Click:Connect(function() -- Line: 4; upvalues: u1 (ref), u22 (upval), OV (val)
-            if u1 <= 0 then
-                return
-            end
-
-            local MedalAdminAction = (u22:FindFirstChild("ex") or u22):FindFirstChild("MedalAdminAction")
-            local u18 = if not MedalAdminAction then
-                nil
-            else
-                if not MedalAdminAction:IsA("RemoteFunction") then nil else MedalAdminAction
-
-            if not u18 then
-                return
-            end
-
-            task.spawn(
-12:33:35 -- [PB SPREAD STATE]	HIT Players.ink_lov2.PlayerScripts.cf bytes=871616 tokens=NoSpread,CalculateSpreadOffset,SpreadSeed,GetReliableEvent,GetUnreliableEvent,FireServer
-12:33:35 -- [PB SPREAD STATE]	----- CONTEXT Players.ink_lov2.PlayerScripts.cf token=NoSpread occurrence=1 offset=21843 range=21143-22543 -----
-12:33:35 -- [PB SPREAD STATE]	            if v1 then
-                    u68:PlayAnim("ButterflyHold", true)
-                    u68:PlayAnim("ButterflyEquip", true)
-
-                    return
-                end
-
-                Ru()
-            end
-        end
-    end
-
-    function u17.SetButterfly(a1) -- Line: 4; upvalues: Rq (val)
-        Rq()
-    end
-
-    ;(LocalPlayer:GetAttributeChangedSignal("Karambit")):Connect(Ru)
-    ;(LocalPlayer:GetAttributeChangedSignal("Butterfly")):Connect(Rq)
-    Ru()
-    Rq()
-end
-
-da.SetKarambit = u17.SetKarambit
-u2514.SetKarambit = u17.SetKarambit
-da.SetButterfly = u17.SetButterfly
-u2514.SetButterfly = u17.SetButterfly
-
-if u2058 then
-    u2058.HvHCombat = u17
-end
-
-local u3070 = {
-    NoSpread = false,
-    RapidFire = false,
-    UnhitableHitboxes = false,
-    AlwaysResolve = false,
-    InfWallbang = false,
-    InfAmmo = false,
-    X2Bhop = false,
-}
-u17.AdminModifiers = u3070
-
-do
-    local function v15(a1) -- Line: 4
-        return {
-            Enabled = a1,
-            Ragebot = true,
-            SilentAim = true,
-            AutoScope = true,
-            AutoStop = true,
-            AutoStopOptions = {Early = true, IfAir = false, FullStop = true, MoveBetweenShoots = false},
-            DoubleTap = false,
-            DoubleTapActive = false,
-            DoubleTapKey = "NONE",
-            DoubleTapMode = "Toggle",
-            TargetSelection = "Highest damage",
-           
-12:33:35 -- [PB SPREAD STATE]	----- CONTEXT Players.ink_lov2.PlayerScripts.cf token=NoSpread occurrence=2 offset=312882 range=312182-313582 -----
-12:33:35 -- [PB SPREAD STATE]	3 then
-                    return
-                end
-
-                local v1 = ReadSyncCrosshair(a1)
-
-                if v1 ~= "" then
-                    local v2 = es.Deserialize(v1)
-
-                    if u2818 then
-                        u2818(v2)
-                    end
-                end
-            end
-        )
-
-        u1452.RegisterHandler(
-            SV_ADMIN_SYNC,
-            function(a1, a2)
-                -- Line: 4
-                -- upvalues: ReadAdminSync (val), u3070 (upval), u2085 (upval), LocalPlayer (upval)
-                if a2 < 2 then
-                    return
-                end
-
-                local v1, v2, v3, v4 = ReadAdminSync(a1)
-                u3070.NoSpread = bit32.band(v1, 1) ~= 0
-                u3070.FriendlyFire = bit32.band(v1, 512) ~= 0
-                u3070.RapidFire = bit32.band(v1, 2) ~= 0
-                u3070.UnhitableHitboxes = bit32.band(v1, 4) ~= 0
-                u3070.AlwaysResolve = bit32.band(v1, 8) ~= 0
-                u3070.InfWallbang = bit32.band(v1, 16) ~= 0
-                u3070.InfAmmo = bit32.band(v1, 32) ~= 0
-                u3070.X2Bhop = bit32.band(v1, 64) ~= 0
-
-                u2085.SetInfWallbang(u3070.InfWallbang)
-                LocalPlayer:SetAttribute("EffectiveMods", v1)
-                LocalPlayer:SetAttribute("AdminRole", v4)
-                LocalPlayer:SetAttribute("ServerVisualizers", v2)
-        
-12:33:35 -- [PB SPREAD STATE]	----- CONTEXT Players.ink_lov2.PlayerScripts.cf token=NoSpread occurrence=3 offset=425522 range=424822-426222 -----
-12:33:35 -- [PB SPREAD STATE]	                       v10 = 0.003
-                                dispatch = 347
-                            elseif dispatch < 348 then
-                                dispatch = if not (u1428 < v10) then 349 else 348
-                            else
-                                u1428 = v10
-                                dispatch = 349
-                            end
-                        elseif dispatch < 351 then
-                            if dispatch < 350 then
-                                Walk = u2958.IsActionDown("Walk")
-                                v15 = u1958.GetInaccuracy(u1428, v55, v5, v13, v9, v11, u1302, Walk)
-                                dispatch = if not u3070.NoSpread then 351 else 350
-                            else
-                                v15 = 0
-                                v6 = 0
-                                dispatch = 352
-                            end
-                        elseif dispatch < 352 then
-                            v6 = v15
-                            dispatch = 352
-                        else
-                            dispatch = if not u3070.NoSpread then 354 else 353
-                        end
-                    elseif dispatch < 380 then
-                        if dispatch < 366 then
-                            if dispatch < 359 then
-                                if dispatch < 356 then
-                
-12:33:35 -- [PB SPREAD STATE]	----- CONTEXT Players.ink_lov2.PlayerScripts.cf token=GetReliableEvent occurrence=1 offset=7921 range=7221-8621 -----
-12:33:35 -- [PB SPREAD STATE]	s:FindFirstChild(LocalPlayer.Name)
-                or LocalPlayer.Character
-            local _localCollide = Character and Character:FindFirstChild("Collide") or localCollide
-            local v1 = if LocalPlayer:GetAttribute("Team") ~= "T" then
-                Vector3.new(-224.47000122070312, 838, -542.9000244140625)
-            else
-                Vector3.new(-334.1199951171875, 845, -759.4299926757812)
-
-            Rk(if not _localCollide then v1 else if not ((math.abs(_localCollide.Position.Y)) < 5000) then v1 else _localCollide.Position)
-        end)
-    end
-end
-
-local u2180 = require(u1748:WaitForChild("ds"))
-u2180.Init()
-
-local u2729 = u1934.GetUnreliableEvent()
-local u2752 = u1934.GetReliableEvent()
-local u2775 = 0
-local u2818 = nil
-local u2841 = nil
-local u2864 = nil
-local u2887 = nil
-local da = require(u1748:WaitForChild("da"))
-
-function da.OnLocalJumped(a1) -- Line: 4; upvalues: u2180 (val)
-    if u2180 and u2180.OnLocalPlayerJump then
-        u2180.OnLocalPlayerJump(a1)
-    end
-end
-
-function da.OnLocalLanded(a1) -- Line: 4; upvalues: u2180 (val)
-    if u2180 and u2180.OnLocalPlayerLand then
-        u2180.OnLocalPlayerLand(a1)
-    end
-end
-
-local EnumToId = eh.EnumToId
-local IdToEnum = eh.IdToEnum
-local u2958 = require(u1748:WaitForChild("en"))
-local u2980 = true
-local u3002 = false
-local u3024 = true
-local u3046 = false
-local u3068 = false
-local u409 = false
-local u
-12:33:35 -- [PB SPREAD STATE]	----- CONTEXT Players.ink_lov2.PlayerScripts.cf token=FireServer occurrence=1 offset=218689 range=217989-219389 -----
-12:33:35 -- [PB SPREAD STATE]	       u2414.ApplyWeapon()
-                end
-
-                if u17 then
-                    if u17.ResetDeltaSentCache then
-                        u17.ResetDeltaSentCache()
-                    end
-
-                    u17.DoubleTapChargedTicks = 0
-                    u17.DoubleTapIsCharging = false
-                    u17.DoubleTapShifting = false
-                    u17.DoubleTapRechargeCooldownTicks = 14
-
-                    if u17.ResetPeekAssist then
-                        u17.ResetPeekAssist()
-                    end
-
-                    if u17.ResetFakeLagQueue then
-                        u17.ResetFakeLagQueue()
-                    end
-                end
-
-                u2752.FireServer(u2752, WriteWorldSync(u2980, u3002, u3024))
-                u2795(true, true)
-            end
-        )
-
-        u1452.RegisterHandler(
-            SV_BACKPACK_SYNC,
-            function(a1, a2) -- Line: 4; upvalues: u67 (upval), da (upval)
-                if a2 < 3 then
-                    return
-                end
-
-                u67:Deserialize(a1, 1)
-
-                if da.OnLocalInventorySynced then
-                    da.OnLocalInventorySynced()
-                end
-            end
-        )
-
-        u1452.RegisterHandler(
-            SV_WEAPON_ACTION,
-            function(a1, a2)
-                -- Line: 4
-                -- upvalues: ReadServerWeaponAction (val), EnumToId 
-12:33:35 -- [PB SPREAD STATE]	----- CONTEXT Players.ink_lov2.PlayerScripts.cf token=FireServer occurrence=2 offset=498836 range=498136-499536 -----
-12:33:35 -- [PB SPREAD STATE]	
-                    if dispatch < 120 then
-                        dispatch = if not u29 then 121 else 120
-                    else
-                        u29(WeaponDropSwap, v5)
-
-                        dispatch = 121
-                    end
-                elseif dispatch < 117 then
-                    dispatch = if dispatch < 116 then
-                        if not WeaponDropSwap then 122 else 116
-                    else
-                        if u28 ~= WeaponDropSwap then 118 else 117
-                elseif dispatch < 118 then
-                    dispatch = if u29 then 119 else 118
-                else
-                    u28 = WeaponDropSwap
-                    u29 = WeaponDropSwap.FireServer
-                    dispatch = 119
-                end
-            end
-        end)
-
-        u60.InputEnded:Connect(function(a1, a2)
-            -- Line: 4
-            -- upvalues: u2958 (upval), LocalPlayer (upval), u1934 (upval), u1322 (upval), u1310 (upval), u1311 (upval)
-            -- upvalues: u68 (upval)
-            if a1.UserInputType == u2958.PrimaryAttack then
-                if LocalPlayer:GetAttribute("IsPlanting") == true then
-                    u1934.SendWeaponAction(6, "C4", u1322, u1310, u1311)
-
-                    if u68 then
-                        u68:StopAnim("C4Plant")
-                        u68:PlayAnim("C4Hold", true)
-                    end
-               
-12:33:35 -- [PB SPREAD STATE]	----- CONTEXT Players.ink_lov2.PlayerScripts.cf token=CalculateSpreadOffset occurrence=1 offset=450162 range=449462-450862 -----
-12:33:35 -- [PB SPREAD STATE]	 u1958.UniformRandomStream(v17)
-                        dispatch = if not u3070.NoSpread then 444 else 443
-                    end
-                elseif dispatch < 512 then
-                    if dispatch < 470 then
-                        if dispatch < 456 then
-                            if dispatch < 449 then
-                                if dispatch < 446 then
-                                    if dispatch < 444 then
-                                        v19 = 0
-                                        v20 = 0
-                                        dispatch = 445
-                                    elseif dispatch < 445 then
-                                        v21, v22 = u1958.CalculateSpreadOffset(v18, v15, v14)
-                                        v19 = v21
-                                        v20 = v22
-                                        dispatch = 445
-                                    else
-                                        v18 = math.cos(v44)
-                                        v17 = math.sin(v44)
-                                        v15 = math.cos(v60)
-                                        v14 = math.sin(v60)
-                                        v21 = Vector3.new(-v14 * v18, v17, -v15 * v18)
-                                        v22 = Vector3.new(v15, 0, -v14)
-                                        v24 = Vector3.new(-v14 * -v17
-12:33:35 -- [PB SPREAD STATE]	----- CONTEXT Players.ink_lov2.PlayerScripts.cf token=UpdateAccuracyPenalty occurrence=1 offset=657062 range=656362-657762 -----
-12:33:35 -- [PB SPREAD STATE]	ocal EquippedItem_3 = u67:GetEquippedItem()
-
-                                if not EquippedItem_3 then
-                                    u1428 = 0
-                                    u1429 = 0
-                                else
-                                    v10 = u1958.Weapons[EquippedItem_3.Id]
-
-                                    if v10 then
-                                        if not u1645(EquippedItem_3.Id) or not (u1272 > 0) then
-                                            v5 = 1
-                                        else
-                                            v5 = 2
-                                        end
-
-                                        v6, v2 = u1958.UpdateAccuracyPenalty(u1428, u1429, v10, v5, u1305, u1301, u1302, FIXED_DT, u1430, os.clock())
-                                        u1428 = v6
-                                        u1429 = v2
-                                    end
-                                end
-
-                                if u1273 then
-                                    v9 = os.clock()
-                                    local EquippedItem_4 = u67:GetEquippedItem()
-
-                                    if not EquippedItem_4 or not u1645(EquippedItem_4.Id) or u1267 then
-                                        u1273 = false
-                                        u1274 = 0
-                                    els
-12:33:35 -- [PB SPREAD STATE]	HIT Players.ink_lov2.PlayerScripts.dg bytes=454028 tokens=NoSpread,GetReliableEvent,GetUnreliableEvent,FireServer
-12:33:35 -- [PB SPREAD STATE]	----- CONTEXT Players.ink_lov2.PlayerScripts.dg token=NoSpread occurrence=1 offset=448452 range=447752-449152 -----
-12:33:35 -- [PB SPREAD STATE]	n
-                    v1 = true
-
-                    if LocalPlayer:GetAttribute("IsAdminPanelOpen") ~= true then
-                        v1 = LocalPlayer:GetAttribute("IsTabCursor") == true
-                    end
-                end
-            end
-
-            if not v1 then
-                u11.MouseBehavior = Enum.MouseBehavior.LockCenter
-                u11.MouseIconEnabled = false
-            end
-        end
-    end
-
-    local function XN(a1)
-        -- Line: 4
-        -- upvalues: u111 (val), u354 (ref), u37 (val), u315 (val), u73 (val), u67 (val), u335 (val), u79 (val)
-        -- upvalues: Xf (val)
-        if u111.Visible and u354 ~= a1 then
-            u354 = a1
-            u37.SendNoSpreadVote(a1)
-
-            u315.TextColor3 = if not a1 then u67 else u73
-            u335.TextColor3 = if not a1 then u79 else u67
-
-            Xf()
-        end
-    end
-
-    u315.Activated:Connect(function()
-        -- Line: 4
-        -- upvalues: u111 (val), u354 (ref), u37 (val), u315 (val), u73 (val), u335 (val), u67 (val), Xf (val)
-        if u111.Visible then
-            if u354 == true then
-                return
-            end
-
-            u354 = true
-            u37.SendNoSpreadVote(true)
-
-            u315.TextColor3 = u73
-            u335.TextColor3 = u67
-
-            Xf()
-        end
-    end)
-
-    u335.Activated:Connect(function()
-        -- Line: 4
-        -- upvalues: u111 (va
-12:33:35 -- [PB SPREAD STATE]	----- CONTEXT Players.ink_lov2.PlayerScripts.dg token=GetReliableEvent occurrence=1 offset=1713 range=1013-2413 -----
-12:33:35 -- [PB SPREAD STATE]	WaitForChild("PlayerGui")
-local SharedEngine = u21:WaitForChild("SharedEngine")
-local u48 = require(SharedEngine:WaitForChild("at"))
-local u55 = require(SharedEngine:WaitForChild("ax"))
-local u62 = require(SharedEngine:WaitForChild("fh"))
-local u69 = require(SharedEngine:WaitForChild("da"))
-local u76 = require(SharedEngine:WaitForChild("en"))
-local u83 = require(SharedEngine:WaitForChild("df"))
-local u90 = require(SharedEngine:WaitForChild("eh"))
-
-require((SharedEngine:WaitForChild("ft")))
-
-local u104 = require(SharedEngine:WaitForChild("fl"))
-local fv = require(SharedEngine:WaitForChild("fv"))
-local SV_BACKPACK_SYNC = u83.Opcodes.SV_BACKPACK_SYNC
-
-u83.GetUnreliableEvent()
-
-local u117 = u83.GetReliableEvent()
-local FireServer = u117.FireServer
-local u124 = Font.new("rbxassetid://12187375422", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-local u130 = Font.new("rbxassetid://12187375422", Enum.FontWeight.SemiBold, Enum.FontStyle.Normal)
-local u136 = Font.new("rbxassetid://12187375422", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
-local u142 = Font.new("rbxasset://fonts/families/Oswald.json", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
-local u143 = {
-    Knife = "rbxassetid://70960871195271",
-    Karambit = "rbxassetid://120751722413293",
-    Butterfly = "rbxassetid://111124636691005",
-    Balisong = "rbxassetid://111124636691005",
-    Deagle = "rbxassetid://130484320728025",
- 
-12:33:35 -- [PB SPREAD STATE]	PROGRESS	240/246	decompiled=238	failures=2	hits=19
-12:33:35 -- [PB SPREAD STATE]	HIT Players.ink_lov2.PlayerScripts.cz bytes=181065 tokens=InvokeServer
-12:33:35 -- [PB SPREAD STATE]	----- CONTEXT Players.ink_lov2.PlayerScripts.cz token=InvokeServer occurrence=1 offset=175429 range=174729-176129 -----
-12:33:35 -- [PB SPREAD STATE]	   end
-
-        local function Op(a1) -- Line: 4; upvalues: u22 (upval), u223 (val), OV (val)
-            local MedalAdminAction = (u22:FindFirstChild("ex") or u22):FindFirstChild("MedalAdminAction")
-            local u17 = if not MedalAdminAction then
-                nil
-            else
-                if not MedalAdminAction:IsA("RemoteFunction") then nil else MedalAdminAction
-
-            if not u17 then
-                u223.Text = "MedalAdminAction remote missing"
-                return
-            end
-
-            u223.Text = "Loading..."
-            task.spawn(function() -- Line: 4; upvalues: u17 (val), a1 (val), OV (upval), u223 (upval)
-                local success, err = pcall(u17.InvokeServer, u17, "get", a1)
-
-                if success then
-                    OV(err)
-                    return
-                end
-
-                u223.Text = "Invoke error"
-            end)
-        end
-
-        v2.MouseButton1Click:Connect(function() -- Line: 4; upvalues: u57 (val), u22 (upval), u223 (val), OV (val)
-            local v1 = tonumber(u57.Text)
-
-            if v1 and v1 > 0 then
-                local u7 = math.floor(v1)
-                local MedalAdminAction = (u22:FindFirstChild("ex") or u22):FindFirstChild("MedalAdminAction")
-                local u24 = if not MedalAdminAction then
-                    nil
-                else
-                    if not MedalAdminAction
-12:33:35 -- [PB SPREAD STATE]	----- CONTEXT Players.ink_lov2.PlayerScripts.cz token=InvokeServer occurrence=3 offset=177515 range=176815-178215 -----
-12:33:35 -- [PB SPREAD STATE]	= "Invalid UserId"
-        end)
-
-        u320.MouseButton1Click:Connect(function() -- Line: 4; upvalues: u1 (ref), u22 (upval), OV (val)
-            if u1 <= 0 then
-                return
-            end
-
-            local MedalAdminAction = (u22:FindFirstChild("ex") or u22):FindFirstChild("MedalAdminAction")
-            local u18 = if not MedalAdminAction then
-                nil
-            else
-                if not MedalAdminAction:IsA("RemoteFunction") then nil else MedalAdminAction
-
-            if not u18 then
-                return
-            end
-
-            task.spawn(function() -- Line: 4; upvalues: u18 (val), u1 (upval), OV (upval)
-                local success, err = pcall(u18.InvokeServer, u18, "give_star", u1)
-
-                if success then
-                    OV(err)
-                end
-            end)
-        end)
-
-        u348.MouseButton1Click:Connect(function() -- Line: 4; upvalues: u1 (ref), u22 (upval), OV (val)
-            if u1 <= 0 then
-                return
-            end
-
-            local MedalAdminAction = (u22:FindFirstChild("ex") or u22):FindFirstChild("MedalAdminAction")
-            local u18 = if not MedalAdminAction then
-                nil
-            else
-                if not MedalAdminAction:IsA("RemoteFunction") then nil else MedalAdminAction
-
-            if not u18 then
-                return
-            end
-
-            task.spawn(
-12:33:35 -- [PB SPREAD STATE]	SUMMARY	attempted=246	decompiled=244	failures=2	hitFiles=20
-12:33:35 -- [PB SPREAD STATE]	SAVED_DIR	PB_SPREAD_STATE_TRACE
-12:33:35 -- [PB SPREAD STATE]	========== DONE ==========
+                Duration = 0.24,
+                Wait = 0,
+                E
+12:55:21 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ed.k #2 keys=Reload range=19145-19925 ---
+12:55:21 -- [PB MOD TRACE]          Easing = E_SINE_OUT,
+                Poses = {
+                    RightShoulder = cf(0.18, -0.04, 0.1, 5, 18, 77),
+                    LeftShoulder = cf(-0.15, -0.18, -0.45, 10, -32, -84),
+                },
+            },
+        },
+    },
+    ScoutReload = {
+        Loop = false,
+        Priority = PRIORITY_ACTION2,
+        Keyframes = {
+            {
+                Duration = 0.18,
+                Wait = 0,
+                Easing = E_QUAD_OUT,
+                Poses = {
+                    RightShoulder = cf(0.08, -0.06, 0.2, 0, 18, 70),
+                    LeftShoulder = cf(-0.1, -0.16, -0.38, 8, -25, -65),
+                },
+            },
+            {
+                Duration = 0.28,
+                Wait = 0.02,
+                Easing = E_QUAD_IN,
+      
+12:55:21 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ed.k #3 keys=Reload range=26114-26894 ---
+12:55:21 -- [PB MOD TRACE]          Easing = E_SINE_OUT,
+                Poses = {
+                    RightShoulder = cf(0.18, -0.04, 0.1, 5, 18, 77),
+                    LeftShoulder = cf(-0.15, -0.18, -0.45, 10, -32, -84),
+                },
+            },
+        },
+    },
+    G3SG1Reload = {
+        Loop = false,
+        Priority = PRIORITY_ACTION2,
+        Keyframes = {
+            {
+                Duration = 0.18,
+                Wait = 0,
+                Easing = E_QUAD_OUT,
+                Poses = {
+                    RightShoulder = cf(0.08, -0.06, 0.2, 0, 18, 70),
+                    LeftShoulder = cf(-0.1, -0.16, -0.38, 8, -25, -65),
+                },
+            },
+            {
+                Duration = 0.28,
+                Wait = 0.02,
+                Easing = E_QUAD_IN,
+      
+12:55:21 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ed.k #4 keys=Reload range=32444-33224 ---
+12:55:21 -- [PB MOD TRACE]            Easing = E_SINE_OUT,
+                Poses = {
+                    RightShoulder = cf(0.18, -0.04, 0.1, 5, 18, 77),
+                    LeftShoulder = cf(-0.15, -0.18, -0.45, 10, -32, -84),
+                },
+            },
+        },
+    },
+    AWPReload = {
+        Loop = false,
+        Priority = PRIORITY_ACTION2,
+        Keyframes = {
+            {
+                Duration = 0.18,
+                Wait = 0,
+                Easing = E_QUAD_OUT,
+                Poses = {
+                    RightShoulder = cf(0.08, -0.06, 0.2, 0, 18, 70),
+                    LeftShoulder = cf(-0.1, -0.16, -0.38, 8, -25, -65),
+                },
+            },
+            {
+                Duration = 0.28,
+                Wait = 0.02,
+                Easing = E_QUAD_IN,
+      
+12:55:21 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ed.k #5 keys=Reload range=37504-38284 ---
+12:55:21 -- [PB MOD TRACE]         Easing = E_QUAD_OUT,
+                Poses = {
+                    RightShoulder = cf(0.16, 0.01, -0.16, -10, 22, 86),
+                    LeftShoulder = cf(-0.15, -0.09, -0.38, 2, -38, -87),
+                },
+            },
+        },
+    },
+    Tec9Reload = {
+        Loop = false,
+        FadeOut = 0.06,
+        Priority = PRIORITY_ACTION2,
+        Keyframes = {
+            {
+                Duration = 0.18,
+                Wait = 0,
+                Easing = E_SINE_OUT,
+                Poses = {
+                    RightShoulder = cf(0.14, 0.02, -0.18, -14, 26, 92),
+                    LeftShoulder = cf(-0.18, -0.26, -0.28, 8, -26, -60),
+                },
+            },
+            {
+                Duration = 0.24,
+                Wait = 0,
+                E
+12:55:21 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ed.k #6 keys=Reload range=42900-43680 ---
+12:55:21 -- [PB MOD TRACE]           Easing = E_SINE_OUT,
+                Poses = {
+                    RightShoulder = cf(0.16, 0.02, -0.16, -10, 22, 87),
+                    LeftShoulder = cf(-0.15, -0.08, -0.38, 2, -38, -88),
+                },
+            },
+        },
+    },
+    R8Reload = {
+        Loop = false,
+        FadeOut = 0.06,
+        Priority = PRIORITY_ACTION2,
+        Keyframes = {
+            {
+                Duration = 0.18,
+                Wait = 0,
+                Easing = E_SINE_OUT,
+                Poses = {
+                    RightShoulder = cf(0.14, 0.02, -0.18, -14, 26, 92),
+                    LeftShoulder = cf(-0.18, -0.26, -0.28, 8, -26, -60),
+                },
+            },
+            {
+                Duration = 0.24,
+                Wait = 0,
+                E
+12:55:21 -- [PB MOD TRACE] PROGRESS 111/184 ReplicatedStorage.SharedEngine.eh reason=SharedEngine
+12:55:21 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.eh bytes=27773 totalHits=95 displayed=36
+12:55:21 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.eh #1 keys=FireRate,Ammo,ReserveAmmo,Ammo range=939-2055 ---
+12:55:21 -- [PB MOD TRACE] w_2(0, -0.1, 0.2)
+        * Angles(1.5707963267948966, 1.5707963267948966, 2.792526803190927),
+    IsGrenade = false,
+    HandleSize = Vector3.new(0.4000000059604645, 0.4000000059604645, 0.4000000059604645),
+    HandleColor = nil,
+    DeployTime = 0.6366,
+    FireRate = 0.4,
+    ReloadTime = 0,
+    ReloadAmmoTime = 0,
+    Damage = 25,
+    HeadshotMultiplier = 1,
+    ArmorRatio = 1.7,
+    RangeModifier = 0.99,
+    Range = 4.8,
+    HitboxMultipliers = {1.2, 1, 1, 1, 1, 1, 1},
+    PenetrationPower = 0,
+    MaxBodyPenetrations = 1,
+    BodyPenetrationModifier = 0,
+    ClipSize = 0,
+    ReserveAmmo = 0,
+    Automatic = false,
+    Speed = {17.35, 17.35},
+    Spread = {0, 0},
+    Recovery = {
+        Duck = 0.5,
+        DuckFinal = 0.5,
+        Stand = 0.5,
+        StandFinal = 0.5,
+        TransitionStartBullet = 0,
+        TransitionEndBullet = 0,
+    },
+    Recoil = {
+        Seed = 0,
+        Angle = 0,
+        AngleVariance = 0,
+        Magnitude = 0,
+        MagnitudeVariance = 0,
+    },
+    Inaccuracy = {
+        Duck = {0, 0},
+        Stand = {0, 0},
+        Jump = {0, 0},
+        JumpInitial = {0, 
+12:55:21 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.eh #2 keys=FireRate,Ammo,ReserveAmmo,Ammo range=2861-4008 ---
+12:55:21 -- [PB MOD TRACE]  Angles(0, 3.141592653589793, 0) * CFrame.identity
+        * Angles(0, 0.3490658503988659, 0),
+    IsGrenade = false,
+    HandleSize = Vector3.new(0.4000000059604645, 0.4000000059604645, 0.4000000059604645),
+    HandleColor = nil,
+    DeployTime = 0.6442,
+    FireRate = 0.25,
+    ReloadTime = 2.233333,
+    ReloadAmmoTime = 0.883333,
+    Damage = 53,
+    HeadshotMultiplier = 3.9,
+    ArmorRatio = 1.864,
+    RangeModifier = 0.85,
+    Range = 350,
+    HitboxMultipliers = {3.9, 1, 1.25, 1, 1, 0.75, 0.75},
+    PenetrationPower = 2,
+    MaxBodyPenetrations = 2,
+    BodyPenetrationModifier = 0.75,
+    ClipSize = 7,
+    ReserveAmmo = 35,
+    Automatic = false,
+    Speed = {15.962, 15.962},
+    Spread = {0.0018, 0.0018},
+    Recovery = {
+        Duck = 0.25,
+        DuckFinal = 0.25,
+        Stand = 0.4,
+        StandFinal = 0.4,
+        TransitionStartBullet = 3,
+        TransitionEndBullet = 10,
+    },
+    Recoil = {
+        Seed = 1454,
+        Angle = 0,
+        AngleVariance = 60,
+        Magnitude = 55,
+        MagnitudeVariance = 18,
+    },
+    Inaccuracy = {
+        Duck = {0.0018, 0.0018},
+        Stand = {0.003024, 0.003024},
+   
+12:55:21 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.eh #3 keys=FireRate,Ammo,ReserveAmmo,Ammo range=5066-6205 ---
+12:55:21 -- [PB MOD TRACE] 589793, 0) * new_2(0.4, -0.2, 0)
+        * Angles(-0.2617993877991494, 0.3490658503988659, 0),
+    IsGrenade = false,
+    HandleSize = Vector3.new(0.4000000059604645, 0.4000000059604645, 0.4000000059604645),
+    HandleColor = nil,
+    DeployTime = 0.9676,
+    FireRate = 1.25,
+    ReloadTime = 1.885,
+    ReloadAmmoTime = 1.885,
+    Damage = 88,
+    HeadshotMultiplier = 4,
+    ArmorRatio = 1.7,
+    RangeModifier = 0.98,
+    Range = 1000,
+    HitboxMultipliers = {4, 1, 1.25, 1, 1, 0.75, 0.75},
+    PenetrationPower = 2.5,
+    MaxBodyPenetrations = 3,
+    BodyPenetrationModifier = 0.85,
+    ClipSize = 10,
+    ReserveAmmo = 90,
+    Automatic = false,
+    UnscopeAfterShot = true,
+    Speed = {15.962, 15.962},
+    Spread = {0.000252, 0.000207},
+    Recovery = {
+        Duck = 0.055783,
+        DuckFinal = 0.055783,
+        Stand = 0.142096,
+        StandFinal = 0.142096,
+        TransitionStartBullet = 2,
+        TransitionEndBullet = 5,
+    },
+    Recoil = {
+        Seed = 1278,
+        Angle = 0,
+        AngleVariance = 20,
+        Magnitude = 33,
+        MagnitudeVariance = 15,
+    },
+    Inaccuracy = {
+        Duck = {0.02378,
+12:55:21 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.eh #4 keys=FireRate,Ammo,Ammo range=7559-8695 ---
+12:55:21 -- [PB MOD TRACE] 92653589793, 0) * new_2(0.4, -0.2, 0)
+        * Angles(-0.2617993877991494, 0.3490658503988659, 0),
+    IsGrenade = false,
+    HandleSize = Vector3.new(0.4000000059604645, 0.4000000059604645, 0.4000000059604645),
+    HandleColor = nil,
+    DeployTime = 1,
+    FireRate = 0.25,
+    ReloadTime = 2.6,
+    ReloadAmmoTime = 2.6,
+    Damage = 80,
+    HeadshotMultiplier = 4,
+    ArmorRatio = 1.65,
+    RangeModifier = 0.98,
+    Range = 1000,
+    HitboxMultipliers = {4, 1, 1.25, 1, 1, 0.75, 0.75},
+    PenetrationPower = 2.5,
+    MaxBodyPenetrations = 3,
+    BodyPenetrationModifier = 0.85,
+    ClipSize = 20,
+    ReserveAmmo = 90,
+    Automatic = true,
+    Speed = {14.921, 8.328},
+    Spread = {0.0003, 0.0003},
+    Recovery = {
+        Duck = 0.388808,
+        DuckFinal = 0.388808,
+        Stand = 0.544331,
+        StandFinal = 0.544331,
+        TransitionStartBullet = 2,
+        TransitionEndBullet = 5,
+    },
+    Recoil = {
+        Seed = 29908,
+        Angle = 0,
+        AngleVariance = 30,
+        Magnitude = 30,
+        MagnitudeVariance = 4,
+    },
+    Inaccuracy = {
+        Duck = {0.01935, 0.001125},
+        Stand = {0.0258
+12:55:21 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.eh #5 keys=FireRate,Ammo,Ammo range=10019-11154 ---
+12:55:21 -- [PB MOD TRACE] 92653589793, 0) * new_2(0.4, -0.2, 0)
+        * Angles(-0.2617993877991494, 0.3490658503988659, 0),
+    IsGrenade = false,
+    HandleSize = Vector3.new(0.4000000059604645, 0.4000000059604645, 0.4000000059604645),
+    HandleColor = nil,
+    DeployTime = 1,
+    FireRate = 1.455,
+    ReloadTime = 3.6,
+    ReloadAmmoTime = 2,
+    Damage = 115,
+    HeadshotMultiplier = 4,
+    ArmorRatio = 1.95,
+    RangeModifier = 0.99,
+    Range = 1000,
+    HitboxMultipliers = {4, 1, 1.25, 1, 1, 0.75, 0.75},
+    PenetrationPower = 2.5,
+    MaxBodyPenetrations = 3,
+    BodyPenetrationModifier = 0.85,
+    ClipSize = 5,
+    ReserveAmmo = 30,
+    Automatic = false,
+    UnscopeAfterShot = true,
+    Speed = {13.88, 6.94},
+    Spread = {0.0002, 0.0002},
+    Recovery = {
+        Duck = 0.24671,
+        DuckFinal = 0.24671,
+        Stand = 0.34539,
+        StandFinal = 0.34539,
+        TransitionStartBullet = 2,
+        TransitionEndBullet = 5,
+    },
+    Recoil = {
+        Seed = 4100,
+        Angle = 0,
+        AngleVariance = 20,
+        Magnitude = 78,
+        MagnitudeVariance = 15,
+    },
+    Inaccuracy = {
+        Duck = {0.0606, 0.0015},
+  
+12:55:21 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.eh #6 keys=FireRate,Ammo,Ammo range=12474-13607 ---
+12:55:21 -- [PB MOD TRACE] 93, 0) * new_2(0.18, -0.05, -0.1)
+        * Angles(-0.17453292519943295, 0.2617993877991494, 0),
+    IsGrenade = false,
+    HandleSize = Vector3.new(0.4000000059604645, 0.4000000059604645, 0.4000000059604645),
+    HandleColor = nil,
+    DeployTime = 0.75,
+    FireRate = 0.12,
+    ReloadTime = 2.5,
+    ReloadAmmoTime = 1.4,
+    Damage = 33,
+    HeadshotMultiplier = 4,
+    ArmorRatio = 1.81,
+    RangeModifier = 0.79,
+    Range = 350,
+    HitboxMultipliers = {4, 1, 1.25, 1, 1, 0.75, 0.75},
+    PenetrationPower = 1,
+    MaxBodyPenetrations = 2,
+    BodyPenetrationModifier = 0.75,
+    ClipSize = 18,
+    ReserveAmmo = 90,
+    Automatic = false,
+    Speed = {16.656, 16.656},
+    Spread = {0.002, 0.
+12:55:21 -- [PB NS STATE]	State changed
+12:55:21 -- IsVipServer:	false
+12:55:21 -- AllAdminMods:	0
+12:55:21 -- AdminNoSpreadBit:	false
+12:55:21 -- NoSpreadRound:	false
+12:55:21 -- RoundNoSpreadVoteActive:	false
+12:55:21 -- NoSpreadVote:	
+12:55:21 -- State:	RoundEnded
