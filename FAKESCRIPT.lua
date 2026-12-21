@@ -91,12 +91,12 @@ local function repairPreviousPBSession()
     end
 
     if repaired > 0 then
-        print("[PB V26] repaired legacy Step hook(s): " .. tostring(repaired))
+        print("[PB V33] repaired legacy Step hook(s): " .. tostring(repaired))
     elseif oldToken > 0 then
-        warn("[PB V26] no legacy Step hook repaired; previous session will remain pass-through")
+        warn("[PB V33] no legacy Step hook repaired; previous session will remain pass-through")
     end
     if reset > 0 then
-        print("[PB V26] disabled previous feature state(s): " .. tostring(reset))
+        print("[PB V33] disabled previous feature state(s): " .. tostring(reset))
     end
     return repaired, oldToken, typeof(oldClean) == "function"
 end
@@ -160,10 +160,11 @@ local TOGGLES = {
 
 local CFG = {
 	Floor = false, Drop = 90, BhopSpeed = 80, WalkSpeed = 16, JumpPower = 50,
-	XRay = 0, AS_Reaction = 0.06, AutoStopRange = 350,
-	On = {}, Binds = {}, SliderBinds = {},
-	Pref = { BhopSpeed = 80, WalkSpeed = 16, JumpPower = 50, Drop = 90, XRay = 0, AS_Reaction = 0.06 },
-	BindVal = { bhop = 80, walk = 16, jump = 50, drop = 90, xray = 0, asr = 0.06 },
+    XRay = 0, AS_Reaction = 0.035, AutoStopRange = 350,
+    AutoStopPhase = "idle", AutoStopSpeed = 0,
+    On = {}, Binds = {}, SliderBinds = {},
+	Pref = { BhopSpeed = 80, WalkSpeed = 16, JumpPower = 50, Drop = 90, XRay = 0, AS_Reaction = 0.035 },
+	BindVal = { bhop = 80, walk = 16, jump = 50, drop = 90, xray = 0, asr = 0.035 },
 }
 for _, t in ipairs(TOGGLES) do CFG.On[t.id] = false; CFG.Binds[t.id] = nil end
 local BASE_WALK, BASE_JUMP = 16, 50
@@ -226,11 +227,11 @@ local SLIDERS = {
 			if applyXRay then applyXRay() end
 		end
 	end, step = 5, minv = 0, maxv = 100, base = 0 },
-	{ id = "asr", label = "AS Hold", field = "AS_Reaction", get = function() return CFG.Pref.AS_Reaction end, set = function(v)
+	{ id = "asr", label = "AS Release", field = "AS_Reaction", get = function() return CFG.Pref.AS_Reaction end, set = function(v)
 		if sliderBefore.asr == nil then sliderBefore.asr = CFG.AS_Reaction end
 		CFG.Pref.AS_Reaction = v
 		if sliderHot.asr ~= false then CFG.AS_Reaction = v end
-	end, step = 0.005, minv = 0.025, maxv = 0.08, fmt = "sec", base = 0.06 },
+	end, step = 0.005, minv = 0.025, maxv = 0.06, fmt = "sec", base = 0.035 },
 }
 local function rebuildSliderKeys()
 	if table.clear then table.clear(sliderKeyToId) else for k in pairs(sliderKeyToId) do sliderKeyToId[k] = nil end end
@@ -255,7 +256,6 @@ local autoStopActive = false
 local stopHoldUntil = 0
 local autoStopTargetLatched = false
 local autoStopLastTargetAt = 0
-local AUTO_STOP_TARGET_REARM = 0.075 -- target must leave the aim cone briefly before another stop pulse
 local stopReleaseUntil = 0 -- very short movement-tail guard after the brake pulse
 local lastWriteFlags, flagsDirty = 0, true
 local lastFloorX, lastFloorZ
@@ -512,11 +512,12 @@ local restoreStopCharacter -- assigned with the character stop helpers below
 local function hardUnlock(clearForce)
 	autoStopActive = false
 	stopHoldUntil = 0
+	CFG.AutoStopPhase = "idle"
 	autoStopTargetLatched = false
 	autoStopLastTargetAt = 0
 	stopReleaseUntil = 0
-	stopEngaged = false
-	noTargetFrames = 0
+    stopEngaged = false
+    noTargetFrames = 0
 	plantPos = nil
 	stopLockPos = nil
 	if clearForce ~= false then CFG.On.forcestop = false end
@@ -1168,7 +1169,7 @@ local function isEnemyShootable(enemyChar, eye, cam)
 		if dist > 0.75 and dist <= range then
 			local camDelta = part.Position - cam.CFrame.Position
 			if camDelta.Magnitude > 0.1 then
-				local needDot = dist > 140 and 0.55 or 0.72
+				local needDot = dist > 140 and 0.82 or 0.90
 				if look:Dot(camDelta.Unit) >= needDot
 					and rayClearToCharacter(eye, part.Position, enemyChar) then
 					lastHitName = "aim-" .. part.Name
@@ -1360,55 +1361,58 @@ local function findDrModule()
 	return nil
 end
 
--- Auto Stop is a short brake pulse, not a permanent freeze while the crosshair
--- remains on an enemy. The target latch prevents every render frame from
--- extending the same stop window; the latch rearms only after aim leaves the
--- target for AUTO_STOP_TARGET_REARM seconds.
+-- V33 rewritten Auto Stop state machine.
+-- Keep one stable stop state while a verified enemy remains inside the aim cone.
+-- The old pulse logic repeatedly turned input blocking ON/OFF as velocity crossed
+-- two thresholds; that produced the visible jitter and let held WASD through.
+local AUTO_STOP_TAIL = 0.010
+
 local function engageAutoStopNow()
-	local now = os.clock()
-	if autoStopActive and now < stopHoldUntil then return end
-	autoStopActive = true
-	local requested = tonumber(CFG.AS_Reaction) or 0.06
-	-- 25–80 ms lets the movement step and planar brake settle without the old
-	-- forced 120–160 ms minimum.
-	local hold = math.clamp(requested, 0.025, 0.08)
-	stopHoldUntil = now + hold
-	stopEngaged = true
-	if not nsControllerIsCurrent() then nsNextScan = 0 end
-	pcall(syncGameNoSpread)
+    local now = os.clock()
+    local wasActive = autoStopActive
+    autoStopActive = true
+    autoStopTargetLatched = true
+    autoStopLastTargetAt = now
+    stopHoldUntil = now + math.clamp(tonumber(CFG.AS_Reaction) or 0.035, 0.025, 0.06)
+    stopReleaseUntil = 0
+    stopEngaged = true
+    CFG.AutoStopPhase = "tracking"
+    local root = getRoot()
+    local velocity = root and root.AssemblyLinearVelocity or Vector3.zero
+    CFG.AutoStopSpeed = Vector3.new(velocity.X, 0, velocity.Z).Magnitude
+    if not wasActive then
+        nsNextScan = 0
+        pcall(syncGameNoSpread)
+    end
 end
 
 local function updateAutoStopTargetState(sawTarget)
     local now = os.clock()
-    if not sawTarget then
-        if autoStopTargetLatched and now - autoStopLastTargetAt >= AUTO_STOP_TARGET_REARM then
-            autoStopTargetLatched = false
-        end
-        if now >= stopHoldUntil then
-            autoStopActive = false
-            stopEngaged = false
-        end
+    if sawTarget then
+        -- Do not use a low-speed threshold to release the stop. Doing so causes
+        -- the stop to disengage the instant velocity reaches zero, then re-engage
+        -- when the held movement key accelerates again (the old run-in-place loop).
+        engageAutoStopNow()
         return
     end
 
-    autoStopLastTargetAt = now
-    autoStopTargetLatched = true
+    local timeSinceTarget = now - (autoStopLastTargetAt or 0)
+    if autoStopActive and timeSinceTarget <= math.clamp(tonumber(CFG.AS_Reaction) or 0.035, 0.025, 0.06) then
+        CFG.AutoStopPhase = "release-grace"
+        return
+    end
 
-    local root = getRoot()
-    local velocity = root and root.AssemblyLinearVelocity or Vector3.zero
-    local planarSpeed = Vector3.new(velocity.X, 0, velocity.Z).Magnitude
-
-    -- Do not keep freezing a stationary player. If the game/movement code
-    -- injects momentum again while the target remains valid, issue another
-    -- short brake pulse instead of relying on a single pulse per target.
-    if planarSpeed > 0.85 then
-        if not autoStopActive or now >= stopHoldUntil then
-            engageAutoStopNow()
-        end
-    elseif planarSpeed <= 0.35 then
+    if autoStopActive then
         autoStopActive = false
+        autoStopTargetLatched = false
         stopEngaged = false
-        stopHoldUntil = math.min(stopHoldUntil, now)
+        stopHoldUntil = now + AUTO_STOP_TAIL
+        stopReleaseUntil = now + AUTO_STOP_TAIL
+        CFG.AutoStopPhase = "tail"
+    elseif now >= stopHoldUntil then
+        stopHoldUntil = 0
+        autoStopTargetLatched = false
+        CFG.AutoStopPhase = "idle"
     end
 end
 
@@ -1443,7 +1447,10 @@ local function installDDMoveInputHook()
 	local okHook = pcall(function()
 		original = hf(target, function(...)
 			if SESSION ~= ENV.PB_SESSION then return original(...) end
-			refreshAutoStopFromCachedTarget()
+            -- Refresh the cached target before the game serializes this movement step.
+            if CFG.On.autostop and not CFG.On.forcestop then
+                refreshAutoStopFromCachedTarget()
+            end
 			if not wantMoveBlock() then return original(...) end
 			local n = select("#", ...)
 			local args = { ... }
@@ -1485,7 +1492,6 @@ local function installDPFreezeHook()
 	local okHook = pcall(function()
 		original = hf(target, function(...)
 			if SESSION ~= ENV.PB_SESSION then return original(...) end
-			refreshAutoStopFromCachedTarget()
 			if not wantMoveBlock() then return original(...) end
 			local n = select("#", ...)
 			local args = { ... }
@@ -1506,7 +1512,6 @@ end
 local function installStepHook()
 	-- Retry independently: the caller module may not be required yet when this script starts.
 	pcall(installDDMoveInputHook)
-	pcall(installDPFreezeHook)
 	if hooked then return true end
 	local now = os.clock()
 	if now - lastInstallAttempt < 3 then return false end
@@ -1525,6 +1530,10 @@ local function installStepHook()
             -- Never call `step` here: it is the hooked target and can recurse.
 			return oldStep(...)
 		end
+        -- Update target state at the movement/weapon simulation boundary to avoid one-frame lag.
+        if CFG.On.autostop and not CFG.On.forcestop and os.clock() >= spawnUnlockUntil then
+            refreshAutoStopFromCachedTarget()
+        end
 		if not needsStepRewrite() then
 			plantPos = nil
 			stopEngaged = false
@@ -1539,9 +1548,6 @@ local function installStepHook()
 		local n = select("#", ...)
 		local args = { ... }
 		-- same-tick engage from cached LOS (RenderStep updates cache fast)
-		if CFG.On.autostop and not CFG.On.forcestop and os.clock() >= spawnUnlockUntil then
-			updateAutoStopTargetState(hasTargetableEnemyCached())
-		end
 		local stopNow = isStopping()
 		local fall = CFG.On.fallmap == true
 		local postStop = (not stopNow) and os.clock() < stopReleaseUntil
@@ -1552,8 +1558,6 @@ local function installStepHook()
                 -- once after OFF so the next native step starts at base speed.
                 args[16] = 1
                 pendingCustomSpeedReset = false
-            elseif stopNow or postStop then
-				args[16] = 0
 			elseif wantNoclip() then
 				args[16] = 1
 			elseif CFG.On.customspeed then
@@ -1572,31 +1576,25 @@ local function installStepHook()
 		end
 
 		if stopNow then
-			-- The supplied s.dr dump confirms argument 23 is the native freeze flag.
-			-- Do not require optional argument 24: some call paths omit that tail.
-			if n >= 23 and typeof(args[23]) == "boolean" then
-				args[23] = true
-				moveHookState.stepFreezeSeen = true
-			end
-			-- Keep the existing fallback position/velocity lock as well.
-			if stopLockPos == nil then
-				if typeof(args[1]) == "Vector3" then
-					stopLockPos = args[1]
-				else
-					local r = getRoot()
-					if r then stopLockPos = r.Position end
-				end
-			end
-			if stopLockPos and typeof(args[1]) == "Vector3" then
-				args[1] = stopLockPos
-			end
-			if typeof(args[2]) == "Vector3" then
-				args[2] = Vector3.zero
-			end
-			if n >= 9 and typeof(args[9]) == "boolean" then args[9] = false end
-			if n >= 10 and typeof(args[10]) == "number" then args[10] = 0 end
-			if n >= 12 and typeof(args[12]) == "boolean" then args[12] = false end
-			if n >= 16 and typeof(args[16]) == "number" then args[16] = 0 end
+            -- V33 native movement neutralization:
+            -- * args[23] is the verified s.dr native freeze gate (no CFrame pinning).
+            -- * args[16] is the movement multiplier; setting it to zero prevents
+            --   held WASD from adding fresh horizontal speed during the brake.
+            -- * Preserve Y velocity when airborne; use the native freeze flag only
+            --   when the previous movement step says the character was grounded.
+            if n >= 16 and typeof(args[16]) == "number" then
+                args[16] = 0
+            end
+            if n >= 23 and typeof(args[23]) == "boolean" and prevOnGround then
+                args[23] = true
+                moveHookState.stepFreezeSeen = true
+            end
+            if n >= 9 and typeof(args[9]) == "boolean" then args[9] = false end
+            if n >= 12 and typeof(args[12]) == "boolean" and prevOnGround then args[12] = false end
+            if typeof(args[2]) == "Vector3" then
+                local v = args[2]
+                args[2] = Vector3.new(0, v.Y, 0)
+            end
 		else
 			stopLockPos = nil
 		end
@@ -1635,13 +1633,18 @@ local function installStepHook()
 		if stopNow then
 			stopEngaged = true
 			stopZeroCount += 1
-			stopReleaseUntil = os.clock() + 0.025 -- short tail guard; previous 100 ms felt like a second stop
+			stopReleaseUntil = os.clock() + AUTO_STOP_TAIL
 			if typeof(rets[2]) == "Vector3" then
-				rets[2] = Vector3.zero
+				local v = rets[2]
+				rets[2] = Vector3.new(0, v.Y, 0)
 			end
-			if stopLockPos and typeof(rets[1]) == "Vector3" then
-				rets[1] = stopLockPos
-			end
+            if #rets >= 3 and typeof(rets[3]) == "boolean" then
+                prevOnGround = rets[3]
+                if rets[3] then jumpArmed = true end
+            end
+            local rootNow = getRoot()
+            local actualVelocity = rootNow and rootNow.AssemblyLinearVelocity or Vector3.zero
+            CFG.AutoStopSpeed = Vector3.new(actualVelocity.X, 0, actualVelocity.Z).Magnitude
 			liveSpd = 0
 			return unpack(rets, 1, #rets)
 		end
@@ -1663,7 +1666,8 @@ local function installStepHook()
 			-- right after stop: keep vel dead so Custom Bhop doesn't snap you to 180
 			if postStop then
 				if typeof(rets[2]) == "Vector3" then
-					rets[2] = Vector3.zero
+					local v = rets[2]
+					rets[2] = Vector3.new(0, v.Y, 0)
 				end
 				liveSpd = 0
 				prevOnGround = (rets[3] == true)
@@ -1861,99 +1865,47 @@ end
 
 local moveClearHumanoids = 0
 local moveClearCalls = 0
-local stopHumanoidOriginals = setmetatable({}, { __mode = "k" })
 local stopBrakeCalls = 0
 local stopBrakeWrites = 0
 
 restoreStopCharacter = function()
-	for hum, saved in pairs(stopHumanoidOriginals) do
-		if hum and hum.Parent then
-			pcall(function()
-				-- Restore only our own zero. Do not overwrite a newer game speed
-				-- value if the game changed WalkSpeed while the stop was active.
-				if hum.WalkSpeed == 0 and typeof(saved.walkSpeed) == "number" then
-					hum.WalkSpeed = saved.walkSpeed
-				end
-			end)
-		end
-		stopHumanoidOriginals[hum] = nil
-	end
+    -- V33 never writes Humanoid.WalkSpeed or assembly velocities, so there is
+    -- nothing to restore. This remains as a compatibility cleanup entry point.
+    moveClearHumanoids = 0
 end
 
 local function hardLockRoot()
-	-- This is a true planar brake, not just an input freeze. The previous
-	-- version zeroed the game's calculated velocity but left residual assembly
-	-- momentum untouched, so the character kept sliding and the weapon still
-	-- saw movement for part of the stop window.
-	if not wantMoveBlock() then
-		moveClearHumanoids = 0
-		if restoreStopCharacter then restoreStopCharacter() end
-		return
-	end
-	stopBrakeCalls += 1
-	local seenAssemblies = {}
-	local function zeroPartAssembly(part)
-		if not (part and part:IsA("BasePart")) then return end
-		local assembly = part.AssemblyRootPart or part
-		if seenAssemblies[assembly] then return end
-		seenAssemblies[assembly] = true
-		pcall(function()
-			local v = assembly.AssemblyLinearVelocity
-			-- Clear even tiny planar residue; keep Y intact so jumping/falling is unaffected.
-			if math.abs(v.X) > 0.0005 or math.abs(v.Z) > 0.0005 then
-				assembly.AssemblyLinearVelocity = Vector3.new(0, v.Y, 0)
-				stopBrakeWrites += 1
-			end
-			local av = assembly.AssemblyAngularVelocity
-			if av.Magnitude > 0.02 then assembly.AssemblyAngularVelocity = Vector3.zero end
-		end)
-	end
-	local root = getRoot()
-	zeroPartAssembly(root)
-	local localChars = workspace:FindFirstChild("Characters")
-	local gameChar = localChars and localChars:FindFirstChild(LP.Name)
-	local function zeroCharacterRoots(model)
-		if not model then return end
-		-- Some builds expose a separate collision/root part; others split the
-		-- character into several assemblies. Brake every BasePart assembly once
-		-- instead of relying on only three hard-coded names.
-		for _, inst in ipairs(model:GetDescendants()) do
-			if inst:IsA("BasePart") then zeroPartAssembly(inst) end
-		end
-		if model:IsA("Model") and model.PrimaryPart then
-			zeroPartAssembly(model.PrimaryPart)
-		end
-	end
-	zeroCharacterRoots(LP.Character)
-	if gameChar ~= LP.Character then zeroCharacterRoots(gameChar) end
-	local seen = {}
-	local count = 0
-	local function clearModel(model)
-		if not model then return end
-		for _, inst in ipairs(model:GetDescendants()) do
-			if inst:IsA("Humanoid") and not seen[inst] then
-				seen[inst] = true
-				local saved = stopHumanoidOriginals[inst]
-				if not saved then
-					saved = { walkSpeed = inst.WalkSpeed }
-					stopHumanoidOriginals[inst] = saved
-				elseif inst.WalkSpeed ~= 0 then
-					-- Track a live nonzero value before re-applying our stop value.
-					saved.walkSpeed = inst.WalkSpeed
-				end
-				local ok = pcall(function()
-					if inst.WalkSpeed ~= 0 then inst.WalkSpeed = 0 end
-					inst:Move(Vector3.zero, false)
-				end)
-				if ok then count += 1 end
-			end
-		end
-	end
-	clearModel(LP.Character)
-	local chars = workspace:FindFirstChild("Characters")
-	clearModel(chars and chars:FindFirstChild(LP.Name))
-	moveClearHumanoids = count
-	moveClearCalls += 1
+    if not wantMoveBlock() then
+        moveClearHumanoids = 0
+        return
+    end
+
+    stopBrakeCalls += 1
+    moveClearHumanoids = 0
+    local seen = {}
+    local function neutralizeAll(model)
+        if not model then return end
+        for _, inst in ipairs(model:GetDescendants()) do
+            if inst:IsA("Humanoid") and not seen[inst] then
+                seen[inst] = true
+                local ok = pcall(function()
+                    inst:Move(Vector3.zero, false)
+                end)
+                if ok then
+                    moveClearHumanoids += 1
+                    stopBrakeWrites += 1
+                end
+            end
+        end
+    end
+
+    -- Submit zero input after ordinary controls have run. Do not mutate assembly
+    -- velocity, angular velocity, WalkSpeed, or CFrame here: the game solver owns them.
+    neutralizeAll(LP.Character)
+    local chars = workspace:FindFirstChild("Characters")
+    local liveCharacter = chars and chars:FindFirstChild(LP.Name)
+    if liveCharacter ~= LP.Character then neutralizeAll(liveCharacter) end
+    moveClearCalls += 1
 end
 
 -- Auto Stop also enables the exact client weapon fire-path NoSpread branch
@@ -1992,9 +1944,10 @@ local function installMoveSpoof()
 			end
 			return false
 		end
+		-- Only spoof planar speed for spread calculations. Do not falsify vertical
+        -- velocity: that can interfere with jump/fall state and create animation jitter.
 		wrap("GetPlanarSpeed", function() return 0 end)
-		wrap("GetVerticalVelocity", function() return 0 end)
-		return moveSpoofMethods.GetPlanarSpeed == true or moveSpoofMethods.GetVerticalVelocity == true
+		return moveSpoofMethods.GetPlanarSpeed == true
 	end)
 	if ok and wrapped then moveSpoofDone = true end
 	installMoveKeyBlock(true)
@@ -2004,7 +1957,6 @@ end
 local function tickLive()
 	if not hooked then installStepHook() end
 	pcall(installDDMoveInputHook)
-	pcall(installDPFreezeHook)
 	local stopTag = "as-off"
 	if CFG.On.forcestop then stopTag = "FORCE"
 	elseif autoStopActive or os.clock() < stopHoldUntil then stopTag = "STOP"
@@ -2015,10 +1967,12 @@ local function tickLive()
 	if not needsStepRewrite() then extra ..= " passthru" end
 	local nsState = nsControllerIsCurrent() and (wantClientNoSpread() and "ON" or "CACHED")
 		or (wantClientNoSpread() and "SCAN" or "OFF")
-	status = string.format("dd=%s m0=%d held=%d dp=%s/%d a23=%s cas=%s key=%s/%s hum=%s pm=%s mv=%d clr=%d brake=%d/%d hits=%d z=%d hit=%s %s%s r=%.2f vi=%s up=%d ev=%d heldK=%d NS=%s",
+	status = string.format("AS=%s spd=%.2f dd=%s m0=%d held=%d dp=%s/%d a23=%s cas=%s key=%s/%s hum=%s pm=%s mv=%d clr=%d brake=%d/%d hits=%d z=%d hit=%s %s%s r=%.2f vi=%s up=%d ev=%d heldK=%d NS=%s",
+		CFG.AutoStopPhase, CFG.AutoStopSpeed,
 		moveHookState.ddStep and "YES" or "no",
 		moveHookState.ddStepCalls, moveHookState.ddStepHeldCalls,
-		moveHookState.dpFreeze and (moveHookState.dpFreezeSeen and "YES" or "Y") or "no",
+        "off", -- V33 deliberately disables the old conflicting DP freeze hook
+
 		moveHookState.dpFreezeHits,
 		moveHookState.stepFreezeSeen and "Y" or "-",
 		moveSinkBound and "SINK" or "-",
@@ -2063,7 +2017,7 @@ else
     pcall(function() gui.Parent = CoreGui end)
 end
 if not gui.Parent then
-    warn("[PB V27] ScreenGui could not be parented to PlayerGui/CoreGui")
+    warn("[PB V33] ScreenGui could not be parented to PlayerGui/CoreGui")
     return
 end
 
@@ -2124,8 +2078,8 @@ local THEMES = {
 	},
 }
 local themeName = "obsidian"
-local GLASS_MAIN_OPACITY = 0.30
-local GLASS_PANEL_OPACITY = 0.34
+local GLASS_MAIN_OPACITY = 0.45
+local GLASS_PANEL_OPACITY = 0.48
 local COL = {}
 for k, v in pairs(THEMES[themeName]) do COL[k] = v end
 
@@ -2174,7 +2128,7 @@ local function addGloss(parent, heightScale)
 	gloss.Name = "Gloss"
 	gloss.Size = UDim2.new(1, 0, heightScale or 0.34, 0)
 	gloss.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-	gloss.BackgroundTransparency = 0.91
+	gloss.BackgroundTransparency = 0.86
 	gloss.BorderSizePixel = 0
 	gloss.ZIndex = (parent.ZIndex or 1) + 1
 	gloss.Active = false
@@ -2182,12 +2136,65 @@ local function addGloss(parent, heightScale)
 	addCorner(gloss, 20)
 	local gg = addGrad(gloss, Color3.fromRGB(255, 255, 255), Color3.fromRGB(255, 255, 255), 90)
 	gg.Transparency = NumberSequence.new({
-		NumberSequenceKeypoint.new(0, 0.60),
-		NumberSequenceKeypoint.new(0.55, 0.91),
+		NumberSequenceKeypoint.new(0, 0.42),
+		NumberSequenceKeypoint.new(0.55, 0.84),
 		NumberSequenceKeypoint.new(1, 1),
 	})
 	return gloss
 end
+
+local function bindGlassButtonMotion(button, baseTransparency)
+    if not button or button:GetAttribute("PB_GlassMotionBound") then return end
+    button:SetAttribute("PB_GlassMotionBound", true)
+    button.AutoButtonColor = false
+    local scale = Instance.new("UIScale")
+    scale.Name = "GlassPressScale"
+    scale.Scale = 1
+    scale.Parent = button
+    local stroke = button:FindFirstChildOfClass("UIStroke")
+    local activeTween
+    local pressed = false
+    local function animate(down, hovered)
+        if activeTween then activeTween:Cancel() end
+        local targetScale = down and 0.965 or (hovered and 1.012 or 1)
+        activeTween = TweenService:Create(scale,
+            TweenInfo.new(down and 0.075 or 0.15, Enum.EasingStyle.Quart,
+                down and Enum.EasingDirection.Out or Enum.EasingDirection.Out),
+            { Scale = targetScale }
+        )
+        activeTween:Play()
+        if stroke then
+            local st = TweenService:Create(stroke,
+                TweenInfo.new(0.14, Enum.EasingStyle.Sine, Enum.EasingDirection.Out),
+                { Transparency = down and 0.08 or (hovered and 0.16 or 0.40) }
+            )
+            st:Play()
+        end
+        if button:IsA("TextButton") then
+            local targetTransparency = down and 0.08 or (hovered and 0.20 or baseTransparency or 0.34)
+            TweenService:Create(button,
+                TweenInfo.new(0.14, Enum.EasingStyle.Sine, Enum.EasingDirection.Out),
+                { BackgroundTransparency = targetTransparency }
+            ):Play()
+        end
+    end
+    button.MouseButton1Down:Connect(function()
+        pressed = true
+        animate(true, true)
+    end)
+    button.MouseButton1Up:Connect(function()
+        pressed = false
+        animate(false, true)
+    end)
+    button.MouseEnter:Connect(function()
+        if not pressed then animate(false, true) end
+    end)
+    button.MouseLeave:Connect(function()
+        pressed = false
+        animate(false, false)
+    end)
+end
+
 
 local shell = Instance.new("Frame")
 shell.Name = "Shell"
@@ -2234,12 +2241,16 @@ main.Active = true
 main.ClipsDescendants = true
 main.ZIndex = 2
 main.Parent = shell
+local uiMotionScale = Instance.new("UIScale")
+uiMotionScale.Name = "GlassMotionScale"
+uiMotionScale.Scale = 1
+uiMotionScale.Parent = main
 addCorner(main, 24)
 local mainGrad = addGrad(main, COL.g0, COL.g1, 135)
 mainGrad.Transparency = NumberSequence.new({
-	NumberSequenceKeypoint.new(0, 0.28),
-	NumberSequenceKeypoint.new(0.48, 0.40),
-	NumberSequenceKeypoint.new(1, 0.54),
+	NumberSequenceKeypoint.new(0, 0.38),
+	NumberSequenceKeypoint.new(0.48, 0.52),
+	NumberSequenceKeypoint.new(1, 0.66),
 })
 addStroke(main, Color3.fromRGB(255, 236, 204), 1.25)
 local mainStroke = main:FindFirstChildOfClass("UIStroke")
@@ -2249,8 +2260,8 @@ if mainStroke then
 	mainStroke.Thickness = 1.1
 end
 
--- Early Liquid Glass treatment restored: deep black glass, a few large orbital rings,
--- one soft bloom and a single slow reflection. No diamonds, dense dots or crossing facets.
+-- Liquid-glass engraving layer: topographic contours, faceted diagrams, instrument ticks,
+-- circuit traces and floating dust. Decorations stay behind the functional panels.
 local innerGlassRim = Instance.new("Frame")
 innerGlassRim.Name = "InnerGlassRim"
 innerGlassRim.Size = UDim2.new(1, -6, 1, -6)
@@ -2264,7 +2275,7 @@ addCorner(innerGlassRim, 21)
 local innerRimStroke = Instance.new("UIStroke")
 innerRimStroke.Color = COL.accent
 innerRimStroke.Thickness = 0.7
-innerRimStroke.Transparency = 0.64
+innerRimStroke.Transparency = 0.54
 innerRimStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 innerRimStroke.Parent = innerGlassRim
 
@@ -2360,36 +2371,91 @@ local function addDotCluster(name, x, y, rows, columns, spacing, color, transpar
 end
 
 local orbitStrokes = {}
--- Three separated decorative islands. No concentric stacks, crossing constellations,
--- or dot fields sitting on top of the main shapes.
-orbitStrokes[#orbitStrokes + 1] = addPatternRing("CompassHalo", 646, 72, 112, patternA, 0.48, 1.35)
+local contourAccents = {}
+local animatedDiamonds = {}
 
--- Compass ticks sit outside the halo and do not cross through its center.
-for i = 0, 7 do
-    local angle = math.rad(i * 45)
-    local cx, cy = 702, 128
-    local r1, r2 = 66, (i % 2 == 0) and 78 or 73
-    local x1, y1 = cx + math.cos(angle) * r1, cy + math.sin(angle) * r1
-    local x2, y2 = cx + math.cos(angle) * r2, cy + math.sin(angle) * r2
-    addPatternLine("CompassTick" .. i, x1, y1, x2, y2, patternB, 0.52, 1.4)
+-- Dense, fine topographic contours. The loops are separated into corner islands
+-- so the pattern reads as intentional glass engraving rather than tangled scribbles.
+local function addContourLoop(name, cx, cy, rx, ry, color, transparency, phase, segments)
+    local result = {}
+    local count = segments or 26
+    local previous
+    for step = 0, count do
+        local angle = (step / count) * math.pi * 2
+        local ripple = 1 + 0.035 * math.sin(angle * 3 + (phase or 0))
+                    + 0.018 * math.cos(angle * 5 + (phase or 0) * 0.7)
+        local point = Vector2.new(
+            cx + math.cos(angle) * rx * ripple,
+            cy + math.sin(angle) * ry * ripple
+        )
+        if previous then
+            local line = addPatternLine(name .. "_" .. step,
+                previous.X, previous.Y, point.X, point.Y,
+                color, transparency, 0.9)
+            result[#result + 1] = line
+        end
+        previous = point
+    end
+    if #result > 0 then
+        contourAccents[#contourAccents + 1] = result[math.floor(#result * 0.32) + 1]
+        contourAccents[#contourAccents + 1] = result[math.floor(#result * 0.76) + 1]
+    end
+    return result
 end
 
--- A clean stepped circuit motif in the lower-left margin.
-local circuit = {
-    { 34, 385 }, { 34, 430 }, { 78, 430 }, { 78, 458 },
-    { 124, 458 }, { 124, 420 }, { 166, 420 }
-}
-for i = 1, #circuit - 1 do
-    local a, b = circuit[i], circuit[i + 1]
-    addPatternLine("CircuitTrace" .. i, a[1], a[2], b[1], b[2], patternA, 0.62, 1.2)
+local function addHexFrame(name, cx, cy, radius, color, transparency)
+    local pts = {}
+    for i = 0, 5 do
+        local a = math.rad(30 + i * 60)
+        pts[#pts + 1] = Vector2.new(cx + math.cos(a) * radius, cy + math.sin(a) * radius)
+    end
+    local lines = {}
+    for i = 1, 6 do
+        local a, b = pts[i], pts[(i % 6) + 1]
+        lines[#lines + 1] = addPatternLine(name .. "_Edge" .. i,
+            a.X, a.Y, b.X, b.Y, color, transparency, 1.05)
+    end
+    for i = 1, 3 do
+        local a, b = pts[i], pts[i + 3]
+        lines[#lines + 1] = addPatternLine(name .. "_Spoke" .. i,
+            a.X, a.Y, b.X, b.Y, color, math.min(0.96, transparency + 0.12), 0.8)
+    end
+    return lines
 end
-for i, point in ipairs({ circuit[1], circuit[3], circuit[5], circuit[7] }) do
+
+local function addRadialTicks(name, cx, cy, innerRadius, outerRadius, count, color, transparency)
+    for i = 0, count - 1 do
+        local a = (i / count) * math.pi * 2
+        local r2 = outerRadius - ((i % 3 == 0) and 0 or 5)
+        local x1, y1 = cx + math.cos(a) * innerRadius, cy + math.sin(a) * innerRadius
+        local x2, y2 = cx + math.cos(a) * r2, cy + math.sin(a) * r2
+        addPatternLine(name .. "_" .. i, x1, y1, x2, y2,
+            color, transparency + ((i % 2 == 0) and 0 or 0.08), 0.9)
+    end
+end
+
+-- Upper-left: layered topographic map + a fine radial instrument ring.
+for i = 1, 5 do
+    addContourLoop("TopoNorthWest_" .. i, 98, 134,
+        30 + i * 13, 18 + i * 8, patternA, 0.78 + i * 0.025, i * 0.7, 28)
+end
+orbitStrokes[#orbitStrokes + 1] = addPatternRing("NorthWestInstrumentRing",
+    34, 72, 76, patternB, 0.68, 1.0)
+addRadialTicks("NorthWestTicks", 72, 110, 53, 65, 16, patternB, 0.70)
+
+-- Upper-right: a faceted hex / molecule diagram with detached satellite nodes.
+addHexFrame("HexPrismNorth", UI_W - 100, 118, 45, patternB, 0.68)
+addHexFrame("HexPrismNorthInner", UI_W - 100, 118, 23, patternA, 0.76)
+for i, pnt in ipairs({
+    { UI_W - 154, 80 }, { UI_W - 47, 80 },
+    { UI_W - 154, 156 }, { UI_W - 47, 156 }
+}) do
     local node = Instance.new("Frame")
-    node.Name = "CircuitNode" .. i
+    node.Name = "PrismSatellite" .. i
     node.Size = UDim2.fromOffset(5, 5)
-    node.Position = UDim2.fromOffset(point[1] - 2.5, point[2] - 2.5)
+    node.Position = UDim2.fromOffset(pnt[1] - 2.5, pnt[2] - 2.5)
     node.BackgroundColor3 = patternB
-    node.BackgroundTransparency = 0.28
+    node.BackgroundTransparency = 0.34
     node.BorderSizePixel = 0
     node.ZIndex = 3
     node.Active = false
@@ -2397,20 +2463,67 @@ for i, point in ipairs({ circuit[1], circuit[3], circuit[5], circuit[7] }) do
     addCorner(node, 5)
 end
 
--- Three isolated faceted marks on the far-right edge, spaced apart.
-addPatternDiamond("GlassDiamondNorth", 782, 48, 17, patternB, 0.48)
-addPatternDiamond("GlassDiamondMid", 790, 282, 13, patternA, 0.56)
-addPatternDiamond("GlassDiamondLower", 705, 452, 19, patternB, 0.58)
+-- Lower-right: broad flowing contour lines, like etched topographic glass.
+for i = 1, 5 do
+    addContourLoop("TopoSouthEast_" .. i, UI_W - 72, UI_H - 83,
+        34 + i * 15, 20 + i * 10, patternA, 0.80 + i * 0.022, i * 0.9, 30)
+end
+orbitStrokes[#orbitStrokes + 1] = addPatternRing("SouthEastHalo",
+    UI_W - 148, UI_H - 146, 104, patternB, 0.70, 1.0)
+addRadialTicks("SouthEastTicks", UI_W - 96, UI_H - 94, 58, 72, 20, patternB, 0.74)
 
--- Small, single dot constellation in the top-left margin only.
-addDotCluster("GlassDotsNorthWest", 28, 72, 3, 5, 12, patternB, 0.72)
+-- Lower-left: connected circuit paths and a second faceted element.
+local circuit = {
+    { 24, UI_H - 106 }, { 24, UI_H - 66 }, { 66, UI_H - 66 },
+    { 66, UI_H - 30 }, { 112, UI_H - 30 }, { 112, UI_H - 73 },
+    { 154, UI_H - 73 }, { 154, UI_H - 48 }, { 194, UI_H - 48 }
+}
+for i = 1, #circuit - 1 do
+    local a, b = circuit[i], circuit[i + 1]
+    local line = addPatternLine("CircuitTrace" .. i,
+        a[1], a[2], b[1], b[2], patternA, 0.66, 1.15)
+    if i == 2 or i == 5 or i == 7 then contourAccents[#contourAccents + 1] = line end
+end
+for i, point in ipairs({ circuit[1], circuit[3], circuit[5], circuit[7], circuit[9] }) do
+    local node = Instance.new("Frame")
+    node.Name = "CircuitNode" .. i
+    node.Size = UDim2.fromOffset(i % 2 == 0 and 6 or 4, i % 2 == 0 and 6 or 4)
+    node.Position = UDim2.fromOffset(point[1] - 2, point[2] - 2)
+    node.BackgroundColor3 = patternB
+    node.BackgroundTransparency = 0.30
+    node.BorderSizePixel = 0
+    node.ZIndex = 3
+    node.Active = false
+    node.Parent = patternRoot
+    addCorner(node, 5)
+end
+addHexFrame("HexPrismSouth", 202, UI_H - 119, 26, patternB, 0.76)
+
+-- Center spine: a few precise guide marks make the space between the two panels intentional.
+for i = 0, 6 do
+    local y = 112 + i * 46
+    local x = UI_W * 0.5
+    addPatternLine("CenterSpineLeft" .. i, x - 7, y, x - 2, y, patternB, 0.63, 1.1)
+    addPatternLine("CenterSpineRight" .. i, x + 2, y, x + 7, y, patternA, 0.72, 1.1)
+end
+
+-- Three separated dot matrices, used as texture rather than a single tiny patch.
+addDotCluster("GlassDotsNorthWest", 28, 206, 4, 7, 10, patternB, 0.70)
+addDotCluster("GlassDotsNorthEast", UI_W - 105, 206, 4, 7, 10, patternA, 0.74)
+addDotCluster("GlassDotsSouthCenter", UI_W * 0.5 - 24, UI_H - 34, 3, 5, 9, patternB, 0.76)
+
+-- A handful of glass facets with animated tilt, spaced away from one another.
+local diamondA = addPatternDiamond("GlassDiamondNorth", UI_W - 185, 72, 16, patternB, 0.42)
+local diamondB = addPatternDiamond("GlassDiamondMid", 250, UI_H - 58, 12, patternA, 0.50)
+local diamondC = addPatternDiamond("GlassDiamondLower", UI_W - 240, UI_H - 45, 19, patternB, 0.48)
+animatedDiamonds = { diamondA, diamondB, diamondC }
 
 local lightBloom = Instance.new("Frame")
 lightBloom.Name = "LiquidBloom"
-lightBloom.Size = UDim2.new(0.82, 0, 0.52, 0)
+lightBloom.Size = UDim2.new(0.92, 0, 0.68, 0)
 lightBloom.Position = UDim2.fromOffset(-30, -35)
 lightBloom.BackgroundColor3 = patternA
-lightBloom.BackgroundTransparency = 0.92
+lightBloom.BackgroundTransparency = 0.88
 lightBloom.BorderSizePixel = 0
 lightBloom.ZIndex = 3
 lightBloom.Active = false
@@ -2526,6 +2639,7 @@ minBtn.ZIndex = 6
 minBtn.Parent = titleBar
 addCorner(minBtn, 12)
 addStroke(minBtn, Color3.fromRGB(255, 255, 255), 0.9)
+bindGlassButtonMotion(minBtn, 0.32)
 local menuOpen = true
 
 local panelTop = TITLE_H + 13
@@ -2561,17 +2675,18 @@ local panelGradients = {}
 for _, glassPanel in ipairs({ panelLeft, panelRight }) do
 	local panelGradient = addGrad(glassPanel, COL.g0, COL.bg, 90)
 	panelGradient.Transparency = NumberSequence.new({
-		NumberSequenceKeypoint.new(0, 0.22),
-		NumberSequenceKeypoint.new(0.48, 0.43),
-		NumberSequenceKeypoint.new(1, 0.64),
+		NumberSequenceKeypoint.new(0, 0.40),
+		NumberSequenceKeypoint.new(0.48, 0.56),
+		NumberSequenceKeypoint.new(1, 0.72),
 	})
 	panelGradients[#panelGradients + 1] = panelGradient
 	local panelGloss = addGloss(glassPanel, 0.54)
 	panelGloss.ZIndex = 4
+    panelGloss.BackgroundTransparency = 0.88
 	local innerEdge = Instance.new("UIStroke")
 	innerEdge.Color = Color3.fromRGB(255, 239, 211)
 	innerEdge.Thickness = 0.8
-	innerEdge.Transparency = 0.43
+	innerEdge.Transparency = 0.32
 	innerEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	innerEdge.Parent = glassPanel
 end
@@ -2658,7 +2773,18 @@ pulseGlassProperty(innerRimStroke, { Transparency = 0.73 }, 9.0, 0.6)
 for i, ringStroke in ipairs(orbitStrokes) do
 	pulseGlassProperty(ringStroke, { Transparency = math.min(0.95, ringStroke.Transparency + 0.10) }, 12 + i * 0.55, i * 0.38)
 end
--- Faceted ornaments remain stationary so the background never tangles visually.
+for i, line in ipairs(contourAccents) do
+	pulseGlassProperty(line, { BackgroundTransparency = math.max(0.58, line.BackgroundTransparency - 0.12) }, 7.5 + (i % 5) * 0.7, (i % 7) * 0.31)
+end
+for i, diamond in ipairs(animatedDiamonds) do
+	local baseRotation = diamond.Rotation
+	local tw = TweenService:Create(diamond,
+		TweenInfo.new(8 + i * 2, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true, i * 0.8),
+		{ Rotation = baseRotation + 28 }
+	)
+	glassFxTweens[#glassFxTweens + 1] = tw
+	tw:Play()
+end
 
 local streakSpecs = {
 	{ width = 148, rotation = 17, y = -50, brightness = 0.035, duration = 16.0, delay = 0.4 },
@@ -2762,6 +2888,7 @@ local function rowBtn(order, text)
 	local rowStroke = addStroke(b, Color3.fromRGB(255, 255, 255), 1.0)
 	rowStroke.Transparency = 0.42
 	ensureGloss(b)
+    bindGlassButtonMotion(b, 0.58)
 	return b
 end
 local function paint(b, on)
@@ -2790,7 +2917,31 @@ local function paint(b, on)
 		st.Transparency = on and 0.18 or 0.42
 	end
 	local gloss = b:FindFirstChild("Gloss")
-	if gloss then gloss.BackgroundTransparency = on and 0.93 or 0.95 end
+	if gloss then gloss.BackgroundTransparency = on and 0.86 or 0.92 end
+    local switchTrack = b:FindFirstChild("ToggleTrack")
+    local switchKnob = switchTrack and switchTrack:FindFirstChild("ToggleKnob")
+    if switchTrack and switchKnob then
+        local previous = b:GetAttribute("PB_ToggleVisualOn")
+        b:SetAttribute("PB_ToggleVisualOn", on == true)
+        local trackGoal = on and COL.onSoft or Color3.fromRGB(58, 62, 70)
+        local knobGoal = on and UDim2.new(1, -14, 0.5, -6) or UDim2.new(0, 2, 0.5, -6)
+        local trackAlpha = on and 0.12 or 0.24
+        if previous == nil or previous == (on == true) then
+            switchTrack.BackgroundColor3 = trackGoal
+            switchTrack.BackgroundTransparency = trackAlpha
+            switchKnob.BackgroundColor3 = on and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(220, 226, 232)
+            if previous == nil then switchKnob.Position = knobGoal end
+        elseif previous ~= (on == true) then
+            TweenService:Create(switchTrack,
+                TweenInfo.new(0.22, Enum.EasingStyle.Quint, Enum.EasingDirection.Out),
+                { BackgroundColor3 = trackGoal, BackgroundTransparency = trackAlpha }
+            ):Play()
+            TweenService:Create(switchKnob,
+                TweenInfo.new(0.24, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+                { Position = knobGoal, BackgroundColor3 = on and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(220, 226, 232) }
+            ):Play()
+        end
+    end
 end
 
 showSliderVal = function(val, n, fmt)
@@ -2921,6 +3072,7 @@ local function mkSliderRowEx(order, spec)
 	local kbStroke = addStroke(kb, Color3.fromRGB(255, 255, 255), 0.8)
 	kbStroke.Transparency = 0.38
 	sliderBindBtns[spec.id] = kb
+    bindGlassButtonMotion(kb, 0.50)
 	kb.MouseButton1Click:Connect(function()
 		if waitingSliderBind == spec.id then
 			waitingSliderBind = nil
@@ -3130,6 +3282,14 @@ for i, spec in ipairs(TOGGLES) do
 	addCorner(row, 12)
 	local rowStroke = addStroke(row, Color3.fromRGB(255, 255, 255), 0.8)
 	rowStroke.Transparency = 0.48
+    row.MouseEnter:Connect(function()
+        TweenService:Create(rowStroke, TweenInfo.new(0.16, Enum.EasingStyle.Sine, Enum.EasingDirection.Out),
+            { Transparency = 0.20, Thickness = 1.15 }):Play()
+    end)
+    row.MouseLeave:Connect(function()
+        TweenService:Create(rowStroke, TweenInfo.new(0.20, Enum.EasingStyle.Sine, Enum.EasingDirection.Out),
+            { Transparency = 0.48, Thickness = 0.8 }):Play()
+    end)
 	local b = Instance.new("TextButton")
 	b.Size = UDim2.new(0.73, -5, 1, 0)
 	b.BackgroundColor3 = COL.rowOff
@@ -3148,12 +3308,38 @@ for i, spec in ipairs(TOGGLES) do
 	addCorner(b, 11)
 	local bp = Instance.new("UIPadding")
 	bp.PaddingLeft = UDim.new(0, 12)
+    bp.PaddingRight = UDim.new(0, 47)
 	bp.Parent = b
+    local switchTrack = Instance.new("Frame")
+    switchTrack.Name = "ToggleTrack"
+    switchTrack.AnchorPoint = Vector2.new(1, 0.5)
+    switchTrack.Size = UDim2.fromOffset(36, 18)
+    switchTrack.Position = UDim2.new(1, -8, 0.5, 0)
+    switchTrack.BackgroundColor3 = Color3.fromRGB(58, 62, 70)
+    switchTrack.BackgroundTransparency = 0.24
+    switchTrack.BorderSizePixel = 0
+    switchTrack.ZIndex = 8
+    switchTrack.Active = false
+    switchTrack.Parent = b
+    addCorner(switchTrack, 10)
+    addStroke(switchTrack, Color3.fromRGB(255, 255, 255), 0.8).Transparency = 0.48
+    local switchKnob = Instance.new("Frame")
+    switchKnob.Name = "ToggleKnob"
+    switchKnob.Size = UDim2.fromOffset(12, 12)
+    switchKnob.Position = UDim2.new(0, 2, 0.5, -6)
+    switchKnob.BackgroundColor3 = Color3.fromRGB(220, 226, 232)
+    switchKnob.BorderSizePixel = 0
+    switchKnob.ZIndex = 9
+    switchKnob.Active = false
+    switchKnob.Parent = switchTrack
+    addCorner(switchKnob, 7)
+    addStroke(switchKnob, Color3.fromRGB(255, 255, 255), 0.6).Transparency = 0.55
 	local toggleStroke = addStroke(b, Color3.fromRGB(255, 255, 255), 1.0)
 	toggleStroke.Transparency = 0.40
 	flagBtns[spec.id] = b
+    bindGlassButtonMotion(b, 0.34)
 	b.MouseButton1Click:Connect(function() toggleFlag(spec.id) end)
-	paint(b, false)
+	paint(b, CFG.On[spec.id] == true)
 	local kb = Instance.new("TextButton")
 	kb.Size = UDim2.new(0.27, -2, 1, 0)
 	kb.Position = UDim2.new(0.73, 2, 0, 0)
@@ -3171,6 +3357,7 @@ for i, spec in ipairs(TOGGLES) do
 	local kbStroke = addStroke(kb, Color3.fromRGB(255, 255, 255), 0.8)
 	kbStroke.Transparency = 0.40
 	bindBtns[spec.id] = kb
+    bindGlassButtonMotion(kb, 0.42)
 	kb.MouseButton1Click:Connect(function()
 		if waitingBind == spec.id then
 			waitingBind = nil
@@ -3198,8 +3385,7 @@ rescanBtn.MouseButton1Click:Connect(function()
 	task.spawn(function()
 		rebuildFilter()
 		installStepHook()
-		installNamecall()
-		if CFG.XRay and CFG.XRay > 0 then applyXRay() end
+			if CFG.XRay and CFG.XRay > 0 then applyXRay() end
 		pcall(rebuildHiddenWalls)
 		syncUI()
 	end)
@@ -3300,8 +3486,6 @@ task.spawn(function()
 	forceWriteNoclip()
 	rebuildFilter()
 	installStepHook()
-	installNamecall()
-	installMoveSpoof()
 	pcall(rebuildHiddenWalls)
 	syncUI()
 end)
@@ -3309,9 +3493,8 @@ end)
 RunService.Heartbeat:Connect(function()
 	if SESSION ~= ENV.PB_SESSION then return end
 	installMoveKeyBlock()
-	installMoveSpoof()
+    if not moveSpoofDone then pcall(installMoveSpoof) end
 	if not moveHookState.ddStep then pcall(installDDMoveInputHook) end
-	if not moveHookState.dpFreeze then pcall(installDPFreezeHook) end
 	if wantMoveBlock() then hardLockRoot() end
 	if CFG.On.autostop and not wantClientNoSpread() then
 		pcall(warmGameNoSpreadController)
@@ -3362,36 +3545,41 @@ RunService.Heartbeat:Connect(function()
 end)
 
 pcall(function()
-	RunService:BindToRenderStep("PB_AUTOSTOP", -2147483640, function()
+	RunService:BindToRenderStep("PB_AUTOSTOP", Enum.RenderPriority.Last.Value + 10, function()
 		if SESSION ~= ENV.PB_SESSION then return end
-		if not CFG.On.autostop and not CFG.On.forcestop then
-			autoStopActive = false
-			stopHoldUntil = 0
-			autoStopTargetLatched = false
-			autoStopLastTargetAt = 0
-			syncStopSpread()
-			return
-		end
+        if not CFG.On.autostop and not CFG.On.forcestop then
+            autoStopActive = false
+            stopHoldUntil = 0
+            CFG.AutoStopPhase = "idle"
+            autoStopTargetLatched = false
+            autoStopLastTargetAt = 0
+            stopReleaseUntil = 0
+            syncStopSpread()
+            return
+        end
 		currentFrame += 1
 		if os.clock() < spawnUnlockUntil then
-			autoStopActive = false
-			stopHoldUntil = 0
-			autoStopTargetLatched = false
-			autoStopLastTargetAt = 0
-			syncStopSpread()
+            autoStopActive = false
+            stopHoldUntil = 0
+            CFG.AutoStopPhase = "idle"
+            autoStopTargetLatched = false
+            autoStopLastTargetAt = 0
+            syncStopSpread()
 			return
 		end
 		local wasStop = isStopping()
 		if CFG.On.autostop then
 			local saw = hasTargetableEnemyCached()
 			updateAutoStopTargetState(saw)
-		else
-			autoStopActive = false
-			stopHoldUntil = 0
-			autoStopTargetLatched = false
-			autoStopLastTargetAt = 0
-		end
-		-- Keep the weapon fire-path flag synchronized with Auto Stop state.
+        else
+            autoStopActive = false
+            stopHoldUntil = 0
+            autoStopTargetLatched = false
+            autoStopLastTargetAt = 0
+            CFG.AutoStopPhase = CFG.On.forcestop and "force" or "idle"
+            if not CFG.On.forcestop then stopReleaseUntil = 0 end
+        end
+        -- Keep the weapon fire-path flag synchronized with Auto Stop state.
 		if wasStop ~= isStopping() then
 			syncStopSpread()
 		elseif isStopping() then
@@ -3428,9 +3616,10 @@ ENV.PB_BHOP_CLEAN = function()
 	-- Restore values temporarily zeroed by Auto Stop before disconnecting its loop.
 	CFG.On.autostop = false
 	CFG.On.forcestop = false
-	autoStopActive = false
-	stopHoldUntil = 0
-	autoStopTargetLatched = false
+    autoStopActive = false
+    stopHoldUntil = 0
+    CFG.AutoStopPhase = "idle"
+    autoStopTargetLatched = false
 	autoStopLastTargetAt = 0
 	stopReleaseUntil = 0
 	stopEngaged = false
@@ -3470,6 +3659,10 @@ pcall(function() RunService:UnbindFromRenderStep("PB_LOCK") end)
 		floorPart = nil
 	end
 	if viewportConn then pcall(function() viewportConn:Disconnect() end); viewportConn = nil end
+    if ENV.PB_UI_DRAG_CONN then
+        pcall(function() ENV.PB_UI_DRAG_CONN:Disconnect() end)
+        ENV.PB_UI_DRAG_CONN = nil
+    end
 	if gui then
 		pcall(function() gui:Destroy() end)
 		gui = nil
@@ -3477,16 +3670,52 @@ pcall(function() RunService:UnbindFromRenderStep("PB_LOCK") end)
 end
 
 local drag, d0, p0, dragTouch
+local dragTargetPosition
+local dragRenderConnection
+local dragVisualScale = uiMotionScale
+local dragStrokeTween
 local function beginDrag(i)
-	drag, d0, p0 = true, i.Position, shell.Position
-	dragTouch = i
+    drag, d0, p0 = true, i.Position, shell.Position
+    dragTargetPosition = shell.Position
+    dragTouch = i
+    if dragStrokeTween then dragStrokeTween:Cancel() end
+    TweenService:Create(dragVisualScale,
+        TweenInfo.new(0.16, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
+        { Scale = 0.992 }
+    ):Play()
+    if dragRenderConnection then dragRenderConnection:Disconnect() end
+    dragRenderConnection = RunService.RenderStepped:Connect(function(dt)
+        if not drag or not dragTargetPosition or not shell.Parent then return end
+        local current = shell.Position
+        local alpha = 1 - math.exp(-34 * math.max(dt, 0))
+        shell.Position = UDim2.new(
+            current.X.Scale + (dragTargetPosition.X.Scale - current.X.Scale) * alpha,
+            current.X.Offset + (dragTargetPosition.X.Offset - current.X.Offset) * alpha,
+            current.Y.Scale + (dragTargetPosition.Y.Scale - current.Y.Scale) * alpha,
+            current.Y.Offset + (dragTargetPosition.Y.Offset - current.Y.Offset) * alpha
+        )
+    end)
+    ENV.PB_UI_DRAG_CONN = dragRenderConnection
 end
 local function endDrag(i)
-	if i == dragTouch or i.UserInputType == Enum.UserInputType.MouseButton1
-		or i.UserInputType == Enum.UserInputType.Touch then
-		drag = false
-		dragTouch = nil
-	end
+    if i == dragTouch or i.UserInputType == Enum.UserInputType.MouseButton1
+        or i.UserInputType == Enum.UserInputType.Touch then
+        drag = false
+        dragTouch = nil
+        if dragRenderConnection then
+            dragRenderConnection:Disconnect()
+            dragRenderConnection = nil
+            ENV.PB_UI_DRAG_CONN = nil
+        end
+        if dragTargetPosition then shell.Position = dragTargetPosition end
+        dragTargetPosition = nil
+        if dragStrokeTween then dragStrokeTween:Cancel() end
+        dragStrokeTween = TweenService:Create(dragVisualScale,
+            TweenInfo.new(0.24, Enum.EasingStyle.Elastic, Enum.EasingDirection.Out),
+            { Scale = 1 }
+        )
+        dragStrokeTween:Play()
+    end
 end
 title.InputBegan:Connect(function(i)
 	if i.UserInputType == Enum.UserInputType.MouseButton1
@@ -3510,7 +3739,7 @@ UIS.InputChanged:Connect(function(i)
 	if i.UserInputType == Enum.UserInputType.MouseMovement
 		or i.UserInputType == Enum.UserInputType.Touch then
 		local d = i.Position - d0
-		shell.Position = UDim2.new(p0.X.Scale, p0.X.Offset + d.X, p0.Y.Scale, p0.Y.Offset + d.Y)
+        dragTargetPosition = UDim2.new(p0.X.Scale, p0.X.Offset + d.X, p0.Y.Scale, p0.Y.Offset + d.Y)
 	end
 end)
 
@@ -3532,6 +3761,7 @@ bubbleStroke.Color = COL.accent
 bubbleStroke.Thickness = 1.8
 bubbleStroke.Transparency = 0.05
 bubbleStroke.Parent = bubble
+bindGlassButtonMotion(bubble, 0.20)
 addGrad(bubble, Color3.fromRGB(40, 40, 44), Color3.fromRGB(6, 6, 8), 120)
 addGloss(bubble, 0.45)
 local bubbleLbl = Instance.new("TextLabel")
@@ -3554,16 +3784,55 @@ bubbleGlow.ZIndex = 19
 bubbleGlow.Parent = bubble
 addCorner(bubbleGlow, 38)
 
+local menuTransitionToken = 0
+local menuScaleTween
+local menuFadeTween
 local function setMenuOpen(open)
-	menuOpen = open
-	shell.Visible = open
-	bubble.Visible = not open
-	if open then
-		scroll.Visible = true
-		main.Size = UDim2.fromOffset(UI_W, UI_H)
-		shell.Size = UDim2.fromOffset(UI_W + 20, UI_H + 20)
-		minBtn.Text = "—"
-	end
+    menuOpen = open
+    menuTransitionToken += 1
+    local myToken = menuTransitionToken
+    if menuScaleTween then menuScaleTween:Cancel() end
+    if menuFadeTween then menuFadeTween:Cancel() end
+    if open then
+        shell.Visible = true
+        bubble.Visible = false
+        scroll.Visible = true
+        main.Size = UDim2.fromOffset(UI_W, UI_H)
+        shell.Size = UDim2.fromOffset(UI_W + 20, UI_H + 20)
+        minBtn.Text = "—"
+        uiMotionScale.Scale = 0.965
+        main.BackgroundTransparency = math.min(0.82, GLASS_MAIN_OPACITY + 0.18)
+        menuScaleTween = TweenService:Create(uiMotionScale,
+            TweenInfo.new(0.28, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+            { Scale = 1 }
+        )
+        menuFadeTween = TweenService:Create(main,
+            TweenInfo.new(0.24, Enum.EasingStyle.Sine, Enum.EasingDirection.Out),
+            { BackgroundTransparency = GLASS_MAIN_OPACITY }
+        )
+        menuScaleTween:Play()
+        menuFadeTween:Play()
+    else
+        bubble.Visible = true
+        scroll.Visible = false
+        menuScaleTween = TweenService:Create(uiMotionScale,
+            TweenInfo.new(0.16, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
+            { Scale = 0.94 }
+        )
+        menuFadeTween = TweenService:Create(main,
+            TweenInfo.new(0.16, Enum.EasingStyle.Sine, Enum.EasingDirection.In),
+            { BackgroundTransparency = math.min(0.9, GLASS_MAIN_OPACITY + 0.3) }
+        )
+        menuScaleTween:Play()
+        menuFadeTween:Play()
+        task.delay(0.18, function()
+            if menuTransitionToken == myToken and not menuOpen and shell and shell.Parent then
+                shell.Visible = false
+                uiMotionScale.Scale = 1
+                main.BackgroundTransparency = GLASS_MAIN_OPACITY
+            end
+        end)
+    end
 end
 
 minBtn.MouseButton1Click:Connect(function()
@@ -3643,10 +3912,15 @@ local function applyTheme(name)
 		if deco:IsA("UIStroke") then
 			if deco.Parent and deco.Parent.Name:match("Inner") then deco.Color = patternB else deco.Color = patternA end
 		elseif deco:IsA("Frame") then
-			if deco.Name == "LiquidBloom" then deco.BackgroundColor3 = patternA end
-			if deco.Name:match("^CircuitTrace") or deco.Name:match("^CompassTick") then
-				deco.BackgroundColor3 = patternA
-			end
+            if deco.Name == "LiquidBloom" or deco.Name:match("^Topo")
+                or deco.Name:match("^CircuitTrace") or deco.Name:match("^CenterSpineLeft")
+                or deco.Name:match("^HexPrism") or deco.Name:match("^SouthEastTicks")
+                or deco.Name:match("^NorthWestTicks") then
+                deco.BackgroundColor3 = patternA
+            elseif deco.Name:match("Node") or deco.Name:match("Satellite")
+                or deco.Name:match("GlassDot") or deco.Name:match("GlassDiamond") then
+                deco.BackgroundColor3 = patternB
+            end
 		end
 	end
 	main.BackgroundColor3 = COL.bg
@@ -3657,9 +3931,9 @@ local function applyTheme(name)
 			ColorSequenceKeypoint.new(1, COL.g1),
 		})
 		mainGrad.Transparency = NumberSequence.new({
-			NumberSequenceKeypoint.new(0, 0.28),
-			NumberSequenceKeypoint.new(0.48, 0.40),
-			NumberSequenceKeypoint.new(1, 0.54),
+			NumberSequenceKeypoint.new(0, 0.38),
+			NumberSequenceKeypoint.new(0.48, 0.52),
+			NumberSequenceKeypoint.new(1, 0.66),
 		})
 	end
 	if mainStroke then
@@ -3691,9 +3965,9 @@ local function applyTheme(name)
 		if pg then
 			pg.Color = ColorSequence.new(COL.g0, COL.bg)
 			pg.Transparency = NumberSequence.new({
-				NumberSequenceKeypoint.new(0, 0.38),
-				NumberSequenceKeypoint.new(0.48, 0.54),
-				NumberSequenceKeypoint.new(1, 0.68),
+				NumberSequenceKeypoint.new(0, 0.48),
+				NumberSequenceKeypoint.new(0.48, 0.64),
+				NumberSequenceKeypoint.new(1, 0.78),
 			})
 		end
 	end
@@ -3771,6 +4045,7 @@ for i, name in ipairs(themeOrder) do
 	chip.Parent = themeRow
 	addCorner(chip, 12)
 	addStroke(chip, Color3.fromRGB(255, 255, 255), 0.9)
+    bindGlassButtonMotion(chip, 0.14)
 	chip.MouseButton1Click:Connect(function()
 		applyTheme(name)
 	end)
@@ -3951,7 +4226,7 @@ do
 		end
 	end
 end
-print("[PB] v26 obsidian + lime / toggle lifecycle repair + instant OFF rollback + extra glass ornaments")
+print("[PB] V34 Liquid Glass UI / contour engraving / animated toggles / spring drag / glass transitions / mobile layout")
 end -- buildGUI
 
 buildGUI()
