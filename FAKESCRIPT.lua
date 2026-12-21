@@ -160,10 +160,10 @@ local TOGGLES = {
 
 local CFG = {
 	Floor = false, Drop = 90, BhopSpeed = 80, WalkSpeed = 16, JumpPower = 50,
-	XRay = 0, AS_Reaction = 0.12, AutoStopRange = 350,
+	XRay = 0, AS_Reaction = 0.06, AutoStopRange = 350,
 	On = {}, Binds = {}, SliderBinds = {},
-	Pref = { BhopSpeed = 80, WalkSpeed = 16, JumpPower = 50, Drop = 90, XRay = 0, AS_Reaction = 0.12 },
-	BindVal = { bhop = 80, walk = 16, jump = 50, drop = 90, xray = 0, asr = 0.12 },
+	Pref = { BhopSpeed = 80, WalkSpeed = 16, JumpPower = 50, Drop = 90, XRay = 0, AS_Reaction = 0.06 },
+	BindVal = { bhop = 80, walk = 16, jump = 50, drop = 90, xray = 0, asr = 0.06 },
 }
 for _, t in ipairs(TOGGLES) do CFG.On[t.id] = false; CFG.Binds[t.id] = nil end
 local BASE_WALK, BASE_JUMP = 16, 50
@@ -226,11 +226,11 @@ local SLIDERS = {
 			if applyXRay then applyXRay() end
 		end
 	end, step = 5, minv = 0, maxv = 100, base = 0 },
-	{ id = "asr", label = "AS Reaction", field = "AS_Reaction", get = function() return CFG.Pref.AS_Reaction end, set = function(v)
+	{ id = "asr", label = "AS Hold", field = "AS_Reaction", get = function() return CFG.Pref.AS_Reaction end, set = function(v)
 		if sliderBefore.asr == nil then sliderBefore.asr = CFG.AS_Reaction end
 		CFG.Pref.AS_Reaction = v
 		if sliderHot.asr ~= false then CFG.AS_Reaction = v end
-	end, step = 0.01, minv = 0, maxv = 0.5, fmt = "sec", base = 0.12 },
+	end, step = 0.005, minv = 0.025, maxv = 0.08, fmt = "sec", base = 0.06 },
 }
 local function rebuildSliderKeys()
 	if table.clear then table.clear(sliderKeyToId) else for k in pairs(sliderKeyToId) do sliderKeyToId[k] = nil end end
@@ -253,7 +253,10 @@ local currentFrame = 0
 local visFrame, visResult = -1, false
 local autoStopActive = false
 local stopHoldUntil = 0
-local stopReleaseUntil = 0 -- after stop, block bhop boost briefly so no epilepsy snap
+local autoStopTargetLatched = false
+local autoStopLastTargetAt = 0
+local AUTO_STOP_TARGET_REARM = 0.075 -- target must leave the aim cone briefly before another stop pulse
+local stopReleaseUntil = 0 -- very short movement-tail guard after the brake pulse
 local lastWriteFlags, flagsDirty = 0, true
 local lastFloorX, lastFloorZ
 local FLOOR_MOVE_THRESHOLD = 12
@@ -486,7 +489,7 @@ local function warmGameNoSpreadController()
 	end
 end
 
-local IS_MOBILE = UIS.TouchEnabled and not UIS.KeyboardEnabled
+local IS_MOBILE = UIS.TouchEnabled
 
 local function isJumpDown()
 	if UIS:IsKeyDown(Enum.KeyCode.Space) then return true end
@@ -509,6 +512,8 @@ local restoreStopCharacter -- assigned with the character stop helpers below
 local function hardUnlock(clearForce)
 	autoStopActive = false
 	stopHoldUntil = 0
+	autoStopTargetLatched = false
+	autoStopLastTargetAt = 0
 	stopReleaseUntil = 0
 	stopEngaged = false
 	noTargetFrames = 0
@@ -1355,18 +1360,56 @@ local function findDrModule()
 	return nil
 end
 
--- All trigger paths use one engagement function. It has no reaction delay:
--- the stop and client fire-path NoSpread flag are enabled in the same call.
+-- Auto Stop is a short brake pulse, not a permanent freeze while the crosshair
+-- remains on an enemy. The target latch prevents every render frame from
+-- extending the same stop window; the latch rearms only after aim leaves the
+-- target for AUTO_STOP_TARGET_REARM seconds.
 local function engageAutoStopNow()
+	local now = os.clock()
+	if autoStopActive and now < stopHoldUntil then return end
 	autoStopActive = true
-	local hold = math.max(0.12, CFG.AS_Reaction or 0)
-	if CFG.On.custombhop or CFG.On.customspeed then hold = math.max(hold, 0.16) end
-	stopHoldUntil = os.clock() + hold
+	local requested = tonumber(CFG.AS_Reaction) or 0.06
+	-- 25–80 ms lets the movement step and planar brake settle without the old
+	-- forced 120–160 ms minimum.
+	local hold = math.clamp(requested, 0.025, 0.08)
+	stopHoldUntil = now + hold
 	stopEngaged = true
-	-- If the warm scan missed the controller, force one immediate retry at
-	-- the first actual engagement; subsequent retries remain throttled.
 	if not nsControllerIsCurrent() then nsNextScan = 0 end
 	pcall(syncGameNoSpread)
+end
+
+local function updateAutoStopTargetState(sawTarget)
+    local now = os.clock()
+    if not sawTarget then
+        if autoStopTargetLatched and now - autoStopLastTargetAt >= AUTO_STOP_TARGET_REARM then
+            autoStopTargetLatched = false
+        end
+        if now >= stopHoldUntil then
+            autoStopActive = false
+            stopEngaged = false
+        end
+        return
+    end
+
+    autoStopLastTargetAt = now
+    autoStopTargetLatched = true
+
+    local root = getRoot()
+    local velocity = root and root.AssemblyLinearVelocity or Vector3.zero
+    local planarSpeed = Vector3.new(velocity.X, 0, velocity.Z).Magnitude
+
+    -- Do not keep freezing a stationary player. If the game/movement code
+    -- injects momentum again while the target remains valid, issue another
+    -- short brake pulse instead of relying on a single pulse per target.
+    if planarSpeed > 0.85 then
+        if not autoStopActive or now >= stopHoldUntil then
+            engageAutoStopNow()
+        end
+    elseif planarSpeed <= 0.35 then
+        autoStopActive = false
+        stopEngaged = false
+        stopHoldUntil = math.min(stopHoldUntil, now)
+    end
 end
 
 -- The dumped dd.u source confirms that Step(a1, a2, a3, ...) uses:
@@ -1376,9 +1419,7 @@ end
 -- inside s.dr.Step after the moving state has already been recorded.
 local function refreshAutoStopFromCachedTarget()
 	if CFG.On.autostop and not CFG.On.forcestop and os.clock() >= spawnUnlockUntil then
-		if hasTargetableEnemyCached() then
-			engageAutoStopNow()
-		end
+		updateAutoStopTargetState(hasTargetableEnemyCached())
 	end
 end
 
@@ -1499,9 +1540,7 @@ local function installStepHook()
 		local args = { ... }
 		-- same-tick engage from cached LOS (RenderStep updates cache fast)
 		if CFG.On.autostop and not CFG.On.forcestop and os.clock() >= spawnUnlockUntil then
-			if hasTargetableEnemyCached() then
-				engageAutoStopNow()
-			end
+			updateAutoStopTargetState(hasTargetableEnemyCached())
 		end
 		local stopNow = isStopping()
 		local fall = CFG.On.fallmap == true
@@ -1596,7 +1635,7 @@ local function installStepHook()
 		if stopNow then
 			stopEngaged = true
 			stopZeroCount += 1
-			stopReleaseUntil = os.clock() + 0.1 -- block bhop boost after release
+			stopReleaseUntil = os.clock() + 0.025 -- short tail guard; previous 100 ms felt like a second stop
 			if typeof(rets[2]) == "Vector3" then
 				rets[2] = Vector3.zero
 			end
@@ -1860,7 +1899,8 @@ local function hardLockRoot()
 		seenAssemblies[assembly] = true
 		pcall(function()
 			local v = assembly.AssemblyLinearVelocity
-			if math.abs(v.X) > 0.015 or math.abs(v.Z) > 0.015 then
+			-- Clear even tiny planar residue; keep Y intact so jumping/falling is unaffected.
+			if math.abs(v.X) > 0.0005 or math.abs(v.Z) > 0.0005 then
 				assembly.AssemblyLinearVelocity = Vector3.new(0, v.Y, 0)
 				stopBrakeWrites += 1
 			end
@@ -1874,9 +1914,15 @@ local function hardLockRoot()
 	local gameChar = localChars and localChars:FindFirstChild(LP.Name)
 	local function zeroCharacterRoots(model)
 		if not model then return end
-		zeroPartAssembly(model:FindFirstChild("Collide", true))
-		zeroPartAssembly(model:FindFirstChild("HumanoidRootPart", true))
-		zeroPartAssembly(model:FindFirstChild("RootPart", true))
+		-- Some builds expose a separate collision/root part; others split the
+		-- character into several assemblies. Brake every BasePart assembly once
+		-- instead of relying on only three hard-coded names.
+		for _, inst in ipairs(model:GetDescendants()) do
+			if inst:IsA("BasePart") then zeroPartAssembly(inst) end
+		end
+		if model:IsA("Model") and model.PrimaryPart then
+			zeroPartAssembly(model.PrimaryPart)
+		end
 	end
 	zeroCharacterRoots(LP.Character)
 	if gameChar ~= LP.Character then zeroCharacterRoots(gameChar) end
@@ -2002,10 +2048,23 @@ gui.Name = "PB_BHOP"
 gui.ResetOnSpawn = false
 gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 gui.IgnoreGuiInset = true
-gui.DisplayOrder = 100
-pcall(function() gui.Parent = CoreGui end)
+gui.DisplayOrder = 10000
+gui.Enabled = true
+-- PlayerGui is the reliable path on touch clients; CoreGui is only a fallback.
+local playerGui = LP:FindFirstChildOfClass("PlayerGui")
+if not playerGui then
+    pcall(function() playerGui = LP:WaitForChild("PlayerGui", 5) end)
+end
+if playerGui then
+    local oldGui = playerGui:FindFirstChild("PB_BHOP")
+    if oldGui then pcall(function() oldGui:Destroy() end) end
+    gui.Parent = playerGui
+else
+    pcall(function() gui.Parent = CoreGui end)
+end
 if not gui.Parent then
-	pcall(function() gui.Parent = LP:WaitForChild("PlayerGui") end)
+    warn("[PB V27] ScreenGui could not be parented to PlayerGui/CoreGui")
+    return
 end
 
 local UI_W = IS_MOBILE and 720 or 820
@@ -2065,8 +2124,8 @@ local THEMES = {
 	},
 }
 local themeName = "obsidian"
-local GLASS_MAIN_OPACITY = 0.10
-local GLASS_PANEL_OPACITY = 0.16
+local GLASS_MAIN_OPACITY = 0.30
+local GLASS_PANEL_OPACITY = 0.34
 local COL = {}
 for k, v in pairs(THEMES[themeName]) do COL[k] = v end
 
@@ -2133,10 +2192,35 @@ end
 local shell = Instance.new("Frame")
 shell.Name = "Shell"
 shell.Size = UDim2.fromOffset(UI_W + 20, UI_H + 20)
-shell.Position = UDim2.new(0.5, -(UI_W / 2 + 10), 0.5, -(UI_H / 2 + 10))
+shell.AnchorPoint = Vector2.new(0.5, 0.5)
+shell.Position = UDim2.fromScale(0.5, 0.5)
 shell.BackgroundTransparency = 1
 shell.BorderSizePixel = 0
 shell.Parent = gui
+local responsiveScale = Instance.new("UIScale")
+responsiveScale.Name = "ResponsiveScale"
+responsiveScale.Parent = shell
+local viewportConn
+local function updateResponsiveScale()
+    local camera = workspace.CurrentCamera
+    local viewport = camera and camera.ViewportSize or Vector2.new(1280, 720)
+    local availableW = math.max(240, viewport.X - (IS_MOBILE and 18 or 36))
+    local availableH = math.max(220, viewport.Y - (IS_MOBILE and 48 or 36))
+    local fit = math.min(availableW / (UI_W + 20), availableH / (UI_H + 20), 1)
+    responsiveScale.Scale = math.max(0.36, fit)
+    shell.Position = UDim2.fromScale(0.5, 0.5)
+end
+updateResponsiveScale()
+local function bindViewportCamera()
+    if viewportConn then viewportConn:Disconnect() viewportConn = nil end
+    local camera = workspace.CurrentCamera
+    if camera then
+        viewportConn = camera:GetPropertyChangedSignal("ViewportSize"):Connect(updateResponsiveScale)
+    end
+    updateResponsiveScale()
+end
+workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindViewportCamera)
+bindViewportCamera()
 addLayeredShadow(shell, UI_W, UI_H)
 
 local main = Instance.new("Frame")
@@ -2153,9 +2237,9 @@ main.Parent = shell
 addCorner(main, 24)
 local mainGrad = addGrad(main, COL.g0, COL.g1, 135)
 mainGrad.Transparency = NumberSequence.new({
-	NumberSequenceKeypoint.new(0, 0.10),
-	NumberSequenceKeypoint.new(0.48, 0.22),
-	NumberSequenceKeypoint.new(1, 0.38),
+	NumberSequenceKeypoint.new(0, 0.28),
+	NumberSequenceKeypoint.new(0.48, 0.40),
+	NumberSequenceKeypoint.new(1, 0.54),
 })
 addStroke(main, Color3.fromRGB(255, 236, 204), 1.25)
 local mainStroke = main:FindFirstChildOfClass("UIStroke")
@@ -2195,6 +2279,24 @@ patternRoot.ZIndex = 3
 patternRoot.Active = false
 patternRoot.Parent = main
 
+local function addPatternLine(name, x1, y1, x2, y2, color, transparency, thickness)
+    local dx, dy = x2 - x1, y2 - y1
+    local length = math.sqrt(dx * dx + dy * dy)
+    local line = Instance.new("Frame")
+    line.Name = name
+    line.AnchorPoint = Vector2.new(0.5, 0.5)
+    line.Size = UDim2.fromOffset(length, thickness or 1)
+    line.Position = UDim2.fromOffset((x1 + x2) * 0.5, (y1 + y2) * 0.5)
+    line.Rotation = math.deg(math.atan2(dy, dx))
+    line.BackgroundColor3 = color
+    line.BackgroundTransparency = transparency or 0
+    line.BorderSizePixel = 0
+    line.ZIndex = 3
+    line.Active = false
+    line.Parent = patternRoot
+    return line
+end
+
 local function addPatternRing(name, x, y, diameter, color, transparency, thickness)
     local ring = Instance.new("Frame")
     ring.Name = name
@@ -2216,91 +2318,50 @@ local function addPatternRing(name, x, y, diameter, color, transparency, thickne
 end
 
 local orbitStrokes = {}
-orbitStrokes[#orbitStrokes + 1] = addPatternRing("OrbitOuter", 560, 65, 330, patternA, 0.56, 1.5)
-orbitStrokes[#orbitStrokes + 1] = addPatternRing("OrbitMiddle", 590, 95, 270, patternB, 0.66, 1.0)
-orbitStrokes[#orbitStrokes + 1] = addPatternRing("OrbitInner", 620, 125, 210, patternA, 0.72, 1.0)
-orbitStrokes[#orbitStrokes + 1] = addPatternRing("OrbitLeft", -165, 230, 360, patternB, 0.70, 1.2)
-orbitStrokes[#orbitStrokes + 1] = addPatternRing("OrbitLeftInner", -125, 270, 280, patternA, 0.77, 1.0)
+-- Three separated decorative islands. No concentric stacks, crossing constellations,
+-- or dot fields sitting on top of the main shapes.
+orbitStrokes[#orbitStrokes + 1] = addPatternRing("CompassHalo", 646, 72, 112, patternA, 0.48, 1.35)
 
--- Additional etched ornaments: delicate diamonds, constellation connectors and
--- dot clusters. They remain low-contrast and below every interactive panel.
-local function addPatternLine(name, x1, y1, x2, y2, color, transparency, thickness)
-    local dx, dy = x2 - x1, y2 - y1
-    local line = Instance.new("Frame")
-    line.Name = name
-    line.AnchorPoint = Vector2.new(0, 0.5)
-    line.Position = UDim2.fromOffset(x1, y1)
-    line.Size = UDim2.fromOffset(math.sqrt(dx * dx + dy * dy), thickness or 1)
-    line.Rotation = math.deg(math.atan2(dy, dx))
-    line.BackgroundColor3 = color
-    line.BackgroundTransparency = transparency
-    line.BorderSizePixel = 0
-    line.ZIndex = 3
-    line.Active = false
-    line.Parent = patternRoot
-    addCorner(line, 2)
-    return line
+-- Compass ticks sit outside the halo and do not cross through its center.
+for i = 0, 7 do
+    local angle = math.rad(i * 45)
+    local cx, cy = 702, 128
+    local r1, r2 = 66, (i % 2 == 0) and 78 or 73
+    local x1, y1 = cx + math.cos(angle) * r1, cy + math.sin(angle) * r1
+    local x2, y2 = cx + math.cos(angle) * r2, cy + math.sin(angle) * r2
+    addPatternLine("CompassTick" .. i, x1, y1, x2, y2, patternB, 0.52, 1.4)
 end
 
-local function addPatternDiamond(name, x, y, size, color, transparency)
-    local diamond = Instance.new("Frame")
-    diamond.Name = name
-    diamond.Size = UDim2.fromOffset(size, size)
-    diamond.Position = UDim2.fromOffset(x, y)
-    diamond.Rotation = 45
-    diamond.BackgroundTransparency = 1
-    diamond.BorderSizePixel = 0
-    diamond.ZIndex = 3
-    diamond.Active = false
-    diamond.Parent = patternRoot
-    local stroke = Instance.new("UIStroke")
-    stroke.Color = color
-    stroke.Thickness = 1
-    stroke.Transparency = transparency
-    stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-    stroke.Parent = diamond
-    return diamond
+-- A clean stepped circuit motif in the lower-left margin.
+local circuit = {
+    { 34, 385 }, { 34, 430 }, { 78, 430 }, { 78, 458 },
+    { 124, 458 }, { 124, 420 }, { 166, 420 }
+}
+for i = 1, #circuit - 1 do
+    local a, b = circuit[i], circuit[i + 1]
+    addPatternLine("CircuitTrace" .. i, a[1], a[2], b[1], b[2], patternA, 0.62, 1.2)
+end
+for i, point in ipairs({ circuit[1], circuit[3], circuit[5], circuit[7] }) do
+    local node = Instance.new("Frame")
+    node.Name = "CircuitNode" .. i
+    node.Size = UDim2.fromOffset(5, 5)
+    node.Position = UDim2.fromOffset(point[1] - 2.5, point[2] - 2.5)
+    node.BackgroundColor3 = patternB
+    node.BackgroundTransparency = 0.28
+    node.BorderSizePixel = 0
+    node.ZIndex = 3
+    node.Active = false
+    node.Parent = patternRoot
+    addCorner(node, 5)
 end
 
-local function addDotCluster(name, x, y, rows, cols, step, color, transparency)
-    for row = 0, rows - 1 do
-        for col = 0, cols - 1 do
-            local dot = Instance.new("Frame")
-            dot.Name = name .. "_Dot_" .. tostring(row) .. "_" .. tostring(col)
-            local size = ((row + col) % 4 == 0) and 4 or 2
-            dot.Size = UDim2.fromOffset(size, size)
-            dot.Position = UDim2.fromOffset(x + col * step, y + row * step)
-            dot.BackgroundColor3 = color
-            dot.BackgroundTransparency = transparency + (((row + col) % 3) * 0.025)
-            dot.BorderSizePixel = 0
-            dot.ZIndex = 3
-            dot.Active = false
-            dot.Parent = patternRoot
-            addCorner(dot, size)
-        end
-    end
-    return true
-end
+-- Three isolated faceted marks on the far-right edge, spaced apart.
+addPatternDiamond("GlassDiamondNorth", 782, 48, 17, patternB, 0.48)
+addPatternDiamond("GlassDiamondMid", 790, 282, 13, patternA, 0.56)
+addPatternDiamond("GlassDiamondLower", 705, 452, 19, patternB, 0.58)
 
-addPatternDiamond("GlassDiamondNorth", 690, 45, 28, patternB, 0.60)
-addPatternDiamond("GlassDiamondRight", 760, 205, 18, patternA, 0.68)
-addPatternDiamond("GlassDiamondLower", 515, 420, 22, patternB, 0.72)
-addPatternDiamond("GlassDiamondLeft", 35, 360, 16, patternA, 0.74)
-addDotCluster("GlassDotsNorthEast", 590, 30, 5, 7, 13, patternB, 0.78)
-addDotCluster("GlassDotsSouthWest", 18, 405, 5, 7, 13, patternA, 0.82)
-addDotCluster("GlassDotsMidRight", 760, 300, 6, 4, 12, patternB, 0.84)
-
--- Fine constellation geometry on the open margins of the glass surface.
-local constellationA = { { 620, 150 }, { 690, 105 }, { 756, 140 }, { 785, 220 }, { 715, 270 } }
-for i = 1, #constellationA - 1 do
-    local a, b = constellationA[i], constellationA[i + 1]
-    addPatternLine("ConstellationA" .. i, a[1], a[2], b[1], b[2], patternA, 0.82, 1)
-end
-local constellationB = { { 35, 190 }, { 92, 245 }, { 60, 315 }, { 132, 365 } }
-for i = 1, #constellationB - 1 do
-    local a, b = constellationB[i], constellationB[i + 1]
-    addPatternLine("ConstellationB" .. i, a[1], a[2], b[1], b[2], patternB, 0.84, 1)
-end
+-- Small, single dot constellation in the top-left margin only.
+addDotCluster("GlassDotsNorthWest", 28, 72, 3, 5, 12, patternB, 0.72)
 
 local lightBloom = Instance.new("Frame")
 lightBloom.Name = "LiquidBloom"
@@ -2555,16 +2616,7 @@ pulseGlassProperty(innerRimStroke, { Transparency = 0.73 }, 9.0, 0.6)
 for i, ringStroke in ipairs(orbitStrokes) do
 	pulseGlassProperty(ringStroke, { Transparency = math.min(0.95, ringStroke.Transparency + 0.10) }, 12 + i * 0.55, i * 0.38)
 end
-for _, ornament in ipairs(patternRoot:GetChildren()) do
-	if ornament.Name:match("^GlassDiamond") then
-		local rotate = TweenService:Create(ornament,
-			TweenInfo.new(28, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true, 0.4),
-			{ Rotation = ornament.Rotation + 90 }
-		)
-		glassFxTweens[#glassFxTweens + 1] = rotate
-		rotate:Play()
-	end
-end
+-- Faceted ornaments remain stationary so the background never tangles visually.
 
 local streakSpecs = {
 	{ width = 148, rotation = 17, y = -50, brightness = 0.035, duration = 16.0, delay = 0.4 },
@@ -3273,6 +3325,8 @@ pcall(function()
 		if not CFG.On.autostop and not CFG.On.forcestop then
 			autoStopActive = false
 			stopHoldUntil = 0
+			autoStopTargetLatched = false
+			autoStopLastTargetAt = 0
 			syncStopSpread()
 			return
 		end
@@ -3280,22 +3334,20 @@ pcall(function()
 		if os.clock() < spawnUnlockUntil then
 			autoStopActive = false
 			stopHoldUntil = 0
+			autoStopTargetLatched = false
+			autoStopLastTargetAt = 0
 			syncStopSpread()
 			return
 		end
 		local wasStop = isStopping()
 		if CFG.On.autostop then
 			local saw = hasTargetableEnemyCached()
-			if saw then
-				engageAutoStopNow()
-			else
-				if os.clock() >= stopHoldUntil then
-					autoStopActive = false
-				end
-			end
+			updateAutoStopTargetState(saw)
 		else
 			autoStopActive = false
 			stopHoldUntil = 0
+			autoStopTargetLatched = false
+			autoStopLastTargetAt = 0
 		end
 		-- Keep the weapon fire-path flag synchronized with Auto Stop state.
 		if wasStop ~= isStopping() then
@@ -3336,6 +3388,8 @@ ENV.PB_BHOP_CLEAN = function()
 	CFG.On.forcestop = false
 	autoStopActive = false
 	stopHoldUntil = 0
+	autoStopTargetLatched = false
+	autoStopLastTargetAt = 0
 	stopReleaseUntil = 0
 	stopEngaged = false
 	pcall(syncMoveKeySuppression)
@@ -3373,6 +3427,7 @@ pcall(function() RunService:UnbindFromRenderStep("PB_LOCK") end)
 		pcall(function() floorPart:Destroy() end)
 		floorPart = nil
 	end
+	if viewportConn then pcall(function() viewportConn:Disconnect() end); viewportConn = nil end
 	if gui then
 		pcall(function() gui:Destroy() end)
 		gui = nil
@@ -3519,18 +3574,37 @@ themeLay.Padding = UDim.new(0, 4)
 themeLay.VerticalAlignment = Enum.VerticalAlignment.Center
 themeLay.Parent = themeRow
 
+local customPrimaryHex = nil
+local customBaseHex = nil
+
 local function applyTheme(name)
 	local t = THEMES[name]
 	if not t then return end
 	themeName = name
 	for k, v in pairs(t) do COL[k] = v end
+	if customPrimaryHex then
+		COL.accent = customPrimaryHex
+		COL.on = customPrimaryHex
+		COL.gold = customPrimaryHex:Lerp(Color3.new(1, 1, 1), 0.22)
+	end
+	if customBaseHex then
+		COL.bg = customBaseHex
+		COL.bg2 = customBaseHex:Lerp(Color3.new(1, 1, 1), 0.14)
+		COL.g1 = customBaseHex:Lerp(Color3.new(0, 0, 0), 0.72)
+		COL.title1 = COL.g1
+		COL.row = customBaseHex:Lerp(Color3.new(1, 1, 1), 0.10)
+		COL.rowOff = customBaseHex:Lerp(Color3.new(1, 1, 1), 0.16)
+	end
 	patternA = COL.accent
 	patternB = COL.gold
 	for _, deco in ipairs(patternRoot:GetDescendants()) do
 		if deco:IsA("UIStroke") then
 			if deco.Parent and deco.Parent.Name:match("Inner") then deco.Color = patternB else deco.Color = patternA end
-		elseif deco:IsA("Frame") and deco.Name == "LiquidBloom" then
-			deco.BackgroundColor3 = patternA
+		elseif deco:IsA("Frame") then
+			if deco.Name == "LiquidBloom" then deco.BackgroundColor3 = patternA end
+			if deco.Name:match("^CircuitTrace") or deco.Name:match("^CompassTick") then
+				deco.BackgroundColor3 = patternA
+			end
 		end
 	end
 	main.BackgroundColor3 = COL.bg
@@ -3541,9 +3615,9 @@ local function applyTheme(name)
 			ColorSequenceKeypoint.new(1, COL.g1),
 		})
 		mainGrad.Transparency = NumberSequence.new({
-			NumberSequenceKeypoint.new(0, 0.10),
-			NumberSequenceKeypoint.new(0.48, 0.22),
-			NumberSequenceKeypoint.new(1, 0.38),
+			NumberSequenceKeypoint.new(0, 0.28),
+			NumberSequenceKeypoint.new(0.48, 0.40),
+			NumberSequenceKeypoint.new(1, 0.54),
 		})
 	end
 	if mainStroke then
@@ -3575,9 +3649,9 @@ local function applyTheme(name)
 		if pg then
 			pg.Color = ColorSequence.new(COL.g0, COL.bg)
 			pg.Transparency = NumberSequence.new({
-				NumberSequenceKeypoint.new(0, 0.22),
-				NumberSequenceKeypoint.new(0.48, 0.43),
-				NumberSequenceKeypoint.new(1, 0.64),
+				NumberSequenceKeypoint.new(0, 0.38),
+				NumberSequenceKeypoint.new(0.48, 0.54),
+				NumberSequenceKeypoint.new(1, 0.68),
 			})
 		end
 	end
@@ -3659,6 +3733,92 @@ for i, name in ipairs(themeOrder) do
 		applyTheme(name)
 	end)
 end
+-- Custom color controls: enter any RGB hex value (e.g. #A6FF4D).
+-- Primary controls accents/highlights; Base controls the glass/background.
+
+local function parseHexColor(value)
+    if typeof(value) ~= "string" then return nil end
+    local hex = value:gsub("#", ""):gsub("%s", "")
+    if #hex ~= 6 or not hex:match("^%x%x%x%x%x%x$") then return nil end
+    local ok, color = pcall(function() return Color3.fromHex(hex) end)
+    return ok and color or nil
+end
+
+local function applyCustomPalette()
+    if customPrimaryHex then
+        COL.accent = customPrimaryHex
+        COL.on = customPrimaryHex
+        COL.gold = customPrimaryHex:Lerp(Color3.new(1, 1, 1), 0.22)
+    end
+    if customBaseHex then
+        COL.bg = customBaseHex
+        COL.bg2 = customBaseHex:Lerp(Color3.new(1, 1, 1), 0.14)
+        COL.g1 = customBaseHex:Lerp(Color3.new(0, 0, 0), 0.72)
+        COL.title1 = COL.g1
+        COL.row = customBaseHex:Lerp(Color3.new(1, 1, 1), 0.10)
+        COL.rowOff = customBaseHex:Lerp(Color3.new(1, 1, 1), 0.16)
+    end
+    -- Re-run the normal full theme painter so every widget receives the palette.
+    applyTheme(themeName)
+end
+
+local function addHexSetting(labelText, placeholder, order, initial)
+    local wrap = Instance.new("Frame")
+    wrap.Name = "CustomColor_" .. labelText
+    wrap.Size = UDim2.new(1, 0, 0, 38)
+    wrap.BackgroundTransparency = 1
+    wrap.LayoutOrder = order
+    wrap.ZIndex = 5
+    wrap.Parent = settingsScroll
+
+    local label = Instance.new("TextLabel")
+    label.Size = UDim2.new(0.42, -4, 1, 0)
+    label.BackgroundTransparency = 1
+    label.Text = labelText
+    label.TextColor3 = COL.text
+    label.Font = Enum.Font.GothamSemibold
+    label.TextSize = 11
+    label.TextXAlignment = Enum.TextXAlignment.Left
+    label.ZIndex = 6
+    label.Parent = wrap
+
+    local input = Instance.new("TextBox")
+    input.Size = UDim2.new(0.58, -4, 0, 30)
+    input.Position = UDim2.new(0.42, 4, 0.5, -15)
+    input.BackgroundColor3 = COL.rowOff
+    input.BackgroundTransparency = 0.18
+    input.BorderSizePixel = 0
+    input.Text = initial
+    input.PlaceholderText = placeholder
+    input.PlaceholderColor3 = COL.muted
+    input.TextColor3 = COL.text
+    input.Font = Enum.Font.GothamBold
+    input.TextSize = 12
+    input.ClearTextOnFocus = false
+    input.ZIndex = 6
+    input.Parent = wrap
+    addCorner(input, 8)
+    addStroke(input, COL.accent, 0.8)
+
+    input.FocusLost:Connect(function()
+        local color = parseHexColor(input.Text)
+        if not color then
+            input.Text = initial
+            return
+        end
+        if labelText == "Primary color" then
+            customPrimaryHex = color
+        else
+            customBaseHex = color
+        end
+        applyCustomPalette()
+    end)
+    return wrap
+end
+
+addHexSetting("Primary color", "#A6FF4D", 1, "#D8FF8F")
+addHexSetting("Base color", "#101510", 2, "#0A0F07")
+
 -- push floor button order so themes stay on top
 floorBtn.LayoutOrder = 50
 
@@ -3666,7 +3826,8 @@ floorBtn.LayoutOrder = 50
 local hud = Instance.new("Frame")
 hud.Name = "MobileHUD"
 hud.Size = UDim2.fromOffset(IS_MOBILE and 118 or 100, IS_MOBILE and 160 or 0)
-hud.Position = UDim2.new(1, IS_MOBILE and -128 or -110, 0.35, 0)
+hud.Position = UDim2.new(1, IS_MOBILE and -122 or -110, 0.42, 0)
+hud.ZIndex = 100
 hud.BackgroundTransparency = 1
 hud.Visible = IS_MOBILE
 hud.Parent = gui
