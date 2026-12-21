@@ -1,13 +1,13 @@
-12:59:00 -- [PB MOD TRACE] ========== START ==========
-12:59:00 -- [PB MOD TRACE] LocalPlayer=ink_lov2
-12:59:00 -- [PB MOD TRACE] SharedEngine=ReplicatedStorage.SharedEngine
-12:59:00 -- [PB MOD TRACE] getloadedmodulesCallOK=true count=213
-12:59:00 -- [PB MOD TRACE] targets=184
-12:59:00 -- [PB MOD TRACE] Needles=AdminModifiers,adminModifiers,RapidFire,rapidFire,InfAmmo,infAmmo,NoSpread,noSpread,no_spread,IsNoSpread,ExecutePrimaryFire,SendWeaponAction,WriteClientWeaponAction,OP_CL_WEAPON_ACTION,FireRate,fireRate,NextFire,nextFire,FireCooldown,fireCooldown,CanFire,canFire,LastFire,lastFire,FireDelay,fireDelay,Ammo,ammo,ReserveAmmo,reserveAmmo,Clip,clip,Reload,reload,GetSpread,GetInaccuracy,SpreadSeed,CalculateSpreadOffset,SV_ADMIN_SYNC,ReadAdminSync
-12:59:00 -- [PB MOD TRACE] PROGRESS 1/184 Players.ink_lov2.PlayerScripts.ac reason=priority-live-ac
-12:59:00 -- [PB MOD TRACE] SOURCE_MATCH Players.ink_lov2.PlayerScripts.ac bytes=4831 totalHits=1 displayed=1
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.ac #1 keys=reload range=4514-4831 ---
-12:59:00 -- [PB MOD TRACE] 15 (val)
+13:00:59 -- [PB MOD TRACE] ========== START ==========
+13:00:59 -- [PB MOD TRACE] LocalPlayer=ink_lov2
+13:00:59 -- [PB MOD TRACE] SharedEngine=ReplicatedStorage.SharedEngine
+13:00:59 -- [PB MOD TRACE] getloadedmodulesCallOK=true count=213
+13:00:59 -- [PB MOD TRACE] targets=184
+13:00:59 -- [PB MOD TRACE] Needles=AdminModifiers,adminModifiers,RapidFire,rapidFire,InfAmmo,infAmmo,NoSpread,noSpread,no_spread,IsNoSpread,ExecutePrimaryFire,SendWeaponAction,WriteClientWeaponAction,OP_CL_WEAPON_ACTION,FireRate,fireRate,NextFire,nextFire,FireCooldown,fireCooldown,CanFire,canFire,LastFire,lastFire,FireDelay,fireDelay,Ammo,ammo,ReserveAmmo,reserveAmmo,Clip,clip,Reload,reload,GetSpread,GetInaccuracy,SpreadSeed,CalculateSpreadOffset,SV_ADMIN_SYNC,ReadAdminSync
+13:00:59 -- [PB MOD TRACE] PROGRESS 1/184 Players.ink_lov2.PlayerScripts.ac reason=priority-live-ac
+13:00:59 -- [PB MOD TRACE] SOURCE_MATCH Players.ink_lov2.PlayerScripts.ac bytes=4831 totalHits=1 displayed=1
+13:00:59 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.ac #1 keys=reload range=4514-4831 ---
+13:00:59 -- [PB MOD TRACE] 15 (val)
     local v1
     local v2 = table.create(12)
     local v3 = #u16
@@ -25,12 +25,12 @@
         task.wait(0.05)
     end
 end)
-12:59:00 -- [PB MOD TRACE] PROGRESS 2/184 Players.ink_lov2.PlayerScripts.ax reason=priority-live-ax
-12:59:00 -- [PB MOD TRACE] PROGRESS 3/184 Players.ink_lov2.PlayerScripts.bx reason=priority-live-bx
-12:59:00 -- [PB MOD TRACE] PROGRESS 4/184 Players.ink_lov2.PlayerScripts.cf reason=priority-live-cf
-12:59:00 -- [PB MOD TRACE] SOURCE_MATCH Players.ink_lov2.PlayerScripts.cf bytes=871616 totalHits=198 displayed=36
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #1 keys=NoSpread,RapidFire,InfAmmo,AdminModifiers range=21583-22534 ---
-12:59:00 -- [PB MOD TRACE] al("Butterfly")):Connect(Rq)
+13:00:59 -- [PB MOD TRACE] PROGRESS 2/184 Players.ink_lov2.PlayerScripts.ax reason=priority-live-ax
+13:00:59 -- [PB MOD TRACE] PROGRESS 3/184 Players.ink_lov2.PlayerScripts.bx reason=priority-live-bx
+13:00:59 -- [PB MOD TRACE] PROGRESS 4/184 Players.ink_lov2.PlayerScripts.cf reason=priority-live-cf
+13:00:59 -- [PB MOD TRACE] SOURCE_MATCH Players.ink_lov2.PlayerScripts.cf bytes=871616 totalHits=198 displayed=36
+13:00:59 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #1 keys=NoSpread,RapidFire,InfAmmo,AdminModifiers range=21583-22534 ---
+13:00:59 -- [PB MOD TRACE] al("Butterfly")):Connect(Rq)
     Ru()
     Rq()
 end
@@ -70,8 +70,8 @@ do
             DoubleTapMode = "Toggle",
             TargetSelection = "Highest damage",
   
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #2 keys=NoSpread,RapidFire,InfAmmo range=312622-313763 ---
-12:59:00 -- [PB MOD TRACE] 4
+13:00:59 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #2 keys=NoSpread,RapidFire,InfAmmo range=312622-313763 ---
+13:00:59 -- [PB MOD TRACE] 4
                 -- upvalues: ReadAdminSync (val), u3070 (upval), u2085 (upval), LocalPlayer (upval)
                 if a2 < 2 then
                     return
@@ -98,8 +98,8 @@ do
         u1452.RegisterHandler(
             SV_ANNOUNCE,
             function(a1, a2) -- Line: 4; up
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #3 keys=adminModifiers range=332768-333548 ---
-12:59:00 -- [PB MOD TRACE]          if u67 then
+13:00:59 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #3 keys=adminModifiers range=332768-333548 ---
+13:00:59 -- [PB MOD TRACE]          if u67 then
                     return (u67:GetEquippedItem())
                 end
 
@@ -121,8 +121,8 @@ do
         function u17.GetRagebotTarget(a1, a2, a3, a4, a5, a6, a7, a8) -- Line: 4; upvalues: u2061 (upval)
             return u2061.GetTarget(a1, a2, a3, a4, a5, a6, a7, a8)
        
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #4 keys=RapidFire range=343982-344762 ---
-12:59:00 -- [PB MOD TRACE] seif dispatch < 30 then
+13:00:59 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #4 keys=RapidFire range=343982-344762 ---
+13:00:59 -- [PB MOD TRACE] seif dispatch < 30 then
                                         FireRate = 0.25
                                         dispatch = 30
                                     elseif dispatch < 31 then
@@ -136,8 +136,8 @@ do
                                         dispatch = if not (v44 - u1430 < FireRate) then 34 else 33
                                     elseif dispatch < 34 then
                  
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #5 keys=InfAmmo range=347687-348467 ---
-12:59:00 -- [PB MOD TRACE]                       dispatch = if not v58 then 52 else 49
+13:00:59 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #5 keys=InfAmmo range=347687-348467 ---
+13:00:59 -- [PB MOD TRACE]                       dispatch = if not v58 then 52 else 49
                                 end
                             elseif dispatch < 51 then
                                 if dispatch < 50 then
@@ -153,8 +153,8 @@ do
                                 dispatch = if not u68 then 56 else 53
                             end
                         elseif dispatch 
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #6 keys=InfAmmo range=366173-366953 ---
-12:59:00 -- [PB MOD TRACE]                                ClipSize = EquippedItem.Ammo or 0
+13:00:59 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #6 keys=InfAmmo range=366173-366953 ---
+13:00:59 -- [PB MOD TRACE]                                ClipSize = EquippedItem.Ammo or 0
                                             dispatch = if not u3070 then 119 else 116
                                         else
                                             dispatch = if u3070.InfAmmo ~= true then 119 else 117
@@ -166,8 +166,8 @@ do
                                         ClipSize = v55.ClipSize
                                         dispatch = 119
                                  
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #7 keys=InfAmmo range=367955-368735 ---
-12:59:00 -- [PB MOD TRACE]                   else
+13:00:59 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #7 keys=InfAmmo range=367955-368735 ---
+13:00:59 -- [PB MOD TRACE]                   else
                                         dispatch = if not u3070 then 126 else 125
                                     end
                                 elseif dispatch < 126 then
@@ -182,8 +182,8 @@ do
                                 if dispatch < 130 then
                                     if dispatch < 128 then
                     
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #8 keys=InfAmmo range=415505-416285 ---
-12:59:00 -- [PB MOD TRACE] then
+13:00:59 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #8 keys=InfAmmo range=415505-416285 ---
+13:00:59 -- [PB MOD TRACE] then
                                         v13 = u3070
                                         dispatch = if not v13 then 310 else 307
                                     elseif dispatch < 308 then
@@ -198,8 +198,8 @@ do
                                         dispatch = 310
                                     else
                                   
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #9 keys=NoSpread,NoSpread range=425262-426472 ---
-12:59:00 -- [PB MOD TRACE]               if dispatch < 350 then
+13:00:59 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #9 keys=NoSpread,NoSpread range=425262-426472 ---
+13:00:59 -- [PB MOD TRACE]               if dispatch < 350 then
                                 Walk = u2958.IsActionDown("Walk")
                                 v15 = u1958.GetInaccuracy(u1428, v55, v5, v13, v9, v11, u1302, Walk)
                                 dispatch = if not u3070.NoSpread then 351 else 350
@@ -223,8 +223,8 @@ do
                                         dispatch = 355
                                     elseif dispatch < 355 then
                                         v
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #10 keys=NoSpread range=449282-450062 ---
-12:59:00 -- [PB MOD TRACE] n2(-v11.X, -v11.Z)
+13:00:59 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #10 keys=NoSpread range=449282-450062 ---
+13:00:59 -- [PB MOD TRACE] n2(-v11.X, -v11.Z)
                         dispatch = 442
                     else
                         v17 = u1958.SpreadSeed(v7, u2775, v60, v44)
@@ -241,8 +241,8 @@ do
                                         v20 = 0
                                         dispatch = 445
                      
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #11 keys=InfAmmo range=476461-477241 ---
-12:59:00 -- [PB MOD TRACE] m)
+13:00:59 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #11 keys=InfAmmo range=476461-477241 ---
+13:00:59 -- [PB MOD TRACE] m)
 
                         dispatch = 560
                     else
@@ -264,8 +264,8 @@ do
                         if not ((EquippedItem.Ammo or 0) <= 0) then 565 else 563
                     else
                         if not (0 < (EquippedItem.Reserve or
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #12 keys=InfAmmo range=516455-517235 ---
-12:59:00 -- [PB MOD TRACE]                   v1 = u3070
+13:00:59 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #12 keys=InfAmmo range=516455-517235 ---
+13:00:59 -- [PB MOD TRACE]                   v1 = u3070
                                         dispatch = if not v1 then 27 else 24
                                     end
                                 elseif dispatch < 25 then
@@ -280,8 +280,8 @@ do
                                         if not v2 then 31 else 28
                                     else
                      
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #13 keys=RapidFire range=517850-518630 ---
-12:59:00 -- [PB MOD TRACE]                   end
+13:00:59 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #13 keys=RapidFire range=517850-518630 ---
+13:00:59 -- [PB MOD TRACE]                   end
 
                                 v1 = os.clock()
                                 dispatch = if not (v1 < u1271) then 33 else 32
@@ -297,8 +297,8 @@ do
                             if dispatch < 45 then
                                 if dispatch < 40 then
                                     if not (dispatch < 38) then
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #14 keys=InfAmmo range=552643-553423 ---
-12:59:00 -- [PB MOD TRACE]  = EquippedItem.Ammo or 0
+13:00:59 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #14 keys=InfAmmo range=552643-553423 ---
+13:00:59 -- [PB MOD TRACE]  = EquippedItem.Ammo or 0
                                     dispatch = if not u3070 then 146 else 143
                                 else
                                     dispatch = if dispatch < 144 then
@@ -313,8 +313,8 @@ do
                                         u17.CurrentRagebotTargetSlot = nil
 
    
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #15 keys=RapidFire range=557068-557848 ---
-12:59:00 -- [PB MOD TRACE]      elseif dispatch < 167 then
+13:00:59 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #15 keys=RapidFire range=557068-557848 ---
+13:00:59 -- [PB MOD TRACE]      elseif dispatch < 167 then
                             if dispatch < 165 then
                                 if dispatch < 164 then
                                     v6 = v24.FireRate or 0.25
@@ -330,8 +330,8 @@ do
                                 v5 = v6 * v7
                                 AutoStopOptions = u17.AutoStopOptions
                                 v7 
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #16 keys=NoSpread,NoSpread range=564574-566148 ---
-12:59:00 -- [PB MOD TRACE] 10 = v24.Inaccuracy.Stand[2]
+13:00:59 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #16 keys=NoSpread,NoSpread range=564574-566148 ---
+13:00:59 -- [PB MOD TRACE] 10 = v24.Inaccuracy.Stand[2]
                         dispatch = 207
                     elseif dispatch < 208 then
                         v9 = v10
@@ -362,8 +362,8 @@ do
                                         dispatch = 214
                                     else
              
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #17 keys=InfAmmo range=576832-577612 ---
-12:59:00 -- [PB MOD TRACE] 6
+13:00:59 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #17 keys=InfAmmo range=576832-577612 ---
+13:00:59 -- [PB MOD TRACE] 6
                                 else
                                     if not u3070 then 268 else 267
                         elseif dispatch < 269 then
@@ -378,8 +378,8 @@ do
                         else
                             u17.RagebotWantsAutoStop = false
                             di
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #18 keys=NoSpread,NoSpread range=578835-580288 ---
-12:59:00 -- [PB MOD TRACE] h < 278 then
+13:00:59 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #18 keys=NoSpread,NoSpread range=578835-580288 ---
+13:00:59 -- [PB MOD TRACE] h < 278 then
                             if not u17.AutoStop then 291 else 278
                         else
                             if not v25 then 291 else 279
@@ -409,8 +409,8 @@ do
                                 else
                                     v34 = CalculateHitchance
                      
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #19 keys=NoSpread,NoSpread range=587623-588910 ---
-12:59:00 -- [PB MOD TRACE]                dispatch = 325
+13:00:59 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #19 keys=NoSpread,NoSpread range=587623-588910 ---
+13:00:59 -- [PB MOD TRACE]                dispatch = 325
                         else
                             dispatch = if dispatch < 326 then
                                 if not v26 then 354 else 326
@@ -437,8 +437,8 @@ do
                         else
                             v7 = u2486(Vector3.new(u1286, u1287 + 1, u1288), (Vector3.new(v23 * v21, 0, v22 * v21)))
   
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #20 keys=InfAmmo range=611618-612398 ---
-12:59:00 -- [PB MOD TRACE]            local GetEffectiveMinDmg, GetRagebotTarget, Unit, X, Y, Z, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10,
+13:00:59 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #20 keys=InfAmmo range=611618-612398 ---
+13:00:59 -- [PB MOD TRACE]            local GetEffectiveMinDmg, GetRagebotTarget, Unit, X, Y, Z, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10,
                     v11, v12, v13, v14, v15, v16, v17
                 local v18 = EquippedItem.Ammo or 0
                 local v19 = u3070 and u3070.InfAmmo == true
@@ -453,8 +453,8 @@ do
                             GetRagebotTarget = u17.GetRagebotTarget
                             GetEffectiveMinDmg = u17.GetEffectiveMinDmg
                             v17 = GetEffectiveMinDmg and GetE
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #21 keys=NoSpread,NoSpread range=612862-613858 ---
-12:59:00 -- [PB MOD TRACE]            v14.Speed[1] or v14.Speed[1] or 15.962)
+13:00:59 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #21 keys=NoSpread,NoSpread range=612862-613858 ---
+13:00:59 -- [PB MOD TRACE]            v14.Speed[1] or v14.Speed[1] or 15.962)
                                 * 0.34
                             v1 = v3 and v4 <= math.max(1.8, v2)
                             v2 = u2958.IsActionDown("Walk")
@@ -472,8 +472,8 @@ do
                                 v6, v7, v8, v9, v10, v11, v12, v13 = GetRagebotTarget(v2, 350, v14, v17, v5, v4)
 
                                 if v6 and v7 and v8 and v9 and v10 and v11 and v1
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #22 keys=NoSpread,NoSpread range=615337-616317 ---
-12:59:00 -- [PB MOD TRACE]                            v14.Speed[1] or v14.Speed[1] or 15.962)
+13:00:59 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #22 keys=NoSpread,NoSpread range=615337-616317 ---
+13:00:59 -- [PB MOD TRACE]                            v14.Speed[1] or v14.Speed[1] or 15.962)
                             * 0.34
                         v1 = v3 and v4 <= math.max(1.8, v2)
                         v2 = u2958.IsActionDown("Walk")
@@ -492,8 +492,8 @@ do
 
                             if v6 and v7 and v8 and v9 and v10 and v11 and v12 and v13 then
              
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #23 keys=RapidFire range=632525-633305 ---
-12:59:00 -- [PB MOD TRACE] Options
+13:00:59 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #23 keys=RapidFire range=632525-633305 ---
+13:00:59 -- [PB MOD TRACE] Options
                                     v5 = true
 
                                     if AutoStopOptions.MoveBetweenShoots then
@@ -508,8 +508,8 @@ do
                                             v5 = false
                                         end
                                    
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #24 keys=RapidFire range=658321-659101 ---
-12:59:00 -- [PB MOD TRACE]              if not FireRate then
+13:00:59 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #24 keys=RapidFire range=658321-659101 ---
+13:00:59 -- [PB MOD TRACE]              if not FireRate then
                                                     FireRate = 1.25
                                                 end
                                             end
@@ -525,8 +525,8 @@ do
                                                     if not (u1274 > 0) then
                                                         v2 = 1
       
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #25 keys=NoSpread range=865524-866304 ---
-12:59:00 -- [PB MOD TRACE]                     v3 = true
+13:00:59 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #25 keys=NoSpread range=865524-866304 ---
+13:00:59 -- [PB MOD TRACE]                     v3 = true
 
                         if da.IsDead[u3132] ~= true then
                             v3 = v1 or v2
@@ -549,12 +549,12 @@ do
         -- Line: 4
         -- upvalues: u1748 (val), u1310 (ref), u1311 (ref), u17 (ref), u2414 (val), LocalPlayer (val), u64 (ref)
         -- upvalues: u3132 (ref), da (val), u63 (ref), u67 (ref), u1272 (ref), u1273 (ref), u1274 (ref
-12:59:00 -- [PB MOD TRACE] HITS_TRUNCATED Players.ink_lov2.PlayerScripts.cf omittedAtLeast=162
-12:59:00 -- [PB MOD TRACE] PROGRESS 5/184 Players.ink_lov2.PlayerScripts.cn reason=priority-live-cn
-12:59:00 -- [PB MOD TRACE] PROGRESS 6/184 Players.ink_lov2.PlayerScripts.cz reason=priority-live-cz
-12:59:00 -- [PB MOD TRACE] SOURCE_MATCH Players.ink_lov2.PlayerScripts.cz bytes=181065 totalHits=4 displayed=4
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cz #1 keys=ammo,clip range=61053-61972 ---
-12:59:00 -- [PB MOD TRACE]  "nospread"},
+13:00:59 -- [PB MOD TRACE] HITS_TRUNCATED Players.ink_lov2.PlayerScripts.cf omittedAtLeast=162
+13:00:59 -- [PB MOD TRACE] PROGRESS 5/184 Players.ink_lov2.PlayerScripts.cn reason=priority-live-cn
+13:00:59 -- [PB MOD TRACE] PROGRESS 6/184 Players.ink_lov2.PlayerScripts.cz reason=priority-live-cz
+13:01:00 -- [PB MOD TRACE] SOURCE_MATCH Players.ink_lov2.PlayerScripts.cz bytes=181065 totalHits=4 displayed=4
+13:01:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cz #1 keys=ammo,clip range=61053-61972 ---
+13:01:00 -- [PB MOD TRACE]  "nospread"},
         {id = 3, bit = 2, name = "rapid fire"},
         {id = 4, bit = 4, name = "unhitable hitboxes"},
         {id = 5, bit = 8, name = "always resolve"},
@@ -583,8 +583,8 @@ do
         local v1 = a1:GetAttribute("Health") or 0
 
         if not (a1:GetAttribute("IsDead") == true) and not (v1 <= 0
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cz #2 keys=clip range=71550-72330 ---
-12:59:00 -- [PB MOD TRACE]  do
+13:01:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cz #2 keys=clip range=71550-72330 ---
+13:01:00 -- [PB MOD TRACE]  do
             v1 = u15_2[j.id]
 
             if v1 and v1.Set then
@@ -615,8 +615,8 @@ do
                 v4 = true
 
       
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cz #3 keys=clip range=133580-134360 ---
-12:59:00 -- [PB MOD TRACE]   u609.Position = UDim2.new(0, 0, 0, 112)
+13:01:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.cz #3 keys=clip range=133580-134360 ---
+13:01:00 -- [PB MOD TRACE]   u609.Position = UDim2.new(0, 0, 0, 112)
         u609.BackgroundColor3 = Color3.fromRGB(20, 20, 22)
         u609.Font = RobotoMono
         u609.TextSize = 11
@@ -636,10 +636,10 @@ do
         Frame_2.BackgroundTransparency = 1
         Frame_2.Visible = false
         Frame_2.Parent = Frame_
-12:59:00 -- [PB MOD TRACE] PROGRESS 7/184 Players.ink_lov2.PlayerScripts.dg reason=priority-live-dg
-12:59:00 -- [PB MOD TRACE] SOURCE_MATCH Players.ink_lov2.PlayerScripts.dg bytes=454028 totalHits=59 displayed=36
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.dg #1 keys=Clip range=14244-15024 ---
-12:59:00 -- [PB MOD TRACE] (upval), u279 (upval)
+13:01:00 -- [PB MOD TRACE] PROGRESS 7/184 Players.ink_lov2.PlayerScripts.dg reason=priority-live-dg
+13:01:00 -- [PB MOD TRACE] SOURCE_MATCH Players.ink_lov2.PlayerScripts.dg bytes=454028 totalHits=59 displayed=36
+13:01:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.dg #1 keys=Clip range=14244-15024 ---
+13:01:00 -- [PB MOD TRACE] (upval), u279 (upval)
         local TextLabel
         local Frame = Instance.new("Frame")
         Frame.Name = tostring(a2)
@@ -657,8 +657,8 @@ do
         UIPageLayout.HorizontalAlignment = Enum.HorizontalAlignment.Right
         UIPageLayout.VerticalAlignment = Enum.VerticalAlignment.Center
         UIPageLayout.TouchInpu
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.dg #2 keys=Ammo,Ammo range=21624-22691 ---
-12:59:00 -- [PB MOD TRACE] ageLabel_2.ZIndex = 3
+13:01:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.dg #2 keys=Ammo,Ammo range=21624-22691 ---
+13:01:00 -- [PB MOD TRACE] ageLabel_2.ZIndex = 3
     ImageLabel_2.Visible = false
     local UIScale_3 = Instance.new("UIScale")
     UIScale_3.Scale = 1.35
@@ -686,8 +686,8 @@ do
     local ImageLabel_3 = Instance.new("ImageLabel")
     ImageLabel_3.Name = "AMBlur"
     ImageLabel_3.AnchorPoint = Vector2.new(
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.dg #3 keys=Ammo,Ammo,Ammo,Ammo range=22948-24846 ---
-12:59:00 -- [PB MOD TRACE] 5)
+13:01:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.dg #3 keys=Ammo,Ammo,Ammo,Ammo range=22948-24846 ---
+13:01:00 -- [PB MOD TRACE] 5)
     ImageLabel_3.Size = UDim2.fromScale(1, 1)
     ImageLabel_3.ScaleType = Enum.ScaleType.Fit
     ImageLabel_3.Visible = false
@@ -734,8 +734,8 @@ do
     local TouchEnabled_2 = u23.TouchEnabled
         and (not u23.KeyboardEnabled or not u23.MouseEnabled)
     local Frame_4 = Instance.new("Frame")
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.dg #4 keys=Clip,Clip,Ammo,Clip,Clip,Clip,Clip,Ammo,Clip,Clip,Clip,Ammo,Clip,Clip,Clip,Ammo,Ammo range=55151-58044 ---
-12:59:00 -- [PB MOD TRACE]         XC(5, EquippedSlot == 5)
+13:01:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.dg #4 keys=Clip,Clip,Ammo,Clip,Clip,Clip,Clip,Ammo,Clip,Clip,Clip,Ammo,Clip,Clip,Clip,Ammo,Ammo range=55151-58044 ---
+13:01:00 -- [PB MOD TRACE]         XC(5, EquippedSlot == 5)
 
         local EquippedItem = LocalInventory:GetEquippedItem()
 
@@ -822,8 +822,8 @@ do
     end)
 
     function u69.OnLocalVitalsChanged(a1, a2, a3, a4) -- Line: 4; upvalues: u498 (upval), u499 (up
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.dg #5 keys=Ammo range=72726-73506 ---
-12:59:00 -- [PB MOD TRACE]  not LocalInventory:GetItem(5) then
+13:01:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.dg #5 keys=Ammo range=72726-73506 ---
+13:01:00 -- [PB MOD TRACE]  not LocalInventory:GetItem(5) then
             LocalInventory:SetItem(
                 5,
                 {
@@ -848,8 +848,8 @@ do
     ;(LocalPlayer:GetAttributeChangedSignal("CanPlant")):Connect(Xb)
     ;(LocalPlayer:GetAttributeChangedSignal("HasBomb")):Connect(XV)
     ;(LocalPlayer:GetA
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.dg #6 keys=NoSpread,NoSpread,NoSpread,NoSpread range=448192-450168 ---
-12:59:00 -- [PB MOD TRACE] ction XN(a1)
+13:01:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.dg #6 keys=NoSpread,NoSpread,NoSpread,NoSpread range=448192-450168 ---
+13:01:00 -- [PB MOD TRACE] ction XN(a1)
         -- Line: 4
         -- upvalues: u111 (val), u354 (ref), u37 (val), u315 (val), u73 (val), u67 (val), u335 (val), u79 (val)
         -- upvalues: Xf (val)
@@ -921,8 +921,8 @@ do
     local function XF()
         -- Line: 4
         -- upvalues: u354 (ref), u271 (val), u295 (val), u315 (val), u55 (val
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.dg #7 keys=NoSpread,NoSpread,NoSpread range=451106-452812 ---
-12:59:00 -- [PB MOD TRACE]         Xf()
+13:01:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.dg #7 keys=NoSpread,NoSpread,NoSpread range=451106-452812 ---
+13:01:00 -- [PB MOD TRACE]         Xf()
 
         ;(u48.tween(
             u111,
@@ -985,8 +985,8 @@ do
     end)
 
     u3
-12:59:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.dg #8 keys=NoSpread,NoSpread,NoSpread,NoSpread range=452966-454028 ---
-12:59:00 -- [PB MOD TRACE]       end
+13:01:00 -- [PB MOD TRACE] --- CONTEXT Players.ink_lov2.PlayerScripts.dg #8 keys=NoSpread,NoSpread,NoSpread,NoSpread range=452966-454028 ---
+13:01:00 -- [PB MOD TRACE]       end
     end)
 
     u335.MouseLeave:Connect(function() -- Line: 4; upvalues: u354 (ref), u335 (val), u55 (val)
@@ -1023,11 +1023,11 @@ do
         end
     end
 end)()
-12:59:00 -- [PB MOD TRACE] HITS_TRUNCATED Players.ink_lov2.PlayerScripts.dg omittedAtLeast=23
-12:59:00 -- [PB MOD TRACE] PROGRESS 8/184 StarterPlayer.StarterPlayerScripts.ac reason=priority-template-ac
-12:59:00 -- [PB MOD TRACE] SOURCE_MATCH StarterPlayer.StarterPlayerScripts.ac bytes=4835 totalHits=1 displayed=1
-12:59:00 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.ac #1 keys=reload range=4518-4835 ---
-12:59:00 -- [PB MOD TRACE] 15 (val)
+13:01:00 -- [PB MOD TRACE] HITS_TRUNCATED Players.ink_lov2.PlayerScripts.dg omittedAtLeast=23
+13:01:00 -- [PB MOD TRACE] PROGRESS 8/184 StarterPlayer.StarterPlayerScripts.ac reason=priority-template-ac
+13:01:00 -- [PB MOD TRACE] SOURCE_MATCH StarterPlayer.StarterPlayerScripts.ac bytes=4835 totalHits=1 displayed=1
+13:01:00 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.ac #1 keys=reload range=4518-4835 ---
+13:01:00 -- [PB MOD TRACE] 15 (val)
     local v1
     local v2 = table.create(12)
     local v3 = #u16
@@ -1045,12 +1045,12 @@ end)()
         task.wait(0.05)
     end
 end)
-12:59:00 -- [PB MOD TRACE] PROGRESS 9/184 StarterPlayer.StarterPlayerScripts.ax reason=priority-template-ax
-12:59:00 -- [PB MOD TRACE] PROGRESS 10/184 StarterPlayer.StarterPlayerScripts.bx reason=priority-template-bx
-12:59:00 -- [PB MOD TRACE] PROGRESS 11/184 StarterPlayer.StarterPlayerScripts.cf reason=priority-template-cf
-12:59:01 -- [PB MOD TRACE] SOURCE_MATCH StarterPlayer.StarterPlayerScripts.cf bytes=871620 totalHits=198 displayed=36
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #1 keys=NoSpread,RapidFire,InfAmmo,AdminModifiers range=21587-22538 ---
-12:59:01 -- [PB MOD TRACE] al("Butterfly")):Connect(Rq)
+13:01:00 -- [PB MOD TRACE] PROGRESS 9/184 StarterPlayer.StarterPlayerScripts.ax reason=priority-template-ax
+13:01:00 -- [PB MOD TRACE] PROGRESS 10/184 StarterPlayer.StarterPlayerScripts.bx reason=priority-template-bx
+13:01:00 -- [PB MOD TRACE] PROGRESS 11/184 StarterPlayer.StarterPlayerScripts.cf reason=priority-template-cf
+13:01:00 -- [PB MOD TRACE] SOURCE_MATCH StarterPlayer.StarterPlayerScripts.cf bytes=871620 totalHits=198 displayed=36
+13:01:00 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #1 keys=NoSpread,RapidFire,InfAmmo,AdminModifiers range=21587-22538 ---
+13:01:00 -- [PB MOD TRACE] al("Butterfly")):Connect(Rq)
     Ru()
     Rq()
 end
@@ -1090,8 +1090,8 @@ do
             DoubleTapMode = "Toggle",
             TargetSelection = "Highest damage",
   
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #2 keys=NoSpread,RapidFire,InfAmmo range=312626-313767 ---
-12:59:01 -- [PB MOD TRACE] 4
+13:01:00 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #2 keys=NoSpread,RapidFire,InfAmmo range=312626-313767 ---
+13:01:00 -- [PB MOD TRACE] 4
                 -- upvalues: ReadAdminSync (val), u3070 (upval), u2085 (upval), LocalPlayer (upval)
                 if a2 < 2 then
                     return
@@ -1118,8 +1118,8 @@ do
         u1452.RegisterHandler(
             SV_ANNOUNCE,
             function(a1, a2) -- Line: 4; up
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #3 keys=adminModifiers range=332772-333552 ---
-12:59:01 -- [PB MOD TRACE]          if u67 then
+13:01:00 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #3 keys=adminModifiers range=332772-333552 ---
+13:01:00 -- [PB MOD TRACE]          if u67 then
                     return (u67:GetEquippedItem())
                 end
 
@@ -1141,8 +1141,8 @@ do
         function u17.GetRagebotTarget(a1, a2, a3, a4, a5, a6, a7, a8) -- Line: 4; upvalues: u2061 (upval)
             return u2061.GetTarget(a1, a2, a3, a4, a5, a6, a7, a8)
        
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #4 keys=RapidFire range=343986-344766 ---
-12:59:01 -- [PB MOD TRACE] seif dispatch < 30 then
+13:01:00 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #4 keys=RapidFire range=343986-344766 ---
+13:01:00 -- [PB MOD TRACE] seif dispatch < 30 then
                                         FireRate = 0.25
                                         dispatch = 30
                                     elseif dispatch < 31 then
@@ -1156,8 +1156,8 @@ do
                                         dispatch = if not (v44 - u1430 < FireRate) then 34 else 33
                                     elseif dispatch < 34 then
                  
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #5 keys=InfAmmo range=347691-348471 ---
-12:59:01 -- [PB MOD TRACE]                       dispatch = if not v58 then 52 else 49
+13:01:00 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #5 keys=InfAmmo range=347691-348471 ---
+13:01:00 -- [PB MOD TRACE]                       dispatch = if not v58 then 52 else 49
                                 end
                             elseif dispatch < 51 then
                                 if dispatch < 50 then
@@ -1173,8 +1173,8 @@ do
                                 dispatch = if not u68 then 56 else 53
                             end
                         elseif dispatch 
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #6 keys=InfAmmo range=366177-366957 ---
-12:59:01 -- [PB MOD TRACE]                                ClipSize = EquippedItem.Ammo or 0
+13:01:00 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #6 keys=InfAmmo range=366177-366957 ---
+13:01:00 -- [PB MOD TRACE]                                ClipSize = EquippedItem.Ammo or 0
                                             dispatch = if not u3070 then 119 else 116
                                         else
                                             dispatch = if u3070.InfAmmo ~= true then 119 else 117
@@ -1186,8 +1186,8 @@ do
                                         ClipSize = v55.ClipSize
                                         dispatch = 119
                                  
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #7 keys=InfAmmo range=367959-368739 ---
-12:59:01 -- [PB MOD TRACE]                   else
+13:01:00 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #7 keys=InfAmmo range=367959-368739 ---
+13:01:00 -- [PB MOD TRACE]                   else
                                         dispatch = if not u3070 then 126 else 125
                                     end
                                 elseif dispatch < 126 then
@@ -1202,8 +1202,8 @@ do
                                 if dispatch < 130 then
                                     if dispatch < 128 then
                     
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #8 keys=InfAmmo range=415509-416289 ---
-12:59:01 -- [PB MOD TRACE] then
+13:01:00 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #8 keys=InfAmmo range=415509-416289 ---
+13:01:00 -- [PB MOD TRACE] then
                                         v13 = u3070
                                         dispatch = if not v13 then 310 else 307
                                     elseif dispatch < 308 then
@@ -1218,8 +1218,8 @@ do
                                         dispatch = 310
                                     else
                                   
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #9 keys=NoSpread,NoSpread range=425266-426476 ---
-12:59:01 -- [PB MOD TRACE]               if dispatch < 350 then
+13:01:00 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #9 keys=NoSpread,NoSpread range=425266-426476 ---
+13:01:00 -- [PB MOD TRACE]               if dispatch < 350 then
                                 Walk = u2958.IsActionDown("Walk")
                                 v15 = u1958.GetInaccuracy(u1428, v55, v5, v13, v9, v11, u1302, Walk)
                                 dispatch = if not u3070.NoSpread then 351 else 350
@@ -1243,8 +1243,8 @@ do
                                         dispatch = 355
                                     elseif dispatch < 355 then
                                         v
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #10 keys=NoSpread range=449286-450066 ---
-12:59:01 -- [PB MOD TRACE] n2(-v11.X, -v11.Z)
+13:01:00 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #10 keys=NoSpread range=449286-450066 ---
+13:01:00 -- [PB MOD TRACE] n2(-v11.X, -v11.Z)
                         dispatch = 442
                     else
                         v17 = u1958.SpreadSeed(v7, u2775, v60, v44)
@@ -1261,8 +1261,8 @@ do
                                         v20 = 0
                                         dispatch = 445
                      
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #11 keys=InfAmmo range=476465-477245 ---
-12:59:01 -- [PB MOD TRACE] m)
+13:01:00 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #11 keys=InfAmmo range=476465-477245 ---
+13:01:00 -- [PB MOD TRACE] m)
 
                         dispatch = 560
                     else
@@ -1284,8 +1284,8 @@ do
                         if not ((EquippedItem.Ammo or 0) <= 0) then 565 else 563
                     else
                         if not (0 < (EquippedItem.Reserve or
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #12 keys=InfAmmo range=516459-517239 ---
-12:59:01 -- [PB MOD TRACE]                   v1 = u3070
+13:01:00 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #12 keys=InfAmmo range=516459-517239 ---
+13:01:00 -- [PB MOD TRACE]                   v1 = u3070
                                         dispatch = if not v1 then 27 else 24
                                     end
                                 elseif dispatch < 25 then
@@ -1300,8 +1300,8 @@ do
                                         if not v2 then 31 else 28
                                     else
                      
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #13 keys=RapidFire range=517854-518634 ---
-12:59:01 -- [PB MOD TRACE]                   end
+13:01:00 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #13 keys=RapidFire range=517854-518634 ---
+13:01:00 -- [PB MOD TRACE]                   end
 
                                 v1 = os.clock()
                                 dispatch = if not (v1 < u1271) then 33 else 32
@@ -1317,8 +1317,8 @@ do
                             if dispatch < 45 then
                                 if dispatch < 40 then
                                     if not (dispatch < 38) then
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #14 keys=InfAmmo range=552647-553427 ---
-12:59:01 -- [PB MOD TRACE]  = EquippedItem.Ammo or 0
+13:01:00 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #14 keys=InfAmmo range=552647-553427 ---
+13:01:00 -- [PB MOD TRACE]  = EquippedItem.Ammo or 0
                                     dispatch = if not u3070 then 146 else 143
                                 else
                                     dispatch = if dispatch < 144 then
@@ -1333,8 +1333,8 @@ do
                                         u17.CurrentRagebotTargetSlot = nil
 
    
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #15 keys=RapidFire range=557072-557852 ---
-12:59:01 -- [PB MOD TRACE]      elseif dispatch < 167 then
+13:01:00 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #15 keys=RapidFire range=557072-557852 ---
+13:01:00 -- [PB MOD TRACE]      elseif dispatch < 167 then
                             if dispatch < 165 then
                                 if dispatch < 164 then
                                     v6 = v24.FireRate or 0.25
@@ -1350,8 +1350,8 @@ do
                                 v5 = v6 * v7
                                 AutoStopOptions = u17.AutoStopOptions
                                 v7 
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #16 keys=NoSpread,NoSpread range=564578-566152 ---
-12:59:01 -- [PB MOD TRACE] 10 = v24.Inaccuracy.Stand[2]
+13:01:00 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #16 keys=NoSpread,NoSpread range=564578-566152 ---
+13:01:00 -- [PB MOD TRACE] 10 = v24.Inaccuracy.Stand[2]
                         dispatch = 207
                     elseif dispatch < 208 then
                         v9 = v10
@@ -1382,8 +1382,8 @@ do
                                         dispatch = 214
                                     else
              
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #17 keys=InfAmmo range=576836-577616 ---
-12:59:01 -- [PB MOD TRACE] 6
+13:01:00 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #17 keys=InfAmmo range=576836-577616 ---
+13:01:00 -- [PB MOD TRACE] 6
                                 else
                                     if not u3070 then 268 else 267
                         elseif dispatch < 269 then
@@ -1398,8 +1398,8 @@ do
                         else
                             u17.RagebotWantsAutoStop = false
                             di
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #18 keys=NoSpread,NoSpread range=578839-580292 ---
-12:59:01 -- [PB MOD TRACE] h < 278 then
+13:01:00 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #18 keys=NoSpread,NoSpread range=578839-580292 ---
+13:01:00 -- [PB MOD TRACE] h < 278 then
                             if not u17.AutoStop then 291 else 278
                         else
                             if not v25 then 291 else 279
@@ -1429,8 +1429,8 @@ do
                                 else
                                     v34 = CalculateHitchance
                      
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #19 keys=NoSpread,NoSpread range=587627-588914 ---
-12:59:01 -- [PB MOD TRACE]                dispatch = 325
+13:01:00 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #19 keys=NoSpread,NoSpread range=587627-588914 ---
+13:01:00 -- [PB MOD TRACE]                dispatch = 325
                         else
                             dispatch = if dispatch < 326 then
                                 if not v26 then 354 else 326
@@ -1457,8 +1457,8 @@ do
                         else
                             v7 = u2486(Vector3.new(u1286, u1287 + 1, u1288), (Vector3.new(v23 * v21, 0, v22 * v21)))
   
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #20 keys=InfAmmo range=611622-612402 ---
-12:59:01 -- [PB MOD TRACE]            local GetEffectiveMinDmg, GetRagebotTarget, Unit, X, Y, Z, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10,
+13:01:00 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #20 keys=InfAmmo range=611622-612402 ---
+13:01:00 -- [PB MOD TRACE]            local GetEffectiveMinDmg, GetRagebotTarget, Unit, X, Y, Z, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10,
                     v11, v12, v13, v14, v15, v16, v17
                 local v18 = EquippedItem.Ammo or 0
                 local v19 = u3070 and u3070.InfAmmo == true
@@ -1473,8 +1473,8 @@ do
                             GetRagebotTarget = u17.GetRagebotTarget
                             GetEffectiveMinDmg = u17.GetEffectiveMinDmg
                             v17 = GetEffectiveMinDmg and GetE
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #21 keys=NoSpread,NoSpread range=612866-613862 ---
-12:59:01 -- [PB MOD TRACE]            v14.Speed[1] or v14.Speed[1] or 15.962)
+13:01:00 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #21 keys=NoSpread,NoSpread range=612866-613862 ---
+13:01:00 -- [PB MOD TRACE]            v14.Speed[1] or v14.Speed[1] or 15.962)
                                 * 0.34
                             v1 = v3 and v4 <= math.max(1.8, v2)
                             v2 = u2958.IsActionDown("Walk")
@@ -1492,8 +1492,8 @@ do
                                 v6, v7, v8, v9, v10, v11, v12, v13 = GetRagebotTarget(v2, 350, v14, v17, v5, v4)
 
                                 if v6 and v7 and v8 and v9 and v10 and v11 and v1
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #22 keys=NoSpread,NoSpread range=615341-616321 ---
-12:59:01 -- [PB MOD TRACE]                            v14.Speed[1] or v14.Speed[1] or 15.962)
+13:01:00 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #22 keys=NoSpread,NoSpread range=615341-616321 ---
+13:01:00 -- [PB MOD TRACE]                            v14.Speed[1] or v14.Speed[1] or 15.962)
                             * 0.34
                         v1 = v3 and v4 <= math.max(1.8, v2)
                         v2 = u2958.IsActionDown("Walk")
@@ -1512,8 +1512,8 @@ do
 
                             if v6 and v7 and v8 and v9 and v10 and v11 and v12 and v13 then
              
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #23 keys=RapidFire range=632529-633309 ---
-12:59:01 -- [PB MOD TRACE] Options
+13:01:00 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #23 keys=RapidFire range=632529-633309 ---
+13:01:00 -- [PB MOD TRACE] Options
                                     v5 = true
 
                                     if AutoStopOptions.MoveBetweenShoots then
@@ -1528,8 +1528,8 @@ do
                                             v5 = false
                                         end
                                    
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #24 keys=RapidFire range=658325-659105 ---
-12:59:01 -- [PB MOD TRACE]              if not FireRate then
+13:01:00 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #24 keys=RapidFire range=658325-659105 ---
+13:01:00 -- [PB MOD TRACE]              if not FireRate then
                                                     FireRate = 1.25
                                                 end
                                             end
@@ -1545,8 +1545,8 @@ do
                                                     if not (u1274 > 0) then
                                                         v2 = 1
       
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #25 keys=NoSpread range=865528-866308 ---
-12:59:01 -- [PB MOD TRACE]                     v3 = true
+13:01:00 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cf #25 keys=NoSpread range=865528-866308 ---
+13:01:00 -- [PB MOD TRACE]                     v3 = true
 
                         if da.IsDead[u3132] ~= true then
                             v3 = v1 or v2
@@ -1569,12 +1569,12 @@ do
         -- Line: 4
         -- upvalues: u1748 (val), u1310 (ref), u1311 (ref), u17 (ref), u2414 (val), LocalPlayer (val), u64 (ref)
         -- upvalues: u3132 (ref), da (val), u63 (ref), u67 (ref), u1272 (ref), u1273 (ref), u1274 (ref
-12:59:01 -- [PB MOD TRACE] HITS_TRUNCATED StarterPlayer.StarterPlayerScripts.cf omittedAtLeast=162
-12:59:01 -- [PB MOD TRACE] PROGRESS 12/184 StarterPlayer.StarterPlayerScripts.cn reason=priority-template-cn
-12:59:01 -- [PB MOD TRACE] PROGRESS 13/184 StarterPlayer.StarterPlayerScripts.cz reason=priority-template-cz
-12:59:01 -- [PB MOD TRACE] SOURCE_MATCH StarterPlayer.StarterPlayerScripts.cz bytes=181069 totalHits=4 displayed=4
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cz #1 keys=ammo,clip range=61057-61976 ---
-12:59:01 -- [PB MOD TRACE]  "nospread"},
+13:01:00 -- [PB MOD TRACE] HITS_TRUNCATED StarterPlayer.StarterPlayerScripts.cf omittedAtLeast=162
+13:01:00 -- [PB MOD TRACE] PROGRESS 12/184 StarterPlayer.StarterPlayerScripts.cn reason=priority-template-cn
+13:01:00 -- [PB MOD TRACE] PROGRESS 13/184 StarterPlayer.StarterPlayerScripts.cz reason=priority-template-cz
+13:01:01 -- [PB MOD TRACE] SOURCE_MATCH StarterPlayer.StarterPlayerScripts.cz bytes=181069 totalHits=4 displayed=4
+13:01:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cz #1 keys=ammo,clip range=61057-61976 ---
+13:01:01 -- [PB MOD TRACE]  "nospread"},
         {id = 3, bit = 2, name = "rapid fire"},
         {id = 4, bit = 4, name = "unhitable hitboxes"},
         {id = 5, bit = 8, name = "always resolve"},
@@ -1603,8 +1603,8 @@ do
         local v1 = a1:GetAttribute("Health") or 0
 
         if not (a1:GetAttribute("IsDead") == true) and not (v1 <= 0
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cz #2 keys=clip range=71554-72334 ---
-12:59:01 -- [PB MOD TRACE]  do
+13:01:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cz #2 keys=clip range=71554-72334 ---
+13:01:01 -- [PB MOD TRACE]  do
             v1 = u15_2[j.id]
 
             if v1 and v1.Set then
@@ -1635,8 +1635,8 @@ do
                 v4 = true
 
       
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cz #3 keys=clip range=133584-134364 ---
-12:59:01 -- [PB MOD TRACE]   u609.Position = UDim2.new(0, 0, 0, 112)
+13:01:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.cz #3 keys=clip range=133584-134364 ---
+13:01:01 -- [PB MOD TRACE]   u609.Position = UDim2.new(0, 0, 0, 112)
         u609.BackgroundColor3 = Color3.fromRGB(20, 20, 22)
         u609.Font = RobotoMono
         u609.TextSize = 11
@@ -1656,10 +1656,10 @@ do
         Frame_2.BackgroundTransparency = 1
         Frame_2.Visible = false
         Frame_2.Parent = Frame_
-12:59:01 -- [PB MOD TRACE] PROGRESS 14/184 StarterPlayer.StarterPlayerScripts.dg reason=priority-template-dg
-12:59:01 -- [PB MOD TRACE] SOURCE_MATCH StarterPlayer.StarterPlayerScripts.dg bytes=454032 totalHits=59 displayed=36
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.dg #1 keys=Clip range=14248-15028 ---
-12:59:01 -- [PB MOD TRACE] (upval), u279 (upval)
+13:01:01 -- [PB MOD TRACE] PROGRESS 14/184 StarterPlayer.StarterPlayerScripts.dg reason=priority-template-dg
+13:01:01 -- [PB MOD TRACE] SOURCE_MATCH StarterPlayer.StarterPlayerScripts.dg bytes=454032 totalHits=59 displayed=36
+13:01:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.dg #1 keys=Clip range=14248-15028 ---
+13:01:01 -- [PB MOD TRACE] (upval), u279 (upval)
         local TextLabel
         local Frame = Instance.new("Frame")
         Frame.Name = tostring(a2)
@@ -1677,8 +1677,8 @@ do
         UIPageLayout.HorizontalAlignment = Enum.HorizontalAlignment.Right
         UIPageLayout.VerticalAlignment = Enum.VerticalAlignment.Center
         UIPageLayout.TouchInpu
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.dg #2 keys=Ammo,Ammo range=21628-22695 ---
-12:59:01 -- [PB MOD TRACE] ageLabel_2.ZIndex = 3
+13:01:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.dg #2 keys=Ammo,Ammo range=21628-22695 ---
+13:01:01 -- [PB MOD TRACE] ageLabel_2.ZIndex = 3
     ImageLabel_2.Visible = false
     local UIScale_3 = Instance.new("UIScale")
     UIScale_3.Scale = 1.35
@@ -1706,8 +1706,8 @@ do
     local ImageLabel_3 = Instance.new("ImageLabel")
     ImageLabel_3.Name = "AMBlur"
     ImageLabel_3.AnchorPoint = Vector2.new(
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.dg #3 keys=Ammo,Ammo,Ammo,Ammo range=22952-24850 ---
-12:59:01 -- [PB MOD TRACE] 5)
+13:01:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.dg #3 keys=Ammo,Ammo,Ammo,Ammo range=22952-24850 ---
+13:01:01 -- [PB MOD TRACE] 5)
     ImageLabel_3.Size = UDim2.fromScale(1, 1)
     ImageLabel_3.ScaleType = Enum.ScaleType.Fit
     ImageLabel_3.Visible = false
@@ -1754,8 +1754,8 @@ do
     local TouchEnabled_2 = u23.TouchEnabled
         and (not u23.KeyboardEnabled or not u23.MouseEnabled)
     local Frame_4 = Instance.new("Frame")
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.dg #4 keys=Clip,Clip,Ammo,Clip,Clip,Clip,Clip,Ammo,Clip,Clip,Clip,Ammo,Clip,Clip,Clip,Ammo,Ammo range=55155-58048 ---
-12:59:01 -- [PB MOD TRACE]         XC(5, EquippedSlot == 5)
+13:01:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.dg #4 keys=Clip,Clip,Ammo,Clip,Clip,Clip,Clip,Ammo,Clip,Clip,Clip,Ammo,Clip,Clip,Clip,Ammo,Ammo range=55155-58048 ---
+13:01:01 -- [PB MOD TRACE]         XC(5, EquippedSlot == 5)
 
         local EquippedItem = LocalInventory:GetEquippedItem()
 
@@ -1842,8 +1842,8 @@ do
     end)
 
     function u69.OnLocalVitalsChanged(a1, a2, a3, a4) -- Line: 4; upvalues: u498 (upval), u499 (up
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.dg #5 keys=Ammo range=72730-73510 ---
-12:59:01 -- [PB MOD TRACE]  not LocalInventory:GetItem(5) then
+13:01:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.dg #5 keys=Ammo range=72730-73510 ---
+13:01:01 -- [PB MOD TRACE]  not LocalInventory:GetItem(5) then
             LocalInventory:SetItem(
                 5,
                 {
@@ -1868,8 +1868,8 @@ do
     ;(LocalPlayer:GetAttributeChangedSignal("CanPlant")):Connect(Xb)
     ;(LocalPlayer:GetAttributeChangedSignal("HasBomb")):Connect(XV)
     ;(LocalPlayer:GetA
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.dg #6 keys=NoSpread,NoSpread,NoSpread,NoSpread range=448196-450172 ---
-12:59:01 -- [PB MOD TRACE] ction XN(a1)
+13:01:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.dg #6 keys=NoSpread,NoSpread,NoSpread,NoSpread range=448196-450172 ---
+13:01:01 -- [PB MOD TRACE] ction XN(a1)
         -- Line: 4
         -- upvalues: u111 (val), u354 (ref), u37 (val), u315 (val), u73 (val), u67 (val), u335 (val), u79 (val)
         -- upvalues: Xf (val)
@@ -1941,8 +1941,8 @@ do
     local function XF()
         -- Line: 4
         -- upvalues: u354 (ref), u271 (val), u295 (val), u315 (val), u55 (val
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.dg #7 keys=NoSpread,NoSpread,NoSpread range=451110-452816 ---
-12:59:01 -- [PB MOD TRACE]         Xf()
+13:01:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.dg #7 keys=NoSpread,NoSpread,NoSpread range=451110-452816 ---
+13:01:01 -- [PB MOD TRACE]         Xf()
 
         ;(u48.tween(
             u111,
@@ -2005,8 +2005,8 @@ do
     end)
 
     u3
-12:59:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.dg #8 keys=NoSpread,NoSpread,NoSpread,NoSpread range=452970-454032 ---
-12:59:01 -- [PB MOD TRACE]       end
+13:01:01 -- [PB MOD TRACE] --- CONTEXT StarterPlayer.StarterPlayerScripts.dg #8 keys=NoSpread,NoSpread,NoSpread,NoSpread range=452970-454032 ---
+13:01:01 -- [PB MOD TRACE]       end
     end)
 
     u335.MouseLeave:Connect(function() -- Line: 4; upvalues: u354 (ref), u335 (val), u55 (val)
@@ -2043,17 +2043,17 @@ do
         end
     end
 end)()
-12:59:01 -- [PB MOD TRACE] HITS_TRUNCATED StarterPlayer.StarterPlayerScripts.dg omittedAtLeast=23
-12:59:01 -- [PB MOD TRACE] PROGRESS 15/184 Players.ink_lov2.PlayerScripts.RbxCharacterSounds.AtomicBinding reason=loaded-game-module
-12:59:01 -- [PB MOD TRACE] PROGRESS 16/184 ReplicatedStorage.SharedEngine.ab reason=SharedEngine
-12:59:01 -- [PB MOD TRACE] PROGRESS 17/184 ReplicatedStorage.SharedEngine.ad reason=SharedEngine
-12:59:01 -- [PB MOD TRACE] PROGRESS 18/184 ReplicatedStorage.SharedEngine.ap reason=SharedEngine
-12:59:01 -- [PB MOD TRACE] PROGRESS 19/184 ReplicatedStorage.SharedEngine.as reason=SharedEngine
-12:59:01 -- [PB MOD TRACE] PROGRESS 20/184 ReplicatedStorage.SharedEngine.at reason=SharedEngine
-12:59:01 -- [PB MOD TRACE] PROGRESS 21/184 ReplicatedStorage.SharedEngine.av reason=SharedEngine
-12:59:01 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.av bytes=1596 totalHits=2 displayed=2
-12:59:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.av #1 keys=Clip,Clip range=1138-1596 ---
-12:59:01 -- [PB MOD TRACE]  = cv.GetHealthshootConfig,
+13:01:01 -- [PB MOD TRACE] HITS_TRUNCATED StarterPlayer.StarterPlayerScripts.dg omittedAtLeast=23
+13:01:01 -- [PB MOD TRACE] PROGRESS 15/184 Players.ink_lov2.PlayerScripts.RbxCharacterSounds.AtomicBinding reason=loaded-game-module
+13:01:01 -- [PB MOD TRACE] PROGRESS 16/184 ReplicatedStorage.SharedEngine.ab reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] PROGRESS 17/184 ReplicatedStorage.SharedEngine.ad reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] PROGRESS 18/184 ReplicatedStorage.SharedEngine.ap reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] PROGRESS 19/184 ReplicatedStorage.SharedEngine.as reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] PROGRESS 20/184 ReplicatedStorage.SharedEngine.at reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] PROGRESS 21/184 ReplicatedStorage.SharedEngine.av reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.av bytes=1596 totalHits=2 displayed=2
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.av #1 keys=Clip,Clip range=1138-1596 ---
+13:01:01 -- [PB MOD TRACE]  = cv.GetHealthshootConfig,
     CreateHitMarker = cv.CreateHitMarker,
     CreateHitGhost = cv.CreateHitGhost,
     CreateHitEffect = cv.CreateHitEffect,
@@ -2065,13 +2065,13 @@ end)()
     ShowClientShot = v2.ShowClientShot,
     ShowServerShot = v2.ShowServerShot,
 }
-12:59:01 -- [PB MOD TRACE] PROGRESS 22/184 ReplicatedStorage.SharedEngine.av.cj reason=SharedEngine
-12:59:01 -- [PB MOD TRACE] PROGRESS 23/184 ReplicatedStorage.SharedEngine.av.cv reason=SharedEngine
-12:59:01 -- [PB MOD TRACE] PROGRESS 24/184 ReplicatedStorage.SharedEngine.av.fe reason=SharedEngine
-12:59:01 -- [PB MOD TRACE] PROGRESS 25/184 ReplicatedStorage.SharedEngine.av.fy reason=SharedEngine
-12:59:01 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.av.fy bytes=16279 totalHits=6 displayed=6
-12:59:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.av.fy #1 keys=Clip,Clip,clip,Clip,clip,Clip range=9752-10921 ---
-12:59:01 -- [PB MOD TRACE] .Chips
+13:01:01 -- [PB MOD TRACE] PROGRESS 22/184 ReplicatedStorage.SharedEngine.av.cj reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] PROGRESS 23/184 ReplicatedStorage.SharedEngine.av.cv reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] PROGRESS 24/184 ReplicatedStorage.SharedEngine.av.fe reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] PROGRESS 25/184 ReplicatedStorage.SharedEngine.av.fy reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.av.fy bytes=16279 totalHits=6 displayed=6
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.av.fy #1 keys=Clip,Clip,clip,Clip,clip,Clip range=9752-10921 ---
+13:01:01 -- [PB MOD TRACE] .Chips
     Chips.Color = ColorSequence.new(v5)
 
     Chips:Emit(4)
@@ -2133,10 +2133,10 @@ local function X(a1, a2, a3, a4, a5) -- Line: 4; upvalues: u112 (val), R (val), 
 
     u113 = u113 % 64 + 1
     local v2 = math.rad((math.random(0, 360)
-12:59:01 -- [PB MOD TRACE] PROGRESS 26/184 ReplicatedStorage.SharedEngine.ax reason=SharedEngine
-12:59:01 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.ax bytes=10252 totalHits=7 displayed=7
-12:59:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ax #1 keys=Ammo,Ammo range=1101-1929 ---
-12:59:01 -- [PB MOD TRACE]             end,
+13:01:01 -- [PB MOD TRACE] PROGRESS 26/184 ReplicatedStorage.SharedEngine.ax reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.ax bytes=10252 totalHits=7 displayed=7
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ax #1 keys=Ammo,Ammo range=1101-1929 ---
+13:01:01 -- [PB MOD TRACE]             end,
             SetItem = function(a1, a2, a3) -- Line: 4; upvalues: u4 (val)
                 if not (a2 < 1) and not (a1.State.MaxSlots < a2) then
                     if a3 then
@@ -2164,8 +2164,8 @@ local function X(a1, a2, a3, a4, a5) -- Line: 4; upvalues: u112 (val), R (val), 
                     end
 
                     if a1.State.Equip
-12:59:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ax #2 keys=Ammo range=3701-4481 ---
-12:59:01 -- [PB MOD TRACE]   end
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ax #2 keys=Ammo range=3701-4481 ---
+13:01:01 -- [PB MOD TRACE]   end
 
                 return false
             end,
@@ -2190,8 +2190,8 @@ local function X(a1, a2, a3, a4, a5) -- Line: 4; upvalues: u112 (val), R (val), 
 
                 local v7 = buffer.create(v5)
                 local v8 
-12:59:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ax #3 keys=Ammo,Ammo,Ammo range=4766-5602 ---
-12:59:01 -- [PB MOD TRACE]   local MaxSlots_2 = v6.State.MaxSlots
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ax #3 keys=Ammo,Ammo,Ammo range=4766-5602 ---
+13:01:01 -- [PB MOD TRACE]   local MaxSlots_2 = v6.State.MaxSlots
 
                 for j = 1, MaxSlots_2 do
                     v5 = v6.State.Slots[j]
@@ -2223,8 +2223,8 @@ local function X(a1, a2, a3, a4, a5) -- Line: 4; upvalues: u112 (val), R (val), 
                         writeu8(v7, v8, v4)
 
                         v8
-12:59:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ax #4 keys=Ammo range=8202-8982 ---
-12:59:01 -- [PB MOD TRACE] buffer.readstring(v14, v13, v8)
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ax #4 keys=Ammo range=8202-8982 ---
+13:01:01 -- [PB MOD TRACE] buffer.readstring(v14, v13, v8)
                     v13 = v13 + v8
                     v8 = {
                         Id = v4,
@@ -2251,10 +2251,10 @@ local function X(a1, a2, a3, a4, a5) -- Line: 4; upvalues: u112 (val), R (val), 
 
                 if 0 < v15.PredictedEquippedSlot then
                     if v10 == v15.PredictedEquippedS
-12:59:01 -- [PB MOD TRACE] PROGRESS 27/184 ReplicatedStorage.SharedEngine.ay reason=SharedEngine
-12:59:01 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.ay bytes=52471 totalHits=5 displayed=5
-12:59:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ay #1 keys=Clip,Clip,clip,clip,Clip range=22876-24101 ---
-12:59:01 -- [PB MOD TRACE]  return false
+13:01:01 -- [PB MOD TRACE] PROGRESS 27/184 ReplicatedStorage.SharedEngine.ay reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.ay bytes=52471 totalHits=5 displayed=5
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ay #1 keys=Clip,Clip,clip,clip,Clip range=22876-24101 ---
+13:01:01 -- [PB MOD TRACE]  return false
     end
 
     local v1 = u57[a1]
@@ -2317,15 +2317,15 @@ u43.MAX_PENETRATION_DISTANCE = 6.246
 u43.PENETRATION_LOSS_DIVISOR = 0.1156
 u43.MIN_PENETRATION_START_DIST = 208.2
 u43.
-12:59:01 -- [PB MOD TRACE] PROGRESS 28/184 ReplicatedStorage.SharedEngine.az reason=SharedEngine
-12:59:01 -- [PB MOD TRACE] PROGRESS 29/184 ReplicatedStorage.SharedEngine.b reason=SharedEngine
-12:59:01 -- [PB MOD TRACE] PROGRESS 30/184 ReplicatedStorage.SharedEngine.bb reason=SharedEngine
-12:59:01 -- [PB MOD TRACE] PROGRESS 31/184 ReplicatedStorage.SharedEngine.bb.bu reason=SharedEngine
-12:59:01 -- [PB MOD TRACE] PROGRESS 32/184 ReplicatedStorage.SharedEngine.bb.c reason=SharedEngine
-12:59:01 -- [PB MOD TRACE] PROGRESS 33/184 ReplicatedStorage.SharedEngine.bb.er reason=SharedEngine
-12:59:01 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bb.er bytes=97605 totalHits=16 displayed=16
-12:59:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bb.er #1 keys=adminModifiers,adminModifiers,adminModifiers,adminModifiers range=4109-5102 ---
-12:59:01 -- [PB MOD TRACE] 179 (val), u189 (val), u198 (val), new (val)
+13:01:01 -- [PB MOD TRACE] PROGRESS 28/184 ReplicatedStorage.SharedEngine.az reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] PROGRESS 29/184 ReplicatedStorage.SharedEngine.b reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] PROGRESS 30/184 ReplicatedStorage.SharedEngine.bb reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] PROGRESS 31/184 ReplicatedStorage.SharedEngine.bb.bu reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] PROGRESS 32/184 ReplicatedStorage.SharedEngine.bb.c reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] PROGRESS 33/184 ReplicatedStorage.SharedEngine.bb.er reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bb.er bytes=97605 totalHits=16 displayed=16
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bb.er #1 keys=adminModifiers,adminModifiers,adminModifiers,adminModifiers range=4109-5102 ---
+13:01:01 -- [PB MOD TRACE] 179 (val), u189 (val), u198 (val), new (val)
     local solverCtx = u74.solverCtx
 
     if a1 and solverCtx then
@@ -2355,8 +2355,8 @@ u43.
 
                             if a11 ~= nil then
 
-12:59:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bb.er #2 keys=adminModifiers range=12247-13027 ---
-12:59:01 -- [PB MOD TRACE] a18)
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bb.er #2 keys=adminModifiers range=12247-13027 ---
+13:01:01 -- [PB MOD TRACE] a18)
     -- Line: 4
     -- upvalues: u74 (val), new (val), u51 (val), sqrt (val), u101 (val), u105 (val), u44 (val)
     local Hitchance, Hitparts, Position, SimulateBulletRayToTarget, SimulateBulletRayToTarget_2, X, X_2, X_3, Y, Y_2,
@@ -2372,8 +2372,8 @@ u43.
                     if dispatch < 3 then
                         if dispatch < 1 then
                             
-12:59:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bb.er #3 keys=adminModifiers,adminModifiers range=13505-14312 ---
-12:59:01 -- [PB MOD TRACE]   return 0
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bb.er #3 keys=adminModifiers,adminModifiers range=13505-14312 ---
+13:01:01 -- [PB MOD TRACE]   return 0
                         else
                             clientState = solverCtx.clientState
                             collideToSlot = solverCtx.collideToSlot
@@ -2389,8 +2389,8 @@ u43.
                     else
                         v1 = a1:GetAttribute("SlotId")
                  
-12:59:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bb.er #4 keys=adminModifiers,adminModifiers range=15172-16159 ---
-12:59:01 -- [PB MOD TRACE]               v6 = new(-v5 * v2, v3, -v4 * v2)
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bb.er #4 keys=adminModifiers,adminModifiers range=15172-16159 ---
+13:01:01 -- [PB MOD TRACE]               v6 = new(-v5 * v2, v3, -v4 * v2)
                     v7 = new(v4, 0, -v5)
                     v8 = new(-v5 * -v3, v2, -v4 * -v3)
                     dispatch = if not a14 then 17 else 13
@@ -2413,8 +2413,8 @@ u43.
                         v9 = worldBulletRaycast(a2, v6 * a7)
                         v10 = a7
                         v11 
-12:59:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bb.er #5 keys=adminModifiers,adminModifiers range=17940-18881 ---
-12:59:01 -- [PB MOD TRACE]         elseif dispatch < 44 then
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bb.er #5 keys=adminModifiers,adminModifiers range=17940-18881 ---
+13:01:01 -- [PB MOD TRACE]         elseif dispatch < 44 then
             if dispatch < 36 then
                 if dispatch < 32 then
                     if dispatch < 30 then
@@ -2438,8 +2438,8 @@ u43.
                     dispatch = 33
                 else
  
-12:59:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bb.er #6 keys=adminModifiers,adminModifiers,NoSpread range=19230-20104 ---
-12:59:01 -- [PB MOD TRACE] ch < 39 then
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bb.er #6 keys=adminModifiers,adminModifiers,NoSpread range=19230-20104 ---
+13:01:01 -- [PB MOD TRACE] ch < 39 then
                     return 0
                 else
                     v10 = v5
@@ -2464,8 +2464,8 @@ u43.
                 elseif dispatch < 46 then
                     Hitchance = a15
                     dispatch = if 
-12:59:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bb.er #7 keys=adminModifiers,adminModifiers range=26418-27376 ---
-12:59:01 -- [PB MOD TRACE] se 77
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bb.er #7 keys=adminModifiers,adminModifiers range=26418-27376 ---
+13:01:01 -- [PB MOD TRACE] se 77
                                 elseif dispatch2 < 78 then
                                     SimulateBulletRayToTarget_2 = u51.SimulateBulletRayToTarget
                                     v29 = a2 + v19 * v26
@@ -2481,11 +2481,11 @@ u43.
                                         dispatch2 = 81
                                     elseif dispatch2 < 82 then
                                         v27, v28 = SimulateBulletRayToTarget_2(a
-12:59:01 -- [PB MOD TRACE] PROGRESS 34/184 ReplicatedStorage.SharedEngine.bb.fr reason=SharedEngine
-12:59:01 -- [PB MOD TRACE] PROGRESS 35/184 ReplicatedStorage.SharedEngine.be reason=SharedEngine
-12:59:01 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.be bytes=28540 totalHits=19 displayed=19
-12:59:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.be #1 keys=Clip,clip,Clip,clip range=9462-12610 ---
-12:59:01 -- [PB MOD TRACE] al)
+13:01:01 -- [PB MOD TRACE] PROGRESS 34/184 ReplicatedStorage.SharedEngine.bb.fr reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] PROGRESS 35/184 ReplicatedStorage.SharedEngine.be reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.be bytes=28540 totalHits=19 displayed=19
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.be #1 keys=Clip,clip,Clip,clip range=9462-12610 ---
+13:01:01 -- [PB MOD TRACE] al)
                             if u82 then
                                 u82 = false
                                 B()
@@ -2582,8 +2582,8 @@ u43.
                     if not u82 then
                         u82 = true
                         task.defer(function() -- Line: 4; upvalues: u82 (u
-12:59:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.be #2 keys=Clip,clip,clip,Clip,Clip,clip,Clip,clip range=13070-17211 ---
-12:59:01 -- [PB MOD TRACE]        and not a1:GetAttribute("KeepQuery") then
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.be #2 keys=Clip,clip,clip,Clip,Clip,clip,Clip,clip range=13070-17211 ---
+13:01:01 -- [PB MOD TRACE]        and not a1:GetAttribute("KeepQuery") then
             Map = _workspace:FindFirstChild("Map")
 
             if Map and a1:IsDescendantOf(Map) then
@@ -2712,8 +2712,8 @@ u43.
                     if not u82 then
                         u82 = true
                         task.defer(function() -- Line: 4; upvalues: u82
-12:59:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.be #3 keys=Clip,Clip,clip,clip,Clip range=22866-23860 ---
-12:59:01 -- [PB MOD TRACE]   local v1 = u118[a1]
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.be #3 keys=Clip,Clip,clip,clip,Clip range=22866-23860 ---
+13:01:01 -- [PB MOD TRACE]   local v1 = u118[a1]
 
     if v1 ~= nil then
         return v1
@@ -2758,8 +2758,8 @@ end
 local function mv(a1, a2) -- Line: 4; upvalues: _workspace (val), u31 (val), me (val)
     local v1 = a1
     local v2 = _workspace.Raycast(_workspace, v1, a
-12:59:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.be #4 keys=Clip,Clip range=27744-28540 ---
-12:59:01 -- [PB MOD TRACE] ction() -- Line: 4; upvalues: u19 (val)
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.be #4 keys=Clip,Clip range=27744-28540 ---
+13:01:01 -- [PB MOD TRACE] ction() -- Line: 4; upvalues: u19 (val)
         return u19
     end,
     GetFloorParams = function() -- Line: 4; upvalues: u37 (val)
@@ -2790,13 +2790,13 @@ local v4 = {
 setmetatable(v3, v4)
 
 return v3
-12:59:01 -- [PB MOD TRACE] PROGRESS 36/184 ReplicatedStorage.SharedEngine.bf reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] PROGRESS 37/184 ReplicatedStorage.SharedEngine.bj reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] PROGRESS 38/184 ReplicatedStorage.SharedEngine.bl reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] PROGRESS 39/184 ReplicatedStorage.SharedEngine.bl.bh reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bl.bh bytes=80008 totalHits=3 displayed=3
-12:59:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bl.bh #1 keys=clip,clip,Clip range=1084-1963 ---
-12:59:02 -- [PB MOD TRACE] v3[15]
+13:01:01 -- [PB MOD TRACE] PROGRESS 36/184 ReplicatedStorage.SharedEngine.bf reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] PROGRESS 37/184 ReplicatedStorage.SharedEngine.bj reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] PROGRESS 38/184 ReplicatedStorage.SharedEngine.bl reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] PROGRESS 39/184 ReplicatedStorage.SharedEngine.bl.bh reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bl.bh bytes=80008 totalHits=3 displayed=3
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bl.bh #1 keys=clip,clip,Clip range=1084-1963 ---
+13:01:01 -- [PB MOD TRACE] v3[15]
         end
     end
 end
@@ -2846,13 +2846,13 @@ local function u(a1) -- Line: 4; upvalues: u98 (val), u90 (ref), B (val), u99 (r
     if v1 ~= nil then
         return v1
     end
-12:59:02 -- [PB MOD TRACE] PROGRESS 40/184 ReplicatedStorage.SharedEngine.bl.n reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] PROGRESS 41/184 ReplicatedStorage.SharedEngine.bo reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] PROGRESS 42/184 ReplicatedStorage.SharedEngine.bs reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] PROGRESS 43/184 ReplicatedStorage.SharedEngine.bs.ao reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.ao bytes=18470 totalHits=5 displayed=5
-12:59:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.ao #1 keys=Clip range=5390-6170 ---
-12:59:02 -- [PB MOD TRACE] turn v1
+13:01:01 -- [PB MOD TRACE] PROGRESS 40/184 ReplicatedStorage.SharedEngine.bl.n reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] PROGRESS 41/184 ReplicatedStorage.SharedEngine.bo reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] PROGRESS 42/184 ReplicatedStorage.SharedEngine.bs reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] PROGRESS 43/184 ReplicatedStorage.SharedEngine.bs.ao reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.ao bytes=18470 totalHits=5 displayed=5
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.ao #1 keys=Clip range=5390-6170 ---
+13:01:01 -- [PB MOD TRACE] turn v1
 end
 
 function u12.createRow(a1, a2, a3, a4, a5) -- Line: 4; upvalues: u12 (val)
@@ -2887,8 +2887,8 @@ function u12.bindHover(a1, a2, a3, a4) -- Line: 4
 end
 
 function u12.isPointInside(a1, a2, a3) -- Line: 4
-12:59:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.ao #2 keys=Clip,Clip,Clip,Clip range=13015-14569 ---
-12:59:02 -- [PB MOD TRACE]  = if a5 ~= nil then a5 else true
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.ao #2 keys=Clip,Clip,Clip,Clip range=13015-14569 ---
+13:01:01 -- [PB MOD TRACE]  = if a5 ~= nil then a5 else true
 
     if a1._visTween then
         a1._visTween:Cancel()
@@ -2962,17 +2962,17 @@ function u12.isPointInside(a1, a2, a3) -- Line: 4
 end
 
 function u12.attachVisibility(a1, a2, a3) -- Line: 4; upv
-12:59:02 -- [PB MOD TRACE] PROGRESS 44/184 ReplicatedStorage.SharedEngine.bs.ar reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] PROGRESS 45/184 ReplicatedStorage.SharedEngine.bs.bc reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] PROGRESS 46/184 ReplicatedStorage.SharedEngine.bs.bw reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] PROGRESS 47/184 ReplicatedStorage.SharedEngine.bs.bz.aa reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] PROGRESS 48/184 ReplicatedStorage.SharedEngine.bs.bz.bk reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] PROGRESS 49/184 ReplicatedStorage.SharedEngine.bs.bz.dc reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] PROGRESS 50/184 ReplicatedStorage.SharedEngine.bs.bz.dk reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] PROGRESS 51/184 ReplicatedStorage.SharedEngine.bs.ck reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.ck bytes=103150 totalHits=3 displayed=3
-12:59:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.ck #1 keys=Clip range=19905-20685 ---
-12:59:02 -- [PB MOD TRACE] le = not v6
+13:01:01 -- [PB MOD TRACE] PROGRESS 44/184 ReplicatedStorage.SharedEngine.bs.ar reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] PROGRESS 45/184 ReplicatedStorage.SharedEngine.bs.bc reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] PROGRESS 46/184 ReplicatedStorage.SharedEngine.bs.bw reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] PROGRESS 47/184 ReplicatedStorage.SharedEngine.bs.bz.aa reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] PROGRESS 48/184 ReplicatedStorage.SharedEngine.bs.bz.bk reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] PROGRESS 49/184 ReplicatedStorage.SharedEngine.bs.bz.dc reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] PROGRESS 50/184 ReplicatedStorage.SharedEngine.bs.bz.dk reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] PROGRESS 51/184 ReplicatedStorage.SharedEngine.bs.ck reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.ck bytes=103150 totalHits=3 displayed=3
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.ck #1 keys=Clip range=19905-20685 ---
+13:01:01 -- [PB MOD TRACE] le = not v6
             local Sidebar = Window.Sidebar
             v2 = if not v5 then UDim2.new(0, 146, 1, -2) else UDim2.new(0, 143, 0, 149)
             Sidebar.Size = v2
@@ -2993,8 +2993,8 @@ function u12.attachVisibility(a1, a2, a3) -- Line: 4; upv
             Window.LinoriaTabIndicator.Visible = v6
             Window.LinoriaTabIndicator.BackgroundColor3 = u54.PrimaryColor
         e
-12:59:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.ck #2 keys=Clip range=47319-48099 ---
-12:59:02 -- [PB MOD TRACE] omaticSize.X,
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.ck #2 keys=Clip range=47319-48099 ---
+13:01:01 -- [PB MOD TRACE] omaticSize.X,
             TextColor3 = u54.TextPrimary,
             TextXAlignment = Enum.TextXAlignment.Center,
             Parent = v4,
@@ -3021,8 +3021,8 @@ function u12.attachVisibility(a1, a2, a3) -- Line: 4; upv
             BackgroundTransparency = 0,
             ZIndex = 5,
             Active = fa
-12:59:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.ck #3 keys=Clip range=58628-59408 ---
-12:59:02 -- [PB MOD TRACE]  v25.Text = Subtitle
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.ck #3 keys=Clip range=58628-59408 ---
+13:01:01 -- [PB MOD TRACE]  v25.Text = Subtitle
     v25.TextColor3 = u54.TextMuted
     v25.Font = Enum.Font.Gotham
     v25.Parent = v19
@@ -3047,10 +3047,10 @@ function u12.attachVisibility(a1, a2, a3) -- Line: 4; upv
         {
             Image = "rbxassetid://81787065786753",
             ImageTranspar
-12:59:02 -- [PB MOD TRACE] PROGRESS 52/184 ReplicatedStorage.SharedEngine.bs.cr reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.cr bytes=46032 totalHits=6 displayed=6
-12:59:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.cr #1 keys=Clip range=2709-3489 ---
-12:59:02 -- [PB MOD TRACE]   }
+13:01:01 -- [PB MOD TRACE] PROGRESS 52/184 ReplicatedStorage.SharedEngine.bs.cr reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.cr bytes=46032 totalHits=6 displayed=6
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.cr #1 keys=Clip range=2709-3489 ---
+13:01:01 -- [PB MOD TRACE]   }
     )
     local Position = u80.Position
 
@@ -3081,8 +3081,8 @@ function u12.attachVisibility(a1, a2, a3) -- Line: 4; upv
 
     local v6 = u24.create(
         "Fram
-12:59:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.cr #2 keys=Clip range=12347-13127 ---
-12:59:02 -- [PB MOD TRACE]                a1.KeyBadge.Size = UDim2.new(0, v2, 0, v5)
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.cr #2 keys=Clip range=12347-13127 ---
+13:01:01 -- [PB MOD TRACE]                a1.KeyBadge.Size = UDim2.new(0, v2, 0, v5)
                 local KeyBadge_3 = a1.KeyBadge
                 local Accent = if not a2 then u12.Content else u12.Accent
                 KeyBadge_3.BackgroundColor3 = Accent
@@ -3103,8 +3103,8 @@ function u12.attachVisibility(a1, a2, a3) -- Line: 4; upv
                 end
 
              
-12:59:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.cr #3 keys=Clip range=15310-16090 ---
-12:59:02 -- [PB MOD TRACE]           local ModeBadge_2 = a1.ModeBadge
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.cr #3 keys=Clip range=15310-16090 ---
+13:01:01 -- [PB MOD TRACE]           local ModeBadge_2 = a1.ModeBadge
                 local Accent_2 = if not a2 then u12.Content else u12.Accent
                 ModeBadge_2.BackgroundColor3 = Accent_2
                 a1.ModeBadge.BackgroundTransparency = 0
@@ -3125,8 +3125,8 @@ function u12.attachVisibility(a1, a2, a3) -- Line: 4; upv
                 end
 
      
-12:59:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.cr #4 keys=Clip range=20967-21747 ---
-12:59:02 -- [PB MOD TRACE]   v10 = v12
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.cr #4 keys=Clip range=20967-21747 ---
+13:01:01 -- [PB MOD TRACE]   v10 = v12
                         else
                             v10 = v11
                         end
@@ -3144,8 +3144,8 @@ function u12.attachVisibility(a1, a2, a3) -- Line: 4; upv
                         v8.List = {
                             3,
                             Enum.FillDirection.Horizonta
-12:59:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.cr #5 keys=Clip range=22349-23129 ---
-12:59:02 -- [PB MOD TRACE] C, u302)
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.cr #5 keys=Clip range=22349-23129 ---
+13:01:01 -- [PB MOD TRACE] C, u302)
 
                         v11 = u24.create(
                             "Frame",
@@ -3164,8 +3164,8 @@ function u12.attachVisibility(a1, a2, a3) -- Line: 4; upv
                         )
                         v12 = v11:FindFirstChildOfClass("UICorner")
     
-12:59:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.cr #6 keys=Clip range=26367-27147 ---
-12:59:02 -- [PB MOD TRACE]         )
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.cr #6 keys=Clip range=26367-27147 ---
+13:01:01 -- [PB MOD TRACE]         )
                         v21 = u24.create(
                             "Frame",
                             {
@@ -3182,11 +3182,11 @@ function u12.attachVisibility(a1, a2, a3) -- Line: 4; upv
                         )
                         v22 = v21:FindFirstChildOfClass("UICorner")
                         v23 = v21:FindFirstChildOfC
-12:59:02 -- [PB MOD TRACE] PROGRESS 53/184 ReplicatedStorage.SharedEngine.bs.cy reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] PROGRESS 54/184 ReplicatedStorage.SharedEngine.bs.dj.ak reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.ak bytes=17781 totalHits=1 displayed=1
-12:59:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.ak #1 keys=Clip range=1386-2166 ---
-12:59:02 -- [PB MOD TRACE] k() -- Line: 4
+13:01:01 -- [PB MOD TRACE] PROGRESS 53/184 ReplicatedStorage.SharedEngine.bs.cy reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] PROGRESS 54/184 ReplicatedStorage.SharedEngine.bs.dj.ak reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.ak bytes=17781 totalHits=1 displayed=1
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.ak #1 keys=Clip range=1386-2166 ---
+13:01:01 -- [PB MOD TRACE] k() -- Line: 4
         end
     end
 
@@ -3214,11 +3214,11 @@ function u12.attachVisibility(a1, a2, a3) -- Line: 4; upv
             Active = true,
             Size = UDim2.new(0, 60, 0, 12),
             Position = UDim2.new(1, -68, 0, 0
-12:59:02 -- [PB MOD TRACE] PROGRESS 55/184 ReplicatedStorage.SharedEngine.bs.dj.bg reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] PROGRESS 56/184 ReplicatedStorage.SharedEngine.bs.dj.bq reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.bq bytes=179150 totalHits=1 displayed=1
-12:59:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.bq #1 keys=Clip range=7837-8617 ---
-12:59:02 -- [PB MOD TRACE]         {
+13:01:01 -- [PB MOD TRACE] PROGRESS 55/184 ReplicatedStorage.SharedEngine.bs.dj.bg reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] PROGRESS 56/184 ReplicatedStorage.SharedEngine.bs.dj.bq reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.bq bytes=179150 totalHits=1 displayed=1
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.bq #1 keys=Clip range=7837-8617 ---
+13:01:01 -- [PB MOD TRACE]         {
             Active = true,
             Size = UDim2.new(1, 0, 0, v7),
             Visible = v8,
@@ -3250,10 +3250,10 @@ function u12.attachVisibility(a1, a2, a3) -- Line: 4; upv
         }
     )
     local v10 = 
-12:59:02 -- [PB MOD TRACE] PROGRESS 57/184 ReplicatedStorage.SharedEngine.bs.dj.bv reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.bv bytes=2499 totalHits=1 displayed=1
-12:59:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.bv #1 keys=Clip range=869-1649 ---
-12:59:02 -- [PB MOD TRACE] lignment.Left
+13:01:01 -- [PB MOD TRACE] PROGRESS 57/184 ReplicatedStorage.SharedEngine.bs.dj.bv reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.bv bytes=2499 totalHits=1 displayed=1
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.bv #1 keys=Clip range=869-1649 ---
+13:01:01 -- [PB MOD TRACE] lignment.Left
                 else
                     Enum.TextXAlignment.Right
         else
@@ -3274,10 +3274,10 @@ function u12.attachVisibility(a1, a2, a3) -- Line: 4; upv
     v4.TextSize = TextSize
     v4.Font = Enum.Font.Gotham
     v4.TextXAl
-12:59:02 -- [PB MOD TRACE] PROGRESS 58/184 ReplicatedStorage.SharedEngine.bs.dj.ca reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.ca bytes=22559 totalHits=1 displayed=1
-12:59:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.ca #1 keys=Clip range=692-1472 ---
-12:59:02 -- [PB MOD TRACE] t Callback then
+13:01:01 -- [PB MOD TRACE] PROGRESS 58/184 ReplicatedStorage.SharedEngine.bs.dj.ca reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.ca bytes=22559 totalHits=1 displayed=1
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.ca #1 keys=Clip range=692-1472 ---
+13:01:01 -- [PB MOD TRACE] t Callback then
         function Callback() -- Line: 4
         end
     end
@@ -3303,10 +3303,10 @@ function u12.attachVisibility(a1, a2, a3) -- Line: 4; upv
     v8.BackgroundColor3 = ItemActive
     v8.Stroke = u13.ItemStroke
     v8.Paren
-12:59:02 -- [PB MOD TRACE] PROGRESS 59/184 ReplicatedStorage.SharedEngine.bs.dj.co reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.co bytes=74730 totalHits=2 displayed=2
-12:59:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.co #1 keys=Clip range=5414-6194 ---
-12:59:02 -- [PB MOD TRACE]  255)
+13:01:01 -- [PB MOD TRACE] PROGRESS 59/184 ReplicatedStorage.SharedEngine.bs.dj.co reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.co bytes=74730 totalHits=2 displayed=2
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.co #1 keys=Clip range=5414-6194 ---
+13:01:01 -- [PB MOD TRACE]  255)
 end
 
 local function o(a1, a2, a3, a4, a5, a6)
@@ -3339,8 +3339,8 @@ local function o(a1, a2, a3, a4, a5, a6)
             Parent = v1,
         }
 
-12:59:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.co #2 keys=Clip range=23163-23943 ---
-12:59:02 -- [PB MOD TRACE] 3 = a3 and a1.Type == "Dropdown"
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.co #2 keys=Clip range=23163-23943 ---
+13:01:01 -- [PB MOD TRACE] 3 = a3 and a1.Type == "Dropdown"
 
     if not a3 then
         local create = u24.create
@@ -3365,12 +3365,12 @@ local function o(a1, a2, a3, a4, a5, a6)
             }
         )
      
-12:59:02 -- [PB MOD TRACE] PROGRESS 60/184 ReplicatedStorage.SharedEngine.bs.dj.cp reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] PROGRESS 61/184 ReplicatedStorage.SharedEngine.bs.dj.cq reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] PROGRESS 62/184 ReplicatedStorage.SharedEngine.bs.dj.dl reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.dl bytes=16072 totalHits=1 displayed=1
-12:59:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.dl #1 keys=Clip range=2359-3139 ---
-12:59:02 -- [PB MOD TRACE]     local Cleaner = v1.Tab.Window.Cleaner
+13:01:01 -- [PB MOD TRACE] PROGRESS 60/184 ReplicatedStorage.SharedEngine.bs.dj.cp reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] PROGRESS 61/184 ReplicatedStorage.SharedEngine.bs.dj.cq reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] PROGRESS 62/184 ReplicatedStorage.SharedEngine.bs.dj.dl reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.dl bytes=16072 totalHits=1 displayed=1
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.dl #1 keys=Clip range=2359-3139 ---
+13:01:01 -- [PB MOD TRACE]     local Cleaner = v1.Tab.Window.Cleaner
     local Library = v1.Tab.Window.Library
     local create = u21.create
     local v8 = {Active = true, Name = "Hitparts_" .. v6}
@@ -3397,12 +3397,12 @@ local function o(a1, a2, a3, a4, a5, a6)
             Size = UDim2.new(0, 18, 0, 18),
             Position = UDim2.new(0, 8, 0, 8),
        
-12:59:02 -- [PB MOD TRACE] PROGRESS 63/184 ReplicatedStorage.SharedEngine.bs.dj.dz reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] PROGRESS 64/184 ReplicatedStorage.SharedEngine.bs.dj.ee reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] PROGRESS 65/184 ReplicatedStorage.SharedEngine.bs.dj.ei reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.ei bytes=8304 totalHits=1 displayed=1
-12:59:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.ei #1 keys=Clip range=531-1311 ---
-12:59:02 -- [PB MOD TRACE] end
+13:01:01 -- [PB MOD TRACE] PROGRESS 63/184 ReplicatedStorage.SharedEngine.bs.dj.dz reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] PROGRESS 64/184 ReplicatedStorage.SharedEngine.bs.dj.ee reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] PROGRESS 65/184 ReplicatedStorage.SharedEngine.bs.dj.ei reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.ei bytes=8304 totalHits=1 displayed=1
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.ei #1 keys=Clip range=531-1311 ---
+13:01:01 -- [PB MOD TRACE] end
     local v4 = v1.Visible ~= false
     local Cleaner = a1.Tab.Window.Cleaner
     local v5 = u20.createRow(a1, v2:gsub("%s+", ""), "ListRow_", v3, v4)
@@ -3428,10 +3428,10 @@ local function o(a1, a2, a3, a4, a5, a6)
             List = 2,
             Size = UDim2.new(1, 0, 1, 0),
             ScrollB
-12:59:02 -- [PB MOD TRACE] PROGRESS 66/184 ReplicatedStorage.SharedEngine.bs.dj.ej reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.ej bytes=11432 totalHits=1 displayed=1
-12:59:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.ej #1 keys=Clip range=1861-2641 ---
-12:59:02 -- [PB MOD TRACE] nd
+13:01:01 -- [PB MOD TRACE] PROGRESS 66/184 ReplicatedStorage.SharedEngine.bs.dj.ej reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.ej bytes=11432 totalHits=1 displayed=1
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.ej #1 keys=Clip range=1861-2641 ---
+13:01:01 -- [PB MOD TRACE] nd
 
     local u544 = v15
 
@@ -3465,10 +3465,10 @@ local function o(a1, a2, a3, a4, a5, a6)
                 Position = UDim2.new(0, 8, 0, 0),
                 Text = v8,
                 TextColo
-12:59:02 -- [PB MOD TRACE] PROGRESS 67/184 ReplicatedStorage.SharedEngine.bs.dj.fk reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.fk bytes=26396 totalHits=1 displayed=1
-12:59:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.fk #1 keys=Clip range=8887-9667 ---
-12:59:02 -- [PB MOD TRACE]              u395 = os.clock()
+13:01:01 -- [PB MOD TRACE] PROGRESS 67/184 ReplicatedStorage.SharedEngine.bs.dj.fk reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.fk bytes=26396 totalHits=1 displayed=1
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.fk #1 keys=Clip range=8887-9667 ---
+13:01:01 -- [PB MOD TRACE]              u395 = os.clock()
                 end
 
                 u391 = false
@@ -3497,10 +3497,10 @@ local function o(a1, a2, a3, a4, a5, a6)
     local UIListLayout = u476:FindFirstChildOfClass("UIListLayout")
     local v11 = {
       
-12:59:02 -- [PB MOD TRACE] PROGRESS 68/184 ReplicatedStorage.SharedEngine.bs.dj.fz reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.fz bytes=32108 totalHits=1 displayed=1
-12:59:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.fz #1 keys=Clip range=12113-12893 ---
-12:59:02 -- [PB MOD TRACE] = UDim2.new(1, -16, 1, -74)
+13:01:01 -- [PB MOD TRACE] PROGRESS 68/184 ReplicatedStorage.SharedEngine.bs.dj.fz reason=SharedEngine
+13:01:01 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.fz bytes=32108 totalHits=1 displayed=1
+13:01:01 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.fz #1 keys=Clip range=12113-12893 ---
+13:01:01 -- [PB MOD TRACE] = UDim2.new(1, -16, 1, -74)
     u532.Position = UDim2.new(0, 8, 0, 66)
     u532.BackgroundColor3 = u33.Content
     u532.BackgroundTransparency = 0
@@ -3526,10 +3526,10 @@ local function o(a1, a2, a3, a4, a5, a6)
     u572.ScrollBarImageColor3 = u33.ListScrollbar
     u572.ScrollBarImageTransparency = 0
     u572.BottomImage = "rbxasset://textures/ui/Scroll/scroll-
-12:59:02 -- [PB MOD TRACE] PROGRESS 69/184 ReplicatedStorage.SharedEngine.bs.dj.g reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.g bytes=96462 totalHits=27 displayed=27
-12:59:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.g #1 keys=Clip range=12126-12906 ---
-12:59:02 -- [PB MOD TRACE] = UDim2.new(1, -16, 1, -90)
+13:01:01 -- [PB MOD TRACE] PROGRESS 69/184 ReplicatedStorage.SharedEngine.bs.dj.g reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.g bytes=96462 totalHits=27 displayed=27
+13:01:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.g #1 keys=Clip range=12126-12906 ---
+13:01:02 -- [PB MOD TRACE] = UDim2.new(1, -16, 1, -90)
     u491.Position = UDim2.new(0, 8, 0, 66)
     u491.BackgroundColor3 = u37.Content
     u491.BackgroundTransparency = 0
@@ -3555,8 +3555,8 @@ local function o(a1, a2, a3, a4, a5, a6)
     u531.ScrollBarImageColor3 = u37.ListScrollbar
     u531.ScrollBarImageTransparency = 0
     u531.BottomImage = "rbxasset://textures/ui/Scroll/scroll-mid
-12:59:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.g #2 keys=Clip range=17628-18408 ---
-12:59:02 -- [PB MOD TRACE] ackgroundTransparency = 1
+13:01:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.g #2 keys=Clip range=17628-18408 ---
+13:01:02 -- [PB MOD TRACE] ackgroundTransparency = 1
         v5.TextColor3 = u37.TextPrimary
         v5.TextXAlignment = Enum.TextXAlignment.Left
         v5.TextYAlignment = Enum.TextYAlignment.Center
@@ -3587,8 +3587,8 @@ local function o(a1, a2, a3, a4, a5, a6)
     u859.Position = UDim2.new(0, 38, 0, 0)
     u859.BackgroundColor3 = u37.CardStroke
     u859.Back
-12:59:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.g #3 keys=clip,clip,clip,clip,clip,clip,clip,clip,clip,clip,clip range=48611-50645 ---
-12:59:02 -- [PB MOD TRACE] u735 = -1
+13:01:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.g #3 keys=clip,clip,clip,clip,clip,clip,clip,clip,clip,clip,clip range=48611-50645 ---
+13:01:02 -- [PB MOD TRACE] u735 = -1
 
         nk()
 
@@ -3665,8 +3665,8 @@ local function o(a1, a2, a3, a4, a5, a6)
             local v2 = true
 
       
-12:59:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.g #4 keys=clip,clip,clip,clip,clip range=67854-68771 ---
-12:59:02 -- [PB MOD TRACE]          end
+13:01:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.g #4 keys=clip,clip,clip,clip,clip range=67854-68771 ---
+13:01:02 -- [PB MOD TRACE]          end
                 end
 
                 if v1 ~= "" then
@@ -3699,8 +3699,8 @@ local function o(a1, a2, a3, a4, a5, a6)
                 end
 
                 if 
-12:59:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.g #5 keys=clip,clip,clip,clip,clip,clip,clip,clip,clip range=69764-71627 ---
-12:59:02 -- [PB MOD TRACE]     v5 = (u708[v1] or ""):sub(v2 + 1, v4)
+13:01:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.g #5 keys=clip,clip,clip,clip,clip,clip,clip,clip,clip range=69764-71627 ---
+13:01:02 -- [PB MOD TRACE]     v5 = (u708[v1] or ""):sub(v2 + 1, v4)
                     end
 
                     u730 = true
@@ -3763,11 +3763,11 @@ local function o(a1, a2, a3, a4, a5, a6)
 
                         if #v4 ~= 1 then
     
-12:59:02 -- [PB MOD TRACE] PROGRESS 70/184 ReplicatedStorage.SharedEngine.bs.dj.j reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] PROGRESS 71/184 ReplicatedStorage.SharedEngine.bs.dj.o reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.o bytes=68555 totalHits=2 displayed=2
-12:59:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.o #1 keys=Clip range=4270-5050 ---
-12:59:02 -- [PB MOD TRACE] (val), u14 (upval)
+13:01:02 -- [PB MOD TRACE] PROGRESS 70/184 ReplicatedStorage.SharedEngine.bs.dj.j reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] PROGRESS 71/184 ReplicatedStorage.SharedEngine.bs.dj.o reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dj.o bytes=68555 totalHits=2 displayed=2
+13:01:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.o #1 keys=Clip range=4270-5050 ---
+13:01:02 -- [PB MOD TRACE] (val), u14 (upval)
         return Library and Library.Theme or u14
     end
 
@@ -3794,8 +3794,8 @@ local function o(a1, a2, a3, a4, a5, a6)
         Corner = 2,
         Size = UDim2.new(1, -16, 0, 22),
   
-12:59:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.o #2 keys=Clip range=11322-12102 ---
-12:59:02 -- [PB MOD TRACE] opdownToggleOverlay_") .. u1028,
+13:01:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dj.o #2 keys=Clip range=11322-12102 ---
+13:01:02 -- [PB MOD TRACE] opdownToggleOverlay_") .. u1028,
             Size = UDim2.new(1, 0, 1, 0),
             ZIndex = u660,
             Parent = Window.Gui,
@@ -3821,11 +3821,11 @@ local function o(a1, a2, a3, a4, a5, a6)
     u1109.Transparency = 1
 
    
-12:59:02 -- [PB MOD TRACE] PROGRESS 72/184 ReplicatedStorage.SharedEngine.bs.dm reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] PROGRESS 73/184 ReplicatedStorage.SharedEngine.bs.dn reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dn bytes=41107 totalHits=3 displayed=3
-12:59:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dn #1 keys=Clip range=2931-3711 ---
-12:59:02 -- [PB MOD TRACE]    }
+13:01:02 -- [PB MOD TRACE] PROGRESS 72/184 ReplicatedStorage.SharedEngine.bs.dm reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] PROGRESS 73/184 ReplicatedStorage.SharedEngine.bs.dn reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.dn bytes=41107 totalHits=3 displayed=3
+13:01:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dn #1 keys=Clip range=2931-3711 ---
+13:01:02 -- [PB MOD TRACE]    }
     )
     local Position = u80.Position
 
@@ -3857,8 +3857,8 @@ local function o(a1, a2, a3, a4, a5, a6)
     local v6 = ao.create(
         "Frame",
    
-12:59:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dn #2 keys=Clip range=15065-15845 ---
-12:59:02 -- [PB MOD TRACE] a1 (val), Cleaner (val), q (val)
+13:01:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dn #2 keys=Clip range=15065-15845 ---
+13:01:02 -- [PB MOD TRACE] a1 (val), Cleaner (val), q (val)
         -- upvalues: u319 (val), Library (val), u50 (upval), LocalPlayer (upval), u375 (ref), u5 (upval), u374 (val)
         -- upvalues: R (val)
         local v1 = ao.create(
@@ -3878,8 +3878,8 @@ local function o(a1, a2, a3, a4, a5, a6)
                     Enum.FillDirection.Horizontal,
                     nil,
                     Enum.VerticalAlignme
-12:59:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dn #3 keys=Clip range=16157-16937 ---
-12:59:02 -- [PB MOD TRACE] stLayout = v1:FindFirstChildOfClass("UIListLayout")
+13:01:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.dn #3 keys=Clip range=16157-16937 ---
+13:01:02 -- [PB MOD TRACE] stLayout = v1:FindFirstChildOfClass("UIListLayout")
 
         u17.bind(u80, v1, a1, Cleaner, q, u319)
 
@@ -3905,14 +3905,14 @@ local function o(a1, a2, a3, a4, a5, a6)
         Library:SetGlowVisibility(v7, false)
 
  
-12:59:02 -- [PB MOD TRACE] PROGRESS 74/184 ReplicatedStorage.SharedEngine.bs.du reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] PROGRESS 75/184 ReplicatedStorage.SharedEngine.bs.ey reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] PROGRESS 76/184 ReplicatedStorage.SharedEngine.bs.fc reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] PROGRESS 77/184 ReplicatedStorage.SharedEngine.bs.fi reason=SharedEngine
-12:59:02 -- [PB MOD TRACE] PROGRESS 78/184 ReplicatedStorage.SharedEngine.bs.fj reason=SharedEngine
-12:59:03 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.fj bytes=494578 totalHits=2 displayed=2
-12:59:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.fj #1 keys=Reload,Clip range=7573-9107 ---
-12:59:03 -- [PB MOD TRACE] nsparency = 259,
+13:01:02 -- [PB MOD TRACE] PROGRESS 74/184 ReplicatedStorage.SharedEngine.bs.du reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] PROGRESS 75/184 ReplicatedStorage.SharedEngine.bs.ey reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] PROGRESS 76/184 ReplicatedStorage.SharedEngine.bs.fc reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] PROGRESS 77/184 ReplicatedStorage.SharedEngine.bs.fi reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] PROGRESS 78/184 ReplicatedStorage.SharedEngine.bs.fj reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.fj bytes=494578 totalHits=2 displayed=2
+13:01:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.fj #1 keys=Reload,Clip range=7573-9107 ---
+13:01:02 -- [PB MOD TRACE] nsparency = 259,
     Misc_BuyBot = 260,
     Misc_BuyBot_SlotMain = 261,
     Misc_BuyBot_SlotSecondary = 262,
@@ -3965,13 +3965,13 @@ local function o(a1, a2, a3, a4, a5, a6)
     VM_Offset_Y = 175,
     VM_Offset_Z = 176,
     Vis_BulletTracer
-12:59:03 -- [PB MOD TRACE] PROGRESS 79/184 ReplicatedStorage.SharedEngine.bs.fo reason=SharedEngine
-12:59:03 -- [PB MOD TRACE] PROGRESS 80/184 ReplicatedStorage.SharedEngine.bs.fu reason=SharedEngine
-12:59:03 -- [PB MOD TRACE] PROGRESS 81/184 ReplicatedStorage.SharedEngine.bs.i reason=SharedEngine
-12:59:03 -- [PB MOD TRACE] PROGRESS 82/184 ReplicatedStorage.SharedEngine.bs.m reason=SharedEngine
-12:59:03 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.m bytes=28110 totalHits=1 displayed=1
-12:59:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.m #1 keys=Clip range=1954-2734 ---
-12:59:03 -- [PB MOD TRACE] Y.Offset - 10
+13:01:02 -- [PB MOD TRACE] PROGRESS 79/184 ReplicatedStorage.SharedEngine.bs.fo reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] PROGRESS 80/184 ReplicatedStorage.SharedEngine.bs.fu reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] PROGRESS 81/184 ReplicatedStorage.SharedEngine.bs.i reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] PROGRESS 82/184 ReplicatedStorage.SharedEngine.bs.m reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.bs.m bytes=28110 totalHits=1 displayed=1
+13:01:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.bs.m #1 keys=Clip range=1954-2734 ---
+13:01:02 -- [PB MOD TRACE] Y.Offset - 10
             end
 
             Position = UDim2.new(0.5, Offset, 0.5, v2)
@@ -4001,16 +4001,16 @@ local function o(a1, a2, a3, a4, a5, a6)
     local Position_2 = u144.Position
 
     if Library.ApplyUIScaleTo th
-12:59:03 -- [PB MOD TRACE] PROGRESS 83/184 ReplicatedStorage.SharedEngine.bs.r reason=SharedEngine
-12:59:03 -- [PB MOD TRACE] PROGRESS 84/184 ReplicatedStorage.SharedEngine.bs.x reason=SharedEngine
-12:59:03 -- [PB MOD TRACE] PROGRESS 85/184 ReplicatedStorage.SharedEngine.cc reason=SharedEngine
-12:59:03 -- [PB MOD TRACE] PROGRESS 86/184 ReplicatedStorage.SharedEngine.cg reason=SharedEngine
-12:59:03 -- [PB MOD TRACE] PROGRESS 87/184 ReplicatedStorage.SharedEngine.cs reason=SharedEngine
-12:59:03 -- [PB MOD TRACE] PROGRESS 88/184 ReplicatedStorage.SharedEngine.cx reason=SharedEngine
-12:59:03 -- [PB MOD TRACE] PROGRESS 89/184 ReplicatedStorage.SharedEngine.da reason=SharedEngine
-12:59:03 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.da bytes=7834 totalHits=3 displayed=3
-12:59:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.da #1 keys=Ammo range=211-991 ---
-12:59:03 -- [PB MOD TRACE] aitForChild("ep"))
+13:01:02 -- [PB MOD TRACE] PROGRESS 83/184 ReplicatedStorage.SharedEngine.bs.r reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] PROGRESS 84/184 ReplicatedStorage.SharedEngine.bs.x reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] PROGRESS 85/184 ReplicatedStorage.SharedEngine.cc reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] PROGRESS 86/184 ReplicatedStorage.SharedEngine.cg reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] PROGRESS 87/184 ReplicatedStorage.SharedEngine.cs reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] PROGRESS 88/184 ReplicatedStorage.SharedEngine.cx reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] PROGRESS 89/184 ReplicatedStorage.SharedEngine.da reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.da bytes=7834 totalHits=3 displayed=3
+13:01:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.da #1 keys=Ammo range=211-991 ---
+13:01:02 -- [PB MOD TRACE] aitForChild("ep"))
 local v1 = require(script.Parent:WaitForChild("bb"))
 local u31 = require(script.Parent:WaitForChild("ax")).New(9)
 
@@ -4045,8 +4045,8 @@ local v8 = create(257, "CT")
 local v9 = create(257, false)
 local v10 = create(257, false)
 local v11 
-12:59:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.da #2 keys=Reload,GetSpread range=2291-3092 ---
-12:59:03 -- [PB MOD TRACE] ySlotId = 0
+13:01:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.da #2 keys=Reload,GetSpread range=2291-3092 ---
+13:01:02 -- [PB MOD TRACE] ySlotId = 0
 u167.SetMySlotId = nil
 u167.LocalInventory = u31
 u167.OnLocalInventorySynced = nil
@@ -4078,10 +4078,10 @@ u167.SetGlowEnabled = nil
 u167.OnHitlog = nil
 u167.OnMisslog = nil
 u167.Predict
-12:59:03 -- [PB MOD TRACE] PROGRESS 90/184 ReplicatedStorage.SharedEngine.db reason=SharedEngine
-12:59:03 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.db bytes=34373 totalHits=10 displayed=10
-12:59:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.db #1 keys=OP_CL_WEAPON_ACTION,OP_CL_WEAPON_ACTION,SV_ADMIN_SYNC,SV_ADMIN_SYNC range=1667-3138 ---
-12:59:03 -- [PB MOD TRACE] Enums.WEAPON_C4
+13:01:02 -- [PB MOD TRACE] PROGRESS 90/184 ReplicatedStorage.SharedEngine.db reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.db bytes=34373 totalHits=10 displayed=10
+13:01:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.db #1 keys=OP_CL_WEAPON_ACTION,OP_CL_WEAPON_ACTION,SV_ADMIN_SYNC,SV_ADMIN_SYNC range=1667-3138 ---
+13:01:02 -- [PB MOD TRACE] Enums.WEAPON_C4
 local ID_TO_WEAPON = Enums.ID_TO_WEAPON
 local WEAPON_TO_ID = Enums.WEAPON_TO_ID
 local MAP_ID_TO_ENUM = Enums.MAP_ID_TO_ENUM
@@ -4114,8 +4114,8 @@ local OP_SV_SPAWN = OP.OP_SV_SPAWN
 local OP_SV_BACKPACK_SYNC = OP.OP_SV_BACKPACK_SYNC
 local OP_SV_WEAPON_ACTION = OP.OP_SV_WEAPON_ACTION
 local OP_SV_HIT_NOTIFY = OP.OP_SV_HIT
-12:59:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.db #2 keys=WriteClientWeaponAction range=5651-6431 ---
-12:59:03 -- [PB MOD TRACE] 11, a12, a13, a14, a15)
+13:01:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.db #2 keys=WriteClientWeaponAction range=5651-6431 ---
+13:01:02 -- [PB MOD TRACE] 11, a12, a13, a14, a15)
     -- Line: 4
     -- upvalues: ID_TO_WEAPON (val), dy (val), d (val)
     local v1 = 0
@@ -4144,8 +4144,8 @@ local function cM(a1) -- Line: 4
     local v9 = bit32.band(v8, 127)
     local v10 = bit32.band(v8, 128) ~= 0
     local v11 = buff
-12:59:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.db #3 keys=WriteClientWeaponAction range=19298-20078 ---
-12:59:03 -- [PB MOD TRACE] end
+13:01:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.db #3 keys=WriteClientWeaponAction range=19298-20078 ---
+13:01:02 -- [PB MOD TRACE] end
 
         if u233 then
             u228 = u233.FireServer
@@ -4175,8 +4175,8 @@ v2 = {
             WriteEquip = co,
         },
         Movement = {WriteMoveConfig = cl, ReadMoveCon
-12:59:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.db #4 keys=SV_ADMIN_SYNC,SV_ADMIN_SYNC,ReadAdminSync range=27924-29094 ---
-12:59:03 -- [PB MOD TRACE]  buffer.writeu8(v1, 0, OP_CL_ADMIN_COMMAND)
+13:01:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.db #4 keys=SV_ADMIN_SYNC,SV_ADMIN_SYNC,ReadAdminSync range=27924-29094 ---
+13:01:02 -- [PB MOD TRACE]  buffer.writeu8(v1, 0, OP_CL_ADMIN_COMMAND)
                 buffer.writeu8(v1, 1, a1)
                 buffer.writeu8(v1, 2, a2)
 
@@ -4207,8 +4207,8 @@ v2 = {
             end,
             WriteAdminAnnounce = function(a1, a2, a3, a4) -- Line: 4; upvalues: dy (val)
                 return dy.WriteAdminAnnounce(a1, a2, a3, a
-12:59:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.db #5 keys=WriteClientWeaponAction range=31067-31847 ---
-12:59:03 -- [PB MOD TRACE] ,
+13:01:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.db #5 keys=WriteClientWeaponAction range=31067-31847 ---
+13:01:02 -- [PB MOD TRACE] ,
         WriteSpawnPacket = cg,
         ReadSpawnPacket = ca,
         WriteSpawn = cg,
@@ -4235,11 +4235,11 @@ v2 = {
             Ya()
 
 
-12:59:03 -- [PB MOD TRACE] PROGRESS 91/184 ReplicatedStorage.SharedEngine.df reason=SharedEngine
-12:59:03 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.df bytes=12255 totalHits=5 displayed=5
-12:59:03 -- [PB MOD TRACE] FULL_SOURCE_BEGIN ReplicatedStorage.SharedEngine.df
-12:59:03 -- [PB MOD TRACE] -- Script path: game:GetService("ReplicatedStorage").SharedEngine.df
--- Decompile time: 7.77 ms
+13:01:02 -- [PB MOD TRACE] PROGRESS 91/184 ReplicatedStorage.SharedEngine.df reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.df bytes=12255 totalHits=5 displayed=5
+13:01:02 -- [PB MOD TRACE] FULL_SOURCE_BEGIN ReplicatedStorage.SharedEngine.df
+13:01:02 -- [PB MOD TRACE] -- Script path: game:GetService("ReplicatedStorage").SharedEngine.df
+-- Decompile time: 7.61 ms
 
 local dx, u503, v1, v2, v3
 local writeu8 = buffer.writeu8
@@ -4706,11 +4706,11 @@ local v5 = {
 setmetatable(v4, v5)
 
 return v4
-12:59:03 -- [PB MOD TRACE] FULL_SOURCE_END ReplicatedStorage.SharedEngine.df
-12:59:03 -- [PB MOD TRACE] PROGRESS 92/184 ReplicatedStorage.SharedEngine.di reason=SharedEngine
-12:59:03 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.di bytes=12215 totalHits=1 displayed=1
-12:59:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.di #1 keys=Clip range=4209-4989 ---
-12:59:03 -- [PB MOD TRACE] ame")
+13:01:02 -- [PB MOD TRACE] FULL_SOURCE_END ReplicatedStorage.SharedEngine.df
+13:01:02 -- [PB MOD TRACE] PROGRESS 92/184 ReplicatedStorage.SharedEngine.di reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.di bytes=12215 totalHits=1 displayed=1
+13:01:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.di #1 keys=Clip range=4209-4989 ---
+13:01:02 -- [PB MOD TRACE] ame")
     v1.Name = "Banner"
     v1.AnchorPoint = Vector2.new(0.5, 0)
     v1.Position = UDim2.new(0.5, 0, 0, -160)
@@ -4735,18 +4735,18 @@ return v4
     local Frame = Instance.new("Frame")
     Frame.Name = "Content"
     Frame.Size = U
-12:59:03 -- [PB MOD TRACE] PROGRESS 93/184 ReplicatedStorage.SharedEngine.ds reason=SharedEngine
-12:59:03 -- [PB MOD TRACE] PROGRESS 94/184 ReplicatedStorage.SharedEngine.ds.aw reason=SharedEngine
-12:59:03 -- [PB MOD TRACE] PROGRESS 95/184 ReplicatedStorage.SharedEngine.ds.d reason=SharedEngine
-12:59:03 -- [PB MOD TRACE] PROGRESS 96/184 ReplicatedStorage.SharedEngine.ds.dt reason=SharedEngine
-12:59:03 -- [PB MOD TRACE] PROGRESS 97/184 ReplicatedStorage.SharedEngine.ds.fb reason=SharedEngine
-12:59:03 -- [PB MOD TRACE] PROGRESS 98/184 ReplicatedStorage.SharedEngine.ds.fd reason=SharedEngine
-12:59:03 -- [PB MOD TRACE] PROGRESS 99/184 ReplicatedStorage.SharedEngine.dw reason=SharedEngine
-12:59:03 -- [PB MOD TRACE] PROGRESS 100/184 ReplicatedStorage.SharedEngine.dy reason=SharedEngine
-12:59:03 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.dy bytes=10269 totalHits=4 displayed=4
-12:59:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.dy #1 keys=OP_CL_WEAPON_ACTION,SV_ADMIN_SYNC range=38-1281 ---
-12:59:03 -- [PB MOD TRACE] icatedStorage").SharedEngine.dy
--- Decompile time: 4.27 ms
+13:01:02 -- [PB MOD TRACE] PROGRESS 93/184 ReplicatedStorage.SharedEngine.ds reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] PROGRESS 94/184 ReplicatedStorage.SharedEngine.ds.aw reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] PROGRESS 95/184 ReplicatedStorage.SharedEngine.ds.d reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] PROGRESS 96/184 ReplicatedStorage.SharedEngine.ds.dt reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] PROGRESS 97/184 ReplicatedStorage.SharedEngine.ds.fb reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] PROGRESS 98/184 ReplicatedStorage.SharedEngine.ds.fd reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] PROGRESS 99/184 ReplicatedStorage.SharedEngine.dw reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] PROGRESS 100/184 ReplicatedStorage.SharedEngine.dy reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.dy bytes=10269 totalHits=4 displayed=4
+13:01:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.dy #1 keys=OP_CL_WEAPON_ACTION,SV_ADMIN_SYNC range=38-1281 ---
+13:01:02 -- [PB MOD TRACE] icatedStorage").SharedEngine.dy
+-- Decompile time: 4.39 ms
 
 local round = math.round
 local writei16 = buffer.writei16
@@ -4786,8 +4786,8 @@ local v1 = {
         OP_SV_PLAYER_RESPAWN = 196,
         OP_SV_CONFIG_RESPONSE = 120,
         OP_SV_USER_CONFIGS = 60,
-12:59:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.dy #2 keys=SV_ADMIN_SYNC range=2458-3238 ---
-12:59:03 -- [PB MOD TRACE] SV_USER_CONFIGS = 60,
+13:01:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.dy #2 keys=SV_ADMIN_SYNC range=2458-3238 ---
+13:01:02 -- [PB MOD TRACE] SV_USER_CONFIGS = 60,
         SV_MISS_NOTIFY = 91,
         SV_BULLET_IMPACT = 113,
         SV_ANNOUNCE = 164,
@@ -4818,8 +4818,8 @@ local v1 = {
             Molotov = 5,
             Zeus = 6,
             C4 
-12:59:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.dy #3 keys=WriteClientWeaponAction range=6859-7639 ---
-12:59:03 -- [PB MOD TRACE] en 0 else a15), -20, 20)
+13:01:02 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.dy #3 keys=WriteClientWeaponAction range=6859-7639 ---
+13:01:02 -- [PB MOD TRACE] en 0 else a15), -20, 20)
         buffer.writei8(v1, 9, v2)
 
         v2 = clamp(round(if typeof(a16) ~= "number" then 0 else a16), -15, 15)
@@ -4847,18 +4847,18 @@ local v1 = {
         writeu8(v3, 0, 167)
 
         loc
-12:59:03 -- [PB MOD TRACE] PROGRESS 101/184 ReplicatedStorage.SharedEngine.e reason=SharedEngine
-12:59:03 -- [PB MOD TRACE] PROGRESS 102/184 ReplicatedStorage.SharedEngine.ea reason=SharedEngine
-12:59:03 -- [PB MOD TRACE] PROGRESS 103/184 ReplicatedStorage.SharedEngine.ea.au reason=SharedEngine
-12:59:03 -- [PB MOD TRACE] PROGRESS 104/184 ReplicatedStorage.SharedEngine.ea.ba reason=SharedEngine
-12:59:03 -- [PB MOD TRACE] PROGRESS 105/184 ReplicatedStorage.SharedEngine.ea.y reason=SharedEngine
-12:59:03 -- [PB MOD TRACE] PROGRESS 106/184 ReplicatedStorage.SharedEngine.ed reason=SharedEngine
-12:59:03 -- [PB MOD TRACE] PROGRESS 107/184 ReplicatedStorage.SharedEngine.ed.ai reason=SharedEngine
-12:59:03 -- [PB MOD TRACE] PROGRESS 108/184 ReplicatedStorage.SharedEngine.ed.eg reason=SharedEngine
-12:59:03 -- [PB MOD TRACE] PROGRESS 109/184 ReplicatedStorage.SharedEngine.ed.eq reason=SharedEngine
-12:59:03 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.ed.eq bytes=23459 totalHits=1 displayed=1
-12:59:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ed.eq #1 keys=Reload range=9992-10772 ---
-12:59:03 -- [PB MOD TRACE] hen
+13:01:02 -- [PB MOD TRACE] PROGRESS 101/184 ReplicatedStorage.SharedEngine.e reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] PROGRESS 102/184 ReplicatedStorage.SharedEngine.ea reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] PROGRESS 103/184 ReplicatedStorage.SharedEngine.ea.au reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] PROGRESS 104/184 ReplicatedStorage.SharedEngine.ea.ba reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] PROGRESS 105/184 ReplicatedStorage.SharedEngine.ea.y reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] PROGRESS 106/184 ReplicatedStorage.SharedEngine.ed reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] PROGRESS 107/184 ReplicatedStorage.SharedEngine.ed.ai reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] PROGRESS 108/184 ReplicatedStorage.SharedEngine.ed.eg reason=SharedEngine
+13:01:02 -- [PB MOD TRACE] PROGRESS 109/184 ReplicatedStorage.SharedEngine.ed.eq reason=SharedEngine
+13:01:03 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.ed.eq bytes=23459 totalHits=1 displayed=1
+13:01:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ed.eq #1 keys=Reload range=9992-10772 ---
+13:01:03 -- [PB MOD TRACE] hen
                     v1 = true
 
                     if find(a1, "Attack") == nil then
@@ -4889,10 +4889,10 @@ function u7.isCrouchAnim(a1) -- Line: 4; upvalues: find (val)
 
     if a1 ~= nil then
         v1 = find(a1, "C
-12:59:03 -- [PB MOD TRACE] PROGRESS 110/184 ReplicatedStorage.SharedEngine.ed.k reason=SharedEngine
-12:59:03 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.ed.k bytes=67673 totalHits=6 displayed=6
-12:59:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ed.k #1 keys=Reload range=12594-13374 ---
-12:59:03 -- [PB MOD TRACE]                     RightShoulder = cf(0.15, -0.05, -0.2, -10, 22, 85),
+13:01:03 -- [PB MOD TRACE] PROGRESS 110/184 ReplicatedStorage.SharedEngine.ed.k reason=SharedEngine
+13:01:03 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.ed.k bytes=67673 totalHits=6 displayed=6
+13:01:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ed.k #1 keys=Reload range=12594-13374 ---
+13:01:03 -- [PB MOD TRACE]                     RightShoulder = cf(0.15, -0.05, -0.2, -10, 22, 85),
                     LeftShoulder = cf(-0.15, -0.15, -0.4, 2, -38, -86),
                     RightGrip = deagleSpinPose(1080),
                 },
@@ -4917,8 +4917,8 @@ function u7.isCrouchAnim(a1) -- Line: 4; upvalues: find (val)
                 Duration = 0.24,
                 Wait = 0,
                 E
-12:59:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ed.k #2 keys=Reload range=19145-19925 ---
-12:59:03 -- [PB MOD TRACE]          Easing = E_SINE_OUT,
+13:01:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ed.k #2 keys=Reload range=19145-19925 ---
+13:01:03 -- [PB MOD TRACE]          Easing = E_SINE_OUT,
                 Poses = {
                     RightShoulder = cf(0.18, -0.04, 0.1, 5, 18, 77),
                     LeftShoulder = cf(-0.15, -0.18, -0.45, 10, -32, -84),
@@ -4944,8 +4944,8 @@ function u7.isCrouchAnim(a1) -- Line: 4; upvalues: find (val)
                 Wait = 0.02,
                 Easing = E_QUAD_IN,
       
-12:59:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ed.k #3 keys=Reload range=26114-26894 ---
-12:59:03 -- [PB MOD TRACE]          Easing = E_SINE_OUT,
+13:01:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ed.k #3 keys=Reload range=26114-26894 ---
+13:01:03 -- [PB MOD TRACE]          Easing = E_SINE_OUT,
                 Poses = {
                     RightShoulder = cf(0.18, -0.04, 0.1, 5, 18, 77),
                     LeftShoulder = cf(-0.15, -0.18, -0.45, 10, -32, -84),
@@ -4971,8 +4971,8 @@ function u7.isCrouchAnim(a1) -- Line: 4; upvalues: find (val)
                 Wait = 0.02,
                 Easing = E_QUAD_IN,
       
-12:59:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ed.k #4 keys=Reload range=32444-33224 ---
-12:59:03 -- [PB MOD TRACE]            Easing = E_SINE_OUT,
+13:01:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ed.k #4 keys=Reload range=32444-33224 ---
+13:01:03 -- [PB MOD TRACE]            Easing = E_SINE_OUT,
                 Poses = {
                     RightShoulder = cf(0.18, -0.04, 0.1, 5, 18, 77),
                     LeftShoulder = cf(-0.15, -0.18, -0.45, 10, -32, -84),
@@ -4998,8 +4998,8 @@ function u7.isCrouchAnim(a1) -- Line: 4; upvalues: find (val)
                 Wait = 0.02,
                 Easing = E_QUAD_IN,
       
-12:59:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ed.k #5 keys=Reload range=37504-38284 ---
-12:59:03 -- [PB MOD TRACE]         Easing = E_QUAD_OUT,
+13:01:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ed.k #5 keys=Reload range=37504-38284 ---
+13:01:03 -- [PB MOD TRACE]         Easing = E_QUAD_OUT,
                 Poses = {
                     RightShoulder = cf(0.16, 0.01, -0.16, -10, 22, 86),
                     LeftShoulder = cf(-0.15, -0.09, -0.38, 2, -38, -87),
@@ -5025,8 +5025,8 @@ function u7.isCrouchAnim(a1) -- Line: 4; upvalues: find (val)
                 Duration = 0.24,
                 Wait = 0,
                 E
-12:59:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ed.k #6 keys=Reload range=42900-43680 ---
-12:59:03 -- [PB MOD TRACE]           Easing = E_SINE_OUT,
+13:01:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.ed.k #6 keys=Reload range=42900-43680 ---
+13:01:03 -- [PB MOD TRACE]           Easing = E_SINE_OUT,
                 Poses = {
                     RightShoulder = cf(0.16, 0.02, -0.16, -10, 22, 87),
                     LeftShoulder = cf(-0.15, -0.08, -0.38, 2, -38, -88),
@@ -5052,10 +5052,10 @@ function u7.isCrouchAnim(a1) -- Line: 4; upvalues: find (val)
                 Duration = 0.24,
                 Wait = 0,
                 E
-12:59:03 -- [PB MOD TRACE] PROGRESS 111/184 ReplicatedStorage.SharedEngine.eh reason=SharedEngine
-12:59:03 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.eh bytes=27773 totalHits=95 displayed=36
-12:59:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.eh #1 keys=FireRate,Ammo,ReserveAmmo,Ammo range=939-2055 ---
-12:59:03 -- [PB MOD TRACE] w_2(0, -0.1, 0.2)
+13:01:03 -- [PB MOD TRACE] PROGRESS 111/184 ReplicatedStorage.SharedEngine.eh reason=SharedEngine
+13:01:03 -- [PB MOD TRACE] SOURCE_MATCH ReplicatedStorage.SharedEngine.eh bytes=27773 totalHits=95 displayed=36
+13:01:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.eh #1 keys=FireRate,Ammo,ReserveAmmo,Ammo range=939-2055 ---
+13:01:03 -- [PB MOD TRACE] w_2(0, -0.1, 0.2)
         * Angles(1.5707963267948966, 1.5707963267948966, 2.792526803190927),
     IsGrenade = false,
     HandleSize = Vector3.new(0.4000000059604645, 0.4000000059604645, 0.4000000059604645),
@@ -5098,8 +5098,8 @@ function u7.isCrouchAnim(a1) -- Line: 4; upvalues: find (val)
         Stand = {0, 0},
         Jump = {0, 0},
         JumpInitial = {0, 
-12:59:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.eh #2 keys=FireRate,Ammo,ReserveAmmo,Ammo range=2861-4008 ---
-12:59:03 -- [PB MOD TRACE]  Angles(0, 3.141592653589793, 0) * CFrame.identity
+13:01:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.eh #2 keys=FireRate,Ammo,ReserveAmmo,Ammo range=2861-4008 ---
+13:01:03 -- [PB MOD TRACE]  Angles(0, 3.141592653589793, 0) * CFrame.identity
         * Angles(0, 0.3490658503988659, 0),
     IsGrenade = false,
     HandleSize = Vector3.new(0.4000000059604645, 0.4000000059604645, 0.4000000059604645),
@@ -5141,8 +5141,8 @@ function u7.isCrouchAnim(a1) -- Line: 4; upvalues: find (val)
         Duck = {0.0018, 0.0018},
         Stand = {0.003024, 0.003024},
    
-12:59:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.eh #3 keys=FireRate,Ammo,ReserveAmmo,Ammo range=5066-6205 ---
-12:59:03 -- [PB MOD TRACE] 589793, 0) * new_2(0.4, -0.2, 0)
+13:01:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.eh #3 keys=FireRate,Ammo,ReserveAmmo,Ammo range=5066-6205 ---
+13:01:03 -- [PB MOD TRACE] 589793, 0) * new_2(0.4, -0.2, 0)
         * Angles(-0.2617993877991494, 0.3490658503988659, 0),
     IsGrenade = false,
     HandleSize = Vector3.new(0.4000000059604645, 0.4000000059604645, 0.4000000059604645),
@@ -5183,8 +5183,8 @@ function u7.isCrouchAnim(a1) -- Line: 4; upvalues: find (val)
     },
     Inaccuracy = {
         Duck = {0.02378,
-12:59:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.eh #4 keys=FireRate,Ammo,Ammo range=7559-8695 ---
-12:59:03 -- [PB MOD TRACE] 92653589793, 0) * new_2(0.4, -0.2, 0)
+13:01:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.eh #4 keys=FireRate,Ammo,Ammo range=7559-8695 ---
+13:01:03 -- [PB MOD TRACE] 92653589793, 0) * new_2(0.4, -0.2, 0)
         * Angles(-0.2617993877991494, 0.3490658503988659, 0),
     IsGrenade = false,
     HandleSize = Vector3.new(0.4000000059604645, 0.4000000059604645, 0.4000000059604645),
@@ -5225,8 +5225,8 @@ function u7.isCrouchAnim(a1) -- Line: 4; upvalues: find (val)
     Inaccuracy = {
         Duck = {0.01935, 0.001125},
         Stand = {0.0258
-12:59:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.eh #5 keys=FireRate,Ammo,Ammo range=10019-11154 ---
-12:59:03 -- [PB MOD TRACE] 92653589793, 0) * new_2(0.4, -0.2, 0)
+13:01:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.eh #5 keys=FireRate,Ammo,Ammo range=10019-11154 ---
+13:01:03 -- [PB MOD TRACE] 92653589793, 0) * new_2(0.4, -0.2, 0)
         * Angles(-0.2617993877991494, 0.3490658503988659, 0),
     IsGrenade = false,
     HandleSize = Vector3.new(0.4000000059604645, 0.4000000059604645, 0.4000000059604645),
@@ -5268,8 +5268,8 @@ function u7.isCrouchAnim(a1) -- Line: 4; upvalues: find (val)
     Inaccuracy = {
         Duck = {0.0606, 0.0015},
   
-12:59:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.eh #6 keys=FireRate,Ammo,Ammo range=12474-13607 ---
-12:59:03 -- [PB MOD TRACE] 93, 0) * new_2(0.18, -0.05, -0.1)
+13:01:03 -- [PB MOD TRACE] --- CONTEXT ReplicatedStorage.SharedEngine.eh #6 keys=FireRate,Ammo,Ammo range=12474-13607 ---
+13:01:03 -- [PB MOD TRACE] 93, 0) * new_2(0.18, -0.05, -0.1)
         * Angles(-0.17453292519943295, 0.2617993877991494, 0),
     IsGrenade = false,
     HandleSize = Vector3.new(0.4000000059604645, 0.4000000059604645, 0.4000000059604645),
