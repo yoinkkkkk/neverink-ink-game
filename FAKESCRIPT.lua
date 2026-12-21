@@ -1,291 +1,95 @@
-13:10:14 -- [PB MOD TRACE V3] ========== START ==========
-13:10:14 -- [PB MOD TRACE V3] placeId=122764594952227 jobId=22f86bbb-8225-485c-a62e-10a1e0b3a841 isClient=true player=ink_lov2
-13:10:14 -- [PB MOD TRACE V3] targets=10
-13:10:14 -- [PB MOD TRACE V3] ServerScriptService visibleScriptDescendants=0
-13:10:14 -- [PB MOD TRACE V3] ServerStorage visibleScriptDescendants=0
-13:10:14 -- [PB MOD TRACE V3] PROGRESS 1/10 Players.ink_lov2.PlayerScripts.cf label=live-main-combat-client
-13:10:14 -- [PB MOD TRACE V3] SOURCE_OK Players.ink_lov2.PlayerScripts.cf bytes=871616 matches=111
-13:10:14 -- [PB MOD TRACE V3] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #1 keys=AutoReload range=13944-15904 ---
-13:10:14 -- [PB MOD TRACE V3] ne: 4; upvalues: u3024 (ref)
-    return u3024
-end
+13:16:38 -- [PB ALWAYS RESOLVE V4] ========== START ==========
+13:16:38 -- [PB ALWAYS RESOLVE V4] placeId=122764594952227 jobId=22f86bbb-8225-485c-a62e-10a1e0b3a841 isClient=true player=ink_lov2
+13:16:38 -- [PB ALWAYS RESOLVE V4] targets=172 skippedByLimit=0
+13:16:38 -- [PB ALWAYS RESOLVE V4] ServerScriptService visibleScriptDescendants=0
+13:16:38 -- [PB ALWAYS RESOLVE V4] ServerStorage visibleScriptDescendants=0
+13:16:38 -- [PB ALWAYS RESOLVE V4] PROGRESS 1/172 Players.ink_lov2.PlayerScripts.cf label=live-main-combat-client
+13:16:38 -- [PB ALWAYS RESOLVE V4] PRIMARY_HIT Players.ink_lov2.PlayerScripts.cf bytes=871616 AlwaysResolveHits=3 relatedHits=199
+13:16:38 -- [PB ALWAYS RESOLVE V4] --- ALWAYSRESOLVE CONTEXT Players.ink_lov2.PlayerScripts.cf #1 keys=AlwaysResolve range=21069-23269 ---
+13:16:38 -- [PB ALWAYS RESOLVE V4] d
 
-function u2514.SetFastStopInAirEnabled(a1)
-    -- Line: 4
-    -- upvalues: u3046 (ref), u2316 (val), u2980 (ref), u3002 (ref), u3024 (ref), u3068 (ref), u2795 (ref)
-    u3046 = a1 == true
-    u2316.SetMovementOptions(u2980, u3002, u3024, u3046, u3068)
-    u2795()
-end
+                u68:StopLayer(4)
+                u68:StopLayer(3)
 
-function u2514.SetFastLadderEnabled(a1)
-    -- Line: 4
-    -- upvalues: u3068 (ref), u2316 (val), u2980 (ref), u3002 (ref), u3024 (ref), u3046 (ref), u2795 (ref)
-    u3068 = a1 == true
-    u2316.SetMovementOptions(u2980, u3002, u3024, u3046, u3068)
-    u2795()
-end
+                if v1 then
+                    u68:PlayAnim("ButterflyHold", true)
+                    u68:PlayAnim("ButterflyEquip", true)
 
-u17 = (function() -- Line: 4; upvalues: u2058 (val), u2061 (val)
-    local v1 = {
-        Ragebot = false,
-        SilentAim = true,
-        AutoScope = false,
-        AutoStop = false,
-        AutoReload = false,
-        RagebotWantsAutoStop = false,
-        AutoStopOptions = {Early = false, IfAir = false, FullStop = false, MoveBetweenShoots = false},
-        PeekAssist = false,
-        PeekAssistActive = false,
-        PeekAssistRetreatMode = "On shot",
-        PeekAssistOrigin = nil,
-        PeekAssistIsRetreating = false,
-        PeekMarkerPart = nil,
-        PeekAssistColorInactive = Color3.fromRGB(80, 160, 255),
-        PeekAssistColorActive = Color3.fromRGB(255, 120, 60),
-        PeekAssistSize = 3.5,
-        PeekAssistTransparency = 0.2,
-        TargetSelection = "Highest damage",
-        Hitchance = 0,
-        MinDmg = false,
-        MinDmgValue = 0,
-        OverrideMinDmg = false,
-        OverrideMinDmgActive = false,
-        OverrideMinDmgValue = 0,
-        BAim = false,
-        BAimActive = false,
-        BAimKey = "NONE",
-        BAimMode = "Always",
-        BAimTargetMode = "If lethal",
-        SafePoint = false,
-        SafePointActive = false,
-        SafePointKey = "NONE",
-        SafePointMode = "Always",
-        SafePointTargetMode = "Prefer",
-        SafePointHitparts = {"Head", "Chest", "Stomach"},
-        AntiAimEngine = u2058,
-   
-13:10:14 -- [PB MOD TRACE V3] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #2 keys=GetSpread range=60793-62753 ---
-13:10:14 -- [PB MOD TRACE V3] 1.Reload then
-                u1586[i6] = v1.Reload
-            end
-        end
-    end
-
-    local u1266 = {}
-    local u1267 = false
-    local u1268 = 0
-    local u1269 = 0
-    local u1270 = false
-    local u1271 = 0
-    local u1272 = 0
-    local u1273 = false
-    local u1274 = 0
-    local u1275 = 0
-
-    function da.GetEquippedItem() -- Line: 4; upvalues: u67 (ref)
-        if u67 then
-            return (u67:GetEquippedItem())
-        end
-
-        return nil
-    end
-
-    function da.GetScopeLevel() -- Line: 4; upvalues: u1272 (ref)
-        return u1272
-    end
-
-    function da.GetLocalFeetYaw() -- Line: 4; upvalues: u3165 (ref)
-        return u3165
-    end
-
-    function da.GetIsReloading() -- Line: 4; upvalues: u1267 (ref)
-        return u1267
-    end
-
-    function da.GetSpreadSalt() -- Line: 4; upvalues: u2775 (ref)
-        return u2775
-    end
-
-    function da.GetLocalTick() -- Line: 4
-        return clientTick
-    end
-
-    local u1286 = 0
-    local u1287 = 10
-    local u1288 = 0
-    local u1289 = 0
-    local u1290 = 10
-    local u1291 = 0
-    local u1292 = 0
-    local u1293 = 0
-    local u1294 = 0
-    local u1295 = 0
-    local u1296 = 0
-    local u1297 = 0
-    local u1298 = 0
-
-    local function ao(a1) -- Line: 4; upvalues: u2316 (val), u1296 (ref), u1298 (ref)
-        u2316.ApplyDamageTag(a1)
-
-        u1296 = u1296 * a1
-        u1298 = u1298 * a1
-    end
-
-    local u1301 = false
-    local u1302 = false
-    local u1303 = 0
-    local u1304 = 0
-    local u1305 = false
-    local u1306 = 0
-    local u1307 = 0
-    local u1308 = 0
-    local u1309 = 0
-    local u1310 = 0
-    local u1311 = 0
-    local u1313 = 0
-    local u1314 = 0
-    local u1315 = 0
-    local u1316 = 0
-    local u1317 = 0
-    local u1318 = 0
-    local u1319 = 0
-    local u1320 = 0
-    local u1321 = 0
-    local u1322 = 0
-    local u1323 = false
-    u63 = false
-    u64 = false
-    local u1326 = false
-    local u1327 = false
-    local bs = require((u1748:WaitForChild
-13:10:14 -- [PB MOD TRACE V3] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #3 keys=SendWeaponAction range=72597-74557 ---
-13:10:14 -- [PB MOD TRACE V3] 67:GetEquippedItem()
-
-                    if not EquippedItem then
-                        return
-                    end
-
-                    v1 = u3212[EquippedItem.Id]
-
-                    if EquippedItem.Id == "Knife" then
-                        if u17.Butterfly == true then
-                            v1 = "ButterflyInspect"
-                        elseif u17.Karambit == true then
-                            v1 = "KarambitInspect"
-                        end
-                    end
-
-                    if not v1 then
-                        return
-                    end
-
-                    u1273 = false
-                    u1274 = 0
-
-                    if u68 then
-                        u68:PlayAnim(v1, true)
-                    end
-
-                    u1934.SendWeaponAction(2, EquippedItem.Id, u1322 or 0, u1310 or 0, u1311 or 0, 0)
-                end
-            end
-        end
-    end
-
-    da.TriggerInspect = u2414.TriggerInspect
-
-    function u17.UpdatePeekMarker() -- Line: 4; upvalues: u17 (ref)
-        if u17.PeekAssist and u17.PeekAssistActive and u17.PeekAssistOrigin then
-            local PeekMarkerPart = u17.PeekMarkerPart
-            local v1 = u17.PeekAssistSize or 3.5
-            local v2 = u17.PeekAssistTransparency or 0.2
-            local PeekAssistColorActive = if not u17.PeekAssistIsRetreating then
-                u17.PeekAssistColorInactive or Color3.fromRGB(80, 160, 255)
-            else
-                u17.PeekAssistColorActive
-                    or Color3.fromRGB(255, 120, 60)
-                        or u17.PeekAssistColorInactive or Color3.fromRGB(80, 160, 255)
-
-            if not PeekMarkerPart or not PeekMarkerPart.Parent then
-                local Part = Instance.new("Part")
-                Part.Name = "PeekAssistMarker"
-                Part.Size = Vector3.new(v1, 0.05, v1)
-                Part.Transparency = 1
-                Part.CanCollide = false
-                Part.CanTouch = false
-  
-13:10:14 -- [PB MOD TRACE V3] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #4 keys=SV_ADMIN_SYNC range=306009-307996 ---
-13:10:14 -- [PB MOD TRACE V3] f), u3070 (val), u2085 (val), LocalPlayer (val), u2752 (val)
-        -- upvalues: u2864 (ref), u1934 (val), u2887 (ref), u2980 (ref), u3002 (ref), u3024 (ref)
-        local bs = require(u1748:WaitForChild("bs"))
-        local db = require(u1748:WaitForChild("db"))
-        local di = require(u1748:WaitForChild("di"))
-        local es = require(u1748:WaitForChild("es"))
-        local SV_CONFIG_RESPONSE = db.Opcodes.SV_CONFIG_RESPONSE
-        local ReadConfigResponse = db.Packets.Config.ReadConfigResponse
-        local SV_USER_CONFIGS = db.Opcodes.SV_USER_CONFIGS
-        local ReadUserConfigs = db.Packets.Config.ReadUserConfigs
-        local SV_SYNC_CROSSHAIR = db.Opcodes.SV_SYNC_CROSSHAIR
-        local ReadSyncCrosshair = db.Packets.Config.ReadSyncCrosshair
-        local SV_ADMIN_SYNC = db.Opcodes.SV_ADMIN_SYNC
-        local ReadAdminSync = db.Packets.Admin.ReadAdminSync
-        local SV_ANNOUNCE = db.Opcodes.SV_ANNOUNCE
-        local ReadServerAnnounce = db.Packets.ReadServerAnnounce
-        local u52 = nil
-
-        local function hy(a1) -- Line: 4; upvalues: u52 (ref), u1748 (upval)
-            local v1 = tostring(a1 or ""):sub(1, 16)
-
-            if v1 == "" then
-                return "config"
-            end
-
-            if not u52 then
-                local p = u1748:FindFirstChild("p")
-                local de = p and p:FindFirstChild("de")
-
-                if de and de:IsA("ModuleScript") then
-                    local success, err = pcall(require, de)
-
-                    if success then
-                        u52 = err
-                    end
-                end
-            end
-
-            if u52 and u52.SanitizeProfanity then
-                return u52.SanitizeProfanity(v1)
-            end
-
-            return v1
-        end
-
-        u1452.RegisterHandler(
-            SV_CONFIG_RESPONSE,
-            function(a1, a2) -- Line: 4; upvalues: ReadConfigResponse (val), bs (val), hy (val)
-                if a2 < 3 then
-                    return
-     
-13:10:14 -- [PB MOD TRACE V3] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #5 keys=SV_ADMIN_SYNC,u3070.NoSpread,u3070.RapidFire,u3070.InfAmmo range=311773-314417 ---
-13:10:14 -- [PB MOD TRACE V3]         end
-                    end
-
-                    if _Window.OnConfigListUpdated then
-                        pcall(_Window.OnConfigListUpdated)
-                    end
-                end
-            end
-        )
-
-        u1452.RegisterHandler(
-            SV_SYNC_CROSSHAIR,
-            function(a1, a2) -- Line: 4; upvalues: ReadSyncCrosshair (val), es (val), u2818 (upval)
-                if a2 < 3 then
                     return
                 end
 
-                local v1 = ReadSyncCrosshair(a1)
+                Ru()
+            end
+        end
+    end
+
+    function u17.SetButterfly(a1) -- Line: 4; upvalues: Rq (val)
+        Rq()
+    end
+
+    ;(LocalPlayer:GetAttributeChangedSignal("Karambit")):Connect(Ru)
+    ;(LocalPlayer:GetAttributeChangedSignal("Butterfly")):Connect(Rq)
+    Ru()
+    Rq()
+end
+
+da.SetKarambit = u17.SetKarambit
+u2514.SetKarambit = u17.SetKarambit
+da.SetButterfly = u17.SetButterfly
+u2514.SetButterfly = u17.SetButterfly
+
+if u2058 then
+    u2058.HvHCombat = u17
+end
+
+local u3070 = {
+    NoSpread = false,
+    RapidFire = false,
+    UnhitableHitboxes = false,
+    AlwaysResolve = false,
+    InfWallbang = false,
+    InfAmmo = false,
+    X2Bhop = false,
+}
+u17.AdminModifiers = u3070
+
+do
+    local function v15(a1) -- Line: 4
+        return {
+            Enabled = a1,
+            Ragebot = true,
+            SilentAim = true,
+            AutoScope = true,
+            AutoStop = true,
+            AutoStopOptions = {Early = true, IfAir = false, FullStop = true, MoveBetweenShoots = false},
+            DoubleTap = false,
+            DoubleTapActive = false,
+            DoubleTapKey = "NONE",
+            DoubleTapMode = "Toggle",
+            TargetSelection = "Highest damage",
+            Hitchance = 50,
+            MinDmg = false,
+            MinDmgValue = 10,
+            OverrideMinDmg = false,
+            OverrideMinDmgActive = false,
+            OverrideMinDmgKey = "NONE",
+            OverrideMinDmgMode = "Toggle",
+            OverrideMinDmgValue = 20,
+            BAim = false,
+            BAimActive = false,
+            BAimKey = "NONE",
+            BAimMode = "Always",
+            BAimTargetMode = "If lethal",
+            SafePoint = false,
+            SafePointActive = false,
+            SafePointKey = "NONE",
+            SafePointMode = "Always",
+            SafePointTargetMode = "Prefer",
+            SafePointHitparts = {"Head", "Chest", "Stomach"},
+            Hitparts = {
+                H
+13:16:38 -- [PB ALWAYS RESOLVE V4] --- ALWAYSRESOLVE CONTEXT Players.ink_lov2.PlayerScripts.cf #2 keys=u3070.AlwaysResolve range=312266-314472 ---
+13:16:38 -- [PB ALWAYS RESOLVE V4] adSyncCrosshair(a1)
 
                 if v1 ~= "" then
                     local v2 = es.Deserialize(v1)
@@ -347,3016 +151,3816 @@ u17 = (function() -- Line: 4; upvalues: u2058 (val), u2061 (val)
 
         u2752.OnClientEvent:Connect(function(a1) -- Line: 4; upvalues: u1452 (upval)
             if typeof(a1) ~= "buffer" then
-  
-13:10:14 -- [PB MOD TRACE V3] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #6 keys=ClipSize,SendWeaponAction range=317414-319572 ---
-13:10:14 -- [PB MOD TRACE V3] , u2224 (val), u3211 (val), u1266 (val), u69 (ref), u1887 (ref)
-        -- upvalues: u2010 (val), u2109 (val), u2510 (ref), u1982 (val), u1301 (ref), u1305 (ref), u1303 (ref)
-        -- upvalues: u1296 (ref), u1297 (ref), u1298 (ref), u2538 (ref), u1313 (ref), u1314 (ref), u1315 (ref)
-        -- upvalues: u1316 (ref), u1317 (ref), u1318 (ref), u2775 (ref), u2085 (val), u1319 (ref), u1320 (ref)
-        -- upvalues: u1400 (ref), u1323 (ref), ReplicatedStorage (val), u1703 (val)
-        local PlaySpatial = ft.PlaySpatial
-        local PlaySequence = ft.PlaySequence
-        local StopDeploy = ft.StopDeploy
-        local PlayDeploy = ft.PlayDeploy
-        local PlayLocalShoot = ft.PlayLocalShoot
-        local u10 = {}
-
-        for i, j in eh.Weapons do
-            if 0 < (j.ClipSize or 0) and j.Recoil then
-                u10[i] = (table.freeze(u1958.GenerateRecoilTable(j)))
-            end
-        end
-
-        table.freeze(u10)
-
-        local SendWeaponAction = u1934.SendWeaponAction
-        local u28 = nil
-        local u29 = nil
-
-        local function hg() -- Line: 4; upvalues: u2414 (upval)
-            if u2414.TriggerInspect then
-                u2414.TriggerInspect()
-            end
-        end
-
-        local function hm(a1) -- Line: 4; upvalues: u17 (upval)
-            if u17.SyncActiveCombatConfig then
-                u17.SyncActiveCombatConfig(a1)
-            end
-        end
-
-        local function ho(a1) -- Line: 4; upvalues: u3198 (upval), u1647 (upval)
-            local v1 = u3198[a1]
-
-            if v1 ~= nil then
-                return v1
-            end
-
-            v1 = false
-            local Parent = a1.Parent
-
-            if Parent then
-                if Parent:GetAttribute("Protected") ~= true then
-                    local v2 = u1647:FindFirstChild(Parent.Name)
-
-                    if v2 and v2:GetAttribute("Protected") == true then
-                        v1 = true
-                    end
-                else
-                    v1 = true
-                end
-            end
-
-            if not v1 and a1:GetAttribute("Protected") == true then
-                v1 = true
-            end
-
-            u3198[a
-13:10:14 -- [PB MOD TRACE V3] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #7 keys=SendWeaponAction range=322038-323998 ---
-13:10:14 -- [PB MOD TRACE V3] ime or 2.2)
-            local ReloadAmmoTime = a2.ReloadAmmoTime or (a2.ReloadTime or 2.2) * 0.5
-            u1269 = v1 + ReloadAmmoTime
-            u1270 = false
-            v1 = u1586[a1.Id]
-
-            if v1 and u68 then
-                u68:PlayAnim(v1, true)
-            end
-
-            StopDeploy()
-
-            v1 = u3134 or Vector3.new(u1286, u1287, u1288)
-            local v2 = eh.Get(a1.Id)
-
-            if v2 and v2.Sounds.Reload then
-                PlaySequence(
-                    v2.Sounds.Reload,
-                    v1,
-                    0.85,
-                    function() -- Line: 4; upvalues: u1267 (upval)
-                        return not u1267
-                    end,
-                    "LOCAL"
-                )
-            end
-
-            u1934.SendWeaponAction(3, a1.Id, u1322, u1310, u1311, 0)
-        end
-
-        local u46 = 0
-
-        local function hP()
-            -- Line: 4
-            -- upvalues: u1773 (upval), u1271 (upval), u1267 (upval), u1268 (upval), u67 (upval), u1645 (upval)
-            -- upvalues: eh (upval), u1430 (upval), u46 (ref), u1272 (upval), u1275 (upval), u1273 (upval)
-            -- upvalues: u1274 (upval), u68 (upval), PlaySpatial (val), u3134 (upval), u1286 (upval), u1287 (upval)
-            -- upvalues: u1288 (upval), u1302 (upval), u1428 (upval), u1934 (upval), u1322 (upval), u1310 (upval)
-            -- upvalues: u1311 (upval)
-            local Attribute = u1773 and u1773:GetAttribute("State")
-
-            if Attribute ~= "Preparation" and Attribute ~= "MatchEnded" then
-                local v1 = os.clock()
-
-                if v1 < u1271 then
-                    return
-                end
-
-                if u1267 and u1268 <= v1 then
-                    u1267 = false
-                end
-
-                local EquippedItem = u67:GetEquippedItem()
-
-                if EquippedItem and u1645(EquippedItem.Id) and not u1267 then
-                    local v2 = eh.Weapons[Equipp
-13:10:14 -- [PB MOD TRACE V3] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #8 keys=SendWeaponAction,ClipSize,EquippedItem.Ammo range=324459-327386 ---
-13:10:14 -- [PB MOD TRACE V3] 
-                    u46 = v1
-
-                    if u1272 == 0 then
-                        u1275 = v1 + 0.03
-                    end
-
-                    u1272 = (u1272 + 1) % 3
-                    u1273 = false
-                    u1274 = 0
-
-                    if u68 then
-                        u68:StopLayer(4)
-                    end
-
-                    PlaySpatial("scope", u3134 or Vector3.new(u1286, u1287, u1288), 0.9)
-
-                    if u1272 > 0 and v2 and v2.Inaccuracy then
-                        local v3 = u1302 and v2.Inaccuracy.Duck[2]
-                            or v2.Inaccuracy.Stand[2]
-
-                        if v3 < u1428 then
-                            u1428 = v3
-                        end
-                    end
-
-                    u1934.SendWeaponAction(4, EquippedItem.Id, u1322, u1310, u1311, u1272)
-                end
-            end
-        end
-
-        local function YR()
-            -- Line: 4
-            -- upvalues: u1773 (upval), u1271 (upval), u67 (upval), u1958 (upval), u1267 (upval), hW (val)
-            local Attribute = u1773 and u1773:GetAttribute("State")
-
-            if Attribute ~= "Preparation" and Attribute ~= "MatchEnded" then
-                if os.clock() < u1271 then
-                    return
-                end
-
-                local EquippedItem = u67:GetEquippedItem()
-
-                if EquippedItem then
-                    local v1 = u1958.Weapons[EquippedItem.Id]
-
-                    if v1 then
-                        local v2 = v1.ClipSize or 0
-
-                        if v2 > 0 then
-                            v2 = EquippedItem.Ammo or 0
-                            local v3 = EquippedItem.Reserve or 0
-
-                            if not u1267 and v2 < v1.ClipSize and v3 > 0 then
-                                hW(EquippedItem, v1)
-                            end
-                        end
-                    end
-                end
-            end
-        end
-
-        local function Ya() -- Line: 4; upvalues: u1272 (upval), u1273 (upval), u1274 (upval), da (upval)
-            u1272 = 0
-            u1273 = false
-            u1274 = 0
-            da.LocalScopeLevel = 0
-        end
-
-        local function Yh(a1)
-            -- Line: 4
-            -- upvalues: u67 (upval), LocalPlayer (upval), u63 (upval), u64 (upval), u3132 (upval), da (upval)
-            -- upvalues: u1675 (upval), hg (val), u2414 (upval), u1429 (upval), u1428 (upval), u1272 (upval)
-            -- upvalues: u1273 (upval), u1274 (upval), u1267 (upval), u1268 (upval), u1269 (upval), u1270 (upval)
-            -- upvalues: u1958 (upval), u1271 (upval), u1934 (upval)
-            if not u67 then
                 return
             end
 
-            local Attribute = LocalPlayer:GetAttribute("Team")
-            local Attribute_2 = LocalPlayer:GetAttribute("Health")
-            local v1 = true
+            local
+13:16:38 -- [PB ALWAYS RESOLVE V4] --- RELATED RESOLVER CONTEXT Players.ink_lov2.PlayerScripts.cf #1 keys=AntiAim range=8388-13934 ---
+13:16:38 -- [PB ALWAYS RESOLVE V4] nd
 
-            if LocalPlayer:GetAttribute("IsDead") ~= true then
+local EnumToId = eh.EnumToId
+local IdToEnum = eh.IdToEnum
+local u2958 = require(u1748:WaitForChild("en"))
+local u2980 = true
+local u3002 = false
+local u3024 = true
+local u3046 = false
+local u3068 = false
+local u409 = false
+local u410 = 0
 
-13:10:14 -- [PB MOD TRACE V3] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #9 keys=SendWeaponAction,ClipSize range=334442-337727 ---
-13:10:14 -- [PB MOD TRACE V3] u2224.DT_COOLDOWN_TICKS
+u2316.SetMovementOptions(u2980, u3002, u3024, u3046, u3068)
 
-                if a1 and a1.Id == "Deagle" and v1.ShiftWeaponTimersForDT then
-                    v1.ShiftWeaponTimersForDT(v5, true)
+local u419 = false
+local u420 = nil
+
+local function RB(a1)
+    -- Line: 4
+    -- upvalues: u419 (ref), u2058 (val), u409 (ref), u410 (ref), u17 (ref), u3024 (ref), u3046 (ref), u2316 (val)
+    -- upvalues: u2980 (ref), u3002 (ref), u3068 (ref), u420 (ref), u1934 (val)
+    local v1, v2, v3
+    u419 = false
+    local v4 = if not u2058 or u2058.Overrides.Yaw == nil then
+        u410
+    else
+        math.round((math.deg(u2058.Overrides.Yaw)))
+    local YawModifier_2 = if not u2058 or u2058.Overrides.YawModifier == nil then
+        u17 and u17.AntiAimYawModifier
+    else
+        if type(u2058.Overrides.YawModifier) ~= "string" then
+            u17 and u17.AntiAimYawModifier
+        else
+            u2058.Overrides.YawModifier
+    local v5 = 0
+
+    if YawModifier_2 == "Center" or YawModifier_2 == "Jitter" then
+        v5 = 1
+    elseif YawModifier_2 == "Offset" then
+        v5 = 2
+    elseif YawModifier_2 == "Random" then
+        v5 = 3
+    elseif YawModifier_2 == "Spin" then
+        v5 = 4
+    elseif YawModifier_2 == "3-Way" then
+        v5 = 5
+    elseif YawModifier_2 == "5-Way" then
+        v5 = 6
+    end
+
+    local FakeLagLimit = if not u2058 then
+        if not u2058 then
+            if not u17 then 0 else if u17.FakeLag ~= true then 0 else u17.FakeLagLimit or 14
+        else
+            if not u2058.IsFakeLagActive() then
+                if not u17 then
+                    0
+                else
+                    if u17.FakeLag ~= true then 0 else u17.FakeLagLimit or 14
+            else
+                u2058.GetFakeLagLimit()
+    else
+        if not u2058.GetConfiguredFakeLagLimit then
+            if not u2058 then
+                if not u17 then
+                    0
+                else
+                    if u17.FakeLag ~= true then 0 else u17.FakeLagLimit or 14
+            else
+                if not u2058.IsFakeLagActive() then
+                    if not u17 then
+                        0
+                    else
+                        if u17.FakeLag ~= true then 0 else u17.FakeLagLimit or 14
+                else
+                    u2058.GetFakeLagLimit()
+        else
+            u2058.GetConfiguredFakeLagLimit()
+    local v6 = u17 and u17.DoubleTapIsCharging == true
+    local v7 = u17 and u17.GetFakeDuckActive and u17.GetFakeDuckActive() or false
+
+    if not u17 then
+        v3 = false
+    else
+        v3 = true
+
+        if u17.AntiAimAtTargets ~= true then
+            v3 = false
+        end
+    end
+
+    local AntiAimYawModifierOffset = u17 and u17.AntiAimYawModifierOffset or 0
+    local v8 = u17 and u17.AutoStop == true
+    local AutoStopOptions = v8
+
+    if AutoStopOptions then
+        AutoStopOptions = false
+
+        if u17.RagebotWantsAutoStop == true then
+            AutoStopOptions = u17.AutoStopOptions and u17.AutoStopOptions.IfAir == true
+        end
+    end
+
+    local v9 = u3024 or v8
+    v8 = u3046 or AutoStopOptions == true
+
+    u2316.SetMovementOptions(u2980, u3002, v9, v8, u3068)
+    u2316.SetFakeLagUi(FakeLagLimit)
+
+    local v10 = if not u2058 then 0 else u2058.GetFakePitchAngle()
+    local v11 = if not u2058 then 0 else u2058.GetRollAngle()
+    local format = string.format
+    local v12 = tostring(u2980)
+    local v13 = tostring(u3002)
+    local v14 = tostring(v9)
+    local v15 = tostring(if not u2058 then u409 else u2058.IsYawActive())
+    local v16 = tostring(v8)
+    local v17 = tostring(v3)
+    local v18 = tostring(v6)
+    local v19 = tostring(v7)
+    local v20 = u3068
+    local v21 = format("%s_%s_%s_%s_%d_%s_%s_%d_%d_%d_%s_%s_%d_%d_%d_%s", v12, v13, v14, v15, v4, v16, v17, v5, AntiAimYawModifierOffset, FakeLagLimit, v18, v19, if not u2058 then 0 else u2058.GetExtendedAngles(), v10, v11, (tostring(v20)))
+
+    if a1 == true then
+        u420 = nil
+    end
+
+    if not a1 and v21 == u420 then
+        return
+    end
+
+    u420 = v21
+    u1934.SendMoveConfig(u2980, u3002, v9, v1, v4, v8, v3, v5, AntiAimYawModifierOffset, FakeLagLimit, v6, v7, v2, v10, v11, u3068)
+end
+
+local function u2795(a1, a2) -- Line: 4; upvalues: RB (val), u420 (ref), u419 (ref)
+    if a1 == true then
+        RB(a2)
+        return
+    end
+
+    if a2 == true then
+        u420 = nil
+    end
+
+    if not u419 then
+        u419 = true
+        task.defer(RB)
+    end
+end
+
+if u2058 then
+    u2058.SyncMoveConfig = u2795
+end
+
+function u2514.SetBhopEnabled(a1)
+    -- Line: 4
+    -- upvalues: u2980 (ref), u2316 (val), u3002 (ref), u3024 (ref), u3046 (ref), u3068 (ref), u2795 (ref)
+    u2980 = true
+    u2316.SetMovementOptions(true, u3002, u3024, u3046, u3068)
+    u2795()
+end
+
+function u2514.GetBhopEnabled() -- Line: 4
+    return true
+end
+
+function u2514.SetWasdStrafeEnabled(a1)
+    -- Line: 4
+    -- upvalues: u3002 (ref), u2316 (val), u2980 (ref), u3024 (ref), u3046 (ref), u3068 (ref), u2795 (ref)
+    u3002 = a1
+    u2316.SetMovementOptions(u2980, a1, u3024, u3046, u3068)
+    u2795()
+end
+
+function u2514.GetWasdStrafeEnabled() -- Line: 4; upvalues: u3002 (ref)
+    return u3002
+end
+
+function u2514.SetFastStopEnabled(a1)
+    -- Line: 4
+    -- upvalues: u3024 (ref), u2316 (val), u2980 (ref), u3002 (ref), u3046 (ref), u3068 (ref), u2795 (ref)
+    u3024 = a1
+    u2316.SetMovementOptions(u2980, u3002, a1, u3046, u3068)
+    u2795()
+end
+
+function u2514.GetFastStopEnable
+13:16:38 -- [PB ALWAYS RESOLVE V4] --- RELATED RESOLVER CONTEXT Players.ink_lov2.PlayerScripts.cf #2 keys=AntiAim,BodyYaw,Freestanding range=15029-19716 ---
+13:16:38 -- [PB ALWAYS RESOLVE V4]  PeekAssistIsRetreating = false,
+        PeekMarkerPart = nil,
+        PeekAssistColorInactive = Color3.fromRGB(80, 160, 255),
+        PeekAssistColorActive = Color3.fromRGB(255, 120, 60),
+        PeekAssistSize = 3.5,
+        PeekAssistTransparency = 0.2,
+        TargetSelection = "Highest damage",
+        Hitchance = 0,
+        MinDmg = false,
+        MinDmgValue = 0,
+        OverrideMinDmg = false,
+        OverrideMinDmgActive = false,
+        OverrideMinDmgValue = 0,
+        BAim = false,
+        BAimActive = false,
+        BAimKey = "NONE",
+        BAimMode = "Always",
+        BAimTargetMode = "If lethal",
+        SafePoint = false,
+        SafePointActive = false,
+        SafePointKey = "NONE",
+        SafePointMode = "Always",
+        SafePointTargetMode = "Prefer",
+        SafePointHitparts = {"Head", "Chest", "Stomach"},
+        AntiAimEngine = u2058,
+        RageEngine = u2061,
+        AntiAimPitch = "Disabled",
+        CurrentLocalAntiAimPitch = 0,
+        AntiAimYaw = false,
+        AntiAimYawOffset = 0,
+        AntiAimAtTargets = false,
+        AntiAimYawModifier = "Disabled",
+        AntiAimYawModifierOffset = 0,
+        CurrentLocalAntiAimYaw = 0,
+        LastRagebotSlotId = nil,
+        Hitparts = {
+            Head = false,
+            UpperTorso = false,
+            LowerTorso = false,
+            LeftArm = false,
+            RightArm = false,
+            LeftLeg = false,
+            RightLeg = false,
+        },
+        Multipoints = {
+            Head = false,
+            UpperTorso = false,
+            LowerTorso = false,
+            LeftArm = false,
+            RightArm = false,
+            LeftLeg = false,
+            RightLeg = false,
+        },
+        MultipointScale = 0,
+        FakeLag = false,
+        FakeLagLimit = 14,
+        FakeLagVariability = 0,
+        ShowFake = false,
+        FakeLagVisualizer = false,
+        Backtrack = false,
+        BacktrackTicks = 4,
+        Manuals = false,
+        ActiveManual = nil,
+        ManualIndicators = false,
+        ManualIndicatorsOffset = 80,
+        ManualIndicatorsScale = 1,
+        LastSentPos = Vector3.new(0, 0, 0),
+        LastSentYaw = 0,
+        LastSentFeetYaw = 0,
+        LastSentFakeFeetYaw = nil,
+        LastSentFakeTwist = nil,
+        LastSentPitch = nil,
+        LaggedFeetYaw = 0,
+        LaggedFakeFeetYaw = nil,
+        LaggedFakeTwist = nil,
+        LaggedPitch = nil,
+        FakeLagChoking = false,
+        FakeLagUnchokeTriggered = false,
+        ChokedAnimDuration = 0,
+        FlushChokedPackets = nil,
+        UnchokeFakeLag = nil,
+        PendingShot = false,
+        PendingShotYaw = nil,
+        PendingShotPitch = nil,
+        NoViewmodelBob = false,
+        VMScale = 0.2,
+        NoRecoil = false,
+        BodyYaw = false,
+        BodyYawInverter = false,
+        BodyYawLeftLimit = 84,
+        BodyYawRightLimit = 84,
+        BodyYawFreestandingMode = "Off",
+        BodyYawFreestanding = false,
+        FreestandingDisableModifiers = false,
+        FreestandingInverter = nil,
+        FreestandingYaw = nil,
+        FreestandingDebugData = nil,
+        BodyYawOptions = {Jitter = false, RandomizeJitter = false, AntiBruteforce = false, AvoidOverlap = false},
+        BodyYawAntiBruteforceInvert = false,
+        BodyYawAntiBruteforceLastHitTime = 0,
+        BodyYawJitterState = false,
+        BodyYawJitterNextTime = 0,
+        TriggerAntiBruteforce = nil,
+        DoubleTap = false,
+        DoubleTapActive = false,
+        DoubleTapChargedTicks = 0,
+        DoubleTapIsCharging = false,
+        DoubleTapShifting = false,
+        DoubleTapRechargeCooldownTicks = 0,
+        DoubleTapKey = "NONE",
+        DoubleTapMode = "Toggle",
+        DoubleTapKeybind = nil,
+        ExecuteDoubleTapShift = nil,
+        ResetDoubleTap = nil,
+        SetDoubleTapActive = nil,
+        FakeDuck = false,
+        FakeDuckActive = false,
+        FakeDuckKey = "NONE",
+        FakeDuckMode = "Hold",
+        FakeDuckKeybind = nil,
+        SetFakeDuckActive = nil,
+        GetFakeDuckActive = nil,
+        SyncMoveConfig = nil,
+        Knifebot = false,
+        Karambit = false,
+        Butterfly = false,
+        SmoothCamFollow = false,
+        SmoothCamFollowAmount = 50,
+        CurrentRagebotTargetSlot = nil,
+    }
+    v1.LastRagebotSlotId = nil
+
+    return v1
+end)()
+u17.SyncMoveConfig = u2795
+u2514.HvHCombat = u17
+
+if da then
+    da.HvHCombat = u17
+end
+
+do
+    local function Ru()
+        -- Line: 4
+        -- upvalues: LocalPlayer (val), u17 (ref), u1934 (val), u67 (ref), u68 (ref), u69 (ref), u1887 (ref)
+        local v1 = LocalPlayer:GetAttribute("Karambit") == true
+        u17.Karambit = v1
+
+        if u1934 and u1934.SendSetKarambit then
+  
+13:16:38 -- [PB ALWAYS RESOLVE V4] --- RELATED RESOLVER CONTEXT Players.ink_lov2.PlayerScripts.cf #3 keys=Resolve range=21075-23275 ---
+13:16:38 -- [PB ALWAYS RESOLVE V4]              u68:StopLayer(4)
+                u68:StopLayer(3)
+
+                if v1 then
+                    u68:PlayAnim("ButterflyHold", true)
+                    u68:PlayAnim("ButterflyEquip", true)
+
+                    return
                 end
 
-                return true
+                Ru()
+            end
+        end
+    end
+
+    function u17.SetButterfly(a1) -- Line: 4; upvalues: Rq (val)
+        Rq()
+    end
+
+    ;(LocalPlayer:GetAttributeChangedSignal("Karambit")):Connect(Ru)
+    ;(LocalPlayer:GetAttributeChangedSignal("Butterfly")):Connect(Rq)
+    Ru()
+    Rq()
+end
+
+da.SetKarambit = u17.SetKarambit
+u2514.SetKarambit = u17.SetKarambit
+da.SetButterfly = u17.SetButterfly
+u2514.SetButterfly = u17.SetButterfly
+
+if u2058 then
+    u2058.HvHCombat = u17
+end
+
+local u3070 = {
+    NoSpread = false,
+    RapidFire = false,
+    UnhitableHitboxes = false,
+    AlwaysResolve = false,
+    InfWallbang = false,
+    InfAmmo = false,
+    X2Bhop = false,
+}
+u17.AdminModifiers = u3070
+
+do
+    local function v15(a1) -- Line: 4
+        return {
+            Enabled = a1,
+            Ragebot = true,
+            SilentAim = true,
+            AutoScope = true,
+            AutoStop = true,
+            AutoStopOptions = {Early = true, IfAir = false, FullStop = true, MoveBetweenShoots = false},
+            DoubleTap = false,
+            DoubleTapActive = false,
+            DoubleTapKey = "NONE",
+            DoubleTapMode = "Toggle",
+            TargetSelection = "Highest damage",
+            Hitchance = 50,
+            MinDmg = false,
+            MinDmgValue = 10,
+            OverrideMinDmg = false,
+            OverrideMinDmgActive = false,
+            OverrideMinDmgKey = "NONE",
+            OverrideMinDmgMode = "Toggle",
+            OverrideMinDmgValue = 20,
+            BAim = false,
+            BAimActive = false,
+            BAimKey = "NONE",
+            BAimMode = "Always",
+            BAimTargetMode = "If lethal",
+            SafePoint = false,
+            SafePointActive = false,
+            SafePointKey = "NONE",
+            SafePointMode = "Always",
+            SafePointTargetMode = "Prefer",
+            SafePointHitparts = {"Head", "Chest", "Stomach"},
+            Hitparts = {
+                Head = 
+13:16:38 -- [PB ALWAYS RESOLVE V4] --- RELATED RESOLVER CONTEXT Players.ink_lov2.PlayerScripts.cf #4 keys=AntiAim range=36283-39488 ---
+13:16:38 -- [PB ALWAYS RESOLVE V4]   v9 = nil
+
+        for i6, i7 in u538, v8, v9 do
+            v1 = Multipoints_2[i7] == true
+            Multipoints[i7] = v1
+        end
+
+        Multipoints.UpperTorso = if Multipoints_2.UpperTorso == nil then
+            Multipoints_2.Torso == true
+        else
+            Multipoints_2.UpperTorso == true
+        Multipoints.LowerTorso = if Multipoints_2.LowerTorso == nil then
+            Multipoints_2.Torso == true
+        else
+            Multipoints_2.LowerTorso == true
+        local UpperTorso_2 = Multipoints.UpperTorso or Multipoints.LowerTorso
+        Multipoints.Torso = UpperTorso_2
+        v3 = u17
+        local MultipointScale = v7.MultipointScale or Global.MultipointScale or 50
+        v3.MultipointScale = MultipointScale
+
+        u2795()
+    end
+end
+
+u2514.SyncActiveCombatConfig = u17.SyncActiveCombatConfig
+
+function u17.SetAntiAimPitch(a1) -- Line: 4; upvalues: u17 (ref), u2058 (val), u2795 (ref)
+    u17.AntiAimPitch = a1 or "Disabled"
+    u2058.SetPitch(a1)
+
+    if u17.ResetDeltaSentCache then
+        u17.ResetDeltaSentCache()
+    end
+
+    u2795()
+end
+
+function u17.GetAntiAimPitch() -- Line: 4; upvalues: u2058 (val)
+    return u2058.GetPitch()
+end
+
+function u17.SetAntiAimFakePitch(a1) -- Line: 4; upvalues: u2058 (val), u2795 (ref)
+    u2058.SetFakePitchMode(a1)
+    u2795()
+end
+
+function u17.GetAntiAimFakePitch() -- Line: 4; upvalues: u2058 (val)
+    return u2058.GetFakePitchMode()
+end
+
+u2514.SetAntiAimFakePitch = u17.SetAntiAimFakePitch
+u2514.GetAntiAimFakePitch = u17.GetAntiAimFakePitch
+
+function u17.SetAntiAimFakePitchAngle(a1) -- Line: 4; upvalues: u2058 (val), u2795 (ref)
+    u2058.SetFakePitchAngle(a1)
+    u2795()
+end
+
+function u17.GetAntiAimFakePitchAngle() -- Line: 4; upvalues: u2058 (val)
+    return u2058.GetFakePitchAngle()
+end
+
+u2514.SetAntiAimFakePitchAngle = u17.SetAntiAimFakePitchAngle
+u2514.GetAntiAimFakePitchAngle = u17.GetAntiAimFakePitchAngle
+
+function u17.SetAntiAimExtendedAnglesEnabled(a1) -- Line: 4; upvalues: u2058 (val), u2795 (ref)
+    u2058.SetExtendedAnglesEnabled(a1)
+    u2795()
+end
+
+function u17.GetAntiAimExtendedAnglesEnabled() -- Line: 4; upvalues: u2058 (val)
+    return u2058.GetExtendedAnglesEnabled()
+end
+
+u2514.SetAntiAimExtendedAnglesEnabled = u17.SetAntiAimExtendedAnglesEnabled
+u2514.GetAntiAimExtendedAnglesEnabled = u17.GetAntiAimExtendedAnglesEnabled
+
+function u17.SetAntiAimExtendedAngles(a1) -- Line: 4; upvalues: u2058 (val), u2795 (ref)
+    u2058.SetExtendedAngles(a1)
+    u2795()
+end
+
+function u17.GetAntiAimExtendedAngles() -- Line: 4; upvalues: u2058 (val)
+    return u2058.GetExtendedAngles()
+end
+
+u2514.SetAntiAimExtendedAngles = u17.SetAntiAimExtendedAngles
+u2514.GetAntiAimExtendedAngles = u17.GetAntiAimExtendedAngles
+
+function u17.SetAntiAimRoll(a1) -- Line: 4; upvalues: u2058 (val), u2795 (ref)
+    u2058.SetRollAngle(a1)
+    u2795()
+end
+
+function u17.GetAntiAimRoll() -- Line: 4; upvalues: u2058 (val)
+    return u2058.GetRollAngle()
+end
+
+u2514.SetAntiAimRoll = u17.SetAntiAimRoll
+u2514.GetAntiAimRoll = u17.GetAntiAimRoll
+
+function u2514.SetAntiAimYawEnabled(a1) -- Line: 4; upvalues: u409 (ref), u17 (ref), u2058 (val), u2795 (ref)
+    u409 = a1
+    u17.AntiAimYaw = a1
+
+    u2058.SetYawEnabled(a
+13:16:38 -- [PB ALWAYS RESOLVE V4] --- RELATED RESOLVER CONTEXT Players.ink_lov2.PlayerScripts.cf #5 keys=BodyYaw,GetBodyYaw,Freestanding,Resolver,GetResolve range=44914-53358 ---
+13:16:38 -- [PB ALWAYS RESOLVE V4] lues: u17 (ref), u2795 (ref)
+    u17.FakeDuck = a1 == true
+
+    if not u17.FakeDuck then
+        u17.SetFakeDuckActive(false)
+
+        if u17.FakeDuckKeybind and u17.FakeDuckKeybind.SetActive then
+            u17.FakeDuckKeybind:SetActive(false, true)
+        end
+
+        u2795(true)
+    end
+end
+
+function u17.GetFakeDuckEnabled() -- Line: 4; upvalues: u17 (ref)
+    return u17.FakeDuck == true
+end
+
+function u17.SetFakeDuckActive(a1) -- Line: 4; upvalues: u17 (ref), u2795 (ref)
+    local FakeDuckActive = u17.FakeDuckActive
+    u17.FakeDuckActive = a1 == true
+
+    if FakeDuckActive ~= u17.FakeDuckActive then
+        u2795(true)
+    end
+end
+
+function u17.GetFakeDuckActive() -- Line: 4; upvalues: u17 (ref)
+    local v1 = false
+
+    if u17.FakeDuck == true then
+        v1 = u17.FakeDuckActive == true
+    end
+
+    return v1
+end
+
+function u17.SetBodyYawEnabled(a1) -- Line: 4; upvalues: u17 (ref), u2058 (val), u2795 (ref)
+    u17.BodyYaw = a1 == true
+    u2058.SetBodyYawEnabled(a1)
+    u2795()
+end
+
+function u17.GetBodyYawEnabled() -- Line: 4; upvalues: u2058 (val)
+    return u2058.GetBodyYawEnabled()
+end
+
+function u17.SetBodyYawInverter(a1) -- Line: 4; upvalues: u17 (ref), u2058 (val), u2795 (ref)
+    u17.BodyYawInverter = a1 == true
+    u2058.SetBodyYawInverter(a1)
+    u2795()
+end
+
+function u17.GetBodyYawInverter() -- Line: 4; upvalues: u2058 (val)
+    return u2058.GetBodyYawInverter()
+end
+
+function u17.SetBodyYawLeftLimit(a1) -- Line: 4; upvalues: u17 (ref), u2058 (val), u2795 (ref)
+    local v1 = math.clamp(math.floor(a1 or 84), 0, 84)
+    u17.BodyYawLeftLimit = v1
+
+    u2058.SetBodyYawLimits(v1, u17.BodyYawRightLimit or 84)
+    u2795()
+end
+
+function u17.GetBodyYawLeftLimit() -- Line: 4; upvalues: u2058 (val)
+    return (u2058.GetBodyYawLimits())
+end
+
+function u17.SetBodyYawRightLimit(a1) -- Line: 4; upvalues: u17 (ref), u2058 (val), u2795 (ref)
+    local v1 = math.clamp(math.floor(a1 or 84), 0, 84)
+    u17.BodyYawRightLimit = v1
+
+    u2058.SetBodyYawLimits(u17.BodyYawLeftLimit or 84, v1)
+    u2795()
+end
+
+function u17.GetBodyYawRightLimit() -- Line: 4; upvalues: u2058 (val)
+    local v1
+    _, v1 = u2058.GetBodyYawLimits()
+
+    return v1
+end
+
+function u17.SetBodyYawFreestanding(a1) -- Line: 4; upvalues: u17 (ref), u2058 (val)
+    u17.BodyYawFreestanding = a1 == true
+    u2058.SetFreestanding(a1)
+
+    if not a1 then
+        if u17.BodyYawFreestandingMode == "Off" or not u17.BodyYaw then
+            u17.FreestandingInverter = nil
+            u17.FreestandingYaw = nil
+            u2058.State.FreestandingInverter = nil
+            u2058.State.FreestandingYaw = nil
+        end
+    end
+end
+
+function u17.GetBodyYawFreestanding() -- Line: 4; upvalues: u2058 (val)
+    return u2058.GetFreestanding()
+end
+
+function u17.SetBodyYawFreestandingMode(a1) -- Line: 4; upvalues: u17 (ref), u2058 (val)
+    u17.BodyYawFreestandingMode = a1 or "Off"
+    u2058.SetFreestandingMode(a1)
+
+    if a1 == "Off" and not u17.BodyYawFreestanding then
+        u17.FreestandingInverter = nil
+        u2058.State.FreestandingInverter = nil
+    end
+end
+
+function u17.GetBodyYawFreestandingMode() -- Line: 4; upvalues: u2058 (val)
+    return u2058.GetFreestandingMode()
+end
+
+function u17.SetFreestandingDisableModifiers(a1) -- Line: 4; upvalues: u17 (ref), u2058 (val)
+    u17.FreestandingDisableModifiers = a1 == true
+    u2058.SetFreestandingDisableModifiers(a1)
+end
+
+function u17.GetFreestandingDisableModifiers() -- Line: 4; upvalues: u2058 (val)
+    return u2058.GetFreestandingDisableModifiers()
+end
+
+function u17.SetBodyYawOptions(a1) -- Line: 4; upvalues: u17 (ref), u2058 (val)
+    if typeof(a1) == "table" then
+        u17.BodyYawOptions = {
+            Jitter = a1.Jitter == true,
+            RandomizeJitter = a1["Randomize Jitter"] == true,
+            AntiBruteforce = a1["Anti bruteforce"] == true,
+            AvoidOverlap = a1["Avoid Overlap"] == true,
+        }
+        u2058.SetBodyYawOptions(u17.BodyYawOptions)
+    end
+end
+
+function u17.GetBodyYawOptions() -- Line: 4; upvalues: u2058 (val)
+    local v1 = u2058.GetBodyYawOptions()
+    return {
+        Jitter = v1.Jitter == true,
+        ["Randomize Jitter"] = v1.RandomizeJitter == true,
+        ["Anti bruteforce"] = v1.AntiBruteforce == true,
+        ["Avoid Overlap"] = v1.AvoidOverlap == true,
+    }
+end
+
+function u17.GetBodyYawOptionsList() -- Line: 4; upvalues: u17 (ref)
+    local v1 = {}
+    local BodyYawOptions = u17.BodyYawOptions or {}
+
+    if BodyYawOptions.Jitter then
+        table.insert(v1, "Jitter")
+    end
+
+    if BodyYawOptions.RandomizeJitter then
+        table.insert(v1, "Randomize Jitter")
+    end
+
+    if BodyYawOptions.AntiBruteforce then
+        table.insert(v1, "Anti bruteforce")
+    end
+
+    if BodyYawOptions.AvoidOverlap then
+        table.insert(v1, "Avoid Overlap")
+    end
+
+    return v1
+end
+
+function u17.TriggerAntiBruteforce() -- Line: 4; upvalues: u17 (ref)
+    local BodyYawOptions = u17.BodyYawOptions
+
+    if u17.BodyYaw and BodyYawOptions and BodyYawOptions.AntiBruteforce then
+        local v1 = os.clock()
+
+        if v1 - (u17.BodyYawAntiBruteforceLastHitTime or 0) < 0.25 then
+            return
+        end
+
+        u17.BodyYawAntiBruteforceLastHitTime = v1
+        u17.BodyYawAntiBruteforceInvert = not (u17.BodyYawAntiBruteforceInvert == true)
+    end
+end
+
+function u17.SetResolverEnabled(a1) -- Line: 4; upvalues: u17 (ref), u2061 (val)
+    u17.Resolver = a1 == true
+
+    if u2061 and u2061.SetResolverEnabled then
+        u2061.SetResolverEnabled(a1)
+    end
+end
+
+function u17.GetResolverEnabled() -- Line: 4; upvalues: u2061 (val), u17 (ref)
+    if u2061 and u2061.GetResolverEnabled then
+        return u2061.GetResolverEnabled()
+    end
+
+    return u17.Resolver == true
+end
+
+function u17.SetResolverMode(a1) -- Line: 4; upvalues: u17 (ref), u2061 (val)
+    u17.ResolverMode = a1 or "Brute-force"
+
+    if u2061 and u2061.SetResolverMode then
+        u2061.SetResolverMode(a1)
+    end
+end
+
+function u17.GetResolverMode() -- Line: 4; upvalues: u2061 (val), u17 (ref)
+    if u2061 and u2061.GetResolverMode then
+        return u2061.GetResolverMode()
+    end
+
+    return u17.ResolverMode or "Brute-force"
+end
+
+function u17.SetResolverMissLimit(a1) -- Line: 4; upvalues: u17 (ref), u2061 (val)
+    local v1 = math.clamp(math.floor(a1 or 2), 1, 5)
+    u17.ResolverMissLimit = v1
+
+    if u2061 and u2061.SetResolverMissLimit then
+        u2061.SetResolverMissLimit(v1)
+    end
+end
+
+function u17.GetResolverMissLimit() -- Line: 4; upvalues: u2061 (val), u17 (ref)
+    if u2061 and u2061.GetResolverMissLimit then
+        return u2061.GetResolverMissLimit()
+    end
+
+    return u17.ResolverMissLimit or 2
+end
+
+function u17.SetResolverBaimAfterMisses(a1) -- Line: 4; upvalues: u17 (ref), u2061 (val)
+    local v1 = math.clamp(math.floor(a1 or 0), 0, 5)
+    u17.ResolverBaimAfterMisses = v1
+
+    if u2061 and u2061.SetResolverBaimAfterMisses then
+        u2061.SetResolverBaimAfterMisses(v1)
+    end
+end
+
+function u17.GetResolverBaimAfterMisses() -- Line: 4; upvalues: u2061 (val), u17 (ref)
+    if u2061 and u2061.GetResolverBaimAfterMisses then
+        return u2061.GetResolverBaimAfterMisses()
+    end
+
+    return u17.ResolverBaimAfterMisses or 2
+end
+
+u67 = da.LocalInventory or require(u1748:WaitForChild("ax")).New(9)
+da.LocalInventory = u67
+u2514.localInventory = u67
+
+if not u67:GetItem(3) then
+    u67:SetItem(
+        3,
+        {
+            Id = "Knife",
+            Name = "Knife",
+            Slot = 3,
+            Category = "Melee",
+            Ammo = 0,
+            Reserve = 0,
+        }
+    )
+end
+
+if u67:GetEquippedSlot() == 0 then
+    u67:EquipSlot(3)
+end
+
+local Characters = workspace:WaitForChild("Characters")
+u17.FsRaycastParams = RaycastParams.new()
+u17.FsRaycastParams.FilterType = Enum.RaycastFilterType.Exclude
+u17.FsRaycastParams.RespectCanCollide = false
+u17.FsRaycastParams.IgnoreWater = true
+
+do
+    local v16 = workspace:FindFirstChild("GhostFolder")
+
+    if not v16 then
+        v16 = Instance.new("Folder")
+        v16.Name = "GhostFolder"
+        v16.Parent = workspace
+    end
+
+    local v17 = {Characters, v16}
+    local v18 = workspace:FindFirstChild("fe")
+
+    if v18 then
+        table.insert(v17, v18)
+    end
+
+    v18 = workspace:FindFirstChild("BulletHoles")
+
+    if v18 then
+        table.insert(v17, v18)
+    end
+
+    v18 = workspace:FindFirstChild("PlayerChams")
+
+    if v18 then
+        table.insert(v17, v18)
+    end
+
+    v18 = CurrentCamera:FindFirstChild("VMTempStorag
+13:16:38 -- [PB ALWAYS RESOLVE V4] --- RELATED RESOLVER CONTEXT Players.ink_lov2.PlayerScripts.cf #6 keys=CalculateFreestanding range=58398-61225 ---
+13:16:38 -- [PB ALWAYS RESOLVE V4] alse
+
+                    if Attribute_2 ~= "None" then
+                        v1 = false
+
+                        if Attribute_2 ~= "" then
+                            v1 = Attribute_2 == Attribute
+                        end
+                    end
+                end
+
+                return v1
             end
 
             return false
         end
 
-        u17.TryReleaseDoubleTap = Ye
-        local u124 = 0
-        local u125 = 0
-
-        local function YI(a1, a2, a3, a4)
-            -- Line: 4
-            -- upvalues: u1773 (upval), u17 (upval), u67 (upval), u1271 (upval), u1267 (upval), u1268 (upval)
-            -- upvalues: u1958 (upval), u3070 (upval), u1430 (upval), u1645 (upval), u1275 (upval), LocalPlayer (upval)
-            -- upvalues: u1934 (upval), u1322 (upval), u1310 (upval), u1311 (upval), u68 (upval), u3211 (upval)
-            -- upvalues: SendWeaponAction (val), u1286 (upval), u1287 (upval), u1288 (upval), Ye (val), u1266 (upval)
-            -- upvalues: u69 (upval), u1887 (upval), eh (upval), PlayDeploy (val), u1273 (upval), u1274 (upval)
-            -- upvalues: hW (val), u124 (ref), u125 (ref), u1302 (upval), u2010 (upval), u3189 (upval), u3134 (upval)
-            -- upvalues: da (upval), u3176 (upval), u3179 (upval), u3184 (upval), u2061 (upval), u65 (val), u70 (val)
-            -- upvalues: u75 (val), u80 (val), u85 (val), u2486 (upval), StopDeploy (val), at (upval), u2109 (upval)
-            -- upvalues: ho (val), PlaySpatial (val), u2510 (upval), u1982 (upval), PlayLocalShoot (val), u1301 (upval)
-            -- upvalues: u1305 (upval), u2958 (upval), u1303 (upval), CurrentCamera (upval), u2610 (upval)
-            -- upvalues: u1272 (upval), u1296 (upval), u1297 (upval), u1298 (upval), u1428 (upval)
-            -- upvalues: GetEffectiveMinDmgValue (val), u89 (ref), u2586 (upval), u2538 (upval), u1313 (upval)
-            -- upvalues: u1314 (upval), u1315 (upval), u1316 (upval), u1317 (upval), u1318 (upval), u1647 (upval)
-            -- upvalues: u2775 (upval), u2085 (upval), u2462 (upval), u10 (val), u1429 (upval), u1319 (upval)
-            -- upvalues: u1320 (upval), YR (val)
-            local AdaptiveInterpDelay, Angle, Attribute, ClipSize, Color, Color_2, Color_3, Color_4, CreateBulletHole,
-                CreateBulletHole_2, CreateBulletHole_3, CreateKnifeCut, DeployTime, EquippedItem, EquippedSlot,
-                EvaluateAndPredictGunShot, FireRate, HITBOX_UPPER_TORSO, HITBOX_UPPER_TORSO_2, Id, Id_2, Item, Item_2,
-                LastRageTarget, LookVector, LookVector_2, LookVector_3, Magnitude, Magnitude_2, Magnitude_3,
-                Magnitude_4, Magnitude_5, Material, Material_2, Material_3, Material_4, Normal, Normal_2, Normal_3,
-                Normal_4, Position, Position_2, Position_3, Position_4, Position_5, PredictMeleeHit_2, RecentShots,
-                Unit, Unit_2, Unit_3, Walk, damage, hitbox_id, hitchance, hitchance_2, maxReach, partIndex, partName,
-                resolvedYaw, slot, target, target_2, u4607, u4610, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12,
-                v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32,
-                v33, v34, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52,
-                v53, v54, v55, v56, v57, v58, v59, v60, walls
-            local
-13:10:14 -- [PB MOD TRACE V3] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #10 keys=u3070.RapidFire,SendWeaponAction,u3070.InfAmmo range=343456-349121 ---
-13:10:14 -- [PB MOD TRACE V3]                           FireRate = 0.25
-                                            dispatch = 30
-                                        elseif dispatch < 28 then
-                                            dispatch = if not v55 then 29 else 28
-                                        else
-                                            FireRate = v55.FireRate
-                                            dispatch = if FireRate then 30 else 29
-                                        end
-                                    elseif dispatch < 30 then
-                                        FireRate = 0.25
-                                        dispatch = 30
-                                    elseif dispatch < 31 then
-                                        dispatch = if not u3070.RapidFire then 32 else 31
-                                    else
-                                        FireRate = FireRate * 0.1
-                                        dispatch = 32
-                                    end
-                                elseif dispatch < 35 then
-                                    if dispatch < 33 then
-                                        dispatch = if not (v44 - u1430 < FireRate) then 34 else 33
-                                    elseif dispatch < 34 then
-                                        return false
-                                    else
-                                        dispatch = if not u1645(EquippedItem.Id) then 37 else 35
-                                    end
-                                elseif dispatch < 37 then
-                                    if not (dispatch < 36) then
-                                        return false
-                                    end
-
-                                    dispatch = if not (v44 < u1275) then 37 else 36
-                                else
-                                    dispatch = if dispatch < 38 then
-                                        if EquippedItem.Id ~= "C4" then 43 else 38
-                                    else
-                                        if LocalPlayer:GetAttribute("CanPlant") == true then 40 else 39
-                                end
-                            elseif dispatch < 46 then
-                                if dispatch < 42 then
-                                    if dispatch < 40 then
-                                        dispatch = if LocalPlayer:GetAttribute("InPlantZone") ~= true then
-                                            42
-                                        else
-                                            40
-                                    elseif dispatch < 41 then
-                                        u1934.SendWeaponAction(5, "C4", u1322, u1310, u1311)
-
-                                        dispatch = if not u68 then 42 else 41
-                                    else
-                                        u68:PlayAnim("C4Plant", true)
-
-                                        dispatch = 42
-                                    end
-                                elseif not (dispatch < 44) then
-                                    dispatch = if dispatch < 45 then
-                                        if v55.Category == "Grenade" then 48 else 45
-                                    else
-                                        if EquippedItem.Category == "Grenade" then 48 else 46
-                                elseif dispatch < 43 then
-                                    return true
-                                else
-                                    dispatch = if not v55 then 45 else 44
-                                end
-                            elseif dispatch < 49 then
-                                if dispatch < 47 then
-                                    dispatch = if EquippedItem.Id == "HE" then 48 else 47
-                                elseif dispatch < 48 then
-                                    dispatch = if EquippedItem.Id ~= "Molotov" then 113 else 48
-                                else
-                                    u1430 = v44
-                                    v59 = u3211[EquippedItem.Id] or "GrenadeThrow"
-                                    v58 = u3070
-                                    dispatch = if not v58 then 52 else 49
-                                end
-                            elseif dispatch < 51 then
-                                if dispatch < 50 then
-                                    dispatch = if u3070.InfAmmo == true then 51 else 50
-                                else
-                                    v58 = false
-                                    dispatch = 52
-                                end
-                            elseif dispatch < 52 then
-                                v58 = true
-                                dispatch = 52
-                            else
-                                dispatch = if not u68 then 56 else 53
-                            end
-                        elseif dispatch < 84 then
-                            if dispatch < 66 then
-                                if dispatch < 59 then
-                                    if dispatch < 56 then
-                                        if dispatch < 54 then
-                                            dispatch = if v58 then 55 else 54
-                                        elseif dispatch < 55 then
-                                            u68:StopLayer(3)
-
-                                            dispatch = 55
-                                        else
-                                            u68:PlayAnim(v59, true)
-
-                                          
-13:10:14 -- [PB MOD TRACE V3] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #11 keys=SendWeaponAction range=349689-351649 ---
-13:10:14 -- [PB MOD TRACE V3] 0 else 59
-                                    end
-                                elseif dispatch < 62 then
-                                    if dispatch < 60 then
-                                        v60 = u1311
-                                        dispatch = 60
-                                    elseif dispatch < 61 then
-                                        dispatch = if not u17.UnchokeFakeLag then 62 else 61
-                                    else
-                                        u17.UnchokeFakeLag()
-
-                                        dispatch = 62
-                                    end
-                                elseif dispatch < 64 then
-                                    if dispatch < 63 then
-                                        SendWeaponAction(1, EquippedItem.Id, u1322, v59, v60, 0, 0, nil, nil, u1286, u1287, u1288)
-                                        Ye(EquippedItem)
-
-                                        dispatch = if v58 then 108 else 63
-                                    else
-                                        EquippedSlot = u67:GetEquippedSlot()
-                                        dispatch = if not EquippedSlot then 66 else 64
-                                    end
-                                elseif dispatch < 65 then
-                                    dispatch = if not (EquippedSlot > 0) then 66 else 65
-                                else
-                                    v59 = u67:GetItem(EquippedSlot)
-                                    dispatch = 67
-                                end
-                            elseif dispatch < 73 then
-                                if dispatch < 69 then
-                                    if dispatch < 67 then
-                                        v59 = nil
-                                        dispatch = 67
-                                    else
-                                        dispatch = if dispatch 
-13:10:14 -- [PB MOD TRACE V3] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #12 keys=ClipSize,EquippedItem.Ammo,u3070.InfAmmo range=365285-369534 ---
-13:10:14 -- [PB MOD TRACE V3]              end
-                                    end
-                                )
-
-                                dispatch = 112
-                            end
-                        elseif dispatch < 113 then
-                            return true
-                        else
-                            dispatch = if not v55 then 127 else 114
-                        end
-                    elseif dispatch < 207 then
-                        if dispatch < 140 then
-                            if dispatch < 127 then
-                                if dispatch < 120 then
-                                    if dispatch < 117 then
-                                        if dispatch < 115 then
-                                            dispatch = if not (0 < v55.ClipSize) then 127 else 115
-                                        elseif dispatch < 116 then
-                                            ClipSize = EquippedItem.Ammo or 0
-                                            dispatch = if not u3070 then 119 else 116
-                                        else
-                                            dispatch = if u3070.InfAmmo ~= true then 119 else 117
-                                        end
-                                    elseif dispatch < 118 then
-                                        dispatch = if not (ClipSize <= 0) then 119 else 118
-                                    elseif dispatch < 119 then
-                                        EquippedItem.Ammo = v55.ClipSize
-                                        ClipSize = v55.ClipSize
-                                        dispatch = 119
-                                    else
-                                        dispatch = if not (ClipSize <= 0) then 124 else 120
-                                    end
-                                elseif dispatch < 123 then
-                                    if dispatch < 121 then
-                                        u1273 = false
-                                        u1274 = 0
-                                        dispatch = if not (0 < (EquippedItem.Reserve or 0)) then 123 else 121
-                                    elseif dispatch < 122 then
-                                        dispatch = if u1267 then 123 else 122
-                                    else
-                                        hW(EquippedItem, v55)
-
-                                        dispatch = 123
-                                    end
-                                elseif dispatch < 125 then
-                                    if dispatch < 124 then
-                                        return false
-                                    else
-                                        dispatch = if not u3070 then 126 else 125
-                                    end
-                                elseif dispatch < 126 then
-                                    dispatch = if u3070.InfAmmo == true then 127 else 126
-                                else
-                                    EquippedItem.Ammo = math.max(0, ClipSize - 1)
-                                    u67:NotifySlotChanged(EquippedItem.Slot, EquippedItem)
-
-                                    dispatch = 127
-                                end
-                            elseif dispatch < 133 then
-                                if dispatch < 130 then
-                                    if dispatch < 128 then
-                                        u1430 = v44
-                                        dispatch = if not u17.PeekAssist then 133 else 128
-                                    else
-                                        dispatch = if dispatch < 129 then
-                                            if not u17.PeekAssistActive then 133 else 129
-                                        else
-                                            if not u17.PeekAssistOrigin then 133 else 130
-                                    end
-                                elseif dispatch < 131 then
-                                    dispatch = if u17.PeekAssistRetreatMode ~= "On shot" then 133 else 131
-                                elseif dispatch < 132 then
-                                    u17.PeekAssistIsRetreating = true
- 
-13:10:14 -- [PB MOD TRACE V3] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #13 keys=u3070.InfAmmo range=414979-416939 ---
-13:10:14 -- [PB MOD TRACE V3]  v25, v26, v27) then
-                                            306
-                                        else
-                                            305
-                                    else
-                                        v2 = v10
-                                        v3 = HITBOX_UPPER_TORSO_2
-                                        dispatch = 306
-                                    end
-                                elseif dispatch < 309 then
-                                    if dispatch < 307 then
-                                        v13 = u3070
-                                        dispatch = if not v13 then 310 else 307
-                                    elseif dispatch < 308 then
-                                        dispatch = if u3070.InfAmmo == true then 309 else 308
-                                    else
-                                        v13 = false
-                                        dispatch = 310
-                                    end
-                                elseif dispatch < 311 then
-                                    if dispatch < 310 then
-                                        v13 = true
-                                        dispatch = 310
-                                    else
-                                        dispatch = if v13 then 316 else 311
-                                    end
-                                elseif dispatch < 312 then
-                                    task.defer(function() -- Line: 4; upvalues: u67 (upval)
-                                        local v1 = u67:GetItem(7)
-                                            or {
-                                                Id = "Knife",
-                                                Name = "Knife",
-                                                Slot = 3,
-                                                Category = "Melee",
-                                                Ammo =
-13:10:14 -- [PB MOD TRACE V3] --- CONTEXT Players.ink_lov2.PlayerScripts.cf #14 keys=GetInaccuracy,u3070.NoSpread,GetSpread range=424629-427664 ---
-13:10:14 -- [PB MOD TRACE V3]               dispatch = if v10 then 347 else 346
-                            end
-                        elseif dispatch < 349 then
-                            if dispatch < 347 then
-                                v10 = 0.003
-                                dispatch = 347
-                            elseif dispatch < 348 then
-                                dispatch = if not (u1428 < v10) then 349 else 348
-                            else
-                                u1428 = v10
-                                dispatch = 349
-                            end
-                        elseif dispatch < 351 then
-                            if dispatch < 350 then
-                                Walk = u2958.IsActionDown("Walk")
-                                v15 = u1958.GetInaccuracy(u1428, v55, v5, v13, v9, v11, u1302, Walk)
-                                dispatch = if not u3070.NoSpread then 351 else 350
-                            else
-                                v15 = 0
-                                v6 = 0
-                                dispatch = 352
-                            end
-                        elseif dispatch < 352 then
-                            v6 = v15
-                            dispatch = 352
-                        else
-                            dispatch = if not u3070.NoSpread then 354 else 353
-                        end
-                    elseif dispatch < 380 then
-                        if dispatch < 366 then
-                            if dispatch < 359 then
-                                if dispatch < 356 then
-                                    if dispatch < 354 then
-                                        v14 = 0
-                                        dispatch = 355
-                                    elseif dispatch < 355 then
-                                        v14 = u1958.GetSpread(v55, v5, v8, u1302)
-                                        dispatch = 355
-                                    else
-                                        v13 = false
-                                        dispatch = if u17.FakeDuck ~= true then 360 else 356
-                                    end
-                                elseif dispatch < 357 then
-                                    v13 = false
-                                    dispatch = if u17.FakeDuckActive ~= true then 360 else 357
-                                elseif dispatch < 358 then
-                                    v13 = u1301
-                                    dispatch = if not v13 then 360 else 358
-                                else
-                                    v13 = not u1305
-                                    dispatch = if not v13 then 360 else 359
-                                end
-                            elseif dispatch < 362 then
-                                if dispatch < 360 then
-                                    v13 = not u2958.IsActionDown("Jump")
-                                    dispatch = 360
-                                elseif dispatch < 
-13:10:14 -- [PB MOD TRACE V3] CONTEXTS_OMITTED Players.ink_lov2.PlayerScripts.cf count=18
-13:10:14 -- [PB MOD TRACE V3] PROGRESS 2/10 Players.ink_lov2.PlayerScripts.dg label=live-round-vote-ui
-13:10:14 -- [PB MOD TRACE V3] SOURCE_OK Players.ink_lov2.PlayerScripts.dg bytes=454028 matches=29
-13:10:14 -- [PB MOD TRACE V3] --- CONTEXT Players.ink_lov2.PlayerScripts.dg #1 keys=Preparation range=106829-108789 ---
-13:10:14 -- [PB MOD TRACE V3] Alignment = Enum.TextXAlignment.Left
-    TextLabel_2.TextYAlignment = Enum.TextYAlignment.Top
-    TextLabel_2.ZIndex = 54
-    TextLabel_2.Parent = v2
-    local v8 = u90.GetShopCatalog()
-    local GameStats = u21:FindFirstChild("GameStats")
-
-    local function XX() -- Line: 4; upvalues: LocalPlayer (upval)
-        return LocalPlayer:GetAttribute("InBuyZone") == true
+        return false
     end
 
-    local function Xy() -- Line: 4; upvalues: LocalPlayer (upval), GameStats (val)
-        if not (LocalPlayer:GetAttribute("InBuyZone") == true) then
+    function u17.GetAtTargetsYaw(a1, a2, a3)
+        -- Line: 4
+        -- upvalues: u2058 (val), u17 (ref), u3189 (val), u3134 (ref), at (val), da (val), u3176 (val), u3184 (val)
+        local v1, v2 = u2058.GetAtTargetsYaw(a1, a2, a3, u17.CurrentRagebotTargetSlot, u3189, u3134, at, da.IsDead, da.Health, u3176, u3184, u17.TargetSelection)
+
+        if v2 then
+            u17.CurrentRagebotTargetSlot = nil
+        end
+
+        return v1
+    end
+
+    function u17.CalculateFreestanding(a1, a2, a3, a4, a5)
+        -- Line: 4
+        -- upvalues: u2058 (val), u17 (ref), u3189 (val), u3134 (ref), u3176 (val), u3184 (val), da (val)
+        local CalculateFreestanding = u2058.CalculateFreestanding
+        local FsRaycastParams = u17.FsRaycastParams
+        local CurrentRagebotTargetSlot = u17.CurrentRagebotTargetSlot
+        local v1 = u3134
+        local IsDead = da.IsDead
+        local Health = da.Health
+        local v2 = u17.BodyYawFreestanding == true
+        local v3 = true
+
+        if u17.BodyYaw ~= true then
+            v3 = u2058.IsBodyYawActive()
+        end
+
+        return CalculateFreestanding(a1, a2, a3, a4, a5, FsRaycastParams, CurrentRagebotTargetSlot, u3189, v1, u3176, u3184, IsDead, Health, v2, v3, u17.BodyYawFreestandingMode or "Off", u17.CurrentLocalAntiAimPitch, u17.BodyYawLeftLimit, u17.BodyYawRightLimit, u17.GetAtTargetsYaw)
+    end
+
+    local u3211 = {
+        Knife = "KnifeAttack",
+        HE = "HEThrow",
+        Molotov = "MolotovThrow",
+        Zeus = "ZeusShoot",
+        C4 = "C4Plant",
+    }
+    local u3212 = {Knife = "KnifeInspect", Zeus = "ZeusInspect", C4 = "C4Inspect"}
+    local u1586 = {}
+    local v20 = nil
+    local v21 = nil
+
+    for i6, i7 in eh.Weapons, v20, v21 do
+        v1 = i7.Animations
+
+        if v1 then
+            if not u3211[i6] and v1.Shoot then
+                u3211[i6] = v1.Shoot
+            end
+
+            if not u3212[i6] and v1.Inspect then
+                u3212[i6] = v1.Inspect
+            end
+
+            if not u1586[i6] and v1.Reload then
+                u1586[i6] = v1.Reload
+            end
+        end
+    end
+
+    local u1266 = {}
+    local u1267 = false
+    local u1268 = 0
+    local u1269 = 0
+    local u1270 = false
+    local u1271 = 0
+    local u1272 = 0
+    local u1273 = false
+    local u1274 = 0
+    local u1275 = 0
+
+    function da.GetEquippedItem() -- Line: 4; upvalues: u67 (ref)
+        if u67 then
+            return (u67:GetEquippedItem())
+ 
+13:16:38 -- [PB ALWAYS RESOLVE V4] RELATED_CONTEXTS_OMITTED Players.ink_lov2.PlayerScripts.cf count=18
+13:16:38 -- [PB ALWAYS RESOLVE V4] PROGRESS 2/172 StarterPlayer.StarterPlayerScripts.cf label=starter-main-combat-client
+13:16:39 -- [PB ALWAYS RESOLVE V4] PRIMARY_HIT StarterPlayer.StarterPlayerScripts.cf bytes=871620 AlwaysResolveHits=3 relatedHits=199
+13:16:39 -- [PB ALWAYS RESOLVE V4] --- ALWAYSRESOLVE CONTEXT StarterPlayer.StarterPlayerScripts.cf #1 keys=AlwaysResolve range=21073-23273 ---
+13:16:39 -- [PB ALWAYS RESOLVE V4] d
+
+                u68:StopLayer(4)
+                u68:StopLayer(3)
+
+                if v1 then
+                    u68:PlayAnim("ButterflyHold", true)
+                    u68:PlayAnim("ButterflyEquip", true)
+
+                    return
+                end
+
+                Ru()
+            end
+        end
+    end
+
+    function u17.SetButterfly(a1) -- Line: 4; upvalues: Rq (val)
+        Rq()
+    end
+
+    ;(LocalPlayer:GetAttributeChangedSignal("Karambit")):Connect(Ru)
+    ;(LocalPlayer:GetAttributeChangedSignal("Butterfly")):Connect(Rq)
+    Ru()
+    Rq()
+end
+
+da.SetKarambit = u17.SetKarambit
+u2514.SetKarambit = u17.SetKarambit
+da.SetButterfly = u17.SetButterfly
+u2514.SetButterfly = u17.SetButterfly
+
+if u2058 then
+    u2058.HvHCombat = u17
+end
+
+local u3070 = {
+    NoSpread = false,
+    RapidFire = false,
+    UnhitableHitboxes = false,
+    AlwaysResolve = false,
+    InfWallbang = false,
+    InfAmmo = false,
+    X2Bhop = false,
+}
+u17.AdminModifiers = u3070
+
+do
+    local function v15(a1) -- Line: 4
+        return {
+            Enabled = a1,
+            Ragebot = true,
+            SilentAim = true,
+            AutoScope = true,
+            AutoStop = true,
+            AutoStopOptions = {Early = true, IfAir = false, FullStop = true, MoveBetweenShoots = false},
+            DoubleTap = false,
+            DoubleTapActive = false,
+            DoubleTapKey = "NONE",
+            DoubleTapMode = "Toggle",
+            TargetSelection = "Highest damage",
+            Hitchance = 50,
+            MinDmg = false,
+            MinDmgValue = 10,
+            OverrideMinDmg = false,
+            OverrideMinDmgActive = false,
+            OverrideMinDmgKey = "NONE",
+            OverrideMinDmgMode = "Toggle",
+            OverrideMinDmgValue = 20,
+            BAim = false,
+            BAimActive = false,
+            BAimKey = "NONE",
+            BAimMode = "Always",
+            BAimTargetMode = "If lethal",
+            SafePoint = false,
+            SafePointActive = false,
+            SafePointKey = "NONE",
+            SafePointMode = "Always",
+            SafePointTargetMode = "Prefer",
+            SafePointHitparts = {"Head", "Chest", "Stomach"},
+            Hitparts = {
+                H
+13:16:39 -- [PB ALWAYS RESOLVE V4] --- ALWAYSRESOLVE CONTEXT StarterPlayer.StarterPlayerScripts.cf #2 keys=u3070.AlwaysResolve range=312270-314476 ---
+13:16:39 -- [PB ALWAYS RESOLVE V4] adSyncCrosshair(a1)
+
+                if v1 ~= "" then
+                    local v2 = es.Deserialize(v1)
+
+                    if u2818 then
+                        u2818(v2)
+                    end
+                end
+            end
+        )
+
+        u1452.RegisterHandler(
+            SV_ADMIN_SYNC,
+            function(a1, a2)
+                -- Line: 4
+                -- upvalues: ReadAdminSync (val), u3070 (upval), u2085 (upval), LocalPlayer (upval)
+                if a2 < 2 then
+                    return
+                end
+
+                local v1, v2, v3, v4 = ReadAdminSync(a1)
+                u3070.NoSpread = bit32.band(v1, 1) ~= 0
+                u3070.FriendlyFire = bit32.band(v1, 512) ~= 0
+                u3070.RapidFire = bit32.band(v1, 2) ~= 0
+                u3070.UnhitableHitboxes = bit32.band(v1, 4) ~= 0
+                u3070.AlwaysResolve = bit32.band(v1, 8) ~= 0
+                u3070.InfWallbang = bit32.band(v1, 16) ~= 0
+                u3070.InfAmmo = bit32.band(v1, 32) ~= 0
+                u3070.X2Bhop = bit32.band(v1, 64) ~= 0
+
+                u2085.SetInfWallbang(u3070.InfWallbang)
+                LocalPlayer:SetAttribute("EffectiveMods", v1)
+                LocalPlayer:SetAttribute("AdminRole", v4)
+                LocalPlayer:SetAttribute("ServerVisualizers", v2)
+                LocalPlayer:SetAttribute("AdminStateMask", v3)
+            end
+        )
+
+        u1452.RegisterHandler(
+            SV_ANNOUNCE,
+            function(a1, a2) -- Line: 4; upvalues: ReadServerAnnounce (val), di (val)
+                if a2 < 6 then
+                    return
+                end
+
+                local v1, v2, v3, v4, v5 = ReadServerAnnounce(a1)
+
+                if v5 ~= "" and di and di.Show then
+                    di.Show({
+                        Scope = v1,
+                        Duration = v2,
+                        Style = v3,
+                        Sender = v4,
+                        Text = v5,
+                    })
+                end
+            end
+        )
+
+        u2752.OnClientEvent:Connect(function(a1) -- Line: 4; upvalues: u1452 (upval)
+            if typeof(a1) ~= "buffer" then
+                return
+            end
+
+            local
+13:16:39 -- [PB ALWAYS RESOLVE V4] --- RELATED RESOLVER CONTEXT StarterPlayer.StarterPlayerScripts.cf #1 keys=AntiAim range=8392-13938 ---
+13:16:39 -- [PB ALWAYS RESOLVE V4] nd
+
+local EnumToId = eh.EnumToId
+local IdToEnum = eh.IdToEnum
+local u2958 = require(u1748:WaitForChild("en"))
+local u2980 = true
+local u3002 = false
+local u3024 = true
+local u3046 = false
+local u3068 = false
+local u409 = false
+local u410 = 0
+
+u2316.SetMovementOptions(u2980, u3002, u3024, u3046, u3068)
+
+local u419 = false
+local u420 = nil
+
+local function RB(a1)
+    -- Line: 4
+    -- upvalues: u419 (ref), u2058 (val), u409 (ref), u410 (ref), u17 (ref), u3024 (ref), u3046 (ref), u2316 (val)
+    -- upvalues: u2980 (ref), u3002 (ref), u3068 (ref), u420 (ref), u1934 (val)
+    local v1, v2, v3
+    u419 = false
+    local v4 = if not u2058 or u2058.Overrides.Yaw == nil then
+        u410
+    else
+        math.round((math.deg(u2058.Overrides.Yaw)))
+    local YawModifier_2 = if not u2058 or u2058.Overrides.YawModifier == nil then
+        u17 and u17.AntiAimYawModifier
+    else
+        if type(u2058.Overrides.YawModifier) ~= "string" then
+            u17 and u17.AntiAimYawModifier
+        else
+            u2058.Overrides.YawModifier
+    local v5 = 0
+
+    if YawModifier_2 == "Center" or YawModifier_2 == "Jitter" then
+        v5 = 1
+    elseif YawModifier_2 == "Offset" then
+        v5 = 2
+    elseif YawModifier_2 == "Random" then
+        v5 = 3
+    elseif YawModifier_2 == "Spin" then
+        v5 = 4
+    elseif YawModifier_2 == "3-Way" then
+        v5 = 5
+    elseif YawModifier_2 == "5-Way" then
+        v5 = 6
+    end
+
+    local FakeLagLimit = if not u2058 then
+        if not u2058 then
+            if not u17 then 0 else if u17.FakeLag ~= true then 0 else u17.FakeLagLimit or 14
+        else
+            if not u2058.IsFakeLagActive() then
+                if not u17 then
+                    0
+                else
+                    if u17.FakeLag ~= true then 0 else u17.FakeLagLimit or 14
+            else
+                u2058.GetFakeLagLimit()
+    else
+        if not u2058.GetConfiguredFakeLagLimit then
+            if not u2058 then
+                if not u17 then
+                    0
+                else
+                    if u17.FakeLag ~= true then 0 else u17.FakeLagLimit or 14
+            else
+                if not u2058.IsFakeLagActive() then
+                    if not u17 then
+                        0
+                    else
+                        if u17.FakeLag ~= true then 0 else u17.FakeLagLimit or 14
+                else
+                    u2058.GetFakeLagLimit()
+        else
+            u2058.GetConfiguredFakeLagLimit()
+    local v6 = u17 and u17.DoubleTapIsCharging == true
+    local v7 = u17 and u17.GetFakeDuckActive and u17.GetFakeDuckActive() or false
+
+    if not u17 then
+        v3 = false
+    else
+        v3 = true
+
+        if u17.AntiAimAtTargets ~= true then
+            v3 = false
+        end
+    end
+
+    local AntiAimYawModifierOffset = u17 and u17.AntiAimYawModifierOffset or 0
+    local v8 = u17 and u17.AutoStop == true
+    local AutoStopOptions = v8
+
+    if AutoStopOptions then
+        AutoStopOptions = false
+
+        if u17.RagebotWantsAutoStop == true then
+            AutoStopOptions = u17.AutoStopOptions and u17.AutoStopOptions.IfAir == true
+        end
+    end
+
+    local v9 = u3024 or v8
+    v8 = u3046 or AutoStopOptions == true
+
+    u2316.SetMovementOptions(u2980, u3002, v9, v8, u3068)
+    u2316.SetFakeLagUi(FakeLagLimit)
+
+    local v10 = if not u2058 then 0 else u2058.GetFakePitchAngle()
+    local v11 = if not u2058 then 0 else u2058.GetRollAngle()
+    local format = string.format
+    local v12 = tostring(u2980)
+    local v13 = tostring(u3002)
+    local v14 = tostring(v9)
+    local v15 = tostring(if not u2058 then u409 else u2058.IsYawActive())
+    local v16 = tostring(v8)
+    local v17 = tostring(v3)
+    local v18 = tostring(v6)
+    local v19 = tostring(v7)
+    local v20 = u3068
+    local v21 = format("%s_%s_%s_%s_%d_%s_%s_%d_%d_%d_%s_%s_%d_%d_%d_%s", v12, v13, v14, v15, v4, v16, v17, v5, AntiAimYawModifierOffset, FakeLagLimit, v18, v19, if not u2058 then 0 else u2058.GetExtendedAngles(), v10, v11, (tostring(v20)))
+
+    if a1 == true then
+        u420 = nil
+    end
+
+    if not a1 and v21 == u420 then
+        return
+    end
+
+    u420 = v21
+    u1934.SendMoveConfig(u2980, u3002, v9, v1, v4, v8, v3, v5, AntiAimYawModifierOffset, FakeLagLimit, v6, v7, v2, v10, v11, u3068)
+end
+
+local function u2795(a1, a2) -- Line: 4; upvalues: RB (val), u420 (ref), u419 (ref)
+    if a1 == true then
+        RB(a2)
+        return
+    end
+
+    if a2 == true then
+        u420 = nil
+    end
+
+    if not u419 then
+        u419 = true
+        task.defer(RB)
+    end
+end
+
+if u2058 then
+    u2058.SyncMoveConfig = u2795
+end
+
+function u2514.SetBhopEnabled(a1)
+    -- Line: 4
+    -- upvalues: u2980 (ref), u2316 (val), u3002 (ref), u3024 (ref), u3046 (ref), u3068 (ref), u2795 (ref)
+    u2980 = true
+    u2316.SetMovementOptions(true, u3002, u3024, u3046, u3068)
+    u2795()
+end
+
+function u2514.GetBhopEnabled() -- Line: 4
+    return true
+end
+
+function u2514.SetWasdStrafeEnabled(a1)
+    -- Line: 4
+    -- upvalues: u3002 (ref), u2316 (val), u2980 (ref), u3024 (ref), u3046 (ref), u3068 (ref), u2795 (ref)
+    u3002 = a1
+    u2316.SetMovementOptions(u2980, a1, u3024, u3046, u3068)
+    u2795()
+end
+
+function u2514.GetWasdStrafeEnabled() -- Line: 4; upvalues: u3002 (ref)
+    return u3002
+end
+
+function u2514.SetFastStopEnabled(a1)
+    -- Line: 4
+    -- upvalues: u3024 (ref), u2316 (val), u2980 (ref), u3002 (ref), u3046 (ref), u3068 (ref), u2795 (ref)
+    u3024 = a1
+    u2316.SetMovementOptions(u2980, u3002, a1, u3046, u3068)
+    u2795()
+end
+
+function u2514.GetFastStopEnable
+13:16:39 -- [PB ALWAYS RESOLVE V4] --- RELATED RESOLVER CONTEXT StarterPlayer.StarterPlayerScripts.cf #2 keys=AntiAim,BodyYaw,Freestanding range=15033-19720 ---
+13:16:39 -- [PB ALWAYS RESOLVE V4]  PeekAssistIsRetreating = false,
+        PeekMarkerPart = nil,
+        PeekAssistColorInactive = Color3.fromRGB(80, 160, 255),
+        PeekAssistColorActive = Color3.fromRGB(255, 120, 60),
+        PeekAssistSize = 3.5,
+        PeekAssistTransparency = 0.2,
+        TargetSelection = "Highest damage",
+        Hitchance = 0,
+        MinDmg = false,
+        MinDmgValue = 0,
+        OverrideMinDmg = false,
+        OverrideMinDmgActive = false,
+        OverrideMinDmgValue = 0,
+        BAim = false,
+        BAimActive = false,
+        BAimKey = "NONE",
+        BAimMode = "Always",
+        BAimTargetMode = "If lethal",
+        SafePoint = false,
+        SafePointActive = false,
+        SafePointKey = "NONE",
+        SafePointMode = "Always",
+        SafePointTargetMode = "Prefer",
+        SafePointHitparts = {"Head", "Chest", "Stomach"},
+        AntiAimEngine = u2058,
+        RageEngine = u2061,
+        AntiAimPitch = "Disabled",
+        CurrentLocalAntiAimPitch = 0,
+        AntiAimYaw = false,
+        AntiAimYawOffset = 0,
+        AntiAimAtTargets = false,
+        AntiAimYawModifier = "Disabled",
+        AntiAimYawModifierOffset = 0,
+        CurrentLocalAntiAimYaw = 0,
+        LastRagebotSlotId = nil,
+        Hitparts = {
+            Head = false,
+            UpperTorso = false,
+            LowerTorso = false,
+            LeftArm = false,
+            RightArm = false,
+            LeftLeg = false,
+            RightLeg = false,
+        },
+        Multipoints = {
+            Head = false,
+            UpperTorso = false,
+            LowerTorso = false,
+            LeftArm = false,
+            RightArm = false,
+            LeftLeg = false,
+            RightLeg = false,
+        },
+        MultipointScale = 0,
+        FakeLag = false,
+        FakeLagLimit = 14,
+        FakeLagVariability = 0,
+        ShowFake = false,
+        FakeLagVisualizer = false,
+        Backtrack = false,
+        BacktrackTicks = 4,
+        Manuals = false,
+        ActiveManual = nil,
+        ManualIndicators = false,
+        ManualIndicatorsOffset = 80,
+        ManualIndicatorsScale = 1,
+        LastSentPos = Vector3.new(0, 0, 0),
+        LastSentYaw = 0,
+        LastSentFeetYaw = 0,
+        LastSentFakeFeetYaw = nil,
+        LastSentFakeTwist = nil,
+        LastSentPitch = nil,
+        LaggedFeetYaw = 0,
+        LaggedFakeFeetYaw = nil,
+        LaggedFakeTwist = nil,
+        LaggedPitch = nil,
+        FakeLagChoking = false,
+        FakeLagUnchokeTriggered = false,
+        ChokedAnimDuration = 0,
+        FlushChokedPackets = nil,
+        UnchokeFakeLag = nil,
+        PendingShot = false,
+        PendingShotYaw = nil,
+        PendingShotPitch = nil,
+        NoViewmodelBob = false,
+        VMScale = 0.2,
+        NoRecoil = false,
+        BodyYaw = false,
+        BodyYawInverter = false,
+        BodyYawLeftLimit = 84,
+        BodyYawRightLimit = 84,
+        BodyYawFreestandingMode = "Off",
+        BodyYawFreestanding = false,
+        FreestandingDisableModifiers = false,
+        FreestandingInverter = nil,
+        FreestandingYaw = nil,
+        FreestandingDebugData = nil,
+        BodyYawOptions = {Jitter = false, RandomizeJitter = false, AntiBruteforce = false, AvoidOverlap = false},
+        BodyYawAntiBruteforceInvert = false,
+        BodyYawAntiBruteforceLastHitTime = 0,
+        BodyYawJitterState = false,
+        BodyYawJitterNextTime = 0,
+        TriggerAntiBruteforce = nil,
+        DoubleTap = false,
+        DoubleTapActive = false,
+        DoubleTapChargedTicks = 0,
+        DoubleTapIsCharging = false,
+        DoubleTapShifting = false,
+        DoubleTapRechargeCooldownTicks = 0,
+        DoubleTapKey = "NONE",
+        DoubleTapMode = "Toggle",
+        DoubleTapKeybind = nil,
+        ExecuteDoubleTapShift = nil,
+        ResetDoubleTap = nil,
+        SetDoubleTapActive = nil,
+        FakeDuck = false,
+        FakeDuckActive = false,
+        FakeDuckKey = "NONE",
+        FakeDuckMode = "Hold",
+        FakeDuckKeybind = nil,
+        SetFakeDuckActive = nil,
+        GetFakeDuckActive = nil,
+        SyncMoveConfig = nil,
+        Knifebot = false,
+        Karambit = false,
+        Butterfly = false,
+        SmoothCamFollow = false,
+        SmoothCamFollowAmount = 50,
+        CurrentRagebotTargetSlot = nil,
+    }
+    v1.LastRagebotSlotId = nil
+
+    return v1
+end)()
+u17.SyncMoveConfig = u2795
+u2514.HvHCombat = u17
+
+if da then
+    da.HvHCombat = u17
+end
+
+do
+    local function Ru()
+        -- Line: 4
+        -- upvalues: LocalPlayer (val), u17 (ref), u1934 (val), u67 (ref), u68 (ref), u69 (ref), u1887 (ref)
+        local v1 = LocalPlayer:GetAttribute("Karambit") == true
+        u17.Karambit = v1
+
+        if u1934 and u1934.SendSetKarambit then
+  
+13:16:39 -- [PB ALWAYS RESOLVE V4] --- RELATED RESOLVER CONTEXT StarterPlayer.StarterPlayerScripts.cf #3 keys=Resolve range=21079-23279 ---
+13:16:39 -- [PB ALWAYS RESOLVE V4]              u68:StopLayer(4)
+                u68:StopLayer(3)
+
+                if v1 then
+                    u68:PlayAnim("ButterflyHold", true)
+                    u68:PlayAnim("ButterflyEquip", true)
+
+                    return
+                end
+
+                Ru()
+            end
+        end
+    end
+
+    function u17.SetButterfly(a1) -- Line: 4; upvalues: Rq (val)
+        Rq()
+    end
+
+    ;(LocalPlayer:GetAttributeChangedSignal("Karambit")):Connect(Ru)
+    ;(LocalPlayer:GetAttributeChangedSignal("Butterfly")):Connect(Rq)
+    Ru()
+    Rq()
+end
+
+da.SetKarambit = u17.SetKarambit
+u2514.SetKarambit = u17.SetKarambit
+da.SetButterfly = u17.SetButterfly
+u2514.SetButterfly = u17.SetButterfly
+
+if u2058 then
+    u2058.HvHCombat = u17
+end
+
+local u3070 = {
+    NoSpread = false,
+    RapidFire = false,
+    UnhitableHitboxes = false,
+    AlwaysResolve = false,
+    InfWallbang = false,
+    InfAmmo = false,
+    X2Bhop = false,
+}
+u17.AdminModifiers = u3070
+
+do
+    local function v15(a1) -- Line: 4
+        return {
+            Enabled = a1,
+            Ragebot = true,
+            SilentAim = true,
+            AutoScope = true,
+            AutoStop = true,
+            AutoStopOptions = {Early = true, IfAir = false, FullStop = true, MoveBetweenShoots = false},
+            DoubleTap = false,
+            DoubleTapActive = false,
+            DoubleTapKey = "NONE",
+            DoubleTapMode = "Toggle",
+            TargetSelection = "Highest damage",
+            Hitchance = 50,
+            MinDmg = false,
+            MinDmgValue = 10,
+            OverrideMinDmg = false,
+            OverrideMinDmgActive = false,
+            OverrideMinDmgKey = "NONE",
+            OverrideMinDmgMode = "Toggle",
+            OverrideMinDmgValue = 20,
+            BAim = false,
+            BAimActive = false,
+            BAimKey = "NONE",
+            BAimMode = "Always",
+            BAimTargetMode = "If lethal",
+            SafePoint = false,
+            SafePointActive = false,
+            SafePointKey = "NONE",
+            SafePointMode = "Always",
+            SafePointTargetMode = "Prefer",
+            SafePointHitparts = {"Head", "Chest", "Stomach"},
+            Hitparts = {
+                Head = 
+13:16:39 -- [PB ALWAYS RESOLVE V4] --- RELATED RESOLVER CONTEXT StarterPlayer.StarterPlayerScripts.cf #4 keys=AntiAim range=36287-39492 ---
+13:16:39 -- [PB ALWAYS RESOLVE V4]   v9 = nil
+
+        for i6, i7 in u538, v8, v9 do
+            v1 = Multipoints_2[i7] == true
+            Multipoints[i7] = v1
+        end
+
+        Multipoints.UpperTorso = if Multipoints_2.UpperTorso == nil then
+            Multipoints_2.Torso == true
+        else
+            Multipoints_2.UpperTorso == true
+        Multipoints.LowerTorso = if Multipoints_2.LowerTorso == nil then
+            Multipoints_2.Torso == true
+        else
+            Multipoints_2.LowerTorso == true
+        local UpperTorso_2 = Multipoints.UpperTorso or Multipoints.LowerTorso
+        Multipoints.Torso = UpperTorso_2
+        v3 = u17
+        local MultipointScale = v7.MultipointScale or Global.MultipointScale or 50
+        v3.MultipointScale = MultipointScale
+
+        u2795()
+    end
+end
+
+u2514.SyncActiveCombatConfig = u17.SyncActiveCombatConfig
+
+function u17.SetAntiAimPitch(a1) -- Line: 4; upvalues: u17 (ref), u2058 (val), u2795 (ref)
+    u17.AntiAimPitch = a1 or "Disabled"
+    u2058.SetPitch(a1)
+
+    if u17.ResetDeltaSentCache then
+        u17.ResetDeltaSentCache()
+    end
+
+    u2795()
+end
+
+function u17.GetAntiAimPitch() -- Line: 4; upvalues: u2058 (val)
+    return u2058.GetPitch()
+end
+
+function u17.SetAntiAimFakePitch(a1) -- Line: 4; upvalues: u2058 (val), u2795 (ref)
+    u2058.SetFakePitchMode(a1)
+    u2795()
+end
+
+function u17.GetAntiAimFakePitch() -- Line: 4; upvalues: u2058 (val)
+    return u2058.GetFakePitchMode()
+end
+
+u2514.SetAntiAimFakePitch = u17.SetAntiAimFakePitch
+u2514.GetAntiAimFakePitch = u17.GetAntiAimFakePitch
+
+function u17.SetAntiAimFakePitchAngle(a1) -- Line: 4; upvalues: u2058 (val), u2795 (ref)
+    u2058.SetFakePitchAngle(a1)
+    u2795()
+end
+
+function u17.GetAntiAimFakePitchAngle() -- Line: 4; upvalues: u2058 (val)
+    return u2058.GetFakePitchAngle()
+end
+
+u2514.SetAntiAimFakePitchAngle = u17.SetAntiAimFakePitchAngle
+u2514.GetAntiAimFakePitchAngle = u17.GetAntiAimFakePitchAngle
+
+function u17.SetAntiAimExtendedAnglesEnabled(a1) -- Line: 4; upvalues: u2058 (val), u2795 (ref)
+    u2058.SetExtendedAnglesEnabled(a1)
+    u2795()
+end
+
+function u17.GetAntiAimExtendedAnglesEnabled() -- Line: 4; upvalues: u2058 (val)
+    return u2058.GetExtendedAnglesEnabled()
+end
+
+u2514.SetAntiAimExtendedAnglesEnabled = u17.SetAntiAimExtendedAnglesEnabled
+u2514.GetAntiAimExtendedAnglesEnabled = u17.GetAntiAimExtendedAnglesEnabled
+
+function u17.SetAntiAimExtendedAngles(a1) -- Line: 4; upvalues: u2058 (val), u2795 (ref)
+    u2058.SetExtendedAngles(a1)
+    u2795()
+end
+
+function u17.GetAntiAimExtendedAngles() -- Line: 4; upvalues: u2058 (val)
+    return u2058.GetExtendedAngles()
+end
+
+u2514.SetAntiAimExtendedAngles = u17.SetAntiAimExtendedAngles
+u2514.GetAntiAimExtendedAngles = u17.GetAntiAimExtendedAngles
+
+function u17.SetAntiAimRoll(a1) -- Line: 4; upvalues: u2058 (val), u2795 (ref)
+    u2058.SetRollAngle(a1)
+    u2795()
+end
+
+function u17.GetAntiAimRoll() -- Line: 4; upvalues: u2058 (val)
+    return u2058.GetRollAngle()
+end
+
+u2514.SetAntiAimRoll = u17.SetAntiAimRoll
+u2514.GetAntiAimRoll = u17.GetAntiAimRoll
+
+function u2514.SetAntiAimYawEnabled(a1) -- Line: 4; upvalues: u409 (ref), u17 (ref), u2058 (val), u2795 (ref)
+    u409 = a1
+    u17.AntiAimYaw = a1
+
+    u2058.SetYawEnabled(a
+13:16:39 -- [PB ALWAYS RESOLVE V4] --- RELATED RESOLVER CONTEXT StarterPlayer.StarterPlayerScripts.cf #5 keys=BodyYaw,GetBodyYaw,Freestanding,Resolver,GetResolve range=44918-53362 ---
+13:16:39 -- [PB ALWAYS RESOLVE V4] lues: u17 (ref), u2795 (ref)
+    u17.FakeDuck = a1 == true
+
+    if not u17.FakeDuck then
+        u17.SetFakeDuckActive(false)
+
+        if u17.FakeDuckKeybind and u17.FakeDuckKeybind.SetActive then
+            u17.FakeDuckKeybind:SetActive(false, true)
+        end
+
+        u2795(true)
+    end
+end
+
+function u17.GetFakeDuckEnabled() -- Line: 4; upvalues: u17 (ref)
+    return u17.FakeDuck == true
+end
+
+function u17.SetFakeDuckActive(a1) -- Line: 4; upvalues: u17 (ref), u2795 (ref)
+    local FakeDuckActive = u17.FakeDuckActive
+    u17.FakeDuckActive = a1 == true
+
+    if FakeDuckActive ~= u17.FakeDuckActive then
+        u2795(true)
+    end
+end
+
+function u17.GetFakeDuckActive() -- Line: 4; upvalues: u17 (ref)
+    local v1 = false
+
+    if u17.FakeDuck == true then
+        v1 = u17.FakeDuckActive == true
+    end
+
+    return v1
+end
+
+function u17.SetBodyYawEnabled(a1) -- Line: 4; upvalues: u17 (ref), u2058 (val), u2795 (ref)
+    u17.BodyYaw = a1 == true
+    u2058.SetBodyYawEnabled(a1)
+    u2795()
+end
+
+function u17.GetBodyYawEnabled() -- Line: 4; upvalues: u2058 (val)
+    return u2058.GetBodyYawEnabled()
+end
+
+function u17.SetBodyYawInverter(a1) -- Line: 4; upvalues: u17 (ref), u2058 (val), u2795 (ref)
+    u17.BodyYawInverter = a1 == true
+    u2058.SetBodyYawInverter(a1)
+    u2795()
+end
+
+function u17.GetBodyYawInverter() -- Line: 4; upvalues: u2058 (val)
+    return u2058.GetBodyYawInverter()
+end
+
+function u17.SetBodyYawLeftLimit(a1) -- Line: 4; upvalues: u17 (ref), u2058 (val), u2795 (ref)
+    local v1 = math.clamp(math.floor(a1 or 84), 0, 84)
+    u17.BodyYawLeftLimit = v1
+
+    u2058.SetBodyYawLimits(v1, u17.BodyYawRightLimit or 84)
+    u2795()
+end
+
+function u17.GetBodyYawLeftLimit() -- Line: 4; upvalues: u2058 (val)
+    return (u2058.GetBodyYawLimits())
+end
+
+function u17.SetBodyYawRightLimit(a1) -- Line: 4; upvalues: u17 (ref), u2058 (val), u2795 (ref)
+    local v1 = math.clamp(math.floor(a1 or 84), 0, 84)
+    u17.BodyYawRightLimit = v1
+
+    u2058.SetBodyYawLimits(u17.BodyYawLeftLimit or 84, v1)
+    u2795()
+end
+
+function u17.GetBodyYawRightLimit() -- Line: 4; upvalues: u2058 (val)
+    local v1
+    _, v1 = u2058.GetBodyYawLimits()
+
+    return v1
+end
+
+function u17.SetBodyYawFreestanding(a1) -- Line: 4; upvalues: u17 (ref), u2058 (val)
+    u17.BodyYawFreestanding = a1 == true
+    u2058.SetFreestanding(a1)
+
+    if not a1 then
+        if u17.BodyYawFreestandingMode == "Off" or not u17.BodyYaw then
+            u17.FreestandingInverter = nil
+            u17.FreestandingYaw = nil
+            u2058.State.FreestandingInverter = nil
+            u2058.State.FreestandingYaw = nil
+        end
+    end
+end
+
+function u17.GetBodyYawFreestanding() -- Line: 4; upvalues: u2058 (val)
+    return u2058.GetFreestanding()
+end
+
+function u17.SetBodyYawFreestandingMode(a1) -- Line: 4; upvalues: u17 (ref), u2058 (val)
+    u17.BodyYawFreestandingMode = a1 or "Off"
+    u2058.SetFreestandingMode(a1)
+
+    if a1 == "Off" and not u17.BodyYawFreestanding then
+        u17.FreestandingInverter = nil
+        u2058.State.FreestandingInverter = nil
+    end
+end
+
+function u17.GetBodyYawFreestandingMode() -- Line: 4; upvalues: u2058 (val)
+    return u2058.GetFreestandingMode()
+end
+
+function u17.SetFreestandingDisableModifiers(a1) -- Line: 4; upvalues: u17 (ref), u2058 (val)
+    u17.FreestandingDisableModifiers = a1 == true
+    u2058.SetFreestandingDisableModifiers(a1)
+end
+
+function u17.GetFreestandingDisableModifiers() -- Line: 4; upvalues: u2058 (val)
+    return u2058.GetFreestandingDisableModifiers()
+end
+
+function u17.SetBodyYawOptions(a1) -- Line: 4; upvalues: u17 (ref), u2058 (val)
+    if typeof(a1) == "table" then
+        u17.BodyYawOptions = {
+            Jitter = a1.Jitter == true,
+            RandomizeJitter = a1["Randomize Jitter"] == true,
+            AntiBruteforce = a1["Anti bruteforce"] == true,
+            AvoidOverlap = a1["Avoid Overlap"] == true,
+        }
+        u2058.SetBodyYawOptions(u17.BodyYawOptions)
+    end
+end
+
+function u17.GetBodyYawOptions() -- Line: 4; upvalues: u2058 (val)
+    local v1 = u2058.GetBodyYawOptions()
+    return {
+        Jitter = v1.Jitter == true,
+        ["Randomize Jitter"] = v1.RandomizeJitter == true,
+        ["Anti bruteforce"] = v1.AntiBruteforce == true,
+        ["Avoid Overlap"] = v1.AvoidOverlap == true,
+    }
+end
+
+function u17.GetBodyYawOptionsList() -- Line: 4; upvalues: u17 (ref)
+    local v1 = {}
+    local BodyYawOptions = u17.BodyYawOptions or {}
+
+    if BodyYawOptions.Jitter then
+        table.insert(v1, "Jitter")
+    end
+
+    if BodyYawOptions.RandomizeJitter then
+        table.insert(v1, "Randomize Jitter")
+    end
+
+    if BodyYawOptions.AntiBruteforce then
+        table.insert(v1, "Anti bruteforce")
+    end
+
+    if BodyYawOptions.AvoidOverlap then
+        table.insert(v1, "Avoid Overlap")
+    end
+
+    return v1
+end
+
+function u17.TriggerAntiBruteforce() -- Line: 4; upvalues: u17 (ref)
+    local BodyYawOptions = u17.BodyYawOptions
+
+    if u17.BodyYaw and BodyYawOptions and BodyYawOptions.AntiBruteforce then
+        local v1 = os.clock()
+
+        if v1 - (u17.BodyYawAntiBruteforceLastHitTime or 0) < 0.25 then
+            return
+        end
+
+        u17.BodyYawAntiBruteforceLastHitTime = v1
+        u17.BodyYawAntiBruteforceInvert = not (u17.BodyYawAntiBruteforceInvert == true)
+    end
+end
+
+function u17.SetResolverEnabled(a1) -- Line: 4; upvalues: u17 (ref), u2061 (val)
+    u17.Resolver = a1 == true
+
+    if u2061 and u2061.SetResolverEnabled then
+        u2061.SetResolverEnabled(a1)
+    end
+end
+
+function u17.GetResolverEnabled() -- Line: 4; upvalues: u2061 (val), u17 (ref)
+    if u2061 and u2061.GetResolverEnabled then
+        return u2061.GetResolverEnabled()
+    end
+
+    return u17.Resolver == true
+end
+
+function u17.SetResolverMode(a1) -- Line: 4; upvalues: u17 (ref), u2061 (val)
+    u17.ResolverMode = a1 or "Brute-force"
+
+    if u2061 and u2061.SetResolverMode then
+        u2061.SetResolverMode(a1)
+    end
+end
+
+function u17.GetResolverMode() -- Line: 4; upvalues: u2061 (val), u17 (ref)
+    if u2061 and u2061.GetResolverMode then
+        return u2061.GetResolverMode()
+    end
+
+    return u17.ResolverMode or "Brute-force"
+end
+
+function u17.SetResolverMissLimit(a1) -- Line: 4; upvalues: u17 (ref), u2061 (val)
+    local v1 = math.clamp(math.floor(a1 or 2), 1, 5)
+    u17.ResolverMissLimit = v1
+
+    if u2061 and u2061.SetResolverMissLimit then
+        u2061.SetResolverMissLimit(v1)
+    end
+end
+
+function u17.GetResolverMissLimit() -- Line: 4; upvalues: u2061 (val), u17 (ref)
+    if u2061 and u2061.GetResolverMissLimit then
+        return u2061.GetResolverMissLimit()
+    end
+
+    return u17.ResolverMissLimit or 2
+end
+
+function u17.SetResolverBaimAfterMisses(a1) -- Line: 4; upvalues: u17 (ref), u2061 (val)
+    local v1 = math.clamp(math.floor(a1 or 0), 0, 5)
+    u17.ResolverBaimAfterMisses = v1
+
+    if u2061 and u2061.SetResolverBaimAfterMisses then
+        u2061.SetResolverBaimAfterMisses(v1)
+    end
+end
+
+function u17.GetResolverBaimAfterMisses() -- Line: 4; upvalues: u2061 (val), u17 (ref)
+    if u2061 and u2061.GetResolverBaimAfterMisses then
+        return u2061.GetResolverBaimAfterMisses()
+    end
+
+    return u17.ResolverBaimAfterMisses or 2
+end
+
+u67 = da.LocalInventory or require(u1748:WaitForChild("ax")).New(9)
+da.LocalInventory = u67
+u2514.localInventory = u67
+
+if not u67:GetItem(3) then
+    u67:SetItem(
+        3,
+        {
+            Id = "Knife",
+            Name = "Knife",
+            Slot = 3,
+            Category = "Melee",
+            Ammo = 0,
+            Reserve = 0,
+        }
+    )
+end
+
+if u67:GetEquippedSlot() == 0 then
+    u67:EquipSlot(3)
+end
+
+local Characters = workspace:WaitForChild("Characters")
+u17.FsRaycastParams = RaycastParams.new()
+u17.FsRaycastParams.FilterType = Enum.RaycastFilterType.Exclude
+u17.FsRaycastParams.RespectCanCollide = false
+u17.FsRaycastParams.IgnoreWater = true
+
+do
+    local v16 = workspace:FindFirstChild("GhostFolder")
+
+    if not v16 then
+        v16 = Instance.new("Folder")
+        v16.Name = "GhostFolder"
+        v16.Parent = workspace
+    end
+
+    local v17 = {Characters, v16}
+    local v18 = workspace:FindFirstChild("fe")
+
+    if v18 then
+        table.insert(v17, v18)
+    end
+
+    v18 = workspace:FindFirstChild("BulletHoles")
+
+    if v18 then
+        table.insert(v17, v18)
+    end
+
+    v18 = workspace:FindFirstChild("PlayerChams")
+
+    if v18 then
+        table.insert(v17, v18)
+    end
+
+    v18 = CurrentCamera:FindFirstChild("VMTempStorag
+13:16:39 -- [PB ALWAYS RESOLVE V4] --- RELATED RESOLVER CONTEXT StarterPlayer.StarterPlayerScripts.cf #6 keys=CalculateFreestanding range=58402-61229 ---
+13:16:39 -- [PB ALWAYS RESOLVE V4] alse
+
+                    if Attribute_2 ~= "None" then
+                        v1 = false
+
+                        if Attribute_2 ~= "" then
+                            v1 = Attribute_2 == Attribute
+                        end
+                    end
+                end
+
+                return v1
+            end
+
             return false
         end
 
-        if not GameStats then
+        return false
+    end
+
+    function u17.GetAtTargetsYaw(a1, a2, a3)
+        -- Line: 4
+        -- upvalues: u2058 (val), u17 (ref), u3189 (val), u3134 (ref), at (val), da (val), u3176 (val), u3184 (val)
+        local v1, v2 = u2058.GetAtTargetsYaw(a1, a2, a3, u17.CurrentRagebotTargetSlot, u3189, u3134, at, da.IsDead, da.Health, u3176, u3184, u17.TargetSelection)
+
+        if v2 then
+            u17.CurrentRagebotTargetSlot = nil
+        end
+
+        return v1
+    end
+
+    function u17.CalculateFreestanding(a1, a2, a3, a4, a5)
+        -- Line: 4
+        -- upvalues: u2058 (val), u17 (ref), u3189 (val), u3134 (ref), u3176 (val), u3184 (val), da (val)
+        local CalculateFreestanding = u2058.CalculateFreestanding
+        local FsRaycastParams = u17.FsRaycastParams
+        local CurrentRagebotTargetSlot = u17.CurrentRagebotTargetSlot
+        local v1 = u3134
+        local IsDead = da.IsDead
+        local Health = da.Health
+        local v2 = u17.BodyYawFreestanding == true
+        local v3 = true
+
+        if u17.BodyYaw ~= true then
+            v3 = u2058.IsBodyYawActive()
+        end
+
+        return CalculateFreestanding(a1, a2, a3, a4, a5, FsRaycastParams, CurrentRagebotTargetSlot, u3189, v1, u3176, u3184, IsDead, Health, v2, v3, u17.BodyYawFreestandingMode or "Off", u17.CurrentLocalAntiAimPitch, u17.BodyYawLeftLimit, u17.BodyYawRightLimit, u17.GetAtTargetsYaw)
+    end
+
+    local u3211 = {
+        Knife = "KnifeAttack",
+        HE = "HEThrow",
+        Molotov = "MolotovThrow",
+        Zeus = "ZeusShoot",
+        C4 = "C4Plant",
+    }
+    local u3212 = {Knife = "KnifeInspect", Zeus = "ZeusInspect", C4 = "C4Inspect"}
+    local u1586 = {}
+    local v20 = nil
+    local v21 = nil
+
+    for i6, i7 in eh.Weapons, v20, v21 do
+        v1 = i7.Animations
+
+        if v1 then
+            if not u3211[i6] and v1.Shoot then
+                u3211[i6] = v1.Shoot
+            end
+
+            if not u3212[i6] and v1.Inspect then
+                u3212[i6] = v1.Inspect
+            end
+
+            if not u1586[i6] and v1.Reload then
+                u1586[i6] = v1.Reload
+            end
+        end
+    end
+
+    local u1266 = {}
+    local u1267 = false
+    local u1268 = 0
+    local u1269 = 0
+    local u1270 = false
+    local u1271 = 0
+    local u1272 = 0
+    local u1273 = false
+    local u1274 = 0
+    local u1275 = 0
+
+    function da.GetEquippedItem() -- Line: 4; upvalues: u67 (ref)
+        if u67 then
+            return (u67:GetEquippedItem())
+ 
+13:16:39 -- [PB ALWAYS RESOLVE V4] RELATED_CONTEXTS_OMITTED StarterPlayer.StarterPlayerScripts.cf count=18
+13:16:39 -- [PB ALWAYS RESOLVE V4] PROGRESS 3/172 Players.ink_lov2.PlayerScripts.dg label=live-round-and-vote-ui
+13:16:39 -- [PB ALWAYS RESOLVE V4] PROGRESS 4/172 ReplicatedStorage.SharedEngine.bb.er label=ragebot-target-and-hitchance-solver
+13:16:39 -- [PB ALWAYS RESOLVE V4] RELATED_HIT ReplicatedStorage.SharedEngine.bb.er bytes=97605 resolverHits=34
+13:16:39 -- [PB ALWAYS RESOLVE V4] --- RESOLVER CONTEXT ReplicatedStorage.SharedEngine.bb.er #1 keys=Freestanding range=23695-25895 ---
+13:16:39 -- [PB ALWAYS RESOLVE V4]                 elseif not (v26 <= v10) then
+                                            break
+                                        else
+                                            dispatch2 = 62
+                                        end
+                                    elseif dispatch2 < 65 then
+                                        dispatch2 = if dispatch2 < 64 then
+                                            if v9 ~= nil then 67 else 64
+                                        else
+                                            if a17 == true then 67 else 65
+                                    elseif dispatch2 < 66 then
+                                        dispatch2 = if not hvhCombat then 85 else 66
+                                    elseif dispatch2 < 67 then
+                                        dispatch2 = if hvhCombat.Freestanding ~= true then 85 else 67
+                                    else
+                                        v22 = worldBulletRaycast(a2, v19 * (v26 - 0.2))
+                                        dispatch2 = if not v22 then 85 else 68
+                                    end
+                                elseif dispatch2 < 73 then
+                                    dispatch2 = if dispatch2 < 70 then
+                                        if dispatch2 < 69 then
+                                            if not (v22.Distance < v26 - 0.35) then 85 else 69
+                                        else
+                                            if a17 ~= true then 84 else 70
+                                    else
+                                        if dispatch2 < 71 then
+                                            if not hvhCombat then 84 else 71
+                                        else
+                                            if dispatch2 < 72 then
+                                                if hvhCombat.Awall then 73 else 72
+                                            else
+                                                if not hvhCombat.Autowall then 84 else 73
+                                elseif dispatch2 < 76 then
+                                    dispatch2 = if dispatch2 < 74 then
+             
+13:16:39 -- [PB ALWAYS RESOLVE V4] --- RESOLVER CONTEXT ReplicatedStorage.SharedEngine.bb.er #2 keys=resolve range=37949-40149 ---
+13:16:39 -- [PB ALWAYS RESOLVE V4]     if dispatchExit then
+                        break
+                    end
+                end
+
+                if not dispatchExit then end
+
+                dispatch = 145
+            end
+        elseif dispatch < 53 then
+            v14 = not (dispatch < 52)
+            dispatch = 53
+        elseif dispatch < 54 then
+            dispatch = if not v14 then 55 else 54
+        else
+            v15 = math.ceil(Hitchance * (u101 / 100))
+            dispatch = 56
+        end
+    end
+end
+
+u93.LastCycleSlotId = 0
+
+function u93.GetTarget(a1, a2, a3, a4, a5, a6, a7, a8)
+    -- Line: 4
+    -- upvalues: u74 (val), identity (val), e (val), u92 (val), I (val), sqrt (val), u44 (val), u93 (val), u171 (val)
+    -- upvalues: u177 (val), u203 (val), u83 (val), u19 (val)
+    local ExtendedAngle, TargetSelection, animCode, count, crouching, pitch, pos, resolvedSpeed, twist, v1, v2, v3,
+        v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26,
+        v27, v28, v29, v30, v31, v32, v33, v34, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45, yaw
+    local solverCtx = u74.solverCtx
+
+    if not solverCtx then
+        return nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, 0, 0, 0, false, false
+    end
+
+    local Overrides = u74.Overrides
+    local slotToCollide = solverCtx.slotToCollide
+    local v46 = solverCtx.getLocalCollide()
+    local isTeammate = solverCtx.isTeammate
+    local isProtected = solverCtx.isProtected
+    local remoteVisualRigs = solverCtx.remoteVisualRigs
+    local remotePrevPositions = solverCtx.remotePrevPositions
+    local remoteAnimControllers = solverCtx.remoteAnimControllers
+    local hvhCombat = solverCtx.hvhCombat
+    local clientState = solverCtx.clientState
+    local u41 = solverCtx.camYaw()
+    local u44_2 = solverCtx.camPitch()
+    local u2934 = nil
+    local u2670 = nil
+    local u47 = 999
+    local u2805 = 999999999
+    local u3001 = -1
+    local u50 = 999999999
+    local u3004 = -1
+    local u52 = 999999999
+    local u2989 = nil
+    local Hitboxes = if not Overrides.Hitboxes then
+        hvhCombat and hvhCombat.Hitparts
+    else
+        Overrides.Hitboxes
+
+    if Overrides.TargetSe
+13:16:39 -- [PB ALWAYS RESOLVE V4] --- RESOLVER CONTEXT ReplicatedStorage.SharedEngine.bb.er #3 keys=GetResolve,resolve,Resolver range=71127-75465 ---
+13:16:39 -- [PB ALWAYS RESOLVE V4]                                   clientState.Yaw[i]
+                                v32 = if not clientState then
+                                    0
+                                else
+                                    if not clientState.Pitch then
+                                        0
+                                    else
+                                        if not clientState.Pitch[i] then
+                                            0
+                                        else
+                                            clientState.Pitch[i]
+                                v33 = if not clientState then
+                                    nil
+                                else
+                                    if not clientState.Twist then nil else clientState.Twist[i]
+                                v34, v35 = u83.GetResolvedEnemyYaw(i, v30, v31, v27, a1, v33)
+                                v36 = u83.GetResolvedEnemyPitch(i, v32)
+                                ExtendedAngle = v28 and v28.ExtendedAngle or 0
+
+                                if not v28 then
+                                    v43, v44, v45, v1, v2, v3 = u44.EvaluateR6Transforms(v27, v34, v36, false, 0, nil, v35, 0, ExtendedAngle)
+                                else
+                                    v43, v44, v45, v1, v2, v3 = v28:EvaluateWorldTransforms(v27, v34, v35, v36)
+                                end
+
+                                v37 = v43
+                                v38 = v44
+                                v39 = v45
+                                v40 = v1
+                                v41 = v2
+                                v42 = v3
+                                u83_2 = (u92.IsSafePointForced(i))
+                                u84 = (u92.IsSafePointPreferred(i))
+                                resolvedSpeed = 0
+                                v44 = u74.ResolverState[i]
+
+                                if not v44 then
+                                    if remotePrevPositions[j] then
+                                        v33 = v27 - remotePrevPositions[j]
+                                        v32 = v33.X * v33.X + v33.Z * v33.Z
+
+                                        if v32 > 0.04 then
+                                            resolvedSpeed = sqrt(v32) * 64
+                                        end
+                                    end
+                                elseif v44.resolvedSpeed then
+                                    resolvedSpeed = v44.resolvedSpeed
+                                elseif remotePrevPositions[j] then
+                                    v33 = v27 - remotePrevPositions[j]
+                                    v32 = v33.X * v33.X + v33.Z * v33.Z
+
+                                    if v32 > 0.04 then
+                                        resolvedSpeed = sqrt(v32) * 64
+                                    end
+                                end
+
+                                u85 = resolvedSpeed > 1.2
+
+                                if not u85 then
+                                    v44 = if not v35 then
+                                        -1.0122909661567112
+                                    else
+                                        if not (0.05 < (math.abs(v35))) then
+                                            -1.0122909661567112
+                                        else
+                                            -v35
+                                    v43 = u74.NormalizeAngle(v31 - v44)
+
+                                    if not v28 then
+                                        v45, v1, v2, v3, v4, v5 = u44.EvaluateR6Transforms(v27, v43, v36, false, 0, nil, v44, 0, ExtendedAngle)
+                                        u92_2 = v45
+                                        u93_2 = v1
+                                        u94 = v2
+                                        u95 = v3
+                                        u96 = v4
+                                        u97 = v5
+                                        v45, v1, v2, v3, v4, v5 = u44.EvaluateR6Transforms(v27, v31, v36, false, 0, nil, 0, 0, ExtendedAngle)
+                                    else
+                                        v45, v1, v2, v3, v4, v5 = v28:EvaluateWorldTransforms(v27, v43, v44, v36)
+                       
+13:16:39 -- [PB ALWAYS RESOLVE V4] --- RESOLVER CONTEXT ReplicatedStorage.SharedEngine.bb.er #4 keys=GetResolve range=79544-81850 ---
+13:16:39 -- [PB ALWAYS RESOLVE V4]                        v7 = v7
+
+                                        for k = 1, v7 do
+                                            v42 = v4.GetEntryFromLatest(v3, k)
+
+                                            if not v42 then
+                                                break
+                                            end
+
+                                            pos = v42.pos
+                                            yaw = v42.yaw
+                                            pitch = v42.pitch
+                                            twist = v42.twist
+                                            crouching = v42.crouching
+                                            animCode = v42.animCode
+                                            v42 = u74.NormalizeAngle(yaw - twist)
+                                            v9, v10 = u83.GetResolvedEnemyYaw(i, v42, yaw, pos, a1, twist)
+                                            v11 = u83.GetResolvedEnemyPitch(i, pitch)
+                                            v12 = v10 or twist
+                                            v13 = clientState
+                                                and clientState.Weapon and clientState.Weapon[i]
+                                                or 0
+                                            v14, v15, v16, v17, v18, v19 = u44.EvaluateR6Transforms(pos, v9, v11, crouching, animCode, v6, v12, v13, ExtendedAngle)
+                                            u86 = v14
+                                            u87 = v15
+                                            u88 = v16
+                                            u89 = v17
+                                            u90 = v18
+                                            u91 = v19
+                                            u104 = v9
+
+                                            if not u85 then
+                                                v10 = if not v12 then
+                                                    -1.0122909661567112
+                                                else
+                                                    if not (0.05 < (math.abs(v12))) then
+                                                        -1.0122909661567112
+                                                    else
+                           
+13:16:39 -- [PB ALWAYS RESOLVE V4] --- RESOLVER CONTEXT ReplicatedStorage.SharedEngine.bb.er #5 keys=GetResolve,resolve,Resolver range=83880-87798 ---
+13:16:39 -- [PB ALWAYS RESOLVE V4] Frame:ToOrientation()
+                    v31 = if not clientState then
+                        v30
+                    else
+                        if not clientState.Yaw then
+                            v30
+                        else
+                            if not clientState.Yaw[i] then v30 else clientState.Yaw[i]
+                    v32 = if not clientState then
+                        0
+                    else
+                        if not clientState.Pitch then
+                            0
+                        else
+                            if not clientState.Pitch[i] then 0 else clientState.Pitch[i]
+                    v33 = if not clientState then
+                        nil
+                    else
+                        if not clientState.Twist then nil else clientState.Twist[i]
+                    v34, v35 = u83.GetResolvedEnemyYaw(i, v30, v31, v27, a1, v33)
+                    v36 = u83.GetResolvedEnemyPitch(i, v32)
+                    ExtendedAngle = v28 and v28.ExtendedAngle or 0
+
+                    if not v28 then
+                        v43, v44, v45, v1, v2, v3 = u44.EvaluateR6Transforms(v27, v34, v36, false, 0, nil, v35, 0, ExtendedAngle)
+                    else
+                        v43, v44, v45, v1, v2, v3 = v28:EvaluateWorldTransforms(v27, v34, v35, v36)
+                    end
+
+                    v37 = v43
+                    v38 = v44
+                    v39 = v45
+                    v40 = v1
+                    v41 = v2
+                    v42 = v3
+                    u83_2 = (u92.IsSafePointForced(i))
+                    u84 = (u92.IsSafePointPreferred(i))
+                    resolvedSpeed = 0
+                    v44 = u74.ResolverState[i]
+
+                    if not v44 then
+                        if remotePrevPositions[j] then
+                            v33 = v27 - remotePrevPositions[j]
+                            v32 = v33.X * v33.X + v33.Z * v33.Z
+
+                            if v32 > 0.04 then
+                                resolvedSpeed = sqrt(v32) * 64
+                            end
+                        end
+                    elseif v44.resolvedSpeed then
+                        resolvedSpeed = v44.resolvedSpeed
+                    elseif remotePrevPositions[j] then
+                        v33 = v27 - remotePrevPositions[j]
+                        v32 = v33.X * v33.X + v33.Z * v33.Z
+
+                        if v32 > 0.04 then
+                            resolvedSpeed = sqrt(v32) * 64
+                        end
+                    end
+
+                    u85 = resolvedSpeed > 1.2
+
+                    if not u85 then
+                        v44 = if not v35 then
+                            -1.0122909661567112
+                        else
+                            if not (0.05 < (math.abs(v35))) then -1.0122909661567112 else -v35
+                        v43 = u74.NormalizeAngle(v31 - v44)
+
+                        if not v28 then
+                            v45, v1, v2, v3, v4, v5 = u44.EvaluateR6Transforms(v27, v43, v36, false, 0, nil, v44, 0, ExtendedAngle)
+                            u92_2 = v45
+                            u93_2 = v1
+                            u94 = v2
+                            u95 = v3
+                            u96 = v4
+                            u97 = v5
+                            v45, v1, v2, v3, v4, v5 = u44.EvaluateR6Transforms(v27, v31, v36, false, 0, nil, 0, 0, ExtendedAngle)
+                        else
+                            v45, v1, v2, v3, v4, v5 = v28:EvaluateWorldTransforms(v27, v43, v44, v36)
+                            u92_2 = v45
+                            u93_2 = v1
+                            u94 = v2
+                            u95 = v3
+                            u96 = v4
+                            u97 = v5
+                            v45, v1, v2, v3, v4, v5 = v28:EvaluateWorldTransforms(v27, v31, 0, v36)
+                        end
+
+13:16:39 -- [PB ALWAYS RESOLVE V4] RELATED_CONTEXTS_OMITTED ReplicatedStorage.SharedEngine.bb.er count=1
+13:16:39 -- [PB ALWAYS RESOLVE V4] PROGRESS 5/172 ReplicatedStorage.SharedEngine.bb.fr label=combat-solver-sibling
+13:16:39 -- [PB ALWAYS RESOLVE V4] RELATED_HIT ReplicatedStorage.SharedEngine.bb.fr bytes=29158 resolverHits=13
+13:16:39 -- [PB ALWAYS RESOLVE V4] --- RESOLVER CONTEXT ReplicatedStorage.SharedEngine.bb.fr #1 keys=Resolve range=365-2565 ---
+13:16:39 -- [PB ALWAYS RESOLVE V4] d("SharedEngine")
+else
+    Parent = script.Parent.Parent
+
+    if not Parent then
+        Parent = ReplicatedStorage_2:WaitForChild("SharedEngine")
+    end
+end
+
+local u40 = require(script.Parent:WaitForChild("c"))
+local u49 = require(script.Parent:WaitForChild("bu"))
+local u50 = {}
+local u51 = nil
+local u52 = nil
+local u53 = 0
+local u54 = 0
+local u55 = {}
+local u56 = nil
+
+local function Z() -- Line: 4; upvalues: u56 (ref), Parent (val)
+    if u56 == nil then
+        local p = Parent and Parent:FindFirstChild("p")
+
+        if p and p:IsA("ModuleScript") then
+            local success, err = pcall(require, p)
+
+            if success then
+                u56 = err
+            end
+        end
+    end
+
+    return u56
+end
+
+function u50.SetSlotMappings(a1, a2) -- Line: 4; upvalues: u51 (ref), u52 (ref)
+    u51 = a1
+    u52 = a2
+end
+
+function u50.ResolveSlotId(a1) -- Line: 4; upvalues: u40 (val), u15 (val), u51 (ref), u52 (ref)
+    if type(a1) == "number" then
+        if a1 >= 0 and a1 <= u40.MAX_SLOTS then
+            return a1
+        end
+
+        return nil
+    end
+
+    if type(a1) == "string" then
+        local v1 = tonumber(a1)
+
+        if v1 and v1 >= 0 and v1 <= u40.MAX_SLOTS then
+            return v1
+        end
+
+        v1 = u15:FindFirstChild(a1)
+
+        if v1 then
+            a1 = v1
+        end
+    end
+
+    if typeof(a1) == "Instance" then
+        local Attribute = a1:GetAttribute("SlotId")
+
+        if type(Attribute) == "number" and Attribute >= 0 and Attribute <= u40.MAX_SLOTS then
+            return Attribute
+        end
+
+        if not a1:IsA("Player") then
+            if a1:IsA("Model") then
+                local Collide = a1:FindFirstChild("Collide")
+
+                if Collide and Collide:IsA("BasePart") then
+                    local Attribute_2 = Collide:GetAttribute("SlotId")
+
+                    if type(Attribute_2) == "number"
+                        and Attribute_2 >= 0
+                        and Attribute_2 <= u40.MAX_SLOTS then
+                        return Attribute_2
+                    end
+
+                    if u52 and u52[Collide] ~= nil then
+                        return u52[Collide]
+                    end
+                end
+
+     
+13:16:39 -- [PB ALWAYS RESOLVE V4] --- RESOLVER CONTEXT ReplicatedStorage.SharedEngine.bb.fr #2 keys=Resolve,Resolver range=4467-10965 ---
+13:16:39 -- [PB ALWAYS RESOLVE V4] al), u50 (val)
+    local v1
+
+    if not a1 then
+        return false
+    end
+
+    if typeof(a1) == "Instance" then
+        if a1:GetAttribute("Protected") == true then
             return true
         end
 
-        local v1 = GameStats:GetAttribute("State")
-        local v2 = GameStats:GetAttribute("BuyTime") or 0
-
-        if v1 ~= "Warmup" and v1 ~= "Preparation" then
-            return v2 > 0
+        if a1:IsA("Player") then
+            return a1:GetAttribute("Protected") == true
         end
 
-        return true
-    end
+        if a1:IsA("Model") then
+            v1 = u15:FindFirstChild(a1.Name)
 
-    local function Xd(a1, a2)
-        -- Line: 4
-        -- upvalues: LocalPlayer (upval), u279 (upval), u130 (upval), u290 (upval), TextLabel (val), TextLabel_2 (val)
-        -- upvalues: u320 (val), GameStats (val), u69 (upval), u83 (upval)
-        local Description, HorizontalIcon, ImageButton, ImageLabel, ShopIndex, TextLabel_3, TextLabel_4, u54, v1, v2
-
-        if a2.Id ~= "G3SG1"
-            and a2.Id ~= "Tec9"
-            and a2.Id ~= "AWP"
-            and a2.Id ~= "R8" then
-            ShopIndex = a2.ShopIndex or a2.Index or 1
-            Description = a2.Description
-
-            if not Description then
-                Description = a2.Desc
-
-                if not Description then
-                    Description = "(â—£_â—¢)"
-                end
+            if v1 and v1:GetAttribute("Protected") == true then
+                return true
+            end
+        elseif a1:IsA("BasePart") and a1.Parent then
+            if a1.Parent:GetAttribute("Protected") == true then
+                return true
             end
 
-            HorizontalIcon = a2.HorizontalIcon
+            v1 = u15:FindFirstChild(a1.Parent.Name)
 
-            if not HorizontalIcon then
-                HorizontalIcon = a2.Icon
-
-                if not HorizontalIcon then
-                    HorizontalIcon = ""
-                end
-            end
-
-            ImageButton = Instance.new("ImageButton")
-   
-13:10:14 -- [PB MOD TRACE V3] --- CONTEXT Players.ink_lov2.PlayerScripts.dg #2 keys=Preparation range=112452-114412 ---
-13:10:14 -- [PB MOD TRACE V3] (function() -- Line: 4; upvalues: ImageButton (val), u54 (val)
-                ImageButton.BackgroundColor3 = Color3.fromRGB(31, 31, 31)
-                u54.Transparency = 0.8
-            end)
-
-            ImageButton.MouseButton1Click:Connect(function()
-                -- Line: 4
-                -- upvalues: LocalPlayer (upval), GameStats (upval), a2 (val), u69 (upval), u83 (upval)
-                local v1
-                local v2 = LocalPlayer:GetAttribute("InBuyZone") == true
-
-                if not v2 then
-                    v1 = false
-                elseif GameStats then
-                    v2 = GameStats:GetAttribute("State")
-                    local v3 = GameStats:GetAttribute("BuyTime") or 0
-                    v1 = if v2 == "Warmup" then true else if v2 ~= "Preparation" then v3 > 0 else true
-                else
-                    v1 = true
-                end
-
-                if not v1 then
-                    return
-                end
-
-                v2 = a2.Id
-
-                if v2 == "HE Grenade" then
-                    v2 = "HE"
-                end
-
-                if v2 == "Zeus x27" then
-                    v2 = "Zeus"
-                end
-
-                if v2 ~= "Zeus" and v2 ~= "HE" and v2 ~= "Molotov" then
-                    if a2.Price <= (LocalPlayer:GetAttribute("Cash") or 16000) then
-                        if v2 == "Zeus" or v2 == "HE" or v2 == "Molotov" then
-                            if not u69.RoundPurchasedItems then
-                                u69.RoundPurchasedItems = {}
-                            end
-
-                            u69.RoundPurchasedItems[v2] = true
-                        end
-
-                        u83.SendBuy(a2.Id)
-                    end
-
-                    return
-                end
-
-                if u69.RoundPurchasedItems and u69.RoundPurchasedItems[v2] == true then
-                    return
-                end
-
-                if a2.Price <= (LocalPlayer
-13:10:14 -- [PB MOD TRACE V3] --- CONTEXT Players.ink_lov2.PlayerScripts.dg #3 keys=Preparation range=118828-120788 ---
-13:10:14 -- [PB MOD TRACE V3] rue
-        end)
-
-        ImageButton.MouseLeave:Connect(function() -- Line: 4; upvalues: ImageButton (val), u54 (val)
-            ImageButton.BackgroundColor3 = Color3.fromRGB(31, 31, 31)
-            u54.Transparency = 0.8
-        end)
-
-        ImageButton.MouseButton1Click:Connect(function()
-            -- Line: 4
-            -- upvalues: LocalPlayer (upval), GameStats (upval), a2 (val), u69 (upval), u83 (upval)
-            local v1
-            local v2 = LocalPlayer:GetAttribute("InBuyZone") == true
-
-            if not v2 then
-                v1 = false
-            elseif GameStats then
-                v2 = GameStats:GetAttribute("State")
-                local v3 = GameStats:GetAttribute("BuyTime") or 0
-                v1 = if v2 == "Warmup" then true else if v2 ~= "Preparation" then v3 > 0 else true
-            else
-                v1 = true
-            end
-
-            if not v1 then
-                return
-            end
-
-            v2 = a2.Id
-
-            if v2 == "HE Grenade" then
-                v2 = "HE"
-            end
-
-            if v2 == "Zeus x27" then
-                v2 = "Zeus"
-            end
-
-            if v2 ~= "Zeus" and v2 ~= "HE" and v2 ~= "Molotov" then
-                if a2.Price <= (LocalPlayer:GetAttribute("Cash") or 16000) then
-                    if v2 == "Zeus" or v2 == "HE" or v2 == "Molotov" then
-                        if not u69.RoundPurchasedItems then
-                            u69.RoundPurchasedItems = {}
-                        end
-
-                        u69.RoundPurchasedItems[v2] = true
-                    end
-
-                    u83.SendBuy(a2.Id)
-                end
-
-                return
-            end
-
-            if u69.RoundPurchasedItems and u69.RoundPurchasedItems[v2] == true then
-                return
-            end
-
-            if a2.Price <= (LocalPlayer:GetAttribute("Cash") or 16000) then
-                if v2 == "Zeus" or v2 == "HE" or v2 == "Molotov" then
-         
-13:10:14 -- [PB MOD TRACE V3] --- CONTEXT Players.ink_lov2.PlayerScripts.dg #4 keys=Preparation range=121146-126934 ---
-13:10:14 -- [PB MOD TRACE V3]     end
-
-    for k, n in v8.Pistols do
-        Xd(v4, n)
-    end
-
-    for m, i5 in v8.Rifles do
-        Xd(v5, i5)
-    end
-
-    for i6, i7 in v8.Grenades do
-        Xd(v6, i7)
-    end
-
-    local function Xf() -- Line: 4; upvalues: GameStats (val), u119 (val), u279 (upval), u489 (upval), u490 (upval)
-        if not GameStats then
-            u119.Text = "Buy Time Remaining <font transparency=\"0\" weight=\"Bold\">âˆž</font>"
-            return
-        end
-
-        local v1 = GameStats:GetAttribute("State")
-        local v2 = GameStats:GetAttribute("BuyTime") or 0
-
-        if v1 == "Warmup" then
-            u119.Text = "Warmup <font transparency=\"0\" weight=\"Bold\">BUY OPEN</font>"
-            u119.TextColor3 = u279
-
-            return
-        end
-
-        if v1 ~= "Preparation" and not (v2 > 0) then
-            u119.Text = "Buy Time <font transparency=\"0\" weight=\"Bold\">EXPIRED</font>"
-            u119.TextColor3 = Color3.fromRGB(255, 75, 75)
-
-            if u489 and u490 then
-                u490(false)
-            end
-
-            return
-        end
-
-        local v3 = math.max(0, (math.floor(v2)))
-        u119.Text = string.format("Buy Time Remaining <font transparency=\"0\" weight=\"Bold\">%02d:%02d</font>", math.floor(v3 / 60), v3 % 60)
-        u119.TextColor3 = if not (v3 <= 5) then u279 else Color3.fromRGB(255, 75, 75)
-    end
-
-    if GameStats then
-        (GameStats:GetAttributeChangedSignal("BuyTime")):Connect(Xf)
-
-        ;(GameStats:GetAttributeChangedSignal("State")):Connect(function()
-            -- Line: 4
-            -- upvalues: Xf (val), GameStats (val), u69 (upval)
-            Xf()
-
-            local Attribute = GameStats:GetAttribute("State")
-
-            if Attribute == "Preparation" then
-                if u69.RoundPurchasedItems then
-                    table.clear(u69.RoundPurchasedItems)
-                end
-            elseif Attribute == "Warmup" and u69.RoundPurchasedItems then
-                table.clear(u69.RoundPurchasedItems)
-            end
-        end)
-
-        ;(GameStats:GetAttributeChangedSignal("Round")):Connect(function() -- Line: 4; upvalues: u69 (upval)
-            if u69.RoundPurchasedItems then
-                table.clear(u69.RoundPurchasedItems)
-            end
-        end)
-
-        Xf()
-    end
-
-    u489 = false
-
-    function u490(a1)
-        -- Line: 4
-        -- upvalues: u489 (upval), LocalPlayer (upval), GameStats (val), u99 (val), Xf (val), u23 (upval), u28 (val)
-        -- upvalues: u45 (val), Frame (val), u48 (upval), u5 (val)
-        local v1, v2, v3
-
-        if a1 == true then
-            v2 = LocalPlayer:GetAttribute("InBuyZone") == true
-
-            if not v2 then
-                v1 = false
-            elseif GameStats then
-                v2 = GameStats:GetAttribute("State")
-                v3 = GameStats:GetAttribute("BuyTime") or 0
-                v1 = if v2 == "Warmup" then true else if v2 ~= "Preparation" then v3 > 0 else true
-            else
-                v1 = true
-            end
-
-            if not v1 then
-                return
-            end
-
-            u489 = if a1 ~= nil then a1 else not u489
-
-            if u489 then
-                u99.Text = "$" .. tostring(LocalPlayer:GetAttribute("Cash") or 16000)
-                Xf()
-
-                u23.MouseBehavior = Enum.MouseBehavior.Default
-                u23.MouseIconEnabled = true
-                u28.BackgroundTransparency = 1
-                u45.Position = UDim2.fromScale(0.372, 0.557)
-                Frame.Position = UDim2.fromScale(0.83, 0.5)
-                u28.Visible = true
-
-                u48.tween(
-                    u28,
-                    u5,
-                    {BackgroundTransparency = 0.1}
-                )
-
-                u48.tween(
-                    u45,
-                    u5,
-                    {Position = UDim2.fromScale(0.372, 0.527)}
-                )
-
-                u48.tween(
-                    Frame,
-                    u5,
-                    {Position = UDim2.fromScale(0.8, 0.5)}
-                )
-
-                return
-            end
-
-            u28.Visible = false
-            u23.MouseBehavior = Enum.MouseBehavior.LockCenter
-            u23.MouseIconEnabled = false
-
-            return
-        end
-
-        if a1 == nil and not u489 then
-            v2 = LocalPlayer:GetAttribute("InBuyZone") == true
-
-            if not v2 then
-                v1 = false
-            elseif GameStats then
-                v2 = GameStats:GetAttribute("State")
-                v3 = GameStats:GetAttribute("BuyTime") or 0
-                v1 = if v2 == "Warmup" then true else if v2 ~= "Preparation" then v3 > 0 else true
-            else
-                v1 = true
-            end
-
-            if not v1 then
-                return
-            end
-        end
-
-        u489 = if a1 ~= nil then a1 else not u489
-
-        if not u489 then
-            u28.Visible = false
-            u23.MouseBehavior = Enum.MouseBehavior.LockCenter
-            u23.MouseIconEnabled = false
-
-            return
-        end
-
-        u99.Text = "$" .. tostring(LocalPlayer:GetAttribute("Cash") or 16000)
-        Xf()
-
-        u23.MouseBehavior = Enum.MouseBehavior.Default
-        u23.MouseIconEnabled = true
-        u28.BackgroundTransparency = 1
-        u45.Position = UDim2.fromScale(0.372, 0.557)
-        Frame.Position = UDim2.fromScale(0.83, 0.5)
-        u28.Visible = true
-
-        u48.tween(
-            u28,
-            u5,
-            {BackgroundTransparency = 0.1}
-        )
-
-        u48.tween(
-            u45,
-            u5,
-            {Position = UDim2.fromScale(0.372, 0.527)}
-        )
-
-        u48.tween(
-            Frame,
-            u5,
-            {Position = UDim2.fromScale(0.8, 0.5)}
-        )
-    end
-
-    u69.ToggleBuymenu = u490
-
-    ;(LocalPlayer:GetAttribute
-13:10:14 -- [PB MOD TRACE V3] --- CONTEXT Players.ink_lov2.PlayerScripts.dg #5 keys=SendNoSpreadVote,RoundNoSpreadVoteActive,Preparation range=447668-454028 ---
-13:10:14 -- [PB MOD TRACE V3]    v1 = true
-
-                if LocalPlayer:GetAttribute("IsSynUIOpen") ~= true then
-                    v1 = true
-
-                    if LocalPlayer:GetAttribute("IsAdminPanelOpen") ~= true then
-                        v1 = LocalPlayer:GetAttribute("IsTabCursor") == true
-                    end
-                end
-            end
-
-            if not v1 then
-                u11.MouseBehavior = Enum.MouseBehavior.LockCenter
-                u11.MouseIconEnabled = false
+            if v1 and v1:GetAttribute("Protected") == true then
+                return true
             end
         end
     end
 
-    local function XN(a1)
-        -- Line: 4
-        -- upvalues: u111 (val), u354 (ref), u37 (val), u315 (val), u73 (val), u67 (val), u335 (val), u79 (val)
-        -- upvalues: Xf (val)
-        if u111.Visible and u354 ~= a1 then
-            u354 = a1
-            u37.SendNoSpreadVote(a1)
-
-            u315.TextColor3 = if not a1 then u67 else u73
-            u335.TextColor3 = if not a1 then u79 else u67
-
-            Xf()
-        end
-    end
-
-    u315.Activated:Connect(function()
-        -- Line: 4
-        -- upvalues: u111 (val), u354 (ref), u37 (val), u315 (val), u73 (val), u335 (val), u67 (val), Xf (val)
-        if u111.Visible then
-            if u354 == true then
-                return
-            end
-
-            u354 = true
-            u37.SendNoSpreadVote(true)
-
-            u315.TextColor3 = u73
-            u335.TextColor3 = u67
-
-            Xf()
-        end
-    end)
-
-    u335.Activated:Connect(function()
-        -- Line: 4
-        -- upvalues: u111 (val), u354 (ref), u37 (val), u315 (val), u67 (val), u335 (val), u79 (val), Xf (val)
-        if u111.Visible then
-            if u354 == false then
-                return
-            end
-
-            u354 = false
-            u37.SendNoSpreadVote(false)
-
-            u315.TextColor3 = u67
-            u335.TextColor3 = u79
-
-            Xf()
-        end
-    end)
-
-    local function XI() -- Line: 4; upvalues: u25 (val), u13 (val), u271 (val), u295 (val)
-        local v1 = u25 and u25:GetAttribute("NoSpreadVote")
-        local v2 = 0
-        local v3 = 0
-
-        if v1 and #v1 > 0 then
-            local success, err = pcall(u13.JSONDecode, u13, v1)
-
-            if success and typeof(err) == "table" then
-                v2 = err.yes or 0
-                v3 = err.no or 0
-            end
-        end
-
-        u271.Text = "YES: " .. tostring(v2)
-        u295.Text = "NO: " .. tostring(v3)
-    end
-
-    local function XF()
-        -- Line: 4
-        -- upvalues: u354 (ref), u271 (val), u295 (val), u315 (val), u55 (val), u335 (val), XI (val), u11 (val)
-        -- upvalues: u353 (val), LocalPlayer (val), u111 (val), u48 (upval), u43 (val)
-        u354 = nil
-        u271.Text = "YES: 0"
-        u295.Text = "NO: 0"
-        u315.TextColor3 = u55
-        u335.TextColor3 = u55
-
-        XI()
-
-        if u11.KeyboardEnabled and u11.MouseEnabled then
-            u353.Visible = true
-            u353.Modal = true
-            u315.Modal = true
-            u335.Modal = true
-
-            LocalPlayer:SetAttribute("IsRoundVoteOpen", true)
-
-            u11.MouseBehavior = Enum.MouseBehavior.Default
-            u11.MouseIconEnabled = true
-        end
-
-        u111.Visible = true
-        u111.Position = UDim2.fromScale(-0.25, 0.5)
-
-        u48.tween(
-            u111,
-            u43,
-            {Position = UDim2.fromScale(0.015, 0.5)}
-        )
-    end
-
-    local function Xe() -- Line: 4; upvalues: Xf (val), u48 (upval), u111 (val), u49 (val), u25 (val)
-        Xf()
-
-        ;(u48.tween(
-            u111,
-            u49,
-            {Position = UDim2.fromScale(-0.25, 0.5)}
-        )).Completed:Connect(function() -- Line: 4; upvalues: u25 (upval), u111 (upval)
-            if not u25 or u25:GetAttribute("RoundNoSpreadVoteActive") ~= true then
-                u111.Visible = false
-            end
-        end)
-    end
-
-    u11.InputBegan:Connect(function(a1, a2)
-        -- Line: 4
-        -- upvalues: u111 (val), u354 (ref), u37 (val), u315 (val), u73 (val), u335 (val), u67 (val), Xf (val)
-        -- upvalues: u79 (val)
-        if not a2 and u111.Visible then
-            if a1.KeyCode == Enum.KeyCode.F1 then
-                if not u111.Visible or u354 == true then
-                    return
-                end
-
-                u354 = true
-                u37.SendNoSpreadVote(true)
-
-                u315.TextColor3 = u73
-                u335.TextColor3 = u67
-
-                Xf()
-
-                return
-            end
-
-            if a1.KeyCode == Enum.KeyCode.F2 and u111.Visible then
-                if u354 == false then
-                    return
-                end
-
-                u354 = false
-                u37.SendNoSpreadVote(false)
-
-                u315.TextColor3 = u67
-                u335.TextColor3 = u79
-
-                Xf()
-            end
-        end
-    end)
-
-    u315.MouseEnter:Connect(function() -- Line: 4; upvalues: u354 (ref), u315 (val), u73 (val)
-        if u354 == nil then
-            u315.TextColor3 = u73
-        end
-    end)
-
-    u315.MouseLeave:Connect(function() -- Line: 4; upvalues: u354 (ref), u315 (val), u55 (val)
-        if u354 == nil then
-            u315.TextColor3 = u55
-        end
-    end)
-
-    u335.MouseEnter:Connect(function() -- Line: 4; upvalues: u354 (ref), u335 (val), u79 (val)
-        if u354 == nil then
-            u335.TextColor3 = u79
-        end
-    end)
-
-    u335.MouseLeave:Connect(function() -- Line: 4; upvalues: u354 (ref), u335 (val), u55 (val)
-        if u354 == nil then
-            u335.TextColor3 = u55
-        end
-    end)
-
-    if u25 then
-        (u25:GetAttributeChangedSignal("RoundNoSpreadVoteActive")):Connect(function()
-            -- Line: 4
-            -- upvalues: u25 (val), XF (val), Xe (val)
-            if u25:GetAttribute("RoundNoSpreadVoteActive") == true then
-                XF()
-                return
-            end
-
-            Xe()
-        end)
-
-        ;(u25:GetAttributeChangedSignal("NoSpreadVote")):Connect(XI)
-
-        ;(u25:GetAttributeChangedSignal("State")):Connect(function()
-            -- Line: 4
-            -- upvalues: u25 (val), u111 (val), Xe (val)
-            if u25:GetAttribute("State") ~= "Preparation" and u111.Visible then
-                Xe()
-            end
-        end)
-
-        if u25:GetAttribute("RoundNoSpreadVoteActive") == true
-            and u25:GetAttribute("State") == "Preparation" then
-            XF()
-        end
-    end
-end)()
-13:10:14 -- [PB MOD TRACE V3] PROGRESS 3/10 ReplicatedStorage.SharedEngine.db label=network-packet-codecs
-13:10:14 -- [PB MOD TRACE V3] SOURCE_OK ReplicatedStorage.SharedEngine.db bytes=34373 matches=17
-13:10:14 -- [PB MOD TRACE V3] --- CONTEXT ReplicatedStorage.SharedEngine.db #1 keys=SV_BACKPACK_SYNC,SV_FULL_PLAYER_STATE range=2229-4365 ---
-13:10:14 -- [PB MOD TRACE V3]  OP_CL_LOAD_CONFIG = OP.OP_CL_LOAD_CONFIG
-local OP_CL_FETCH_CONFIGS = OP.OP_CL_FETCH_CONFIGS
-local OP_CL_DELETE_CONFIG = OP.OP_CL_DELETE_CONFIG
-local OP_CL_SAVE_CROSSHAIR = OP.OP_CL_SAVE_CROSSHAIR
-local OP_CL_FETCH_CROSSHAIR = OP.OP_CL_FETCH_CROSSHAIR
-local OP_CL_ADMIN_HANDSHAKE = OP.OP_CL_ADMIN_HANDSHAKE
-local OP_CL_ADMIN_COMMAND = OP.OP_CL_ADMIN_COMMAND
-local OP_SV_ADMIN_SYNC = OP.OP_SV_ADMIN_SYNC
-local OP_CL_ADMIN_ANNOUNCE = OP.OP_CL_ADMIN_ANNOUNCE
-local OP_CL_PING_REPORT = OP.OP_CL_PING_REPORT
-local OP_CL_SPECTATE_TARGET = OP.OP_CL_SPECTATE_TARGET
-local OP_CL_MAP_VOTE = OP.OP_CL_MAP_VOTE
-local OP_CL_SET_KARAMBIT = OP.OP_CL_SET_KARAMBIT
-local OP_CL_SET_CLANTAG = OP.OP_CL_SET_CLANTAG
-local OP_SV_SNAPSHOT = OP.OP_SV_SNAPSHOT
-local OP_SV_SPAWN = OP.OP_SV_SPAWN
-local OP_SV_BACKPACK_SYNC = OP.OP_SV_BACKPACK_SYNC
-local OP_SV_WEAPON_ACTION = OP.OP_SV_WEAPON_ACTION
-local OP_SV_HIT_NOTIFY = OP.OP_SV_HIT_NOTIFY
-local OP_SV_FULL_PLAYER_STATE = OP.OP_SV_FULL_PLAYER_STATE
-local OP_SV_PLAYER_RESPAWN = OP.OP_SV_PLAYER_RESPAWN
-local OP_SV_CONFIG_RESPONSE = OP.OP_SV_CONFIG_RESPONSE
-local OP_SV_USER_CONFIGS = OP.OP_SV_USER_CONFIGS
-local OP_SV_MISS_NOTIFY = OP.OP_SV_MISS_NOTIFY
-local OP_SV_BULLET_IMPACT = OP.OP_SV_BULLET_IMPACT
-local OP_SV_ANNOUNCE = OP.OP_SV_ANNOUNCE
-local OP_SV_VISUALIZER_HITBOXES = OP.OP_SV_VISUALIZER_HITBOXES
-local OP_SV_VISUALIZER_BULLET = OP.OP_SV_VISUALIZER_BULLET
-local OP_SV_SYNC_CROSSHAIR = OP.OP_SV_SYNC_CROSSHAIR
-local OP_SV_VISUALIZER_LAGCOMP = OP.OP_SV_VISUALIZER_LAGCOMP
-
-local function ce(a1, a2, a3, a4, a5) -- Line: 4; upvalues: dy (val), d (val)
-    return dy.WriteWorldSyncRequest(d, a1, a2, a3, a4, a5)
-end
-
-local function cN(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11) -- Line: 4; upvalues: dy (val), d (val)
-    return dy.WriteClientReadyPacket(d, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11)
-end
-
-local function cl(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16)
-    -- Line: 4
-    -- upvalues: dy (val), d (val)
-    return dy.WriteClientMoveConfig(d, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16)
-end
-
-local function cq(a1) -- Line: 4
-   
-13:10:14 -- [PB MOD TRACE V3] --- CONTEXT ReplicatedStorage.SharedEngine.db #2 keys=WriteClientWeaponAction range=5131-7091 ---
-13:10:14 -- [PB MOD TRACE V3]   11 <= (buffer.len(a1)) and buffer.readi8(a1, 10) or 0,
-        bit32.band(12 <= (buffer.len(a1)) and buffer.readu8(a1, 11) or 0, 1) ~= 0
-end
-
-local function co(a1) -- Line: 4; upvalues: OP_CL_EQUIP (val)
-    local v1 = math.clamp(a1, 0, 9)
-    local v2 = equipBufPool[v1]
-
-    if not v2 then
-        v2 = buffer.create(2)
-        buffer.writeu8(v2, 0, OP_CL_EQUIP)
-        buffer.writeu8(v2, 1, v1)
-
-        equipBufPool[v1] = v2
-    end
-
-    return v2
-end
-
-local function cS(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15)
-    -- Line: 4
-    -- upvalues: ID_TO_WEAPON (val), dy (val), d (val)
-    local v1 = 0
-
-    if typeof(a2) == "number" then
-        v1 = a2
-    elseif typeof(a2) == "string" then
-        v1 = ID_TO_WEAPON[a2] or 0
-    end
-
-    return dy.WriteClientWeaponAction(d, a1, v1, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15)
-end
-
-local function cM(a1) -- Line: 4
-    local v1, v2, v3
-    local v4 = buffer.len(a1)
-
-    if v4 < 9 then
-        return 0, 0, 0, 0, 0, 0, nil, nil, nil, nil, false, nil, 0
-    end
-
-    local v5 = buffer.readu16(a1, 1)
-    local v6 = buffer.readu16(a1, 3)
-    local v7 = buffer.readi16(a1, 5)
-    local v8 = buffer.readu8(a1, 7)
-    local v9 = bit32.band(v8, 127)
-    local v10 = bit32.band(v8, 128) ~= 0
-    local v11 = buffer.readu8(a1, 8)
-    local v12 = v4 >= 10 and buffer.readu8(a1, 9) or 0
-    local v13 = v4 >= 14 and buffer.readf32(a1, 10) or nil
-
-    if v13 ~= nil then
-        v1 = false
-
-        if v13 == v13 then
-            v1 = false
-
-            if v13 ~= (1 / 0) then
-                v1 = v13 ~= (-1 / 0)
-            end
-        end
-
-        if not v1 then
-            v13 = 0
-        end
-    end
-
-    v8 = v4 >= 15 and buffer.readu8(a1, 14) or 255
-    v1 = if v8 ~= 255 then v8 else nil
-    local v14 = v4 >= 16 and buffer.readu8(a1, 15) or 0
-    local v15 = if v14 ~= 0 then v14 else nil
-    local v16 = v6 * 9.587526218325454e-05
-    local v17 = v7 * 4.79383625841
-13:10:14 -- [PB MOD TRACE V3] --- CONTEXT ReplicatedStorage.SharedEngine.db #3 keys=SV_FULL_PLAYER_STATE range=14792-16856 ---
-13:10:14 -- [PB MOD TRACE V3] amp(math.round((a4 or 0) * 8), -32768, 32767)
-    buffer.writei16(v1, 5, v2)
-
-    v2 = math.clamp(math.round((a5 or 0) * 8), -32768, 32767)
-    buffer.writei16(v1, 7, v2)
-
-    v2 = math.floor((a6 or 0) % 6.283185307179586 * 10430.219195527361)
-    buffer.writeu16(v1, 9, v2)
-
-    return v1
-end
-
-local function cw(a1) -- Line: 4
-    local v1 = buffer.readu8(a1, 1)
-    local v2 = buffer.readu8(a1, 2)
-
-    if 11 <= (buffer.len(a1)) then
-        return v1, v2, buffer.readi16(a1, 3) * 0.125, buffer.readi16(a1, 5) * 0.125,
-            buffer.readi16(a1, 7) * 0.125, buffer.readu16(a1, 9) * 9.587526218325454e-05
-    end
-
-    return v1, v2, nil, nil, nil, nil
-end
-
-local function cA(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13)
-    -- Line: 4
-    -- upvalues: d (val), OP_SV_FULL_PLAYER_STATE (val)
-    local v1, v2
-    local v3 = d(2 + a1 * 16)
-
-    buffer.writeu8(v3, 0, OP_SV_FULL_PLAYER_STATE)
-    buffer.writeu8(v3, 1, a1)
-
-    local v4 = 2
-
-    for i = 1, a1 do
-        v2 = a2[i]
-        buffer.writeu8(v3, v4, v2)
-
-        v1 = v4 + 1
-        v2 = a3[i]
-
-        buffer.writeu8(v3, v1, v2)
-
-        v1 = v4 + 2
-        v2 = a4[i]
-
-        buffer.writeu8(v3, v1, v2)
-
-        v1 = v4 + 3
-        v2 = a5[i]
-
-        buffer.writeu8(v3, v1, v2)
-
-        v1 = v4 + 4
-        v2 = a6[i]
-
-        buffer.writeu8(v3, v1, v2)
-
-        v1 = v4 + 5
-        v2 = a7[i]
-
-        buffer.writeu8(v3, v1, v2)
-
-        v1 = v4 + 6
-        v2 = a8[i]
-
-        buffer.writei16(v3, v1, v2)
-
-        v1 = v4 + 8
-        v2 = a9[i]
-
-        buffer.writei16(v3, v1, v2)
-
-        v1 = v4 + 10
-        v2 = a10[i]
-
-        buffer.writei16(v3, v1, v2)
-
-        v1 = v4 + 12
-        v2 = a11[i]
-
-        buffer.writeu16(v3, v1, v2)
-
-        v1 = v4 + 14
-        v2 = a12[i]
-
-        buffer.writei8(v3, v1, v2)
-
-        v1 = v4 + 15
-        v2 = a13[i]
-
-        buffer.writei8(v3, v1, v2)
-
-        v4 = v4 + 16
-    end
-
-    return v3
-end
-
-local u128 = {}
-
-for i = 1, 4 do
-    v1 = buffer.create(2)
-    buffer.writeu8(v1, 0, OP_CL_SELECT_TEAM)
-    buffer.writeu8(v1, 1, i)
-
-   
-13:10:14 -- [PB MOD TRACE V3] --- CONTEXT ReplicatedStorage.SharedEngine.db #4 keys=WriteClientWeaponAction,ReadClientWeaponAction,WriteServerWeaponAction,ReadServerWeaponAction range=18778-20863 ---
-13:10:14 -- [PB MOD TRACE V3] "Network" and j.Name ~= "Net" and not j.Name:match("^Net_") then
-            continue
-        end
-
-        v1 = j
-        break
-    end
-
-    if not v1 then
-        v1 = u21:WaitForChild("ex", 5)
-    end
+    v1 = u50.ResolveSlotId(a1)
 
     if v1 then
-        u232 = v1:FindFirstChild("Reliable") or v1:WaitForChild("Reliable", 5)
-        u233 = v1:FindFirstChild("Unreliable") or v1:WaitForChild("Unreliable", 5)
+        local v2 = u50.GetSlotPlayer(v1)
 
-        if u232 then
-            u227 = u232.FireServer
-            u229 = u232.FireClient
-            u230 = u232.FireAllClients
+        if v2 and v2:GetAttribute("Protected") == true then
+            return true
         end
+    end
 
-        if u233 then
-            u228 = u233.FireServer
-            u231 = u233.FireClient
+    return false
+end
+
+function u50.SetPlist(a1, a2, a3) -- Line: 4; upvalues: u50 (val), u40 (val)
+    local v1 = u50.ResolveSlotId(a1)
+
+    if v1 == nil then
+        return false
+    end
+
+    local v2 = u40.PlistData[v1]
+
+    if not v2 then
+        u40.PlistData[v1] = {}
+    end
+
+    v2[a2] = a3
+
+    if a2 ~= "Force pitch" then
+        if a2 ~= "Force pitch value" then
+            if a2 == "Override pitch" then
+                if type(a3) == "number" then
+                    v2["Force pitch"] = true
+                    v2["Force pitch value"] = a3
+                elseif a3 == false or a3 == nil then
+                    v2["Force pitch"] = false
+                    v2["Force pitch value"] = nil
+                end
+            end
+        elseif a3 == nil then
+            v2["Force pitch"] = false
+            v2["Override pitch"] = nil
+        else
+            v2["Force pitch"] = true
+            v2["Override pitch"] = a3
+        end
+    elseif type(a3) == "number" then
+        v2["Force pitch"] = true
+        v2["Force pitch value"] = a3
+        v2["Override pitch"] = a3
+    elseif a3 == false or a3 == nil then
+        v2["Force pitch"] = false
+        v2["Force pitch value"] = nil
+        v2["Override pitch"] = nil
+    end
+
+    return true
+end
+
+function u50.GetPlist(a1, a2) -- Line: 4; upvalues: u50 (val), u40 (val)
+    local v1 = u50.ResolveSlotId(a1)
+
+    if v1 == nil then
+        return nil
+    end
+
+    local v2 = u40.PlistData[v1]
+
+    if v2 then
+        return v2[a2]
+    end
+
+    return nil
+end
+
+function u50.ResetPlist(a1) -- Line: 4; upvalues: u50 (val), u40 (val)
+    local v1 = u50.ResolveSlotId(a1)
+
+    if v1 ~= nil and u40.PlistData[v1] then
+        table.clear(u40.PlistData[v1])
+    end
+end
+
+function u50.ResetAllPlist() -- Line: 4; upvalues: u40 (val)
+    local MAX_SLOTS = u40.MAX_SLOTS
+
+    for i = 0, MAX_SLOTS do
+        if u40.PlistData[i] then
+            table.clear(u40.PlistData[i])
         end
     end
 end
 
-v2 = {
-    Opcodes = dy.Opcodes,
-    Enums = dy.Enums,
-    Pool = {Alloc = d, Acquire = d},
-    Packets = {
-        Combat = {
-            WriteClientWeaponAction = cS,
-            ReadClientWeaponAction = cM,
-            WriteServerWeaponAction = cm,
-            ReadServerWeaponAction = ck,
-            WriteWeaponAction = cS,
-            ReadWeaponAction = ck,
-            WriteHitNotify = cp,
-            ReadHitNotify = cQ,
-            WriteMissNotify = ci,
-            ReadMissNotify = cG,
-            WriteBulletImpact = cI,
-            ReadBulletImpact = cu,
-            WriteEquip = co,
-        },
-        Movement = {WriteMoveConfig = cl, ReadMoveConfig = cq, WriteWorldSync = ce, WriteClientReady = cN},
-        Player = {
-            WriteSpawn = cg,
-            ReadSpawn = ca,
-            WritePlayerRespawn = cL,
-            ReadPlayerRespawn = cw,
-            WriteFullPlayerState = cA,
-        },
-        Shop = {
-            WriteBuy = cB,
-            ReadBuy = cP,
-            WriteSelectTeam = function(a1) -- Line: 4; upvalues: u128 (val), OP_CL_SELECT_TEAM (val)
-                local v1 = u128[a1]
+function u50.GetEffectiveMinDmg(a1, a2, a3) -- Line: 4; upvalues: u40 (val)
+    local v1
 
-                if v1 then
+    if a1 ~= nil then
+        v1 = u40.PlistData[a1]
+
+        if v1 then
+            local v2 = v1["Override min damage"] or v1["Override min dmg"] or v1["Min dmg"]
+
+            if type(v2) == "number" and v2 >= 0 then
+                return v2
+            end
+        end
+    end
+
+    if a2 then
+        v1 = u40.NormalizeHitbox(a2)
+
+        if v1 and u40.Overrides.HitboxMinDmg[v1] ~= nil then
+            return u40.Overrides.HitboxMinDmg[v1]
+        end
+    end
+
+    if u40.Overrides.MinDmg ~= nil then
+        return u40.Overrides.MinDmg
+    end
+
+    return a3
+end
+
+function u50.GetEffectiveHitchance(a1, a2, a3) -- Line: 4; upvalues: u40 (val)
+    if a2 then
+        local v1 = u40.NormalizeHitbox(a2)
+
+        if v1 and u40.Overrides.HitboxHitchance[v1] ~= nil then
+            return u40.Overrides.HitboxHitchance[v1]
+        end
+    end
+
+    if u40.Overrides.Hitchance ~= nil then
+        return u40.Overrides.Hitchance
+    end
+
+    return a3
+end
+
+function u50.IsBodyAimForced(a1, a2) -- Line: 4; upvalues: u40 (val)
+    if a1 ~= nil then
+        local v1 = u40.PlistData[a1]
+
+        if v1 then
+            local v2 = v1["Override prefer body aim"] or v1["Force body aim"]
+
+            if v2 ~= "Force" and v2 ~= "On" and v2 ~= true then
+                if v2 ~= "Off" and v2 ~= false and v2 ~= "-" then
+                    if u40.ResolverConfig.Enabled and 0 < u40.ResolverConfig.BaimAfterMisses then
+                        v1 = u40.ResolverState[a1]
+
+                        if v1 and u40.ResolverConfig.BaimAfterMisses <= v1.misses then
+                            return true
+                        end
+                    end
+
+                    if u40.Overrides.ForceBAim ~= nil then
+                        return u40.Overrides.ForceBAim
+                    end
+
+                    return a2
+                end
+
+                return false
+            end
+
+            return true
+        end
+
+        if u40.ResolverConfig.Enabled and 0 < u40.ResolverConfig.BaimAfterMisses then
+            v1 = u40.ResolverState[a1]
+
+            if v1 and u40.ResolverConfig.BaimAfterMisses <= v1.misses then
+                return true
+            end
+        end
+    end
+
+    if u40.Overrides.ForceBAim ~= nil then
+        return u40.Overrides.ForceBAim
+    end
+
+    return a2
+end
+
+function u50.IsSafePointPreferred(a1) -- Line: 4; upvalues: u40 (val)
+    local hvhCombat, v1
+
+    if a1 ~= nil then
+        local v2 = u40.PlistData[a1]
+
+        if v2 then
+            v1 = v2["Override safe point"] or v2["Prefer safe point"]
+
+            if v1 ~= "Prefer" and v1 ~= "On" and v1 ~= true then
+                if v1 ~= "Off" and v1 ~= false then
+                    v1 = if not u40.solverCtx then nil else u40.solverCtx.hvhCombat
+
+                    if v1 then
+                        v1 = false
+
+                        if hvhCombat.SafePoint == true then
+                            v1 = false
+
+                            if hvhCombat.SafePointActive == true then
+                                v1 = hvhCombat.SafePointTargetMode == "Prefer"
+                            end
+                        end
+                    end
+
                     return v1
                 end
 
-                v1 = buffer.create(2)
-                buffer.writeu8(v1, 0, OP_CL_SELECT_TEAM)
-                buffer.writeu8(v1, 1, a1)
-
-                return v1
-            end,
-            ReadSelectTeam = function(a1) -- Line: 4
-           
-13:10:14 -- [PB MOD TRACE V3] --- CONTEXT ReplicatedStorage.SharedEngine.db #5 keys=WriteAdminSync,ReadAdminSync range=27328-29754 ---
-13:10:14 -- [PB MOD TRACE V3] r.readu16(a1, 1)
-
-                if v1 == 0 then
-                    return ""
-                end
-
-                return buffer.readstring(a1, 3, v1)
-            end,
-        },
-        Admin = {
-            WriteAdminHandshake = function() -- Line: 4; upvalues: OP_CL_ADMIN_HANDSHAKE (val)
-                local v1 = buffer.create(1)
-                buffer.writeu8(v1, 0, OP_CL_ADMIN_HANDSHAKE)
-
-                return v1
-            end,
-            WriteAdminCommand = function(a1, a2) -- Line: 4; upvalues: d (val), OP_CL_ADMIN_COMMAND (val)
-                local v1 = d(3)
-                buffer.writeu8(v1, 0, OP_CL_ADMIN_COMMAND)
-                buffer.writeu8(v1, 1, a1)
-                buffer.writeu8(v1, 2, a2)
-
-                return v1
-            end,
-            WriteAdminSync = function(a1, a2, a3, a4) -- Line: 4; upvalues: d (val), OP_SV_ADMIN_SYNC (val)
-                local v1 = d(6)
-                buffer.writeu8(v1, 0, OP_SV_ADMIN_SYNC)
-                buffer.writeu8(v1, 1, a1)
-
-                local v2 = if not a2 then 0 else 1
-                buffer.writeu8(v1, 2, v2)
-                buffer.writeu16(v1, 3, a3)
-                buffer.writeu8(v1, 5, a4 or 0)
-
-                return v1
-            end,
-            ReadAdminSync = function(a1) -- Line: 4
-                local v1 = buffer.readu8(a1, 1)
-                local v2 = buffer.readu8(a1, 2) ~= 0
-                local v3 = buffer.readu16(a1, 3)
-
-                if 6 <= (buffer.len(a1)) then
-                    return v1, v2, v3, (buffer.readu8(a1, 5))
-                end
-
-                return v1, v2, v3, 0
-            end,
-            WriteAdminAnnounce = function(a1, a2, a3, a4) -- Line: 4; upvalues: dy (val)
-                return dy.WriteAdminAnnounce(a1, a2, a3, a4)
-            end,
-            ReadAdminAnnounce = function(a1) -- Line: 4
-                local v1 = buffer.len(a1)
-
-                if v1 < 5 then
-                    return 0, 10, 0, ""
-                end
-
-                local v2 = buffer.readu8(a1, 1)
-                local v3 = buffer.readu8(a1, 2)
-                local v4 = buffer.readu8(a1, 3)
-                local v5 = buffer.readu8(a1, 4)
-
-                if not (v5 < 1) and not (v1 < v5 + 5) then
-                    return v2, v3, v4, (buffer.readstring(a1, 5, v5))
-                end
-
-                return v2, v3, v4, ""
-            end,
-            WriteServerAnnounce = Yn,
-            R
-13:10:14 -- [PB MOD TRACE V3] --- CONTEXT ReplicatedStorage.SharedEngine.db #6 keys=WriteServerWeaponAction,ReadServerWeaponAction,WriteClientWeaponAction,ReadClientWeaponAction range=30472-32545 ---
-13:10:14 -- [PB MOD TRACE V3] 
-                if v1 > 0 then
-                    local v3
-                    buffer.writestring(v2, 2, v3, v1)
-                end
-
-                return v2
-            end,
-            ReadClientSetClantag = function(a1) -- Line: 4
-                local v1 = buffer.len(a1)
-
-                if v1 < 2 then
-                    return ""
-                end
-
-                local v2 = buffer.readu8(a1, 1)
-
-                if v2 ~= 0 and not (v1 < v2 + 2) then
-                    return buffer.readstring(a1, 2, v2)
-                end
-
-                return ""
-            end,
-        },
-        WriteSpawnPacket = cg,
-        ReadSpawnPacket = ca,
-        WriteSpawn = cg,
-        ReadSpawn = ca,
-        WritePlayerRespawn = cL,
-        ReadPlayerRespawn = cw,
-        WriteServerWeaponAction = cm,
-        ReadServerWeaponAction = ck,
-        WriteClientWeaponAction = cS,
-        ReadClientWeaponAction = cM,
-        WriteHitNotify = cp,
-        ReadHitNotify = cQ,
-        WriteMissNotify = ci,
-        ReadMissNotify = cG,
-        WriteBulletImpact = cI,
-        ReadBulletImpact = cu,
-        WriteBuyPacket = cB,
-        ReadBuyPacket = cP,
-        WriteServerAnnounce = Yn,
-        ReadServerAnnounce = YJ,
-    },
-    Client = {
-        Send = function(a1, a2) -- Line: 4; upvalues: Ya (val), u228 (ref), u233 (ref), u227 (ref), u232 (ref)
-            Ya()
-
-            if a2 ~= false then
-                if u227 and u232 then
-                    u227(u232, a1)
-                end
-
-                return
+                return false
             end
 
-            if u228 and u233 then
-                u228(u233, a1)
-            end
-        end,
-        SendReliable = function(a1) -- Line: 4; upvalues: Ya (val), u227 (ref), u232 (ref)
-            Ya()
-
-            if u227 and u232 then
-                u227(u232, a1)
-            end
-        end,
-        SendUnreliable = function(a1) -- Line: 4; upvalues: Ya (val), u228 (ref), u233 (ref)
-            Ya()
-
-            if u228 and u233 then
-                u228(u233, a1)
-            end
-        end,
-    },
-    Server = {
-        
-13:10:14 -- [PB MOD TRACE V3] PROGRESS 4/10 ReplicatedStorage.SharedEngine.df label=network-send-wrappers
-13:10:14 -- [PB MOD TRACE V3] SOURCE_OK ReplicatedStorage.SharedEngine.df bytes=12255 matches=23
-13:10:14 -- [PB MOD TRACE V3] --- CONTEXT ReplicatedStorage.SharedEngine.df #1 keys=FireServer_2,SendWeaponAction,WriteClientWeaponAction,SendNoSpreadVote range=1094-6769 ---
-13:10:14 -- [PB MOD TRACE V3] P_VOTE
-local OP_CL_SET_KARAMBIT = OP.OP_CL_SET_KARAMBIT
-local OP_CL_SET_CLANTAG = OP.OP_CL_SET_CLANTAG
-local ex = ReplicatedStorage:FindFirstChild("ex")
-
-if not ex then
-    ex = ReplicatedStorage:WaitForChild("ex", 5)
-end
-
-if not ex then
-    u503 = ex
-
-    if u503 then
-        u503 = ex:WaitForChild("aq", 5)
-    end
-else
-    u503 = ex:FindFirstChild("aq")
-
-    if not u503 then
-        u503 = ex
-
-        if u503 then
-            u503 = ex:WaitForChild("aq", 5)
+            return true
         end
     end
-end
 
-if not ex then
-    dx = ex
-
-    if dx then
-        dx = ex:WaitForChild("dx", 5)
-    end
-else
-    dx = ex:FindFirstChild("dx")
-
-    if not dx then
-        dx = ex
-
-        if dx then
-            dx = ex:WaitForChild("dx", 5)
-        end
-    end
-end
-
-local FireServer = u503.FireServer
-local FireServer_2 = dx.FireServer
-
-local function O(a1) -- Line: 4; upvalues: FireServer (val), u503 (val)
-    FireServer(u503, a1)
-end
-
-local function L(a1) -- Line: 4; upvalues: FireServer_2 (val), dx (val)
-    FireServer_2(dx, a1)
-end
-
-local u100 = {}
-local u154 = 0
-
-for i = 2, 32 do
-    v1 = table.create(32)
-
-    for j = 1, 32 do
-        v1[j] = (create(i))
-    end
-
-    u100[i] = v1
-end
-
-local function V(a1) -- Line: 4; upvalues: u100 (val), u154 (ref), create (val)
-    local v1 = u100[a1]
-
-    if not v1 then
-        return create(a1)
-    end
-
-    u154 = u154 % 32 + 1
-
-    return v1[u154]
-end
-
-local u156 = {}
-
-for k = 0, 9 do
-    v2 = create(2)
-    writeu8(v2, 0, OP_CL_EQUIP)
-    writeu8(v2, 1, k)
-
-    u156[k] = v2
-end
-
-local u203 = {}
-
-for n = 1, 4 do
-    v3 = create(2)
-    writeu8(v3, 0, OP_CL_SELECT_TEAM)
-    writeu8(v3, 1, n)
-
-    u203[n] = v3
-end
-
-local u247 = create(1)
-writeu8(u247, 0, OP_CL_FETCH_CONFIGS)
-
-local u270 = create(1)
-writeu8(u270, 0, OP_CL_FETCH_CROSSHAIR)
-
-local u289 = {}
-
-function u289.SendWorldSync(a1, a2, a3, a4, a5)
-    -- Line: 4
-    -- upvalues: u301 (val), V (val), FireServer_2 (val), dx (val)
-    FireServer_2(dx, (u301.WriteWorldSyncRequest(V, a1, a2, a3, a4, a5)))
-end
-
-function u289.SendReady(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11)
-    -- Line: 4
-    -- upvalues: u301 (val), V (val), FireServer_2 (val), dx (val)
-    FireServer_2(dx, (u301.WriteClientReadyPacket(V, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11)))
-end
-
-function u289.SendMoveConfig(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16)
-    -- Line: 4
-    -- upvalues: u301 (val), V (val), FireServer_2 (val), dx (val)
-    FireServer_2(dx, (u301.WriteClientMoveConfig(V, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16)))
-end
-
-function u289.SendEquip(a1)
-    -- Line: 4
-    -- upvalues: u156 (val), create (val), OP_CL_EQUIP (val), writeu8 (val), FireServer_2 (val), dx (val)
-    local v1 = math.clamp(a1, 0, 9)
-    local v2 = u156[v1]
-
-    if not v2 then
-        v2 = create(2)
-        writeu8(v2, 0, OP_CL_EQUIP)
-        writeu8(v2, 1, v1)
-    end
-
-    FireServer_2(dx, v2)
-end
-
-function u289.SendWeaponAction(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15)
-    -- Line: 4
-    -- upvalues: u344 (val), u301 (val), V (val), FireServer_2 (val), dx (val)
-    local v1 = 0
-
-    if typeof(a2) == "number" then
-        v1 = a2
-    elseif typeof(a2) == "string" then
-        v1 = u344.GetEnumById(a2)
-    end
-
-    FireServer_2(dx, (u301.WriteClientWeaponAction(V, a1, v1, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15)))
-end
-
-function u289.SendBuy(a1)
-    -- Line: 4
-    -- upvalues: create (val), OP_CL_BUY (val), writeu8 (val), FireServer_2 (val), dx (val)
-    local v1 = #a1
-    local v2 = create(v1 + 2)
-
-    writeu8(v2, 0, OP_CL_BUY)
-    writeu8(v2, 1, v1)
-    buffer.writestring(v2, 2, a1, v1)
-    FireServer_2(dx, v2)
-end
-
-local u361 = 0
-
-function u289.SendSelectTeam(a1)
-    -- Line: 4
-    -- upvalues: u361 (ref), u203 (val), FireServer_2 (val), dx (val), create (val), OP_CL_SELECT_TEAM (val)
-    -- upvalues: writeu8 (val)
-    local v1 = os.clock()
-
-    if u361 > 0 and v1 - u361 < 1 then
-        return
-    end
-
-    u361 = v1
-    v1 = u203[a1]
+    v1 = if not u40.solverCtx then nil else u40.solverCtx.hvhCombat
 
     if v1 then
-        FireServer_2(dx, v1)
+        v1 = false
+
+        if hvhCombat.SafePoint ==
+13:16:39 -- [PB ALWAYS RESOLVE V4] PROGRESS 6/172 ReplicatedStorage.SharedEngine.fh label=weapon-math-and-spread
+13:16:39 -- [PB ALWAYS RESOLVE V4] PROGRESS 7/172 ReplicatedStorage.SharedEngine.db label=packet-codecs
+13:16:39 -- [PB ALWAYS RESOLVE V4] PROGRESS 8/172 ReplicatedStorage.SharedEngine.df label=network-send-wrappers
+13:16:39 -- [PB ALWAYS RESOLVE V4] PROGRESS 9/172 ReplicatedStorage.SharedEngine.dy label=opcode-definitions
+13:16:39 -- [PB ALWAYS RESOLVE V4] PROGRESS 10/172 ReplicatedStorage.SharedEngine.da label=combat-state-api
+13:16:39 -- [PB ALWAYS RESOLVE V4] PROGRESS 11/172 ReplicatedStorage.SharedEngine.p.ce.w label=weapon-and-resolver-api
+13:16:39 -- [PB ALWAYS RESOLVE V4] PROGRESS 12/172 ReplicatedStorage.SharedEngine.eh label=weapon-definitions
+13:16:39 -- [PB ALWAYS RESOLVE V4] PROGRESS 13/172 ReplicatedStorage.SharedEngine.ab label=SharedEngine-module-scan
+13:16:39 -- [PB ALWAYS RESOLVE V4] PROGRESS 14/172 ReplicatedStorage.SharedEngine.ad label=SharedEngine-module-scan
+13:16:39 -- [PB ALWAYS RESOLVE V4] PROGRESS 15/172 ReplicatedStorage.SharedEngine.ap label=SharedEngine-module-scan
+13:16:39 -- [PB ALWAYS RESOLVE V4] PROGRESS 16/172 ReplicatedStorage.SharedEngine.as label=SharedEngine-module-scan
+13:16:39 -- [PB ALWAYS RESOLVE V4] PROGRESS 17/172 ReplicatedStorage.SharedEngine.at label=SharedEngine-module-scan
+13:16:39 -- [PB ALWAYS RESOLVE V4] PROGRESS 18/172 ReplicatedStorage.SharedEngine.av label=SharedEngine-module-scan
+13:16:39 -- [PB ALWAYS RESOLVE V4] PROGRESS 19/172 ReplicatedStorage.SharedEngine.av.cj label=SharedEngine-module-scan
+13:16:39 -- [PB ALWAYS RESOLVE V4] PROGRESS 20/172 ReplicatedStorage.SharedEngine.av.cv label=SharedEngine-module-scan
+13:16:39 -- [PB ALWAYS RESOLVE V4] PROGRESS 21/172 ReplicatedStorage.SharedEngine.av.fe label=SharedEngine-module-scan
+13:16:39 -- [PB ALWAYS RESOLVE V4] PROGRESS 22/172 ReplicatedStorage.SharedEngine.av.fy label=SharedEngine-module-scan
+13:16:39 -- [PB ALWAYS RESOLVE V4] PROGRESS 23/172 ReplicatedStorage.SharedEngine.ax label=SharedEngine-module-scan
+13:16:39 -- [PB ALWAYS RESOLVE V4] PROGRESS 24/172 ReplicatedStorage.SharedEngine.ay label=SharedEngine-module-scan
+13:16:39 -- [PB ALWAYS RESOLVE V4] PROGRESS 25/172 ReplicatedStorage.SharedEngine.az label=SharedEngine-module-scan
+13:16:39 -- [PB ALWAYS RESOLVE V4] PROGRESS 26/172 ReplicatedStorage.SharedEngine.b label=SharedEngine-module-scan
+13:16:39 -- [PB ALWAYS RESOLVE V4] PROGRESS 27/172 ReplicatedStorage.SharedEngine.bb label=SharedEngine-module-scan
+13:16:39 -- [PB ALWAYS RESOLVE V4] RELATED_HIT ReplicatedStorage.SharedEngine.bb bytes=11785 resolverHits=35
+13:16:39 -- [PB ALWAYS RESOLVE V4] --- RESOLVER CONTEXT ReplicatedStorage.SharedEngine.bb #1 keys=Resolve,GetResolve,Resolver range=1-3528 ---
+13:16:39 -- [PB ALWAYS RESOLVE V4] -- Script path: game:GetService("ReplicatedStorage").SharedEngine.bb
+-- Decompile time: 5.45 ms
+
+local find = table.find
+local insert = table.insert
+local u9 = require(script:WaitForChild("c"))
+local u17 = require(script:WaitForChild("bu"))
+local u25 = require(script:WaitForChild("er"))
+local fr = require(script:WaitForChild("fr"))
+local u33 = {
+    Overrides = u9.Overrides,
+    PlistData = u9.PlistData,
+    CurrentTarget = u9.CurrentTarget,
+    LastCycleSlotId = 0,
+    NormalizeHitbox = u9.NormalizeHitbox,
+    HitboxNameToIndex = u9.HitboxNameToIndex,
+    HitboxIndexToName = u9.HitboxIndexToName,
+    SetSlotMappings = fr.SetSlotMappings,
+    ResolveSlotId = fr.ResolveSlotId,
+    GetSlotPlayer = fr.GetSlotPlayer,
+    IsProtected = fr.IsProtected,
+    SetPlist = fr.SetPlist,
+    GetPlist = fr.GetPlist,
+    ResetPlist = fr.ResetPlist,
+    ResetAllPlist = fr.ResetAllPlist,
+    GetResolvedEnemyPitch = u17.GetResolvedEnemyPitch,
+    GetResolvedEnemyYaw = u17.GetResolvedEnemyYaw,
+}
+
+function u33.GetResolverState(a1) -- Line: 4; upvalues: u9 (val)
+    return u9.ResolverState[a1]
+end
+
+u33.ResetResolverState = u9.ResetResolverState
+
+function u33.SetResolverEnabled(a1) -- Line: 4; upvalues: u9 (val), u17 (val)
+    u9.ResolverConfig.Enabled = a1 == true
+    u17.InvalidateCache()
+end
+
+function u33.GetResolverEnabled() -- Line: 4; upvalues: u9 (val)
+    return u9.ResolverConfig.Enabled == true
+end
+
+function u33.SetResolverMode(a1) -- Line: 4; upvalues: u9 (val), u17 (val)
+    u9.ResolverConfig.Mode = a1 or "Adaptive"
+    u17.InvalidateCache()
+end
+
+function u33.GetResolverMode() -- Line: 4; upvalues: u9 (val)
+    return u9.ResolverConfig.Mode or "Adaptive"
+end
+
+function u33.SetResolverMissLimit(a1) -- Line: 4; upvalues: u9 (val)
+    u9.ResolverConfig.MissLimit = math.max(1, (math.floor(a1 or 1)))
+end
+
+function u33.GetResolverMissLimit() -- Line: 4; upvalues: u9 (val)
+    return u9.ResolverConfig.MissLimit or 1
+end
+
+function u33.SetResolverBaimAfterMisses(a1) -- Line: 4; upvalues: u9 (val)
+    u9.ResolverConfig.BaimAfterMisses = math.max(0, (math.floor(a1 or 0)))
+end
+
+function u33.GetResolverBaimAfterMisses() -- Line: 4; upvalues: u9 (val)
+    return u9.ResolverConfig.BaimAfterMisses or 2
+end
+
+function u33.OverrideEnabled(a1) -- Line: 4; upvalues: u9 (val)
+    u9.Overrides.Enabled = a1
+end
+
+function u33.GetOverrideEnabled() -- Line: 4; upvalues: u9 (val)
+    return u9.Overrides.Enabled
+end
+
+function u33.IsRagebotActive() -- Line: 4; upvalues: u9 (val)
+    local Overrides = u9.Overrides
+
+    if Overrides.Enabled ~= nil then
+        return Overrides.Enabled == true
+    end
+
+    if Overrides.MinDmg == nil
+        and Overrides.Hitchance == nil
+        and Overrides.Hitboxes == nil
+        and Overrides.HitboxPriority == nil
+        and Overrides.TargetSelection == nil then
+        return nil
+    end
+
+    return true
+end
+
+function u33.OverrideSilentAim(a1) -- Line: 4; upvalues: u9 (val)
+    u9.Overrides.SilentAim = a1
+end
+
+function u33.GetOverrideSilentAim() -- Line: 4; upvalues: u9 (val)
+    return u9.Overrides.SilentAim
+end
+
+function u33.OverrideAwall(a1) -- Line: 4; upvalues: u9 (val)
+    u9.Overrides.Awall = a1
+    u9.Overrides.Autowall = a1
+end
+
+function u33.OverrideAutowall(a1) -- Line: 4; upvalues: u9 (val)
+    u9.Overrides.Awall = a1
+    u9.Overrides.Autowall = a1
+end
+
+function u33.GetOverrideAwall() -- Line: 4; upvalues: u9 (val)
+    return u9.Overrides.Awall
+end
+
+function u33.GetOverrideAutowall() -- Line: 4; upvalues: u9 (val)
+    return u9.Overrides.Autowall
+end
+
+functio
+13:16:39 -- [PB ALWAYS RESOLVE V4] PROGRESS 28/172 ReplicatedStorage.SharedEngine.bb.bu label=SharedEngine-module-scan
+13:16:39 -- [PB ALWAYS RESOLVE V4] RELATED_HIT ReplicatedStorage.SharedEngine.bb.bu bytes=56379 resolverHits=46
+13:16:39 -- [PB ALWAYS RESOLVE V4] --- RESOLVER CONTEXT ReplicatedStorage.SharedEngine.bb.bu #1 keys=GetResolve,EyeYaw range=514-4349 ---
+13:16:39 -- [PB ALWAYS RESOLVE V4] script.Parent:WaitForChild("c"))
+local v1 = {}
+local u35 = {86, -86, 58, -58, 29, -29, 0, 180}
+local u44 = nil
+
+local function P() -- Line: 4; upvalues: u44 (ref), Parent (val)
+    if u44 == nil then
+        local be = Parent and Parent:FindFirstChild("be")
+
+        if be and be:IsA("ModuleScript") then
+            local success, err = pcall(require, be)
+
+            if success then
+                if type(err) ~= "table" then
+                    if type(err) == "function" then
+                        u44 = select(14, err())
+                    end
+                elseif type(err.BulletRaycast) == "function" then
+                    u44 = err.BulletRaycast
+                elseif type(err) == "function" then
+                    u44 = select(14, err())
+                end
+            end
+        end
+    end
+
+    return u44
+end
+
+function v1.GetResolvedEnemyPitch(a1, a2) -- Line: 4; upvalues: u33 (val), abs (val), rad (val)
+    local v1 = a2 or 0
+
+    if v1 ~= v1 then
+        v1 = 0
+    end
+
+    if a1 == nil then
+        return v1
+    end
+
+    local v2 = u33.PlistData[a1]
+
+    if v2 then
+        local v3 = v2["Force pitch"]
+        local v4 = v2["Force pitch value"] or v2["Override pitch"] or v2["Override pitch value"]
+
+        if type(v3) == "number" then
+            v4 = v3
+            v3 = true
+        elseif type(v2["Override pitch"]) == "number" and v3 == nil then
+            v4 = v2["Override pitch"]
+            v3 = true
+        end
+
+        if v3 ~= true and v3 ~= "Force" and v3 ~= "On" then
+            if v3 ~= false and v3 ~= "Off" and v3 ~= "-" then
+                return v1
+            end
+
+            return v1
+        end
+
+        if type(v4) == "string" then
+            if v4 == "Down" then
+                return 1.55
+            end
+
+            if v4 == "Up" then
+                return -1.55
+            end
+
+            if v4 == "Zero" then
+                return 0
+            end
+
+            v4 = tonumber(v4)
+        end
+
+        if type(v4) == "number" and v4 == v4 then
+            return (math.clamp(if not (3.2 < (abs(v4))) then v4 else rad(v4), -1.55, 1.55))
+        end
+    end
+
+    return v1
+end
+
+function v1.GetResolvedEnemyYaw(a1, a2, a3, a4, a5, a6, a7)
+    -- Line: 4
+    -- upvalues: u33 (val), rad (val), abs (val), P (val), u24 (val), u35 (val)
+    local EvaluateR6Transforms, EvaluateR6Transforms_2, NormalizeAngle, Position, Position_2, baseSide, c, lastFsTime,
+        lastHitOffsetDeg, lastHitOffsetDeg_2, preDefensiveEyeYaw, side, twistHistory, u1396, u32, u7, u780, u8, u887,
+        v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23
+    local dispatch = 0
+
+    while true do
+        if dispatch < 155 then
+            if dispatch < 70 then
+                if dispatch < 35 then
+                    if dispatch < 17 then
+                        if dispatch < 8 then
+                            if dispatch < 4 then
+                                if dispatch < 2 then
+                                    if dispatch < 1 then
+                                        u7 = a4
+                                        u8 = a5
+                                        NormalizeAngle = u33.NormalizeAngle
+                                        dispatch = if typeof(a3) ~= "Vector3" then 2 else 1
+                                    else
+                                        u8 = a4
+                                        u7 = a3
+                                        u1396 = a2 or 0
+                                        dispatch = 5
+                                    end
+                                elseif dispatch < 3 then
+                                    dispatch = if typeof(a3) ~= "number" then 4 else 3
+                                else
+                                    u1396 = a3
+         
+13:16:39 -- [PB ALWAYS RESOLVE V4] --- RESOLVER CONTEXT ReplicatedStorage.SharedEngine.bb.bu #2 keys=resolver range=5475-7675 ---
+13:16:39 -- [PB ALWAYS RESOLVE V4]                             elseif dispatch < 11 then
+                                u32 = nil
+                                dispatch = 11
+                            else
+                                v3 = u33.PlistData[a1]
+
+                                if not v3 then
+                                    v2, v1, v23 = a2, a1, a7
+                                    dispatch = 34
+                                else
+                                    dispatch = 12
+                                end
+                            end
+                        elseif dispatch < 14 then
+                            if dispatch < 13 then
+                                v4 = v3["Force body yaw"]
+                                dispatch = if v4 then 14 else 13
+                            else
+                                v4 = v3["Override resolver"]
+                                dispatch = 14
+                            end
+                        elseif dispatch < 15 then
+                            dispatch = if v4 ~= true then 30 else 15
+                        elseif dispatch < 16 then
+                            v5 = nil
+                            v6 = nil
+                            v7 = v3["Force body yaw value"]
+                            dispatch = if v7 then 17 else 16
+                        else
+                            v7 = v3["Override yaw"]
+                            dispatch = 17
+                        end
+                    elseif dispatch < 25 then
+                        if dispatch < 21 then
+                            if dispatch < 19 then
+                                if dispatch < 18 then
+                                    v8 = v3["Override yaw offset"]
+                                    dispatch = if type(v3["Override yaw"]) ~= "number" then 19 else 18
+                                else
+                                    v5 = NormalizeAngle((rad(v3["Override yaw"])))
+                                    v6 = NormalizeAngle(u1396 - v5)
+                                    dispatch = 25
+                                end
+                            elseif dispatch < 20 then
+                                dispatch = if type(v8
+13:16:39 -- [PB ALWAYS RESOLVE V4] --- RESOLVER CONTEXT ReplicatedStorage.SharedEngine.bb.bu #3 keys=Resolver,EyeYaw range=9478-13315 ---
+13:16:39 -- [PB ALWAYS RESOLVE V4]       if not (dispatch < 31) then
+                            v5 = rad(v3["Override yaw offset"])
+                            return (NormalizeAngle(u1396 - v5)), v5
+                        end
+
+                        dispatch = if type(v3["Override yaw offset"]) ~= "number" then 32 else 31
+                    elseif dispatch < 33 then
+                        if type(v3["Override yaw"]) ~= "number" then
+                            v2, v1, v23 = a2, a1, a7
+                            dispatch = 34
+                        else
+                            dispatch = 33
+                        end
+                    elseif dispatch < 34 then
+                        v5 = NormalizeAngle((rad(v3["Override yaw"])))
+                        return v5, (NormalizeAngle(u1396 - v5))
+                    else
+                        dispatch = if u33.ResolverConfig.Enabled == true then 36 else 35
+                    end
+                elseif dispatch < 52 then
+                    if dispatch < 43 then
+                        if dispatch < 39 then
+                            if dispatch < 37 then
+                                if dispatch < 36 then
+                                    return v2, u32
+                                else
+                                    u887 = u33.ResolverState[v1]
+                                    dispatch = if u887 then 38 else 37
+                                end
+                            elseif dispatch < 38 then
+                                u887 = u33.createSlotState()
+                                u33.ResolverState[v1] = u887
+                                dispatch = 38
+                            else
+                                v5 = u33.ResolverConfig.Mode or "Adaptive"
+                                u780 = v23
+                                dispatch = if u780 then 40 else 39
+                            end
+                        elseif dispatch < 41 then
+                            if dispatch < 40 then
+                                u780 = os.clock()
+                                dispatch = 40
+                            else
+                                dispatch = if not u887.cachedTime then 62 else 41
+                            end
+                        else
+                            dispatch = if dispatch < 42 then
+                                if not (u780 - u887.cachedTime < 0.015) then 62 else 42
+                            else
+                                if u887.cachedEyeYaw ~= u1396 then 62 else 43
+                        end
+                    elseif dispatch < 47 then
+                        if dispatch < 45 then
+                            dispatch = if dispatch < 44 then
+                                if u887.cachedNetTwist ~= u32 then 62 else 44
+                            else
+                                if u7 ~= nil then 46 else 45
+                        elseif dispatch < 46 then
+                            v7 = true
+                            dispatch = if u887.cachedEPos == nil then 51 else 46
+                        else
+                            v7 = false
+                            dispatch = if u7 == nil then 51 else 47
+                        end
+                    elseif dispatch < 49 then
+                        if dispatch < 48 then
+                            v7 = false
+                            dispatch = if u887.cachedEPos == nil then 51 else 48
+                        else
+                            dispatch = if (u7 - u887.cachedEPos).Magnitude < 0.3 then 50 else 49
+                        end
+                    elseif dispatch < 50 then
+                        v7 = false
+                        dispatch = 51
+                    elseif dispatch < 51 then
+                        v7 = true
+                        dispatch = 51
+                    else
+     
+13:16:39 -- [PB ALWAYS RESOLVE V4] --- RESOLVER CONTEXT ReplicatedStorage.SharedEngine.bb.bu #4 keys=EyeYaw,resolve,Resolve range=14632-25363 ---
+13:16:39 -- [PB ALWAYS RESOLVE V4]     else
+                        v8 = not (dispatch < 57)
+                        dispatch = 58
+                    end
+                elseif dispatch < 65 then
+                    if not (dispatch < 63) then
+                        dispatch = if dispatch < 64 then
+                            if not u887.lastEnemyPos then 68 else 64
+                        else
+                            if not u887.lastEnemyTime then 68 else 65
+                    elseif dispatch < 62 then
+                        return u887.cachedYaw, u887.cachedTwist
+                    else
+                        function c(a1, a2)
+                            -- Line: 4
+                            -- upvalues: u887 (ref), u780 (val), u1396 (ref), u32 (val), u7 (ref), u8 (ref)
+                            u887.cachedTime = u780
+                            u887.cachedEyeYaw = u1396
+                            u887.cachedNetTwist = u32
+                            u887.cachedEPos = u7
+                            u887.cachedLPos = u8
+                            u887.cachedYaw = a1
+                            u887.cachedTwist = a2
+
+                            return a1, a2
+                        end
+
+                        v7 = 0
+                        dispatch = if not u7 then 69 else 63
+                    end
+                elseif dispatch < 67 then
+                    if dispatch < 66 then
+                        dispatch = if not (0.001 < u780 - u887.lastEnemyTime) then 68 else 66
+                    else
+                        v8 = u780 - u887.lastEnemyTime
+                        dispatch = if not (v8 < 0.35) then 68 else 67
+                    end
+                elseif dispatch < 68 then
+                    v9 = u7.X - u887.lastEnemyPos.X
+                    v10 = u7.Z - u887.lastEnemyPos.Z
+                    v7 = math.sqrt(v9 * v9 + v10 * v10) / v8
+                    dispatch = 68
+                elseif dispatch < 69 then
+                    u887.lastEnemyPos = u7
+                    u887.lastEnemyTime = u780
+                    u887.resolvedSpeed = v7
+                    dispatch = 69
+                else
+                    dispatch = if not (v7 > 1.2) then 71 else 70
+                end
+            elseif dispatch < 104 then
+                if dispatch < 87 then
+                    if dispatch < 78 then
+                        if dispatch < 74 then
+                            if dispatch < 72 then
+                                if dispatch < 71 then
+                                    u887.isMoving = true
+                                    u887.lastMoveTime = u780
+                                    u887.nextLbyUpdateTime = u780 + 0.22
+                                    u887.lbyFlickActive = false
+                                    u887.detectedMode = "moving_lby"
+                                    u887.lastResolvedOffsetDeg = 0
+                                    u887.side = 0
+
+                                    return (c(u1396, 0))
+                                else
+                                    dispatch = if not u887.isMoving then 73 else 72
+                                end
+                            elseif dispatch < 73 then
+                                u887.isMoving = false
+                                u887.nextLbyUpdateTime = u780 + 0.22
+                                dispatch = 73
+                            else
+                                dispatch = if not u887.nextLbyUpdateTime then 79 else 74
+                            end
+                        elseif dispatch < 76 then
+                            dispatch = if dispatch < 75 then
+                                if not (0 < u887.nextLbyUpdateTime) then 79 else 75
+                            else
+                                if not (u887.nextLbyUpdateTime <= u780) then 79 else 76
+                        else
+                            if not (dispatch < 77) then
+                                u887.lbyFlickActive = true
+                                u887.detectedMode = "lby_update_predict"
+                                u887.lastResolvedOffsetDeg = 0
+
+                                return (c(u1396, 0))
+                            end
+
+                            dispatch = if not (u780 - u887.nextLbyUpdateTime < 0.12) then 78 else 77
+                        end
+                    elseif dispatch < 82 then
+                        if dispatch < 80 then
+                            if dispatch < 79 then
+                                u887.lbyFlickActive = false
+                                u887.nextLbyUpdateTime = u780 + 1.1
+                                dispatch = 79
+                            else
+                                dispatch = if u887.lastEyeYaw == nil then 81 else 80
+                            end
+                        else
+                            v7 = if dispatch < 81 then
+                                NormalizeAngle(u1396 - u887.lastEyeYaw)
+                            else
+                                0
+                            dispatch = 82
+                        end
+                    elseif dispatch < 84 then
+                        dispatch = if dispatch < 83 then
+                            if u887.lastEyeYaw == nil then 88 else 83
+                        else
+                            if not (1.745 < (abs(v7))) then 88 else 84
+                    elseif dispatch < 85 then
+                        u887.defensiveTicks = 5
+                        u887.defensiveActive = true
+                        u887.defensiveType = "yaw_flick"
+                        dispatch = if u887.preDefensiveEyeYaw == nil then 86 else 85
+                    elseif dispatch < 86 then
+                        dispatch = if not (0.4 < u780 - (u887.lastEyeYawTime or 0)) then 87 else 86
+                    else
+                        u887.preDefensiveEyeYaw = u887.lastEyeYaw
+                        dispatch = 87
+                    end
+                elseif dispatch < 95 then
+                    if dispatch < 91 then
+                        if dispatch < 89 then
+                            if dispatch < 88 then
+                                u887.defensiveFlickYaw = u1396
+                                dispatch = 93
+                            else
+                                dispatch = if not u887.defensiveTicks then 92 else 89
+                            end
+                        elseif dispatch < 90 then
+                            dispatch = if not (0 < u887.defensiveTicks) then 92 else 90
+                        else
+                            u887.defensiveTicks = u887.defensiveTicks - 1
+                            dispatch = if not (u887.defensiveTicks <= 0) then 93 else 91
+                        end
+                    elseif dispatch < 93 then
+                        if dispatch < 92 then
+                            u887.defensiveActive = false
+                            u887.preDefensiveEyeYaw = nil
+                        else
+                            u887.defensiveActive = false
+                        end
+
+                        dispatch = 93
+                    elseif dispatch < 94 then
+                        u887.lastEyeYaw = u1396
+                        u887.lastEyeYawTime = u780
+                        dispatch = if not u887.defensiveActive then 106 else 94
+                    else
+                        dispatch = if u887.preDefensiveEyeYaw == nil then 106 else 95
+                    end
+                elseif dispatch < 99 then
+                    if dispatch < 97 then
+                        if dispatch < 96 then
+                            u887.detectedMode = "defensive_counter"
+                            dispatch = if u887.side == 0 then 97 else 96
+                        else
+                            side = u887.side
+                            dispatch = 98
+                        end
+                    elseif dispatch < 98 then
+                        side = 1
+                        dispatch = 98
+                    else
+                        v9 = u887.misses % 4
+                        preDefensiveEyeYaw = u887.preDefensiveEyeYaw
+                        dispatch = if v9 ~= 0 then 100 else 99
+                    end
+                elseif dispatch < 101 then
+                    if dispatch < 100 then
+                        v11 = side * 58
+                        dispatch = 105
+                    else
+                        dispatch = if v9 ~= 1 then 102 else 101
+                    end
+                elseif dispatch < 102 then
+                    preDefensiveEyeYaw = u887.defensiveFlickYaw or u1396
+                    v11 = -side * 58
+                    dispatch = 105
+                else
+                    if not (dispatch < 103) then
+                        u887.lastResolvedOffsetDeg = 0
+                        return (c(preDefensiveEyeYaw, 0))
+                    end
+
+                    dispatch = if v9 ~= 2 then 104 else 103
+                end
+            elseif dispatch < 137 then
+                if dispatch < 128 then
+                    if dispatch < 108 then
+                        if dispatch < 106 then
+                            if not (dispatch < 105) then
+                                v9 = rad(v11)
+                                u887.lastResolvedOffsetDeg = v11
+
+                                return (c(NormalizeAngle(preDefensiveEyeYaw - v9), v9))
+                            end
+
+                            v11 = -side * 86
+                            dispatch = 105
+                        elseif dispatch < 107 then
+                            dispatch = if u887.twistHistory then 108 else 107
+                        else
+                            u887.twistHistory = table.create(16, 0)
+                            u887.twistHistoryIdx = 1
+                            u887.twistHistoryCount = 0
+                            dispatch = 108
+                        end
+                    elseif dispatch < 110 then
+                        if dispatch < 109 then
+                            v7 = NormalizeAngle(u1396 - v2)
+                            v8 = u32 or v7
+                            dispatch = if v8 == nil then 139 else 109
+                        else
+                            twistHistory = u887.twistHistory
+                            v10 = u887.twistHistoryIdx or 1
+                            twistHistory[v10] = v8
+                            u887.twistHistoryIdx = v10 % 16 + 1
+                            v10 = math.min(16, (u887.twistHistoryCount or 0) + 1)
+                            u887.twistHistoryCount = v10
+                            dispatch = if not (v10 >= 4) then 138 else 110
+                        end
+                    elseif dispa
+13:16:39 -- [PB ALWAYS RESOLVE V4] --- RESOLVER CONTEXT ReplicatedStorage.SharedEngine.bb.bu #5 keys=desync,Resolve range=31511-33752 ---
+13:16:39 -- [PB ALWAYS RESOLVE V4]    if dispatch < 142 then
+                        v8 = true
+                        dispatch = if 0.15 <= (abs(v7)) then 145 else 142
+                    else
+                        dispatch = if u887.jitterDetected == true then 144 else 143
+                    end
+                elseif dispatch < 144 then
+                    v8 = false
+                    dispatch = 145
+                elseif dispatch < 145 then
+                    v8 = true
+                    dispatch = 145
+                else
+                    dispatch = if v8 then 151 else 146
+                end
+            elseif dispatch < 150 then
+                if dispatch < 148 then
+                    if dispatch < 147 then
+                        dispatch = if u887.jitterDetected then 151 else 147
+                    else
+                        u887.detectedMode = "no_desync"
+                        u887.lastResolvedOffsetDeg = 0
+                        u887.side = 0
+                        v9 = u32 or 0
+                        dispatch = if not (0.001 < (abs(v9))) then 149 else 148
+                    end
+                else
+                    v10 = if dispatch < 149 then NormalizeAngle(u1396 - v9) else u1396
+                    dispatch = 150
+                end
+            elseif dispatch < 152 then
+                if dispatch < 151 then
+                    return (c(v10, v9))
+                else
+                    v9 = false
+                    dispatch = if u32 == nil then 155 else 152
+                end
+            elseif dispatch < 153 then
+                dispatch = if 1.25 <= (abs(u32)) then 154 else 153
+            else
+                v9 = not (dispatch < 154)
+                dispatch = 155
+            end
+        elseif dispatch < 224 then
+            if dispatch < 189 then
+                if dispatch < 172 then
+                    if dispatch < 163 then
+                        if dispatch < 159 then
+                            if dispatch < 157 then
+                                if dispatch < 156 then
+                                    dispatch = if not v9 then 157 else 156
+                                else
+                                    v10 = 1.5009831567151233
+                                    dispatc
+13:16:39 -- [PB ALWAYS RESOLVE V4] RELATED_CONTEXTS_OMITTED ReplicatedStorage.SharedEngine.bb.bu count=4
+13:16:39 -- [PB ALWAYS RESOLVE V4] PROGRESS 29/172 ReplicatedStorage.SharedEngine.bb.c label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] RELATED_HIT ReplicatedStorage.SharedEngine.bb.c bytes=8202 resolverHits=23
+13:16:40 -- [PB ALWAYS RESOLVE V4] --- RESOLVER CONTEXT ReplicatedStorage.SharedEngine.bb.c #1 keys=Resolver,resolve,EyeYaw,resolved_yaw range=956-8202 ---
+13:16:40 -- [PB ALWAYS RESOLVE V4] ftArm",
+    rightleg = "RightLeg",
+    right_leg = "RightLeg",
+    rleg = "RightLeg",
+    r_leg = "RightLeg",
+    ["6"] = "RightLeg",
+    leftleg = "LeftLeg",
+    left_leg = "LeftLeg",
+    lleg = "LeftLeg",
+    l_leg = "LeftLeg",
+    ["7"] = "LeftLeg",
+}
+u0.HITBOX_INDEX_TO_NAME = {"Head", "UpperTorso", "LowerTorso", "RightArm", "LeftArm", "RightLeg", "LeftLeg"}
+u0.HITBOX_NAME_TO_INDEX = {
+    Head = 1,
+    UpperTorso = 2,
+    LowerTorso = 3,
+    RightArm = 4,
+    LeftArm = 5,
+    RightLeg = 6,
+    LeftLeg = 7,
+}
+u0.DEFAULT_HITBOX_PRIORITY = {"Head", "LowerTorso", "UpperTorso", "RightArm", "LeftArm", "RightLeg", "LeftLeg"}
+u0.Overrides = {HitboxMinDmg = {}, HitboxHitchance = {}, HitboxMultipoints = {}}
+u0.PlistData = table.create(u0.MAX_SLOTS + 1)
+local MAX_SLOTS_2 = u0.MAX_SLOTS
+
+for i = 0, MAX_SLOTS_2 do
+    u0.PlistData[i] = {}
+end
+
+u0.ResolverConfig = {Enabled = true, Mode = "Adaptive", MissLimit = 1, BaimAfterMisses = 2}
+
+function u0.createSlotState() -- Line: 4
+    return {
+        misses = 0,
+        cycleIndex = 1,
+        side = 1,
+        baseSide = 1,
+        lastMissTime = 0,
+        lastHitSide = nil,
+        lastHitOffsetDeg = nil,
+        lastHitTime = 0,
+        lastEnemyPos = nil,
+        lastEnemyTime = nil,
+        resolvedSpeed = nil,
+        detectedMode = nil,
+        lastTwist = nil,
+        lastResolvedOffsetDeg = 58,
+        jitterCount = 0,
+        lastJitterTime = 0,
+        jitterDetected = false,
+        jitterType = "none",
+        jitterPeriod = 1,
+        jitterClusterPos = 1.0122909661567112,
+        jitterClusterNeg = -1.0122909661567112,
+        jitterMean = 0,
+        twistHistory = table.create(16, 0),
+        twistHistoryIdx = 1,
+        twistHistoryCount = 0,
+        isMoving = false,
+        lastMoveTime = 0,
+        nextLbyUpdateTime = 0,
+        lastLbyYaw = 0,
+        lastEyeYaw = nil,
+        lastEyeYawTime = 0,
+        lbyBreakerDetected = false,
+        lbyFlickActive = false,
+        defensiveActive = false,
+        defensiveTicks = 0,
+        preDefensiveEyeYaw = nil,
+        defensiveFlickYaw = nil,
+        defensiveType = nil,
+        cachedTime = 0,
+        cachedEyeYaw = nil,
+        cachedNetTwist = nil,
+        cachedEPos = nil,
+        cachedLPos = nil,
+        cachedYaw = nil,
+        cachedTwist = nil,
+        lastFsTime = 0,
+        lastFsSide = 0,
+        lastFsEPos = nil,
+        lastFsLPos = nil,
+    }
+end
+
+u0.ResolverState = table.create(u0.MAX_SLOTS + 1)
+local MAX_SLOTS_4 = u0.MAX_SLOTS
+
+for j = 0, MAX_SLOTS_4 do
+    u0.ResolverState[j] = (u0.createSlotState())
+end
+
+u0.CurrentTarget = {
+    damage = 0,
+    hitchance = 0,
+    distance = 0,
+    resolved_yaw = 0,
+    resolved_yaw_deg = 0,
+    is_safe_point = false,
+    is_baim = false,
+    time = 0,
+}
+u0.EventListeners = {aim_fire = {}, aim_hit = {}, aim_miss = {}}
+u0.solverCtx = nil
+
+function u0.NormalizeHitbox(a1) -- Line: 4; upvalues: u0 (val)
+    if type(a1) == "number" then
+        return u0.HITBOX_INDEX_TO_NAME[a1]
+    end
+
+    if type(a1) == "string" then
+        local v1 = u0.CANONICAL_HITBOX_MAP[string.lower(a1)]
+
+        if v1 then
+            return v1
+        end
+
+        if u0.HITBOX_NAME_TO_INDEX[a1] ~= nil then
+            return a1
+        end
+    end
+
+    return nil
+end
+
+function u0.HitboxNameToIndex(a1) -- Line: 4; upvalues: u0 (val)
+    return u0.HITBOX_NAME_TO_INDEX[a1] or 1
+end
+
+function u0.HitboxIndexToName(a1) -- Line: 4; upvalues: u0 (val)
+    return u0.HITBOX_INDEX_TO_NAME[a1] or "Head"
+end
+
+function u0.ResetOverrides() -- Line: 4; upvalues: u0 (val)
+    local Overrides = u0.Overrides
+    Overrides.Enabled = nil
+    Overrides.SilentAim = nil
+    Overrides.MinDmg = nil
+    Overrides.Hitchance = nil
+    Overrides.Hitboxes = nil
+    Overrides.HitboxPriority = nil
+
+    table.clear(Overrides.HitboxMinDmg)
+    table.clear(Overrides.HitboxHitchance)
+    table.clear(Overrides.HitboxMultipoints)
+
+    Overrides.MultipointScale = nil
+    Overrides.ForceBAim = nil
+    Overrides.ForceSafePoint = nil
+    Overrides.SafePointHitparts = nil
+    Overrides.TargetSelection = nil
+end
+
+function u0.ClearCurrentTarget() -- Line: 4; upvalues: u0 (val)
+    local CurrentTarget = u0.CurrentTarget
+    CurrentTarget.slot = nil
+    CurrentTarget.player = nil
+    CurrentTarget.character = nil
+    CurrentTarget.part_name = nil
+    CurrentTarget.part_index = nil
+    CurrentTarget.aim_point = nil
+    CurrentTarget.damage = 0
+    CurrentTarget.hitchance = 0
+    CurrentTarget.distance = 0
+    CurrentTarget.resolved_yaw = 0
+    CurrentTarget.resolved_yaw_deg = 0
+    CurrentTarget.is_safe_point = false
+    CurrentTarget.is_baim = false
+    CurrentTarget.time = 0
+end
+
+function u0.SetCurrentTarget(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12) -- Line: 4; upvalues: u0 (val)
+    local CurrentTarget = u0.CurrentTarget
+    CurrentTarget.slot = a1
+    CurrentTarget.player = a2
+    CurrentTarget.character = a3
+    CurrentTarget.part_name = a4
+    CurrentTarget.part_index = a5
+    CurrentTarget.aim_point = a6
+    CurrentTarget.damage = a7
+    CurrentTarget.hitchance = a8
+    CurrentTarget.distance = a9
+    CurrentTarget.resolved_yaw = a10
+    CurrentTarget.resolved_yaw_deg = math.deg(a10)
+    CurrentTarget.is_safe_point = a11
+    CurrentTarget.is_baim = a12
+    CurrentTarget.time = os.clock()
+end
+
+function u0.GetCurrentTarget() -- Line: 4; upvalues: u0 (val)
+    if u0.CurrentTarget.slot ~= nil and os.clock() - u0.CurrentTarget.time < 0.25 then
+        return u0.CurrentTarget
+    end
+
+    return nil
+end
+
+local function C(a1) -- Line: 4
+    a1.misses = 0
+    a1.cycleIndex = 1
+    a1.side = 1
+    a1.baseSide = 1
+    a1.lastMissTime = 0
+    a1.lastHitSide = nil
+    a1.lastHitOffsetDeg = nil
+    a1.lastHitTime = 0
+    a1.lastEnemyPos = nil
+    a1.lastEnemyTime = nil
+    a1.resolvedSpeed = nil
+    a1.detectedMode = nil
+    a1.lastTwist = nil
+    a1.jitterCount = 0
+    a1.lastJitterTime = 0
+    a1.jitterDetected = false
+    a1.jitterType = "none"
+    a1.jitterPeriod = 1
+    a1.jitterClusterPos = 1.0122909661567112
+    a1.jitterClusterNeg = -1.0122909661567112
+    a1.jitterMean = 0
+
+    if not a1.twistHistory then
+        a1.twistHistory = table.create(16, 0)
+    else
+        table.clear(a1.twistHistory)
+    end
+
+    a1.twistHistoryIdx = 1
+    a1.twistHistoryCount = 0
+    a1.lastResolvedOffsetDeg = 58
+    a1.isMoving = false
+    a1.lastMoveTime = 0
+    a1.nextLbyUpdateTime = 0
+    a1.lastLbyYaw = 0
+    a1.lastEyeYaw = nil
+    a1.lastEyeYawTime = nil
+    a1.lbyBreakerDetected = false
+    a1.lbyFlickActive = false
+    a1.defensiveActive = false
+    a1.defensiveTicks = 0
+    a1.preDefensiveEyeYaw = nil
+    a1.defensiveFlickYaw = nil
+    a1.defensiveType = nil
+    a1.cachedTime = 0
+    a1.cachedYaw = nil
+    a1.cachedTwist = nil
+    a1.lastFsTime = 0
+    a1.lastFsSide = 0
+    a1.lastFsEPos = nil
+    a1.lastFsLPos = nil
+end
+
+function u0.ResetResolverState(a1) -- Line: 4; upvalues: u0 (val), C (val)
+    local v1
+
+    if a1 ~= nil then
+        local v2 = u0.ResolverState[a1]
+
+        if not v2 then
+            return
+        end
+
+        C(v2)
+
         return
     end
 
-    v1 = create(2)
-    writeu8(v1, 0, OP_CL_SELECT_TEAM)
-    writeu8(v1, 1, a1)
-    FireServer_2(dx, v1)
-end
+    local MAX_SLOTS = u0.MAX_SLOTS
 
-local u365 = {
-    de_mirage = 1,
-    mirage = 1,
-    de_dust2 = 2,
-    dust2 = 2,
-    dustii = 2,
-}
+    for i = 0, MAX_SLOTS do
+        v1 = u0.ResolverState[i]
 
-function u289.SendMapVote(a1) -- Line: 4; upvalues: u365 (val), u301 (val), FireServer_2 (val), dx (val)
-    FireServer_2(dx, (u301.WriteMapVote(u365[string.lower(a1)] or 1)))
-end
-
-function u289.SendNoSpreadVote(a1) -- Line: 4; upvalues: u301 (val), FireServer_2 (val), dx (val)
-    FireServer_2(dx, (u301.WriteMapVote(if not a1 then 10 else 11)))
-end
-
-function u289.SendSetKarambit(a1)
-    -- Line: 4
-    -- upvalues: create (val), OP_CL_SET_KARAMBIT (val), writeu8 (val), FireServer_2 (val), dx (val)
-    local v1 = create(2)
-    writeu8(v1, 0, OP_CL_SET_KARAMBIT)
-    writeu8(v1, 1, if not a1 then 0 else 1)
-    FireServer_2(dx, v1)
-end
-
-function u289.SendSaveConfig(a1, a2) -- Line: 4; upvalues: u301 (val), FireServer_2 (val), dx (val)
-    FireServer_2(dx, (u301.WriteClientSaveConfig(a1, a2)))
-end
-
-function u289.SendLoadConfig(a1)
-    -- Line: 4
-    -- upvalues: create (val), OP_CL_LOAD_CONFIG (val), writeu8 (val), FireServer_2 (val), dx (val)
-    local v1 = math.clamp(#a1, 1, 32)
-    local v2 = create(v1 + 2)
-
-    writeu8(v2, 0, OP_CL_LOAD_CONFIG)
-    writeu8(v2, 1, v1)
-    buffer.writestring(v2, 2, a1, v1)
-    FireServer_2(dx, v2)
-end
-
-function u289.SendDeleteConfig(a1)
-    -- Line: 4
-    -- upvalues: create (val), OP_CL_DELETE_CONFIG (val), writeu8 (val), FireServer_2 (val), dx (val)
-    local v1 = math.clamp(#a1, 1, 24)
-    local v2 = create(v1 + 2)
-
-    
-13:10:14 -- [PB MOD TRACE V3] --- CONTEXT ReplicatedStorage.SharedEngine.df #2 keys=GetReliableEvent,GetUnreliableEvent range=9909-11952 ---
-13:10:14 -- [PB MOD TRACE V3] : 4; upvalues: ex (val)
-    local AdminModeration = ex
-
-    if AdminModeration then
-        AdminModeration = ex:FindFirstChild("AdminModeration")
-
-        if not AdminModeration then
-            AdminModeration = ex:WaitForChild("AdminModeration", 3)
+        if v1 then
+            C(v1)
         end
     end
-
-    if not AdminModeration then
-        return false, "Network remote AdminModeration not found"
-    end
-
-    local success, err = pcall(function() -- Line: 4; upvalues: AdminModeration (val), a1 (val)
-        return AdminModeration:InvokeServer(a1)
-    end)
-
-    if not success then
-        return false, (tostring(err))
-    end
-
-    if typeof(err) == "table" then
-        return err.success == true, (tostring(err.message or ""))
-    end
-
-    return false, "Unexpected server response"
 end
 
-function u289.GetReliableEvent() -- Line: 4; upvalues: dx (val)
-    return dx
-end
-
-function u289.GetUnreliableEvent() -- Line: 4; upvalues: u503 (val)
-    return u503
-end
-
-u289.OP_CL_INPUT = OP_CL_INPUT
-u289.OP_CL_EQUIP = OP_CL_EQUIP
-u289.OP_CL_WEAPON_ACTION = OP_CL_WEAPON_ACTION
-u289.OP_CL_WORLD_SYNC = OP_CL_WORLD_SYNC
-u289.OP_CL_READY = OP_CL_READY
-u289.OP_CL_MOVE_CONFIG = OP_CL_MOVE_CONFIG
-u289.OP_CL_SELECT_TEAM = OP_CL_SELECT_TEAM
-u289.OP_CL_BUY = OP_CL_BUY
-u289.OP_CL_ADMIN_HANDSHAKE = OP_CL_ADMIN_HANDSHAKE
-u289.OP_CL_ADMIN_COMMAND = OP_CL_ADMIN_COMMAND
-u289.OP_CL_ADMIN_ANNOUNCE = OP_CL_ADMIN_ANNOUNCE
-u289.OP_CL_PING_REPORT = OP_CL_PING_REPORT
-u289.OP_CL_SPECTATE_TARGET = OP_CL_SPECTATE_TARGET
-u289.OP_SV_ANNOUNCE = OP_SV_ANNOUNCE
-u289.Net = db
-u289.Opcodes = db.Opcodes
-u289.Packets = db.Packets
-u289.Pool = db.Pool
-u289.SendReliable = db.Client.SendReliable
-u289.SendUnreliable = db.Client.SendUnreliable
-
-table.freeze(u289)
-
-local u540 = debug.info(1, "s")
-local v4 = {}
-local v5 = {
-    __metatable = "The metatable is locked",
-    __index = function(a1, a2) -- Line: 4; upvalues: u554 (val), u540 (val), u289 (val)
-        if not u554.IsTrusted(u540, true) then
-            error("[SEC_VIOLATION] Access to NetworkClient." .. (tostring(a2)) .. " rejected: unau
-13:10:14 -- [PB MOD TRACE V3] PROGRESS 5/10 ReplicatedStorage.SharedEngine.dy label=opcode-and-packet-layout
-13:10:14 -- [PB MOD TRACE V3] SOURCE_OK ReplicatedStorage.SharedEngine.dy bytes=10269 matches=8
-13:10:14 -- [PB MOD TRACE V3] --- CONTEXT ReplicatedStorage.SharedEngine.dy #1 keys=OP_CL_WEAPON_ACTION,SV_ADMIN_SYNC,SV_BACKPACK_SYNC,SV_WEAPON_ACTION range=1-3898 ---
-13:10:14 -- [PB MOD TRACE V3] -- Script path: game:GetService("ReplicatedStorage").SharedEngine.dy
--- Decompile time: 4.04 ms
-
-local round = math.round
-local writei16 = buffer.writei16
-local writeu8 = buffer.writeu8
-local clamp = math.clamp
-local v1 = {
-    OP = {
-        OP_CL_INPUT = 168,
-        OP_CL_EQUIP = 126,
-        OP_CL_WEAPON_ACTION = 167,
-        OP_CL_WORLD_SYNC = 32,
-        OP_CL_READY = 30,
-        OP_CL_MOVE_CONFIG = 64,
-        OP_CL_SELECT_TEAM = 211,
-        OP_CL_BUY = 53,
-        OP_CL_SAVE_CONFIG = 190,
-        OP_CL_LOAD_CONFIG = 195,
-        OP_CL_FETCH_CONFIGS = 187,
-        OP_CL_DELETE_CONFIG = 122,
-        OP_CL_SAVE_CROSSHAIR = 97,
-        OP_CL_FETCH_CROSSHAIR = 163,
-        OP_CL_ADMIN_HANDSHAKE = 43,
-        OP_CL_ADMIN_COMMAND = 169,
-        OP_SV_ADMIN_SYNC = 13,
-        OP_CL_ADMIN_ANNOUNCE = 121,
-        OP_CL_PING_REPORT = 238,
-        OP_CL_SPECTATE_TARGET = 12,
-        OP_CL_MAP_VOTE = 15,
-        OP_CL_SET_KARAMBIT = 193,
-        OP_CL_SET_CLANTAG = 38,
-        OP_SV_SNAPSHOT = 217,
-        OP_SV_SPAWN = 59,
-        OP_SV_BACKPACK_SYNC = 153,
-        OP_SV_WEAPON_ACTION = 125,
-        OP_SV_HIT_NOTIFY = 71,
-        OP_SV_FULL_PLAYER_STATE = 137,
-        OP_SV_PLAYER_RESPAWN = 196,
-        OP_SV_CONFIG_RESPONSE = 120,
-        OP_SV_USER_CONFIGS = 60,
-        OP_SV_MISS_NOTIFY = 91,
-        OP_SV_BULLET_IMPACT = 113,
-        OP_SV_ANNOUNCE = 164,
-        OP_SV_VISUALIZER_HITBOXES = 62,
-        OP_SV_VISUALIZER_BULLET = 180,
-        OP_SV_SYNC_CROSSHAIR = 184,
-        OP_SV_VISUALIZER_LAGCOMP = 17,
-    },
-    Opcodes = {
-        CL_EQUIP = 126,
-        CL_WEAPON_ACTION = 167,
-        CL_WORLD_SYNC = 32,
-        CL_READY = 30,
-        CL_MOVE_CONFIG = 64,
-        CL_SELECT_TEAM = 211,
-        CL_BUY = 53,
-        CL_SAVE_CONFIG = 190,
-        CL_LOAD_CONFIG = 195,
-        CL_FETCH_CONFIGS = 187,
-        CL_DELETE_CONFIG = 122,
-        CL_SAVE_CROSSHAIR = 97,
-        CL_FETCH_CROSSHAIR = 163,
-        CL_ADMIN_HANDSHAKE = 43,
-        CL_ADMIN_COMMAND = 169,
-        CL_ADMIN_ANNOUNCE = 121,
-        CL_PING_REPORT = 238,
-        CL_SPECTATE_TARGET = 12,
-        CL_MAP_VOTE = 15,
-        CL_SET_KARAMBIT = 193,
-        CL_SET_CLANTAG = 38,
-        CL_INPUT = 168,
-        SV_SNAPSHOT = 217,
-        SV_SPAWN = 59,
-        SV_BACKPACK_SYNC = 153,
-        SV_WEAPON_ACTION = 125,
-        SV_HIT_NOTIFY = 71,
-        SV_FULL_PLAYER_STATE = 137,
-        SV_PLAYER_RESPAWN = 196,
-        SV_CONFIG_RESPONSE = 120,
-        SV_USER_CONFIGS = 60,
-        SV_MISS_NOTIFY = 91,
-        SV_BULLET_IMPACT = 113,
-        SV_ANNOUNCE = 164,
-        SV_VISUALIZER_HITBOXES = 62,
-        SV_VISUALIZER_BULLET = 180,
-        SV_SYNC_CROSSHAIR = 184,
-        SV_VISUALIZER_LAGCOMP = 17,
-        SV_ADMIN_SYNC = 13,
-    },
-    Enums = {
-        WEAPON_NONE = 0,
-        WEAPON_KNIFE = 1,
-        WEAPON_DEAGLE = 2,
-        WEAPON_SCOUT = 3,
-        WEAPON_HE = 4,
-        WEAPON_MOLOTOV = 5,
-        WEAPON_ZEUS = 6,
-        WEAPON_C4 = 7,
-        WEAPON_G3SG1 = 8,
-        WEAPON_TEC9 = 9,
-        WEAPON_AWP = 10,
-        WEAPON_R8 = 11,
-        ID_TO_WEAPON = {
-            Knife = 1,
-            Deagle = 2,
-            Scout = 3,
-            HE = 4,
-            Molotov = 5,
-            Zeus = 6,
-            C4 = 7,
-            G3SG1 = 8,
-            Tec9 = 9,
-            AWP = 10,
-            R8 = 11,
-        },
-        WEAPON_TO_ID = {"Knife", "Deagle", "Scout", "HE", "Molotov", "Zeus", "C4", "G3SG1", "Tec9", "AWP", "R8"},
-        MAP_ID_TO_ENUM = {de_mirage = 1, de_dust2 = 2},
-        MAP_ENUM_TO_ID = {"de_mirage", "de_dust2"},
-    },
-    WriteStr8 = function(a1, a2, a3, a4) -- Line: 4; upvalues: clamp (val), writeu8 (val)
-        local v1 = clamp(#a3, 0, a4)
-        local v2 = a1(v1 + 2)
-
-        writeu8(v2, 0, a2)
-        writeu8(v2, 1, v1)
-
-        if v1 > 0 then
-            buffer.writestring(v2, 2, a3, v1)
-        end
-
-        return v2
-    end,
-    R
-13:10:14 -- [PB MOD TRACE V3] --- CONTEXT ReplicatedStorage.SharedEngine.dy #2 keys=WriteClientWeaponAction range=6339-8299 ---
-13:10:14 -- [PB MOD TRACE V3] , (clamp(round(if typeof(a6) ~= "number" then 0 else a6), -180, 180)))
-        writeu8(v1, 4, (clamp(round(if typeof(a9) ~= "number" then 0 else a9), 0, 6)))
-        writei16(v1, 5, (clamp(round(if typeof(a10) ~= "number" then 0 else a10), -180, 180)))
-        writeu8(v1, 7, (clamp(round(if typeof(a11) ~= "number" then 0 else a11), 0, 14)))
-
-        local v2 = clamp(round(if typeof(a14) ~= "number" then 0 else a14), -100, 100)
-        buffer.writei8(v1, 8, v2)
-
-        v2 = clamp(round(if typeof(a15) ~= "number" then 0 else a15), -20, 20)
-        buffer.writei8(v1, 9, v2)
-
-        v2 = clamp(round(if typeof(a16) ~= "number" then 0 else a16), -15, 15)
-        buffer.writei8(v1, 10, v2)
-        writeu8(v1, 11, if a17 ~= true then 0 else 1)
-
-        return v1
-    end,
-    WriteClientWeaponAction = function(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16)
-        -- Line: 4
-        -- upvalues: writeu8 (val), round (val), clamp (val), writei16 (val)
-        local v1 = false
-
-        if a11 ~= nil then
-            v1 = false
-
-            if a12 ~= nil then
-                v1 = a13 ~= nil
-            end
-        end
-
-        local v2 = v1 and a15 ~= nil
-        local v3 = a1(if not v2 then if not v1 then 16 else 28 else 31)
-
-        writeu8(v3, 0, 167)
-
-        local v4 = (a4 or 0) % 65536
-        buffer.writeu16(v3, 1, v4)
-
-        local v5 = tonumber(a5) or 0
-        local v6 = tonumber(a2) or 1
-
-        if a14 == true then
-            v6 = bit32.band(v6, 127) + 128
-        end
-
-        local v7 = round((v5 % 6.283185307179586 + 6.283185307179586) % 6.283185307179586 * 10430.219195527361)
-            % 65535
-        local v8 = clamp(round((tonumber(a6) or 0) * 20860.120081168538), -32768, 32767)
-
-        buffer.writeu16(v3, 3, v7)
-        writei16(v3, 5, v8)
-        writeu8(v3, 7, v6)
-        writeu8(v3, 8, a3)
-        writeu8(v3, 9, tonumber(a7) or 0)
-
-        local v9 = tonumber(a8)
-        buffer.writef32(v
-13:10:14 -- [PB MOD TRACE V3] PROGRESS 6/10 ReplicatedStorage.SharedEngine.fh label=weapon-math-spread
-13:10:14 -- [PB MOD TRACE V3] SOURCE_OK ReplicatedStorage.SharedEngine.fh bytes=15262 matches=10
-13:10:14 -- [PB MOD TRACE V3] --- CONTEXT ReplicatedStorage.SharedEngine.fh #1 keys=SpreadSeed,IsTrusted,UniformRandomStream range=924-4151 ---
-13:10:14 -- [PB MOD TRACE V3] , MaxThickness = 4, Solid = true},
-    Metal = {PenetrationModifier = 0.35, MaxThickness = 0.8, Solid = true},
-    Glass = {PenetrationModifier = 0.95, MaxThickness = 5, Solid = true},
-    Default = {PenetrationModifier = 0.5, MaxThickness = 1.5, Solid = true},
-}
-u48.Weapons = v3.Weapons
-local u62 = buffer.create(4)
-
-function u48.f32(a1) -- Line: 4; upvalues: u62 (val)
-    buffer.writef32(u62, 0, a1)
-    return (buffer.readf32(u62, 0))
-end
-
-local v4 = os.clock()
-v2 = v4 - v4
-local u72 = floor(v2) + 2654435769
-local u76 = floor(v2) + 34283
-local u80 = floor(v2) + 49843
-local u84 = floor(v2) + 16807
-local u88 = floor(v2) + 127773
-local u92 = floor(v2) + 2836
-local u96 = floor(v2) + 2147483647
-local u100 = floor(v2) + 67108864
-local u104 = debug.info(1, "s")
-
-function u48.SpreadSeed(a1, a2, a3, a4)
-    -- Line: 4
-    -- upvalues: u40 (val), u104 (val), floor (val), bxor (val), u72 (val), rshift (val), u76 (val), u80 (val)
-    -- upvalues: clamp (val)
-    if not u40.IsTrusted(u104, true) then
-        return (math.random(1, 256))
-    end
-
-    local v1 = bxor(bxor(floor(a1 or 0) % 65536, a2 or 0), u72)
-    local v2 = (bxor(v1, (rshift(v1, 16)))) * u76 % 4294967296
-    v1 = (bxor(v2, (rshift(v2, 13)))) * u80 % 4294967296
-    v2 = bxor(v1, (rshift(v1, 16)))
-
-    if a3 ~= nil and a4 ~= nil then
-        local v3 = math.round((a3 % 6.283185307179586 + 6.283185307179586) % 6.283185307179586 * 10430.219195527361)
-            % 65535
-        local v4 = (clamp(math.round((clamp(a4, -1.5707963267948966, 1.5707963267948966)) * 20860.120081168538), -32768, 32767)
-            + 32768)
-            % 65536
-        v4 = bxor(v2, v3 * 65536 + v4)
-        v4 = bxor(v4, (rshift(v4, 16))) * u76 % 4294967296
-        v4 = bxor(v4, (rshift(v4, 13))) * u80 % 4294967296
-        v2 = bxor(v4, (rshift(v4, 16)))
-    end
-
-    return bit32.band(v2, 255) + 1
-end
-
-function u48.UniformRandomStream(a1)
-    -- Line: 4
-    -- upvalues: u40 (val), u104 (val), u88 (val), u84 (val), u92 (val), u96 (val), u100 (val), u62 (val)
-    local u10
-
-    if not u40.IsTrusted(u104, true) then
-        return function(a1, a2) -- Line: 4
-            return math.random() * (a2 - a1) + a1
-        end
-    end
-
-    if not (a1 < 0) then
-        u10 = -a1
-    else
-        u10 = a1
-
-        if not u10 then
-            u10 = -a1
-        end
-    end
-
-    local u11 = 0
-    local u15 = table.create(32, 0)
-
-    local function V()
-        -- Line: 4
-        -- upvalues: u10 (ref), u11 (ref), u88 (upval), u84 (upval), u92 (upval), u96 (upval), u15 (val), u100 (upval)
-        local v1
-
-        if u10 <= 0 then
-            u10 = if not (-u10 < 1) then -u10 else 1
-
-            for i = 39, 0, -1 do
-                v1 = u10 // u88
-                u10 = u84 * (u10 - v1 * u88) - u92 * v1
-
-                if u10 < 0 then
-                    u10 = u10 + u96
-                end
-
-                if i < 32 then
-                    u15[i + 1] = u10
-                end
-            end
-
-            u11 = u15[1]
-        elseif u11 == 0 then
-            u10 = if not (-u10 < 1) then -u10 else 1
-
-            for j = 39, 0, -1 do
-                v1 = u10 // u88
-                u10 = u84 * (u10 - v1 * u88) - u92 * v1
-
-                if u10 < 0 then
-            
-13:10:14 -- [PB MOD TRACE V3] --- CONTEXT ReplicatedStorage.SharedEngine.fh #2 keys=GetSpread,CalculateSpreadOffset,IsTrusted range=4635-7070 ---
-13:10:14 -- [PB MOD TRACE V3] , 0.99999988)
-
-    local v2 = u62
-    local u26 = buffer.readf32(v2, 0)
-
-    return function(a1, a2) -- Line: 4; upvalues: V (val), u62 (upval), u26 (val)
-        local v1 = (V()) * 4.656612875245797e-10
-        local v2 = u62
-
-        buffer.writef32(v2, 0, v1)
-
-        v2 = u62
-        local v3 = buffer.readf32(v2, 0)
-
-        if v3 > 0.99999988 then
-            v3 = u26
-        end
-
-        local v4 = a2 - a1
-        local v5 = u62
-
-        buffer.writef32(v5, 0, v4)
-
-        v5 = u62
-        local v6 = v3 * (buffer.readf32(v5, 0))
-        v4 = u62
-
-        buffer.writef32(v4, 0, v6)
-
-        v4 = u62
-        local v7 = (buffer.readf32(v4, 0)) + a1
-        v6 = u62
-
-        buffer.writef32(v6, 0, v7)
-
-        return (buffer.readf32(u62, 0))
-    end
-end
-
-function u48.GetSpread(a1, a2, a3, a4) -- Line: 4
-    if a1 and a1.Spread then
-        local v1 = a1.Spread[a2] or a1.Spread[1] or 0.001
-
-        if a3 then
-            if a4 then
-                return v1 * 0.55
-            end
-
-            return v1 * 0.75
-        end
-
-        if a4 then
-            return v1 * 0.85
-        end
-
-        return v1
-    end
-
-    return 0.001
-end
-
-function u48.CalculateSpreadOffset(a1, a2, a3) -- Line: 4; upvalues: u40 (val), u104 (val)
-    if not u40.IsTrusted(u104, true) then
-        return 999999, 999999
-    end
-
-    local v1 = a1(0, 1) * a2
-    local v2 = a1(0, 6.283185307179586)
-    local v3 = a1(0, 6.283185307179586)
-    local v4 = a1(0, 1) * a3
-
-    return v1 * math.cos(v2) + v4 * math.cos(v3), v1 * math.sin(v2) + v4 * math.sin(v3)
-end
-
-local function g(a1, a2, a3, a4, a5) -- Line: 4; upvalues: clamp (val)
-    if a3 == a2 then
-        return a4
-    end
-
-    local v1 = clamp((a1 - a2) / (a3 - a2), 0, 1)
-
-    return a4 + (a5 - a4) * v1
-end
-
-function u48.UpdateAccuracyPenalty(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10)
-    -- Line: 4
-    -- upvalues: floor (val), clamp (val), max (val), u62 (val)
-    local v1, v2, v3, v4
-    local Inaccuracy = a3.Inaccuracy
-
-    if a5 then
-        v1 = Inaccuracy.Ladder[a4] or Inaccuracy.Ladder[1] or 0
-    elseif not a6 then
-        v2 = Inaccuracy.Stand[a4] or Inaccuracy.Stand[1] or 0
-        v3 = Inaccuracy.Jump[a4] or Inaccuracy.Jump[1] or 0
-        v1 = v2 + v3
-    else
-        v1 = if not a7 then
-            Inaccuracy.Stand[a4] or Inaccuracy.Stand[1] or 0
-        else
-            Inaccuracy.Duck[a4] or Inaccuracy.Duck[1] or 0
-    end
-
-    local v5 = a1
-
-    if v5 < v1 t
-13:10:14 -- [PB MOD TRACE V3] --- CONTEXT ReplicatedStorage.SharedEngine.fh #3 keys=GetInaccuracy,UniformRandomStream range=8942-12684 ---
-13:10:14 -- [PB MOD TRACE V3] tBullet), 0, 1)
-                        Stand = v6 + (DuckFinal - v6) * v7
-                    else
-                        Stand = v6
-                    end
-                end
-            end
-        end
-
-        v2 = a8 * -2.302585092994046 / (max(Stand, 0.05))
-        v4 = v1 + (v5 - v1) * (math.exp(v2))
-
-        buffer.writef32(u62, 0, v4)
-
-        v5 = buffer.readf32(u62, 0)
-    end
-
-    v2 = a2
-    v3 = a3.FireRate or 0.25
-
-    if v2 > 0 then
-        v4 = a10 - a9
-
-        if v3 + 0.015625 < v4 then
-            v4 = v2 * (math.exp(a8 * -4.605170185988092))
-            buffer.writef32(u62, 0, v4)
-
-            v2 = buffer.readf32(u62, 0)
-
-            if v2 < 0.001 then
-                v2 = 0
-            end
-        end
-    end
-
-    return v5, v2
-end
-
-function u48.GetInaccuracy(a1, a2, a3, a4, a5, a6, a7, a8) -- Line: 4; upvalues: max (val), clamp (val)
-    local v1, v2
-    local Inaccuracy = a2.Inaccuracy
-    local v3 = a2.Speed[a3] or a2.Speed[1] or 15.962
-    local v4 = a1
-    local v5 = 0
-
-    if a4 > 1 then
-        if a7 then
-            v5 = clamp(a4 / max(v3 * 0.34, 4), 0, 1) * 0.2
-        elseif not a8 then
-            v1 = v3 * 0.34
-
-            if v1 < a4 then
-                v2 = max(v3 * 0.95, v1 + 0.1)
-                v5 = clamp((a4 - v1) / (v2 - v1), 0, 1) ^ 0.25
-            end
-        else
-            v5 = clamp(a4 / max(v3 * 0.52, 6), 0, 1) * 0.5
-        end
-
-        v2 = Inaccuracy.Move[a3] or Inaccuracy.Move[1] or 0
-        v4 = v4 + v5 * v2
-    end
-
-    if not a6 then
-        v1 = if not Inaccuracy.JumpInitial then
-            0
-        else
-            Inaccuracy.JumpInitial[a3] or Inaccuracy.JumpInitial[1] or 0
-        v4 = v4
-            + clamp((math.sqrt((math.abs(a5))) - 1.1445069899305989) / 3.4335209697917968 * v1, 0, 2 * v1)
-    end
-
-    v1 = math.min(1, v4)
-    v2 = if not a7 then
-        if not Inaccuracy.Stand then
-            0.003
-        else
-            Inaccuracy.Stand[a3] or Inaccuracy.Stand[1] or 0.003
-    else
-        if not Inaccuracy.Duck then
-            0.0015
-        else
-            Inaccuracy.Duck[a3] or Inaccuracy.Duck[1] or 0.0015
-
-    if v2 < v1 then
-        local v6 = clamp(a1 - v2, 0, v1 - v2)
-        v1 = v2 + v6 * (if not a6 then 1.25 else 1.1) + (v1 - v2 - v6) * 1.25
-    end
-
-    return v1
-end
-
-function u48.GenerateRecoilTable(a1) -- Line: 4; upvalues: u48 (val), u62 (val)
-    local Angle, AngleVariance, Magnitude, MagnitudeVariance, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12
-    local v13 = {}
-    local v14 = a1
-
-    for i = 1, 2 do
-        v8 = u48.UniformRandomStream(v14.Recoil.Seed)
-        Angle = v14.Recoil.Angle
-
-        buffer.writef32(u62, 0, Angle)
-
-        v9 = buffer.readf32(u62, 0)
-        AngleVariance = v14.Recoil.AngleVariance
-
-        buffer.writef32(u62, 0, AngleVariance)
-
-        v10 = buffer.readf32(u62, 0)
-        Magnitude = v14.Recoil.Magnitude
-
-        buffer.writef32(u62, 0, Magnitude)
-
-        v11 = buffer.readf32(u62, 0)
-        MagnitudeVariance = v14.Recoil.MagnitudeVariance
-
-        buffer.writef32(u62, 0, MagnitudeVariance)
-
-        v12 = buffer.readf32(u62, 0)
-        v1 = buffer.create(512)
-        v2 = 0
-        v3 = 0
-
-        for j = 0, 63 do
-            v6 = v9 + (v8(-v10, v10))
-            buffer.writef32(u62, 0, v6)
-
-            v4 = buffer.readf32(u62, 0)
-            v6 = v11 + (v8(-v12, v12))
-
-            buffer.writef32(u62, 0, v6)
-
-            v5 = buffer.readf32(u62, 0)
-
-            if not v14.Automatic or j <= 0 then
-                v2 = v4
-                v3 = v5
-            else
-                v6 = v2 + 0.55 * (v4 - v2)
-                buffer.writef32(u62, 0, v6)
-
-                v2 = buffer.readf32(u62, 0)
-                v6 = v3 + 0.55 * (v5 - v3)
-
-           
-13:10:14 -- [PB MOD TRACE V3] --- CONTEXT ReplicatedStorage.SharedEngine.fh #4 keys=IsTrusted range=14065-15262 ---
-13:10:14 -- [PB MOD TRACE V3]         end
-
-            return (max(1, (floor(v5)))), (max(0, (floor(v2)))), true
-        end
-
-        if a2 ~= 6 and a2 ~= 7 then
-            v3 = (a6 or 1) * 0.5
-            v4 = (a1 - a1 * v3) * 0.5
-
-            if not (v1 < v4) then
-                v2 = v1 - (if not (v4 < 0) then v4 else 1)
-                v5 = a1 * v3
-            else
-                v5 = a1 - v1 * 2
-                v2 = 0
-            end
-
-            return (max(1, (floor(v5)))), (max(0, (floor(v2)))), true
-        end
-
-        return (floor(a1)), v1, false
-    end
-
-    return (floor(a1)), 0, false
-end
-
-table.freeze(u48)
-
-local v5 = {}
-local v6 = {
-    __metatable = "The metatable is locked",
-    __index = function(a1, a2) -- Line: 4; upvalues: u40 (val), u104 (val), u48 (val)
-        if not u40.IsTrusted(u104, true) then
-            error("[SEC_VIOLATION] Access to WeaponMath." .. (tostring(a2)) .. " rejected: unauthorized caller context")
-        end
-
-        return u48[a2]
-    end,
-    __newindex = function(a1, a2, a3) -- Line: 4
-        error("[SEC_VIOLATION] WeaponMath is immutable")
-    end,
-    __tostring = function() -- Line: 4
-        return "WeaponMath"
-    end,
-}
-
-setmetatable(v5, v6)
-
-return v5
-13:10:14 -- [PB MOD TRACE V3] PROGRESS 7/10 ReplicatedStorage.SharedEngine.p.ce.w label=weapon-and-server-info-api
-13:10:15 -- [PB MOD TRACE V3] SOURCE_OK ReplicatedStorage.SharedEngine.p.ce.w bytes=132091 matches=15
-13:10:15 -- [PB MOD TRACE V3] --- CONTEXT ReplicatedStorage.SharedEngine.p.ce.w #1 keys=get_server_info,AdminModifiers,NoSpreadRound range=11975-14521 ---
-13:10:15 -- [PB MOD TRACE V3] r = u16.LocalPlayer
-    local Character = if not LocalPlayer then
-        nil
-    else
-        getPlayerCharacter(LocalPlayer) or LocalPlayer.Character
-
-    if Character then
-        table.insert(v3, Character)
-    end
-
-    v2.FilterDescendantsInstances = v3
-    v2.FilterType = Enum.RaycastFilterType.Exclude
-    local v4 = workspace.Raycast(workspace, a1, v1, v2)
-
-    if not v4 then
-        return 1, nil, a2, (Vector3.new(0, 1, 0))
-    end
-
-    local v5 = math.clamp((v4.Position - a1).Magnitude / Magnitude, 0, 1)
-    local v6 = resolvePlayer(v4.Instance) or resolveSlot(v4.Instance)
-
-    return v5, v6, v4.Position, v4.Normal
-end
-
-u188.trace_line = u188.line
-
-function u122.trace_line(a1, a2) -- Line: 4; upvalues: u188 (val)
-    return u188.line(a1, a2)
-end
-
-function u122.get_server_info() -- Line: 4; upvalues: u24 (val), ClientState (val), getEngineDelta (val)
-    local v1
-    local GameStats = u24:FindFirstChild("GameStats")
-    local v2 = GameStats and GameStats:GetAttribute("Map") or "de_mirage"
-    local v3 = false
-
-    if not GameStats then
-        if ClientState
-            and ClientState.AdminModifiers
-            and ClientState.AdminModifiers.NoSpread == true then
-            v3 = true
-        end
-    elseif GameStats:GetAttribute("NoSpreadRound") == true
-        or ClientState
-            and ClientState.AdminModifiers and ClientState.AdminModifiers.NoSpread == true then
-        v3 = true
-    end
-
-    local v4 = 64
-
-    if getEngineDelta then
-        v1 = getEngineDelta()
-
-        if v1 and v1 > 0 then
-            v4 = math.round(1 / v1)
-        end
-    end
-
-    v1 = {}
-    v1.tickrate = v4
-    v1.spread = not v3
-    v1.nospread = v3
-    v1.no_spread = v3
-    v1.map = v2
-    v1.map_name = v2
-    v1.state = GameStats and GameStats:GetAttribute("State") or "Warmup"
-
-    return v1
-end
-
-function u122.is_typing() -- Line: 4; upvalues: u17 (val)
-    return u17:GetFocusedTextBox() ~= nil
-end
-
-u122.is_chat_open = u122.is_typing
-u122.is_focused = u122.is_typing
-
-function u122.set_clantag(a1, a2, a3) -- Line: 4; upvalues: ClantagEngine (val)
-    if ClantagEngine then
-        ClantagEngine.Set(a1, a2, a3)
-    end
-end
-
-function u122.reset_clantag() -- Line: 4; upvalues: ClantagEngine (val)
-    if ClantagEngine then
-        ClantagEngine.Reset()
-    end
-end
-
-function u122.get_clantag() -- Line: 4; upvalues: ClantagEngine (val)
-    if ClantagEngine then
-        return (ClantagEngine.Get())
-    end
-
-    return ""
-end
-
-local u202 = table.freeze(u122)
-local v6 = table.freeze(u188)
-local v7 = {
-    is_key_down 
-13:10:15 -- [PB MOD TRACE V3] --- CONTEXT ReplicatedStorage.SharedEngine.p.ce.w #2 keys=FireRate,Ammo range=28399-31551 ---
-13:10:15 -- [PB MOD TRACE V3] 
-            true,
-        }
-    end
-
-    if not v1.ClipSize or not (1 < v1.ClipSize) or not v1.PenetrationPower then
-        v2 = true
-
-        if id ~= "Desert Eagle" then
-            v2 = true
-
-            if id ~= "SSG 08" then
-                v2 = id == "Scout"
-            end
-        end
-    else
-        v2 = true
-
-        if not (0 < v1.PenetrationPower) then
-            v2 = true
-
-            if id ~= "Desert Eagle" then
-                v2 = true
-
-                if id ~= "SSG 08" then
-                    v2 = id == "Scout"
-                end
-            end
-        end
-    end
-
-    if id == "Knife" or id == "HE" or id == "Molotov" or id == "Zeus" then
-        v2 = false
-    end
-
-    local v3 = v1.Damage or 0
-    local v4 = v1.ArmorRatio or 1
-    local v5 = v1.FireRate or 0
-
-    return {
-        name = v1.Name or id,
-        id = id,
-        damage = v3,
-        armor_penetration = v4,
-        armor_pen = v4,
-        fire_rate = v5,
-        can_double_tap = v2,
-        clip_size = v1.ClipSize or 0,
-        penetration_power = v1.PenetrationPower or 0,
-        v3,
-        v4,
-        v5,
-        v2,
-    }
-end
-
-function u316.get_active(a1)
-    -- Line: 4
-    -- upvalues: isLocalTarget (val), resolvePlayer (val), getLocalWeapon (val), getPlayerWeapon (val)
-    if a1 ~= nil and not isLocalTarget(a1, resolvePlayer(a1)) then
-        return getPlayerWeapon(a1)
-    end
-
-    return getLocalWeapon()
-end
-
-u316.get_weapon = u316.get_active
-
-function u316.get_ammo(a1)
-    -- Line: 4
-    -- upvalues: u316 (val), isLocalTarget (val), resolvePlayer (val), ClientState (val)
-    local v1 = u316.get_active(a1)
-
-    if v1 and v1.ammo ~= nil then
-        return tonumber(v1.ammo) or 0
-    end
-
-    if a1 ~= nil and not isLocalTarget(a1, resolvePlayer(a1)) then
-        return 0
-    end
-
-    if ClientState and ClientState.GetEquippedItem then
-        v1 = ClientState.GetEquippedItem()
-
-        if v1 and v1.Ammo ~= nil then
-            return tonumber(v1.Ammo) or 0
-        end
-    end
-
-    return 0
-end
-
-function u316.get_max_ammo(a1) -- Line: 4; upvalues: u316 (val), WeaponRegistry (val)
-    local v1 = u316.get_active(a1)
-    local id = if not v1 then "" else v1.id
-    local v2 = if not WeaponRegistry then nil else if id == "" then nil else WeaponRegistry.Get(id)
-
-    if v2 and v2.ClipSize then
-        return v2.ClipSize
-    end
-
-    if v1 and v1.ammo then
-        return v1.ammo
-    end
-
-    return 0
-end
-
-u316.get_clip_size = u316.get_max_ammo
-
-function u316.get_reserve(a1)
-    -- Line: 4
-    -- upvalues: u316 (val), isLocalTarget (val), resolvePlayer (val), ClientState (val)
-    local v1 = u316.get_active(a1)
-
-    if v1 and v1.reserve ~= nil then
-        return tonumber(v1.reserve) or 0
-    end
-
-    if a1 ~= nil and not isLocalTarget(a1, resolvePlayer(a1)) then
-        return 0
-    end
-
-    if ClientState and ClientState.GetEquippedItem then
-        v1 = ClientState.GetEquippedItem()
-
-        if v1 and v1.Reserve ~= nil then
-            return tonumber(v1.Reserve) or 0
-        end
-    end
-
-    return 0
-end
-
-function u316.is_reloading(a1)
-    -- Line: 4
-    -- upvalues: isLocalTarget (val), resolvePlayer (val), C
-13:10:15 -- [PB MOD TRACE V3] --- CONTEXT ReplicatedStorage.SharedEngine.p.ce.w #3 keys=GetInaccuracy,get_seed,GetSpread,SpreadSeed range=33588-37238 ---
-13:10:15 -- [PB MOD TRACE V3] v1 = if not WeaponRegistry then nil else if id == "" then nil else WeaponRegistry.Get(id)
-
-    if v1 and v1.Inaccuracy then
-        local v2 = if not (0 < u316.get_scope_level(a1)) then 1 else 2
-        local v3 = true
-
-        if a1 ~= nil then
-            v3 = isLocalTarget(a1, resolvePlayer(a1))
-        end
-
-        local v4 = STATIC_ENTITY_API.is_crouching(if not v3 then a1 else nil)
-        local v5 = if not v4 then
-            if not v1.Inaccuracy.Stand then
-                0
-            else
-                v1.Inaccuracy.Stand[v2] or v1.Inaccuracy.Stand[1] or 0
-        else
-            if not v1.Inaccuracy.Duck then
-                0
-            else
-                v1.Inaccuracy.Duck[v2] or v1.Inaccuracy.Duck[1] or 0
-
-        if v3 and WeaponMath and WeaponMath.GetInaccuracy then
-            local v6 = getLocalVel()
-            return WeaponMath.GetInaccuracy(v5, v1, v2, math.sqrt(v6.X * v6.X + v6.Z * v6.Z), v6.Y, if not ClientState then true else if ClientState.LocalOnGround == nil then true else ClientState.LocalOnGround, v4, false)
-        end
-
-        return v5
-    end
-
-    return 0
-end
-
-function u316.get_recoil(a1) -- Line: 4; upvalues: u316 (val), WeaponRegistry (val)
-    local v1 = u316.get_active(a1)
-    local id = if not v1 then "" else v1.id
-    v1 = if not WeaponRegistry then nil else if id == "" then nil else WeaponRegistry.Get(id)
-
-    if v1 and v1.Recoil then
-        return {
-            seed = v1.Recoil.Seed or 0,
-            angle = v1.Recoil.Angle or 0,
-            angle_variance = v1.Recoil.AngleVariance or 0,
-            magnitude = v1.Recoil.Magnitude or 0,
-            magnitude_variance = v1.Recoil.MagnitudeVariance or 0,
-        }
-    end
-
-    return {
-        seed = 0,
-        angle = 0,
-        angle_variance = 0,
-        magnitude = 0,
-        magnitude_variance = 0,
-    }
-end
-
-function u316.get_seed(a1)
-    -- Line: 4
-    -- upvalues: WeaponMath (val), isLocalTarget (val), resolvePlayer (val), getLocalTick (val), ClientState (val)
-    -- upvalues: getLocalAngles (val), u316 (val)
-    local v1
-
-    if WeaponMath then
-        if a1 ~= nil and not isLocalTarget(a1, resolvePlayer(a1)) then
-            v1 = u316.get_recoil(a1)
-            return v1 and v1.seed or 0
-        end
-
-        v1 = getLocalTick()
-        local v2 = ClientState and ClientState.GetSpreadSalt and ClientState.GetSpreadSalt()
-            or 0
-        local v3, v4 = getLocalAngles()
-        local success, err = pcall(WeaponMath.SpreadSeed, v1, v2, v4, v3)
-
-        if success and type(err) == "number" then
-            return err
-        end
-    end
-
-    v1 = u316.get_recoil(a1)
-
-    return v1 and v1.seed or 0
-end
-
-if type(u316) == "table" and not table.isfrozen(u316) then
-    table.freeze(u316)
-end
-
-local u370 = {}
-
-function u370.get_velocity(a1)
-    -- Line: 4
-    -- upvalues: isLocalTarget (val), resolvePlayer (val), getLocalVel (val), STATIC_ENTITY_API (val)
-    if a1 ~= nil and not isLocalTarget(a1, resolvePlayer(a1)) then
-        return STATIC_ENTITY_API.get_player_velocity(a1)
-    end
-
-    return getLocalVel()
-end
-
-function u370.get_speed(a1, a2) -- Line: 4; upvalues: u370 (val)
-    local v1 = u370.get_velocity(a1)
-
-    if a2 == true then
-        return v1.Magnitude
-    end
-
-    return (math.sqrt(v1.X * v1.X + v1.Z * v1.Z))
-end
-
-function u370.is_grounded(a1)
-    -- Line: 4
-    -- upvalues: isLocalTarget (val), resolvePlayer (val), ClientState (val), getLocalVel (val), STATIC_ENTITY_API (val)
-    -- upvalues: u122 (val)
-    if a1 ~= nil and not isLocalTarget(a1, resolvePlayer(a1)) then
-        if 1 <= (math.abs((STATIC_ENTITY_API.get_player_velocity(a1)).Y)) then
-            return 
-13:10:15 -- [PB MOD TRACE V3] PROGRESS 8/10 ReplicatedStorage.SharedEngine.bb.er label=ragebot-hitchance-solver
-13:10:15 -- [PB MOD TRACE V3] SOURCE_OK ReplicatedStorage.SharedEngine.bb.er bytes=97605 matches=23
-13:10:15 -- [PB MOD TRACE V3] --- CONTEXT ReplicatedStorage.SharedEngine.bb.er #1 keys=SimulateBulletRayToTarget range=2291-4251 ---
-13:10:15 -- [PB MOD TRACE V3] 03 = {"Head", "LowerTorso", "UpperTorso", "RightArm", "LeftArm", "RightLeg", "LeftLeg"}
-
-local function l(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17)
-    -- Line: 4
-    -- upvalues: u51 (val), sqrt (val), u44 (val)
-    local v1, v2, v3
-
-    if not a17 and u51.IsPathBlockedByNoWallbang(a1, a2) then
-        return false, nil, false
-    end
-
-    local v4 = sqrt(a4)
-    local v5 = false
-    local v6 = nil
-    local v7 = false
-    local v8 = a15(a1, a3)
-
-    if v8 then
-        v1 = v8.Position - a1
-
-        if 0.3 < v4 - sqrt((v1:Dot(v1))) then
-            v5 = true
-
-            if a5 and a14 then
-                v2 = a14.PenetrationPower or 0
-
-                if v2 > 0 then
-                    local v9
-                    v2, v3, _, v9 = u51.SimulateBulletRayToTarget(a1, a2, a14, a16, a17, v8)
-
-                    if v2 and v3 >= 1 then
-                        v5 = false
-                        v6 = v3
-                        v7 = v9
-                    end
-                end
-            end
-        end
-    end
-
-    if not v5 and a6 then
-        local v10
-        v1, v10 = u44.TestBulletHit(a1, if not (v4 > 0.0001) then Vector3.new(0, 0, 1) else a3 / v4, a8, a9, a10, a11, a12, a13, v4 + 1)
-        v2 = true
-
-        if a7 ~= u44.HITBOX_UPPER_TORSO then
-            v2 = a7 == u44.HITBOX_LOWER_TORSO
-        end
-
-        v3 = true
-
-        if v10 ~= u44.HITBOX_UPPER_TORSO then
-            v3 = v10 == u44.HITBOX_LOWER_TORSO
-        end
-
-        if not v1 then
-            v5 = true
-        elseif v10 ~= a7 then
-            if not v2 or not v3 then
-                v5 = true
-            end
-        end
-    end
-
-    return not v5, v6, v7
-end
-
-local function e(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13)
-    -- Line: 4
-    -- upvalues: u74 (val), l (val), u179 (val), u189 (val), u198 (val), new (val)
-    local solverCtx = u74.solverCtx
-
-    if a1 and solverCtx then
-        local v1, v2, v3, v4, v5
-13:10:15 -- [PB MOD TRACE V3] --- CONTEXT ReplicatedStorage.SharedEngine.bb.er #2 keys=CalculateHitchance,SimulateBulletRayToTarget range=11372-13611 ---
-13:10:15 -- [PB MOD TRACE V3] lues: u74 (val), u93 (val), sqrt (val)
-    if a4 and a5 and not (a5 <= 1) then
-        local solverCtx = u74.solverCtx
-        local clientState = if not solverCtx then nil else solverCtx.clientState
-        local collideToSlot = if not solverCtx then nil else solverCtx.collideToSlot
-        local v1 = a7 or a1 and (collideToSlot and collideToSlot[a1] or a1:GetAttribute("SlotId"))
-        local v2 = v1 and clientState and clientState.Health and clientState.Health[v1]
-            or 100
-        local v3 = u93.PredictDamage(a1, a2, sqrt
-13:10:16 -- [PB NS STATE]	State changed
-13:10:16 -- IsVipServer:	false
-13:10:16 -- AllAdminMods:	0
-13:10:16 -- AdminNoSpreadBit:	false
-13:10:16 -- NoSpreadRound:	false
-13:10:16 -- RoundNoSpreadVoteActive:	false
-13:10:16 -- NoSpreadVote:	
-13:10:16 -- State:	RoundTime
+return u0
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 30/172 ReplicatedStorage.SharedEngine.be label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 31/172 ReplicatedStorage.SharedEngine.bf label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 32/172 ReplicatedStorage.SharedEngine.bj label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 33/172 ReplicatedStorage.SharedEngine.bl label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 34/172 ReplicatedStorage.SharedEngine.bl.bh label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 35/172 ReplicatedStorage.SharedEngine.bl.n label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 36/172 ReplicatedStorage.SharedEngine.bo label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 37/172 ReplicatedStorage.SharedEngine.bs label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 38/172 ReplicatedStorage.SharedEngine.bs.ao label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 39/172 ReplicatedStorage.SharedEngine.bs.ar label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 40/172 ReplicatedStorage.SharedEngine.bs.bc label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 41/172 ReplicatedStorage.SharedEngine.bs.bw label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 42/172 ReplicatedStorage.SharedEngine.bs.bz.aa label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 43/172 ReplicatedStorage.SharedEngine.bs.bz.bk label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 44/172 ReplicatedStorage.SharedEngine.bs.bz.dc label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 45/172 ReplicatedStorage.SharedEngine.bs.bz.dk label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 46/172 ReplicatedStorage.SharedEngine.bs.ck label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 47/172 ReplicatedStorage.SharedEngine.bs.cr label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 48/172 ReplicatedStorage.SharedEngine.bs.cy label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 49/172 ReplicatedStorage.SharedEngine.bs.dj.ak label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 50/172 ReplicatedStorage.SharedEngine.bs.dj.bg label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 51/172 ReplicatedStorage.SharedEngine.bs.dj.bq label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 52/172 ReplicatedStorage.SharedEngine.bs.dj.bv label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 53/172 ReplicatedStorage.SharedEngine.bs.dj.ca label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 54/172 ReplicatedStorage.SharedEngine.bs.dj.co label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 55/172 ReplicatedStorage.SharedEngine.bs.dj.cp label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 56/172 ReplicatedStorage.SharedEngine.bs.dj.cq label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 57/172 ReplicatedStorage.SharedEngine.bs.dj.dl label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 58/172 ReplicatedStorage.SharedEngine.bs.dj.dz label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 59/172 ReplicatedStorage.SharedEngine.bs.dj.ee label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 60/172 ReplicatedStorage.SharedEngine.bs.dj.ei label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 61/172 ReplicatedStorage.SharedEngine.bs.dj.ej label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 62/172 ReplicatedStorage.SharedEngine.bs.dj.fk label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 63/172 ReplicatedStorage.SharedEngine.bs.dj.fz label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 64/172 ReplicatedStorage.SharedEngine.bs.dj.g label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 65/172 ReplicatedStorage.SharedEngine.bs.dj.j label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 66/172 ReplicatedStorage.SharedEngine.bs.dj.o label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 67/172 ReplicatedStorage.SharedEngine.bs.dm label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 68/172 ReplicatedStorage.SharedEngine.bs.dn label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 69/172 ReplicatedStorage.SharedEngine.bs.du label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 70/172 ReplicatedStorage.SharedEngine.bs.ey label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 71/172 ReplicatedStorage.SharedEngine.bs.fc label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 72/172 ReplicatedStorage.SharedEngine.bs.fi label=SharedEngine-module-scan
+13:16:40 -- [PB ALWAYS RESOLVE V4] PROGRESS 73/172 ReplicatedStorage.SharedEngine.bs.fj label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 74/172 ReplicatedStorage.SharedEngine.bs.fo label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 75/172 ReplicatedStorage.SharedEngine.bs.fu label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 76/172 ReplicatedStorage.SharedEngine.bs.i label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 77/172 ReplicatedStorage.SharedEngine.bs.m label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 78/172 ReplicatedStorage.SharedEngine.bs.r label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 79/172 ReplicatedStorage.SharedEngine.bs.x label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 80/172 ReplicatedStorage.SharedEngine.cc label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 81/172 ReplicatedStorage.SharedEngine.cg label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 82/172 ReplicatedStorage.SharedEngine.cs label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 83/172 ReplicatedStorage.SharedEngine.cx label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 84/172 ReplicatedStorage.SharedEngine.di label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 85/172 ReplicatedStorage.SharedEngine.ds label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 86/172 ReplicatedStorage.SharedEngine.ds.aw label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 87/172 ReplicatedStorage.SharedEngine.ds.d label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 88/172 ReplicatedStorage.SharedEngine.ds.dt label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 89/172 ReplicatedStorage.SharedEngine.ds.fb label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 90/172 ReplicatedStorage.SharedEngine.ds.fd label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 91/172 ReplicatedStorage.SharedEngine.dw label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 92/172 ReplicatedStorage.SharedEngine.e label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 93/172 ReplicatedStorage.SharedEngine.ea label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 94/172 ReplicatedStorage.SharedEngine.ea.au label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 95/172 ReplicatedStorage.SharedEngine.ea.ba label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 96/172 ReplicatedStorage.SharedEngine.ea.y label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 97/172 ReplicatedStorage.SharedEngine.ed label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 98/172 ReplicatedStorage.SharedEngine.ed.ai label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 99/172 ReplicatedStorage.SharedEngine.ed.eg label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 100/172 ReplicatedStorage.SharedEngine.ed.eq label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 101/172 ReplicatedStorage.SharedEngine.ed.k label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 102/172 ReplicatedStorage.SharedEngine.em.bd label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 103/172 ReplicatedStorage.SharedEngine.em.bn label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 104/172 ReplicatedStorage.SharedEngine.em.cm label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 105/172 ReplicatedStorage.SharedEngine.em.cw label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 106/172 ReplicatedStorage.SharedEngine.em.fq label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 107/172 ReplicatedStorage.SharedEngine.en label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 108/172 ReplicatedStorage.SharedEngine.ep label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 109/172 ReplicatedStorage.SharedEngine.ep.c label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 110/172 ReplicatedStorage.SharedEngine.ep.ek label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 111/172 ReplicatedStorage.SharedEngine.ep.z label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 112/172 ReplicatedStorage.SharedEngine.es label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 113/172 ReplicatedStorage.SharedEngine.et label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 114/172 ReplicatedStorage.SharedEngine.et.am label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 115/172 ReplicatedStorage.SharedEngine.et.by label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 116/172 ReplicatedStorage.SharedEngine.et.ci label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 117/172 ReplicatedStorage.SharedEngine.et.dv label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 118/172 ReplicatedStorage.SharedEngine.et.eb label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 119/172 ReplicatedStorage.SharedEngine.et.ec label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 120/172 ReplicatedStorage.SharedEngine.et.eo label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 121/172 ReplicatedStorage.SharedEngine.et.fp label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 122/172 ReplicatedStorage.SharedEngine.ev.dd.dh label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 123/172 ReplicatedStorage.SharedEngine.ev.dd.u label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 124/172 ReplicatedStorage.SharedEngine.ev.dp.bm label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 125/172 ReplicatedStorage.SharedEngine.ev.dp.cl label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 126/172 ReplicatedStorage.SharedEngine.ev.ef label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 127/172 ReplicatedStorage.SharedEngine.ev.el label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 128/172 ReplicatedStorage.SharedEngine.ev.s.ah label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 129/172 ReplicatedStorage.SharedEngine.ev.s.aj label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 130/172 ReplicatedStorage.SharedEngine.ev.s.al label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 131/172 ReplicatedStorage.SharedEngine.ev.s.dq label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 132/172 ReplicatedStorage.SharedEngine.ev.s.dr label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 133/172 ReplicatedStorage.SharedEngine.ev.s.fa label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 134/172 ReplicatedStorage.SharedEngine.ev.s.fx label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 135/172 ReplicatedStorage.SharedEngine.ew label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 136/172 ReplicatedStorage.SharedEngine.ez label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 137/172 ReplicatedStorage.SharedEngine.ez.an label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 138/172 ReplicatedStorage.SharedEngine.ez.au label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 139/172 ReplicatedStorage.SharedEngine.ez.fm label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 140/172 ReplicatedStorage.SharedEngine.f label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 141/172 ReplicatedStorage.SharedEngine.ff label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 142/172 ReplicatedStorage.SharedEngine.fl label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 143/172 ReplicatedStorage.SharedEngine.fs label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 144/172 ReplicatedStorage.SharedEngine.ft label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 145/172 ReplicatedStorage.SharedEngine.fv label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 146/172 ReplicatedStorage.SharedEngine.ga label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 147/172 ReplicatedStorage.SharedEngine.p label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 148/172 ReplicatedStorage.SharedEngine.p.a label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 149/172 ReplicatedStorage.SharedEngine.p.ae label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 150/172 ReplicatedStorage.SharedEngine.p.af label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 151/172 ReplicatedStorage.SharedEngine.p.bi label=SharedEngine-module-scan
+13:16:41 -- [PB ALWAYS RESOLVE V4] PROGRESS 152/172 ReplicatedStorage.SharedEngine.p.bp label=SharedEngine-module-scan
+13:16:42 -- [PB ALWAYS RESOLVE V4] PROGRESS 153/172 ReplicatedStorage.SharedEngine.p.ce label=SharedEngine-module-scan
+13:16:42 -- [PB ALWAYS RESOLVE V4] PROGRESS 154/172 ReplicatedStorage.SharedEngine.p.ce.ag label=SharedEngine-module-scan
+13:16:42 -- [PB ALWAYS RESOLVE V4] PROGRESS 155/172 ReplicatedStorage.SharedEngine.p.ce.bt label=SharedEngine-module-scan
+13:16:42 -- [PB ALWAYS RESOLVE V4] PROGRESS 156/172 ReplicatedStorage.SharedEngine.p.ce.cd label=SharedEngine-module-scan
+13:16:42 -- [PB ALWAYS RESOLVE V4] PROGRESS 157/172 ReplicatedStorage.SharedEngine.p.ce.cu label=SharedEngine-module-scan
+13:16:42 -- [PB ALWAYS RESOLVE V4] PROGRESS 158/172 ReplicatedStorage.SharedEngine.p.ce.fw label=SharedEngine-module-scan
+13:16:42 -- [PB ALWAYS RESOLVE V4] PROGRESS 159/172 ReplicatedStorage.SharedEngine.p.ct label=SharedEngine-module-scan
+13:16:42 -- [PB ALWAYS RESOLVE V4] PROGRESS 160/172 ReplicatedStorage.SharedEngine.p.cy label=SharedEngine-module-scan
+13:16:42 -- [PB ALWAYS RESOLVE V4] PROGRESS 161/172 ReplicatedStorage.SharedEngine.p.de label=SharedEngine-module-scan
+13:16:42 -- [PB ALWAYS RESOLVE V4] PROGRESS 162/172 ReplicatedStorage.SharedEngine.p.eu label=SharedEngine-module-scan
+13:16:42 -- [PB ALWAYS RESOLVE V4] PROGRESS 163/172 ReplicatedStorage.SharedEngine.p.fg label=SharedEngine-module-scan
+13:16:42 -- [PB ALWAYS RESOLVE V4] PROGRESS 164/172 ReplicatedStorage.SharedEngine.p.fn label=SharedEngine-module-scan
+13:16:42 -- [PB ALWAYS RESOLVE V4] PROGRESS 165/172 ReplicatedStorage.SharedEngine.p.fn.br label=SharedEngine-module-scan
+13:16:42 -- [PB ALWAYS RESOLVE V4] PROGRESS 166/172 ReplicatedStorage.SharedEngine.p.fn.cb label=SharedEngine-module-scan
+13:16:42 -- [PB ALWAYS RESOLVE V4] PROGRESS 167/172 ReplicatedStorage.SharedEngine.p.fn.ch label=SharedEngine-module-scan
+13:16:42 -- [PB ALWAYS RESOLVE V4] PROGRESS 168/172 ReplicatedStorage.SharedEngine.p.h label=SharedEngine-module-scan
+13:16:42 -- [PB ALWAYS RESOLVE V4] PROGRESS 169/172 ReplicatedStorage.SharedEngine.p.l label=SharedEngine-module-scan
+13:16:42 -- [PB ALWAYS RESOLVE V4] PROGRESS 170/172 ReplicatedStorage.SharedEngine.q label=SharedEngine-module-scan
+13:16:42 -- [PB ALWAYS RESOLVE V4] PROGRESS 171/172 ReplicatedStorage.SharedEngine.t label=SharedEngine-module-scan
+13:16:42 -- [PB ALWAYS RESOLVE V4] PROGRESS 172/172 ReplicatedStorage.SharedEngine.v label=SharedEngine-module-scan
+13:16:42 -- [PB ALWAYS RESOLVE V4] ========== SUMMARY ==========
+13:16:42 -- [PB ALWAYS RESOLVE V4] targets=172 scanned=172 primarySources=2 primaryHits=6 relatedSources=5 relatedHits=151 decompileFailures=0 truncatedSources=0 skipped=0 outputChars=144518
+13:16:42 -- [PB ALWAYS RESOLVE V4] NOTE: No server state or remotes were modified. Server-only implementation may not be visible to a client.
+13:16:42 -- [PB ALWAYS RESOLVE V4] ========== END ==========
+13:17:42 -- [PB NS STATE]	State changed
+13:17:42 -- IsVipServer:	false
+13:17:42 -- AllAdminMods:	0
+13:17:42 -- AdminNoSpreadBit:	false
+13:17:42 -- NoSpreadRound:	false
+13:17:42 -- RoundNoSpreadVoteActive:	false
+13:17:42 -- NoSpreadVote:	
+13:17:42 -- State:	RoundEnded
