@@ -121,12 +121,12 @@ local function repairPreviousPBSession()
     end
 
     if repaired > 0 then
-        print("[PB V66] repaired legacy Step hook(s): " .. tostring(repaired))
+        print("[PB V64] repaired legacy Step hook(s): " .. tostring(repaired))
     elseif oldToken > 0 then
-        warn("[PB V66] no legacy Step hook repaired; previous session will remain pass-through")
+        warn("[PB V64] no legacy Step hook repaired; previous session will remain pass-through")
     end
     if reset > 0 then
-        print("[PB V66] disabled previous feature state(s): " .. tostring(reset))
+        print("[PB V64] disabled previous feature state(s): " .. tostring(reset))
     end
     return repaired, oldToken, typeof(oldClean) == "function"
 end
@@ -160,13 +160,7 @@ pcall(function()
 		local o = CoreGui:FindFirstChild(name); if o then o:Destroy() end
 		local p = LP:FindFirstChild(name); if p then p:Destroy() end
 	end
-	-- Remove every orphaned PB_FLOOR, not just the first matching child.
-    -- Older runs could leave a collidable safety platform behind after OFF.
-    for _, oldFloor in ipairs(workspace:GetDescendants()) do
-        if oldFloor.Name == "PB_FLOOR" then
-            pcall(function() oldFloor:Destroy() end)
-        end
-    end
+	local f = workspace:FindFirstChild("PB_FLOOR"); if f then f:Destroy() end
     local charsFolder = workspace:FindFirstChild("Characters")
     local rigs = { LP.Character }
     if charsFolder then table.insert(rigs, charsFolder:FindFirstChild(LP.Name)) end
@@ -206,13 +200,13 @@ local TOGGLES = {
 	{ id = "fallmap", label = "Fall Under Map" },
 }
 
--- V67: tighter Auto Stop acquisition, thin-cover wallbang candidate detection, movement KeyUp + dd.u.Step input neutralization; retains V66 floor cleanup and V65 Noclip Speed.
+-- V65: faster corner-peek Auto Stop acquisition/braking + adjustable Noclip Speed.
 local CFG = {
 	Floor = false, Drop = 90, BhopSpeed = 80, WalkSpeed = 200, JumpPower = 50,
-    XRay = 0, NoclipSpeed = 1.0, AS_Reaction = 0.110, AS_Delay = 0.000, AutoStopRange = 350, HeadVisiblePct = 55,
+    XRay = 0, NoclipSpeed = 1.0, AS_Reaction = 0.110, AS_Delay = 0.000, AutoStopRange = 350, HeadVisiblePct = 30,
     AutoStopPhase = "idle", AutoStopSpeed = 0,
     On = {}, Binds = {}, SliderBinds = {},
-	Pref = { BhopSpeed = 80, WalkSpeed = 200, JumpPower = 50, Drop = 90, XRay = 0, NoclipSpeed = 1.0, AS_Reaction = 0.110, AS_Delay = 0.000, HeadVisiblePct = 55 },
+	Pref = { BhopSpeed = 80, WalkSpeed = 200, JumpPower = 50, Drop = 90, XRay = 0, NoclipSpeed = 1.0, AS_Reaction = 0.110, AS_Delay = 0.000, HeadVisiblePct = 30 },
 	BindVal = { bhop = 80, walk = 16, jump = 50, drop = 90, xray = 0, noclipspeed = 1.0, asr = 0.110, asdelay = 0.000 },
 }
 for _, t in ipairs(TOGGLES) do CFG.On[t.id] = false; CFG.Binds[t.id] = nil end
@@ -651,112 +645,27 @@ local moveHookedHumanoids = setmetatable({}, { __mode = "k" })
 local lastMoveHookAttempt = 0
 
 local moveSuppressionActive = false
-local moveSuppressionWasActive = false
 local deferredMoveKeys = {}
-local syntheticKeyUpPending = {}
-local moveOriginalIsKeyDown = nil
-local moveKeyReleaseCount = 0
-local moveVirtualMode = "NO"
-local executorKeyRelease = nil
-local moveVirtualInputManager = nil
-
-pcall(function()
-    executorKeyRelease = ENV.keyrelease or _G.keyrelease
-    if typeof(executorKeyRelease) == "function" then moveVirtualMode = "EX" end
-end)
-pcall(function()
-    local candidate = game:GetService("VirtualInputManager")
-    if candidate and typeof(candidate.SendKeyEvent) == "function" then
-        moveVirtualInputManager = candidate
-        if moveVirtualMode == "NO" then moveVirtualMode = "VIM" end
-    end
-end)
-
-local MOVE_VK = {
-    [Enum.KeyCode.W] = 0x57, [Enum.KeyCode.A] = 0x41,
-    [Enum.KeyCode.S] = 0x53, [Enum.KeyCode.D] = 0x44,
-    [Enum.KeyCode.Up] = 0x26, [Enum.KeyCode.Down] = 0x28,
-    [Enum.KeyCode.Left] = 0x25, [Enum.KeyCode.Right] = 0x27,
-}
-
-local function sendVirtualMoveKeyUp(key)
-    local vk = MOVE_VK[key]
-    local ok, err = false, nil
-    if vk and typeof(executorKeyRelease) == "function" then
-        ok, err = pcall(executorKeyRelease, vk)
-        if ok then moveVirtualMode = "EX"; return true end
-    end
-    if moveVirtualInputManager then
-        ok, err = pcall(function()
-            moveVirtualInputManager:SendKeyEvent(false, key, false, game)
-        end)
-        if ok then moveVirtualMode = "VIM"; return true end
-        moveVirtualInputManager = nil
-    end
-    moveVirtualMode = "NO"
-    return false, tostring(err or "key-release API unavailable")
-end
-
-local function scheduleSyntheticKeyUp(key)
-    if not KEYBOARD_MOVE_KEYS[key] or syntheticKeyUpPending[key] then return false end
-    syntheticKeyUpPending[key] = true
-    local ok = sendVirtualMoveKeyUp(key)
-    if not ok then
-        syntheticKeyUpPending[key] = nil
-        return false
-    end
-    moveKeyReleaseCount += 1
-    task.delay(0.15, function()
-        if syntheticKeyUpPending[key] then syntheticKeyUpPending[key] = nil end
-    end)
-    return true
-end
-
-local function rawMoveKeyDown(key)
-    if typeof(moveOriginalIsKeyDown) == "function" then
-        local ok, value = pcall(moveOriginalIsKeyDown, UIS, key)
-        if ok then return value == true end
-    end
-    local ok, value = pcall(function() return UIS:IsKeyDown(key) end)
-    return ok and value == true
-end
 
 local function syncMoveKeySuppression()
     local shouldSuppress = wantMoveBlock()
     moveSuppressionActive = shouldSuppress
-    if shouldSuppress then
-        if not moveSuppressionWasActive then
-            -- Send a single KeyUp at the stop edge so game-side input listeners
-            -- clear their cached WASD state too. Never synthesize KeyDown on exit.
-            for _, key in ipairs(KEYBOARD_MOVE_LIST) do
-                if rawMoveKeyDown(key) then scheduleSyntheticKeyUp(key) end
-            end
-        end
-        moveSuppressionWasActive = true
-    else
-        moveSuppressionWasActive = false
+    if not shouldSuppress then
         for key in pairs(deferredMoveKeys) do deferredMoveKeys[key] = nil end
-        for key in pairs(syntheticKeyUpPending) do syntheticKeyUpPending[key] = nil end
         if restoreStopCharacter then pcall(restoreStopCharacter) end
     end
 end
 
--- Sink movement presses while stopped and deliver key-up events to game listeners.
--- A single synthetic key-up at stop entry clears game-side cached WASD state; no
--- synthetic key-down is emitted on exit, avoiding phantom movement.
+-- Suppress the movement request without synthesizing key-up/key-down events.
+-- Physical keyboard state remains owned by Roblox and is never spoofed.
+-- Sink movement input while stopped; engine movement hooks below also neutralize cached input.
 local function moveSinkCallback(_, inputState, inputObject)
-    local key = inputObject and inputObject.KeyCode
-    -- Always let KeyUp/Cancel reach game listeners. In particular, synthetic
-    -- KeyUp at the stop edge must clear the game's cached movement-key state.
-    if inputState == Enum.UserInputState.End or inputState == Enum.UserInputState.Cancel then
-        if key ~= nil then deferredMoveKeys[key] = nil end
-        return Enum.ContextActionResult.Pass
-    end
-    if not wantMoveBlock() then return Enum.ContextActionResult.Pass end
-    if KEYBOARD_MOVE_KEYS[key] and inputState == Enum.UserInputState.Begin then
-        deferredMoveKeys[key] = true
-    end
-    return Enum.ContextActionResult.Sink
+	if not wantMoveBlock() then return Enum.ContextActionResult.Pass end
+	local key = inputObject and inputObject.KeyCode
+	if KEYBOARD_MOVE_KEYS[key] and inputState == Enum.UserInputState.Begin then
+		deferredMoveKeys[key] = true
+	end
+	return Enum.ContextActionResult.Sink
 end
 
 local function wrapMoveMethods(obj)
@@ -846,7 +755,6 @@ local function installMoveKeyBlock(force)
 				end)
 			end)
 			if ok and typeof(original) == "function" then
-				moveOriginalIsKeyDown = original
 				moveHookState.isKeyDown = true
 			end
 		end
@@ -949,19 +857,6 @@ floorPart.Size = Vector3.new(4000, 120, 4000)
 floorPart.CFrame = CFrame.new(0, -8000, 0)
 floorPart.Parent = workspace
 
--- A disabled safety floor must be physically absent, not merely ignored by
--- the update loop. Otherwise its last CanCollide=true state can trap a respawn.
-local function disableSafetyFloor()
-    if floorPart then
-        floorPart.CanCollide = false
-        floorPart.CanQuery = false
-        floorPart.CanTouch = false
-        floorPart.CFrame = CFrame.new(0, -8000, 0)
-    end
-    floorLockY = nil
-    lastFloorX, lastFloorZ = nil, nil
-end
-
 local function getChar()
 	local chars = workspace:FindFirstChild("Characters")
 	if chars then
@@ -977,8 +872,8 @@ local function getRoot()
 end
 
 local autoStopBrakeActive = false
-local AUTO_STOP_SOLVER_RATE = 82.0       -- stronger secondary planar braking; primary movement flag is neutralized in dd.u.Step
-local AUTO_STOP_SOLVER_DEADBAND = 0.22
+local AUTO_STOP_SOLVER_RATE = 58.0       -- fast planar braking when a target first clears cover
+local AUTO_STOP_SOLVER_DEADBAND = 0.12
 local autoStopSolverLastAt = 0
 
 releaseAutoStopBrake = function()
@@ -1119,7 +1014,7 @@ end
 -- every integer 1..100; measured exposure has 9-sample resolution (~11.1%).
 local function getHeadExposurePercent(enemyChar, head, origin, requiredExposure)
     if not (head and head.Parent and head:IsDescendantOf(enemyChar)) then return 0, false end
-    requiredExposure = math.clamp(tonumber(requiredExposure) or 55, 1, 100)
+    requiredExposure = math.clamp(tonumber(requiredExposure) or 30, 1, 100)
     local cf, sz = head.CFrame, head.Size
     -- Spread the grid toward the outer head area so a narrow exposed edge
     -- is less likely to fall between the sample points.
@@ -1184,45 +1079,6 @@ local function getHeadExposurePercent(enemyChar, head, origin, requiredExposure)
     return math.floor((visible * 100 / 9) + 0.5), false
 end
 
--- Wallbang fallback is intentionally conservative: without the game's exact
--- weapon penetration table, only one thin, common penetrable material is accepted.
--- If the discovered client modifier explicitly confirms InfWallbang, any single
--- collidable blocker can qualify. This never treats thick concrete/metal as safe.
-local WALLBANG_MATERIAL_LIMITS = {
-    [Enum.Material.Glass] = 5.0,
-    [Enum.Material.Wood] = 3.25,
-    [Enum.Material.WoodPlanks] = 3.25,
-    [Enum.Material.Plastic] = 2.5,
-    [Enum.Material.SmoothPlastic] = 2.5,
-    [Enum.Material.Fabric] = 1.5,
-}
-
-local function isPotentialWallbangTarget(origin, targetPos, enemyChar)
-    local to = targetPos - origin
-    local distance = to.Magnitude
-    if distance < 1e-4 or distance > 180 then return false end
-    local hit = workspace:Raycast(origin, to, paramsQ)
-    if not hit or not hit.Instance then return false end
-    if hit.Instance:IsDescendantOf(enemyChar) then return true end
-    local blocker = hit.Instance
-    if not blocker:IsA("BasePart") then return false end
-
-    local infWallbang = false
-    if isAdminModifiersTable(nsAdminModifiers) then
-        infWallbang = rawget(nsAdminModifiers, "InfWallbang") == true
-    end
-    if infWallbang then return true end
-    if blocker.CanCollide ~= true then return false end
-
-    local maxThickness = WALLBANG_MATERIAL_LIMITS[blocker.Material]
-    if not maxThickness then return false end
-    local localDirection = blocker.CFrame:VectorToObjectSpace(to.Unit)
-    local estimatedThickness = math.abs(localDirection.X) * blocker.Size.X
-        + math.abs(localDirection.Y) * blocker.Size.Y
-        + math.abs(localDirection.Z) * blocker.Size.Z
-    return estimatedThickness <= maxThickness
-end
-
 local function getBestAimPart(info, cam, range)
     -- Target alignment is measured against the actual head, not an arbitrary
     -- torso/root part. This prevents a centered torso from validating a hidden head.
@@ -1233,9 +1089,7 @@ local function getBestAimPart(info, cam, range)
     if d2 <= 0.5 or d2 > range2 then return nil, -1, math.huge end
     local dist = math.sqrt(d2)
     local dot = cam.CFrame.LookVector:Dot(delta / dist)
-    -- Require the head to be genuinely close to the crosshair. The previous
-    -- 0.72/0.78 cone was ~40 degrees wide and engaged far too early on corner peeks.
-    local threshold = dist > 140 and 0.975 or 0.985
+    local threshold = dist > 140 and 0.72 or 0.78
     if dot < threshold then return nil, dot, dist end
     return info.head, dot, dist
 end
@@ -1320,7 +1174,7 @@ local function hasTargetableEnemy()
         end
     end
 
-    local requiredExposure = math.clamp(tonumber(CFG.HeadVisiblePct) or 55, 1, 100)
+    local requiredExposure = math.clamp(tonumber(CFG.HeadVisiblePct) or 30, 1, 100)
     if #candidates == 0 then
         targetCandidateCursor = 1
         lastHitName = targetableInCone == 0 and "no-head-in-aim-cone" or "no-valid-head"
@@ -1359,15 +1213,6 @@ local function hasTargetableEnemy()
                 targetCandidateCursor = (#candidates > 1 and (index >= #candidates and 2 or index + 1)) or 1
                 return true
             end
-            -- Only the best-aligned candidate may use the thin-cover fallback.
-            -- This allows a deliberate wallbang peek without stopping for every
-            -- enemy elsewhere in the broad player roster.
-            if index == 1 and candidate.dot >= 0.985
-                and isPotentialWallbangTarget(eye, candidate.head.Position, candidate.char) then
-                lastHitName = "wallbang-ready"
-                targetCandidateCursor = (#candidates > 1 and 2) or 1
-                return true
-            end
         end
     end
     lastHitName = string.format("head-occluded-%d%%", bestExposure)
@@ -1375,7 +1220,7 @@ local function hasTargetableEnemy()
 end
 
 local AUTO_STOP_SCAN_INTERVAL = 0.016 -- ~60 Hz target acquisition for fast corner-peeks
-local AUTO_STOP_TARGET_STICKY = 0.045 -- brief LOS flicker only; avoid carrying a stale corner-peek lock
+local AUTO_STOP_TARGET_STICKY = 0.110 -- retain the stop through brief LOS/animation flicker
 local function hasTargetableEnemyCached()
 	local now = os.clock()
 	if now >= visNextScanAt then
@@ -1524,7 +1369,7 @@ end
 -- Auto Stop has one target latch and one input-neutralization path.
 -- It deliberately does not snap CFrame/AssemblyLinearVelocity: abrupt local
 -- teleports are likely to be corrected by the server and can invalidate a shot.
-local AUTO_STOP_TAIL = 0.035
+local AUTO_STOP_TAIL = 0.060
 -- AS_Reaction is release grace after losing a target.
 -- AS_Delay is the user-adjustable wait before the first stop engagement.
 local AUTO_STOP_MIN_LOSS_GRACE = 0.010
@@ -1623,59 +1468,7 @@ local function refreshAutoStopFromCachedTarget()
 	end
 end
 
--- dd.u.Step is the game's movement-command serialization boundary. The earlier
--- module dump identified arg2 as the moving flag and arg3 as movement direction.
--- Neutralizing both here clears the game's own movement state, not just local input.
-local function installDDMoveInputHook()
-    if moveHookState.ddStep then return true end
-    local now = os.clock()
-    if now - (moveHookState.ddStepAttempt or 0) < 1 then return false end
-    moveHookState.ddStepAttempt = now
-
-    local hf = hookfunction or ENV.hookfunction
-    if typeof(hf) ~= "function" then return false end
-    local se = RS:FindFirstChild("SharedEngine")
-    local ev = se and se:FindFirstChild("ev")
-    local dd = ev and ev:FindFirstChild("dd")
-    local mod = dd and dd:FindFirstChild("u")
-    if not (mod and mod:IsA("ModuleScript")) then return false end
-
-    local okApi, api = pcall(require, mod)
-    if not okApi or typeof(api) ~= "table" then return false end
-    local target = rawget(api, "Step")
-    if typeof(target) ~= "function" then return false end
-
-    local original
-    local okHook = pcall(function()
-        original = hf(target, function(...)
-            if SESSION ~= ENV.PB_SESSION then return original(...) end
-            if CFG.On.autostop and not CFG.On.forcestop and os.clock() >= spawnUnlockUntil then
-                refreshAutoStopFromCachedTarget()
-            end
-            if not wantMoveBlock() then return original(...) end
-
-            local n = select("#", ...)
-            if n < 3 then return original(...) end
-            local args = { ... }
-            if typeof(args[2]) ~= "boolean" or typeof(args[3]) ~= "number" then
-                return original(...)
-            end
-            if args[2] == true then moveHookState.ddStepHeldCalls += 1 end
-            args[2] = false
-            args[3] = 0
-            moveHookState.ddStepCalls += 1
-            moveHookState.ddStepLastActiveAt = os.clock()
-            return original(unpack(args, 1, n))
-        end)
-    end)
-    if okHook and typeof(original) == "function" then
-        moveHookState.ddStep = true
-    end
-    return moveHookState.ddStep
-end
-
 local function installStepHook()
-    pcall(installDDMoveInputHook)
     -- Hook the local s.dr solver path; remote calls are filtered by position scope.
 	if hooked then return true end
 	local now = os.clock()
@@ -2171,10 +1964,11 @@ local function updateFloor()
 	floorPart.CanCollide = need
 	floorPart.CanQuery = need
 	if not need then
-        -- Always force it off, even if floorLockY was already cleared.
-        -- The old branch only disabled it when floorLockY ~= nil, which could
-        -- leave a stale collidable part after toggling the last feature OFF.
-        disableSafetyFloor()
+		if floorLockY ~= nil then
+			floorPart.CFrame = CFrame.new(0, -8000, 0)
+			floorLockY = nil
+			lastFloorX, lastFloorZ = nil, nil
+		end
 		return
 	end
 	local root = getRoot()
@@ -2268,13 +2062,11 @@ local function tickLive()
 	if not needsStepRewrite() then extra ..= " passthru" end
 	local nsState = nsControllerIsCurrent() and (wantClientNoSpread() and "ON" or "CACHED")
 		or (wantClientNoSpread() and "SCAN" or "OFF")
-	status = string.format("AS=%s spd=%.2f scope=%s damp=%.3f brake=%s dd=%s/%d keyup=%s:%d cas=%s key=%s/%s pm=%s mv=%d clr=%d fallback=%d/%d hits=%d steps=%d hit=%s scopeMiss=%d LOCAL %s%s r=%.2f delay=%.2f NS=%s",
+	status = string.format("AS=%s spd=%.2f scope=%s damp=%.3f brake=%s cas=%s key=%s/%s pm=%s mv=%d clr=%d fallback=%d/%d hits=%d steps=%d hit=%s scopeMiss=%d LOCAL %s%s r=%.2f delay=%.2f NS=%s",
         CFG.AutoStopPhase, CFG.AutoStopSpeed,
         moveHookState.solverStopApplied and "LOCAL" or "--",
         moveHookState.solverDampFactor or 1,
         autoStopBrakeActive and "SOLVER" or "off",
-        moveHookState.ddStep and "ON" or "off", moveHookState.ddStepCalls or 0,
-        moveVirtualMode, moveKeyReleaseCount,
         moveSinkBound and "SINK" or "-",
         moveHookState.isKeyDown and "Y" or "-",
         moveHookState.getKeysPressed and "Y" or "-",
@@ -3580,7 +3372,7 @@ local stopExposureDragUi
         local raw = tostring(value.Text or ""):gsub("%%", ""):gsub("%s+", ""):gsub(",", ".")
         local entered = tonumber(raw)
         if entered == nil or entered ~= entered then
-            entered = tonumber(CFG.HeadVisiblePct) or 55
+            entered = tonumber(CFG.HeadVisiblePct) or 30
         end
         local pct = math.clamp(math.floor(entered + 0.5), 1, 100)
         CFG.HeadVisiblePct = pct
@@ -3591,7 +3383,7 @@ local stopExposureDragUi
         value.Text = tostring(pct) .. "%"
     end)
     do
-        local initialPct = math.clamp(tonumber(CFG.HeadVisiblePct) or 55, 1, 100)
+        local initialPct = math.clamp(tonumber(CFG.HeadVisiblePct) or 30, 1, 100)
         CFG.HeadVisiblePct = initialPct
         CFG.Pref.HeadVisiblePct = initialPct
         local initialAlpha = (initialPct - 1) / 99
@@ -3733,9 +3525,6 @@ toggleFlag = function(id)
         jumpHeldUntil = 0
     elseif id == "fallmap" then
         floorLockY = nil
-        if not turningOn and not CFG.Floor then
-            disableSafetyFloor()
-        end
     end
 
     refreshAnyFeature()
@@ -3748,8 +3537,6 @@ toggleFlag = function(id)
         end
         pcall(updateGameNoSpreadForState)
     end
-    if id == "autostop" and CFG.On.autostop then pcall(installDDMoveInputHook) end
-    if id == "forcestop" and CFG.On.forcestop then pcall(installDDMoveInputHook) end
     if id == "autostop" and not CFG.On.autostop then hardUnlock(false) end
     if id == "forcestop" and not CFG.On.forcestop then hardUnlock(false) end
     if not isStopping() then
@@ -3878,12 +3665,7 @@ end
 
 floorBtn.MouseButton1Click:Connect(function()
 	CFG.Floor = not CFG.Floor
-    if CFG.Floor or CFG.On.fallmap then
-        floorLockY = nil
-        updateFloor()
-    else
-        disableSafetyFloor()
-    end
+	floorLockY = nil
 	refreshAnyFeature()
 	syncUI()
 end)
@@ -3973,11 +3755,7 @@ local function onChar(char)
 	hardUnlock()
 	if restoreStopCharacter then pcall(restoreStopCharacter) end
 	spawnUnlockUntil = os.clock() + 0.5
-    if not CFG.Floor and not CFG.On.fallmap then
-        disableSafetyFloor()
-    else
-        floorLockY = nil
-    end
+	floorLockY = nil
 	jumpArmed = true
 	prevOnGround = true
 	task.defer(rebuildFilter)
@@ -4001,7 +3779,7 @@ task.spawn(function()
 	CFG.XRay = 0
 	hardUnlock()
 	spawnUnlockUntil = os.clock() + 0.5
-    disableSafetyFloor()
+	floorPart.CanCollide = false
 	refreshAnyFeature()
 	forceWriteNoclip()
 	rebuildFilter()
@@ -4019,7 +3797,6 @@ end)
 ENV.PB_HEARTBEAT_CONN = RunService.Heartbeat:Connect(function()
     if SESSION ~= ENV.PB_SESSION then return end
 	installMoveKeyBlock()
-    if CFG.On.autostop or CFG.On.forcestop then pcall(installDDMoveInputHook) end
     pcall(updateAutoStopBrake)
 	pcall(updateGameNoSpreadForState)
 	if not anyFeatureOn then
@@ -4029,9 +3806,9 @@ ENV.PB_HEARTBEAT_CONN = RunService.Heartbeat:Connect(function()
         flushAttrQueue()
 		if not hooked then installStepHook() end
 		if LP:GetAttribute("AdminNoclip") == true then forceWriteNoclip() end
-        -- Keep the floor state synchronized even when every feature is OFF.
-        -- updateFloor() now actively disables and parks the part in that state.
-        updateFloor()
+		if CFG.Floor or CFG.On.fallmap then
+			updateFloor()
+		end
 		if os.clock() % 4 < 0.05 then
 			tickLive()
 			syncUI()
@@ -4911,7 +4688,7 @@ do
 		end
 	end
 end
-print("[PB] V67 Auto Stop aim-cone + wallbang + movement-state KeyUp fix / dd.u Step neutralizer / Head visible 55")
+print("[PB] V64 Mirage Fall Under Map lower-barrier support / AS Release 0.11 / Head visible 30")
 end -- buildGUI
 
 ENV.PB_BUILD_GUI()
