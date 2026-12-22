@@ -1,1780 +1,4918 @@
-00:47:23 -- [PB ROUND TRACE V17] ========== START ==========
-00:47:23 -- [PB ROUND TRACE V17] PLAYER ink_lov2 DURATION 90
-00:47:23 -- [PB ROUND TRACE V17] APIS decompile=true getgc=true getconstants=true getupvalues=true getupvalue=true getinfo=true
-00:47:23 -- [PB ROUND TRACE V17] SOURCE_OK cf bytes=871616 lines=18969
-00:47:23 -- [PB ROUND TRACE V17] SOURCE_RANGE U1793_DECLARATION 35 100
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00035 local u1773 = ReplicatedStorage:FindFirstChild("GameStats")
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00036 local u1793 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00037 local u63 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00038 local u64 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00039 local u1817 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00040 local u1841 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00041 local u67 = nil
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00042 local u68 = nil
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00043 local u69 = nil
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00044 local u1887 = nil
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00045 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00046 if not u1773 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00047     task.spawn(function() -- Line: 4; upvalues: ReplicatedStorage (val), u1773 (ref), u1793 (ref)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00048         local GameStats = ReplicatedStorage:WaitForChild("GameStats", 30)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00049 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00050         if GameStats then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00051             u1773 = GameStats
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00052             u1793 = GameStats:GetAttribute("State") == "Preparation"
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00053 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00054             ;(GameStats:GetAttributeChangedSignal("State")):Connect(function()
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00055                 -- Line: 4
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00056                 -- upvalues: u1793 (upval), GameStats (val)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00057                 u1793 = GameStats:GetAttribute("State") == "Preparation"
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00058             end)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00059         end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00060     end)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00061 else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00062     u1793 = u1773:GetAttribute("State") == "Preparation"
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00063     ;(u1773:GetAttributeChangedSignal("State")):Connect(function()
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00064         -- Line: 4
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00065         -- upvalues: u1773 (ref), u1793 (ref), u1817 (ref), u1841 (ref), LocalPlayer (val), u64 (ref), u63 (ref)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00066         local Attribute = u1773:GetAttribute("State")
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00067         u1793 = Attribute == "Preparation"
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00068 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00069         if Attribute == "Preparation" or Attribute == "Warmup" or Attribute == "RoundTime" then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00070             u1817 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00071             u1841 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00072             local Attribute_2 = LocalPlayer:GetAttribute("Team")
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00073 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00074             if Attribute_2 == "CT" or Attribute_2 == "T" then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00075                 local v1 = LocalPlayer:GetAttribute("Health") or 100
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00076 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00077                 if v1 > 0 and LocalPlayer:GetAttribute("IsDead") ~= true then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00078                     u64 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00079                     u63 = true
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00080 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00081                     if mySlotId then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00082                         ClientState.IsDead[mySlotId] = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00083                         ClientState.Health[mySlotId] = v1
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00084                     end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00085                 end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00086             end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00087         end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00088     end)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00089 end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00090 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00091 local eh = require(u1748:WaitForChild("eh"))
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00092 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00093 local function u1645(a1) -- Line: 4; upvalues: eh (val)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00094     return eh.HasScope(a1)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00095 end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00096 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00097 local ft = require(u1748:WaitForChild("ft"))
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00098 local v3 = ft.PlaySpatial
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00099 local u1934 = require(u1748:WaitForChild("df"))
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00100 local u1958 = require(u1748:WaitForChild("fh"))
-00:47:23 -- [PB ROUND TRACE V17] SOURCE_RANGE V9_MOVEMENT_GATE 14555 14820
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14555                             u1451.r()
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14556 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14557                             if u17 and u17.ResetPeekAssist then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14558                                 u17.ResetPeekAssist()
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14559                             end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14560 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14561                             if u17.SyncMoveConfig then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14562                                 u17.SyncMoveConfig()
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14563                             end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14564                         end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14565 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14566                         if u1675:GetFocusedTextBox() ~= nil then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14567                             u1323 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14568                         end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14569 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14570                         v1 = u1793
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14571                         local v8 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14572 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14573                         if LocalPlayer ~= nil then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14574                             v8 = true
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14575 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14576                             if LocalPlayer:GetAttribute("IsPlanting") ~= true then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14577                                 v8 = LocalPlayer:GetAttribute("IsDefusing") == true
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14578                             end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14579                         end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14580 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14581                         local v9 = v1 or v8 or LocalPlayer:GetAttribute("AdminFreeze") == true
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14582                         local u89 = LocalPlayer:GetAttribute("AdminNoclip") == true
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14583                         local Jump = u2958.IsActionDown("Jump")
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14584                         local v10 = if u2980 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14585                             Jump or u1323
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14586                         else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14587                             if not u89 then Jump and not u11 or u1323 else Jump or u1323
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14588                         local Crouch = u2958.IsActionDown("Crouch")
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14589                         local u119 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14590 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14591                         if u17.FakeDuck == true then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14592                             u119 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14593 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14594                             if u17.FakeDuckActive == true then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14595                                 u119 = u1301
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14596 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14597                                 if u119 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14598                                     u119 = not u1305
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14599 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14600                                     if u119 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14601                                         u119 = not v10
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14602 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14603                                         if u119 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14604                                             u119 = not Jump
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14605                                         end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14606                                     end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14607                                 end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14608                             end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14609                         end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14610 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14611                         if not u119 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14612                             u13 = 0
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14613                         end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14614 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14615                         u1451.k = u13
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14616                         local u133 = u119
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14617 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14618                         if u133 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14619                             u133 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14620 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14621                             if u13 >= 10 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14622                                 u133 = 12 <= u13 % 14
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14623                             end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14624                         end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14625 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14626                         local v11 = u119 and not u133
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14627                         u17.FakeDuckRollback = u133
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14628                         u17.FakeDuckVisualCrouch = v11
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14629 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14630                         if da then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14631                             da.FakeDuckRollback = u133
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14632                         end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14633 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14634                         local u157 = u2958.IsActionDown("Walk")
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14635                         local v12 = u2958.IsActionDown("MoveForward")
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14636                         local MoveBackward = u2958.IsActionDown("MoveBackward")
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14637                         local v13 = u2958.IsActionDown("MoveLeft")
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14638                         local MoveRight = u2958.IsActionDown("MoveRight")
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14639                         local v14 = math.floor(u1310 % 6.283185307179586 * 0.15915494309189535 * 65535)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14640                         local v15 = math.floor((math.clamp(u1311 * 0.6366197723675814, -1, 1)) * 127)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14641                         local u237 = v14 * 9.587526218325454e-05
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14642                         local u238 = v15 * 0.012368475014133044
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14643 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14644                         if u3068 and u1305 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14645                             if u1306 ~= 0 or u1308 ~= 0 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14646                                 local v16 = v12 and not MoveBackward
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14647                                     or not MoveBackward and (v13 or MoveRight)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14648 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14649                                 if v16 or MoveBackward and not v12 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14650                                     v14 = math.floor((math.atan2(u1308, -u1306)) % 6.283185307179586 * 0.15915494309189535 * 65535)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14651                                     v3 = math.floor((math.clamp(-0.9867606471697512, -1, 1)) * 127)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14652                                     u237 = v14 * 9.587526218325454e-05
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14653                                     u238 = v3 * 0.012368475014133044
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14654                                     v12 = not v16
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14655                                     MoveBackward = v16
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14656                                     v13 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14657                                     MoveRight = true
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14658                                 end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14659                             end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14660                         end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14661 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14662                         local u470 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14663                         v15 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14664 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14665                         if u17.PeekAssist
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14666                             and u17.PeekAssistActive
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14667                             and u17.PeekAssistOrigin
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14668                             and not u1305 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14669                             local v17
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14670                             local PeekAssistOrigin = u17.PeekAssistOrigin
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14671                             v2 = PeekAssistOrigin.X - u1286
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14672                             v3 = PeekAssistOrigin.Z - u1288
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14673                             v14 = v2 * v2 + v3 * v3
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14674 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14675                             if u17.PeekAssistRetreatMode ~= "On shot" or not u17.PeekAssistIsRetreating then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14676                                 if u17.PeekAssistRetreatMode == "On key release"
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14677                                     and not v12
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14678                                     and not MoveBackward
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14679                                     and not v13
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14680                                     and not MoveRight
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14681                                     and v14 > 0.5625 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14682                                     v15 = true
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14683                                     v4 = math.sqrt(v14)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14684                                     v17, v5, v6, v7 = u1451.i(v2 / v4, v3 / v4, u237)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14685                                     v12 = v17
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14686                                     MoveBackward = v5
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14687                                     v13 = v6
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14688                                     MoveRight = v7
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14689                                 end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14690                             elseif not (v14 <= 0.5625) then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14691                                 v15 = true
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14692                                 v10 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14693                                 v4 = math.sqrt(v14)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14694                                 v17, v5, v6, v7 = u1451.i(v2 / v4, v3 / v4, u237)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14695                                 v12 = v17
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14696                                 MoveBackward = v5
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14697                                 v13 = v6
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14698                                 MoveRight = v7
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14699                             else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14700                                 u17.PeekAssistIsRetreating = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14701                                 v12 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14702                                 MoveBackward = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14703                                 v13 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14704                                 MoveRight = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14705                                 v10 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14706 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14707                                 if u17.UpdatePeekMarker then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14708                                     u17.UpdatePeekMarker()
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14709                                 end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14710                             end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14711                         end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14712 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14713                         if u17.AutoStop and not v15 and u17.Ragebot then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14714                             local EquippedItem = u67 and u67:GetEquippedItem()
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14715                             v3 = EquippedItem and u1958.Weapons[EquippedItem.Id]
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14716 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14717                             if v3
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14718                                 and v3.Type ~= "Melee"
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14719                                 and v3.Type ~= "Grenade"
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14720                                 and v3.Category ~= "Grenade" then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14721                                 v4 = os.clock()
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14722 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14723                                 if 0 < (EquippedItem.Ammo or 0)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14724                                     and not u1267
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14725                                     and u1271 <= v4
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14726                                     and u17.RagebotWantsAutoStop then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14727                                     local v18
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14728                                     local AutoStopOptions = u17.AutoStopOptions
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14729                                     v5 = true
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14730 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14731                                     if AutoStopOptions.MoveBetweenShoots then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14732                                         v6 = (v3.FireRate or 0.25)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14733                                             * (if not u3070.RapidFire then 1 else 0.1)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14734                                         v7 = math.sqrt(u1296 * u1296 + u1298 * u1298)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14735                                         v18 = AutoStopOptions.Early
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14736                                             and math.clamp(v7 / 300, 0.035, 0.075)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14737                                             or 0.02
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14738 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14739                                         if v4 - u1430 < v6 - v18 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14740                                             v5 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14741                                         end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14742                                     end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14743 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14744                                     if not u1301 and not AutoStopOptions.IfAir then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14745                                         v5 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14746                                     end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14747 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14748                                     if v5 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14749                                         v6 = math.sqrt(u1296 * u1296 + u1298 * u1298)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14750 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14751                                         if not AutoStopOptions.FullStop or not (v6 > 0.8) then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14752                                             v12 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14753                                             MoveBackward = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14754                                             v13 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14755                                             MoveRight = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14756                                         else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14757                                             local v19, v20
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14758                                             v7, v18, v19, v20 = u1451.i(-u1296 / v6, -u1298 / v6, u237)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14759                                             v12 = v7
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14760                                             MoveBackward = v18
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14761                                             v13 = v19
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14762                                             MoveRight = v20
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14763                                         end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14764 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14765                                         if not u1301 and AutoStopOptions.IfAir then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14766                                             v10 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14767                                             u470 = true
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14768                                         end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14769                                     end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14770                                 end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14771                             end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14772                         end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14773 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14774                         local AutoStopOptions_2 = u17.AutoStop == true
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14775 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14776                         if AutoStopOptions_2 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14777                             AutoStopOptions_2 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14778 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14779                             if u17.RagebotWantsAutoStop == true then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14780                                 AutoStopOptions_2 = u17.AutoStopOptions
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14781                                     and u17.AutoStopOptions.IfAir == true
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14782                             end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14783                         end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14784 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14785                         v5 = u3024 or v15
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14786                         v6 = u3046 or u470 or AutoStopOptions_2
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14787 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14788                         u2316.SetMovementOptions(u2980, u3002, v5, v6, u3068)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14789 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14790                         v2 = (if not MoveBackward then 0 else 1) - (if not v12 then 0 else 1)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14791                         v15 = (if not MoveRight then 0 else 1) - (if not v13 then 0 else 1)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14792                         local v21 = true
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14793 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14794                         if v15 == 0 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14795                             v21 = v2 ~= 0
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14796                         end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14797 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14798                         v13 = 0
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14799 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14800                         if v21 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14801                             v3 = math.cos(u237)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14802                             v4 = math.sin(u237)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14803                             local v22 = v15 * v3 + v2 * v4
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14804                             v12 = -v15 * v4 + v2 * v3
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14805 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14806                             if not (1e-06 < v22 * v22 + v12 * v12) then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14807                                 v21 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14808                             else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14809                                 v13 = math.atan2(v22, v12)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14810                             end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14811                         end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14812 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14813                         v3, v4 = u2316.GetDTStats()
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14814                         local u649 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14815 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14816                         if u17.DoubleTap == true then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14817                             u649 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14818 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14819                             if u17.DoubleTapActive == true then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14820                                 u649 = v4 <= v3
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXTS count=216
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=36 range=34-38
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00034 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00035 local u1773 = ReplicatedStorage:FindFirstChild("GameStats")
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00036 local u1793 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00037 local u63 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00038 local u64 = false
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=47 range=45-49
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00045 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00046 if not u1773 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00047     task.spawn(function() -- Line: 4; upvalues: ReplicatedStorage (val), u1773 (ref), u1793 (ref)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00048         local GameStats = ReplicatedStorage:WaitForChild("GameStats", 30)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00049 
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=52 range=50-54
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00050         if GameStats then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00051             u1773 = GameStats
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00052             u1793 = GameStats:GetAttribute("State") == "Preparation"
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00053 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00054             ;(GameStats:GetAttributeChangedSignal("State")):Connect(function()
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=56 range=54-58
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00054             ;(GameStats:GetAttributeChangedSignal("State")):Connect(function()
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00055                 -- Line: 4
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00056                 -- upvalues: u1793 (upval), GameStats (val)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00057                 u1793 = GameStats:GetAttribute("State") == "Preparation"
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00058             end)
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=57 range=55-59
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00055                 -- Line: 4
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00056                 -- upvalues: u1793 (upval), GameStats (val)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00057                 u1793 = GameStats:GetAttribute("State") == "Preparation"
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00058             end)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00059         end
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=62 range=60-64
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00060     end)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00061 else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00062     u1793 = u1773:GetAttribute("State") == "Preparation"
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00063     ;(u1773:GetAttributeChangedSignal("State")):Connect(function()
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00064         -- Line: 4
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=65 range=63-67
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00063     ;(u1773:GetAttributeChangedSignal("State")):Connect(function()
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00064         -- Line: 4
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00065         -- upvalues: u1773 (ref), u1793 (ref), u1817 (ref), u1841 (ref), LocalPlayer (val), u64 (ref), u63 (ref)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00066         local Attribute = u1773:GetAttribute("State")
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00067         u1793 = Attribute == "Preparation"
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=67 range=65-69
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00065         -- upvalues: u1773 (ref), u1793 (ref), u1817 (ref), u1841 (ref), LocalPlayer (val), u64 (ref), u63 (ref)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00066         local Attribute = u1773:GetAttribute("State")
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00067         u1793 = Attribute == "Preparation"
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00068 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00069         if Attribute == "Preparation" or Attribute == "Warmup" or Attribute == "RoundTime" then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=136 range=134-138
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00134 local v8 = v7[1]
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00135 local u2438 = v7[4]
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00136 local v9 = v7[10]
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00137 local u2462 = v7[11]()
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00138 local u2486 = v7[14]
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=380 range=378-382
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00378     end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00379 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00380     local v9 = u3024 or v8
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00381     v8 = u3046 or AutoStopOptions == true
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00382 
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=383 range=381-385
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00381     v8 = u3046 or AutoStopOptions == true
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00382 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00383     u2316.SetMovementOptions(u2980, u3002, v9, v8, u3068)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00384     u2316.SetFakeLagUi(FakeLagLimit)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00385 
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=391 range=389-393
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00389     local v12 = tostring(u2980)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00390     local v13 = tostring(u3002)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00391     local v14 = tostring(v9)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00392     local v15 = tostring(if not u2058 then u409 else u2058.IsYawActive())
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00393     local v16 = tostring(v8)
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=409 range=407-411
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00407 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00408     u420 = v21
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00409     u1934.SendMoveConfig(u2980, u3002, v9, v1, v4, v8, v3, v5, AntiAimYawModifierOffset, FakeLagLimit, v6, v7, v2, v10, v11, u3068)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00410 end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00411 
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=813 range=811-815
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00811     function u17.SetDoubleTapActive(a1)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00812         -- Line: 4
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00813         -- upvalues: u17 (ref), u2316 (val), u522 (ref), u2795 (ref), u1793 (ref), u2224 (val)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00814         local v1 = a1 == true
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00815         local v2 = u17.DoubleTapActive == true
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=866 range=864-868
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00864                 u17.CancelDoubleTapCharge()
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00865             end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00866         elseif not u1793 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00867             u2316.QueueDTRelease()
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:00868 
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=1129 range=1127-1131
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01127 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01128         local v8 = nil
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01129         local v9 = nil
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01130 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01131         for k, n in u538, v8, v9 do
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=1131 range=1129-1133
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01129         local v9 = nil
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01130 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01131         for k, n in u538, v8, v9 do
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01132             v1 = Hitparts_2[n] == true
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01133             Hitparts[n] = v1
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=1170 range=1168-1172
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01168 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01169         v8 = nil
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01170         v9 = nil
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01171 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01172         for i6, i7 in u538, v8, v9 do
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=1172 range=1170-1174
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01170         v9 = nil
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01171 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01172         for i6, i7 in u538, v8, v9 do
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01173             v1 = Multipoints_2[i7] == true
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01174             Multipoints[i7] = v1
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=1833 range=1831-1835
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01831 end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01832 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01833 u17.FsRaycastParams.FilterDescendantsInstances = v9()
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01834 local u3132 = 0
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01835 
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=1865 range=1863-1867
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01863     end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01864 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01865     v9 = workspace:FindFirstChild("fe")
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01866 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01867     if not v9 or not v9:IsA("Folder") then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=1867 range=1865-1869
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01865     v9 = workspace:FindFirstChild("fe")
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01866 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01867     if not v9 or not v9:IsA("Folder") then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01868         local u992 = nil
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01869         u992 = (workspace.ChildAdded:Connect(function(a1) -- Line: 4; upvalues: u992 (ref), Rg (val)
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=1879 range=1877-1881
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01877         end))
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01878     else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01879         Rg(v9)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01880     end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:01881 end
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=3780 range=3778-3782
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03778                 end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03779 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03780                 local v9 = a2
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03781 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03782                 if a2 ~= "Knife" then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=3902 range=3900-3904
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03900                     if not Parent then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03901                         if Parent_2 and Weapons:FindFirstChild("Karambit") then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03902                             v9 = "Karambit"
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03903                         end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03904                     elseif Weapons:FindFirstChild("Butterfly") then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=3905 range=3903-3907
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03903                         end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03904                     elseif Weapons:FindFirstChild("Butterfly") then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03905                         v9 = "Butterfly"
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03906                     elseif Parent_2 and Weapons:FindFirstChild("Karambit") then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03907                         v9 = "Karambit"
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=3907 range=3905-3909
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03905                         v9 = "Butterfly"
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03906                     elseif Parent_2 and Weapons:FindFirstChild("Karambit") then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03907                         v9 = "Karambit"
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03908                     end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03909                 end
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=3911 range=3909-3913
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03909                 end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03910 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03911                 local v11 = Weapons:FindFirstChild(v9)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03912 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03913                 if not v11 then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=3921 range=3919-3923
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03919 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03920                 v12:SetAttribute("WeaponId", v3)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03921                 v12:SetAttribute("ModelId", v9)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03922 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03923                 local Handle = v12:FindFirstChild("Handle")
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=3949 range=3947-3951
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03947                 local Scale = v2:GetScale()
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03948                 v4 = Scale
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03949                     * (if not (v9 == "Karambit") then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03950                         1
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:03951                     else
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=4014 range=4012-4016
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04012                         v4:SetGripMotor(Motor6D)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04013 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04014                         v4.IsButterfly = v9 == "Butterfly"
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04015                         v4:AttachWeaponMotors(if v9 ~= "Butterfly" then nil else v12)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04016                     end
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=4015 range=4013-4017
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04013 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04014                         v4.IsButterfly = v9 == "Butterfly"
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04015                         v4:AttachWeaponMotors(if v9 ~= "Butterfly" then nil else v12)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04016                     end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04017                 elseif u68 then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=4020 range=4018-4022
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04018                     u68:SetGripMotor(Motor6D)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04019 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04020                     u68.IsButterfly = v9 == "Butterfly"
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04021                     u68:AttachWeaponMotors(if v9 ~= "Butterfly" then nil else v12)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04022                 end
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=4021 range=4019-4023
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04019 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04020                     u68.IsButterfly = v9 == "Butterfly"
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04021                     u68:AttachWeaponMotors(if v9 ~= "Butterfly" then nil else v12)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04022                 end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04023 
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=4074 range=4072-4076
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04072         function u3205(a1, a2) -- Line: 4; upvalues: u69 (upval), u2414 (upval)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04073             local Children_2, Children_3, v1, v2, v3, v4, v5, v6, v7, v8
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04074             local v9 = a1 == u69
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04075             local Children = a1:GetChildren()
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04076             local v10 = #Children
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=4082 range=4080-4084
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04080                 v6 = Children[i]
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04081 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04082                 if v9 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04083                     v7 = v9
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04084 
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=4083 range=4081-4085
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04081 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04082                 if v9 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04083                     v7 = v9
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04084 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04085                     if v7 then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=4124 range=4122-4126
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04122                     for j = 1, v1 do
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04123                         v6 = Children_2[j]
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04124                         v2 = v9 and (v7 or v6.Name == "EquippedWeapon")
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04125 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04126                         if not v6:IsA("BasePart") then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=4178 range=4176-4180
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04176                     end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04177                 elseif v6 ~= u69 and v6.Name ~= "VisualSkin" then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04178                     v7 = v9
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04179 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04180                     if v7 then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=4219 range=4217-4221
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04217                     for n = 1, v1 do
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04218                         v6 = Children_2[n]
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04219                         v2 = v9 and (v7 or v6.Name == "EquippedWeapon")
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04220 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04221                         if not v6:IsA("BasePart") then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=4275 range=4273-4277
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04273             end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04274 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04275             if v9 and v11 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04276                 u2414.ApplyArms()
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04277                 u2414.ApplyWeapon()
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=4950 range=4948-4952
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04948                     local v7 = Attribute and da.Twist[Attribute] or 0
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04949                     local v8 = Attribute and da.WeaponEnum[Attribute] or 0
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04950                     local v9 = v8 > 0 and EnumToId[v8] or ""
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04951                     v8 = ((yaw - v7 + 3.141592653589793) % 6.283185307179586 + 6.283185307179586)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04952                         % 6.283185307179586
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=4963 range=4961-4965
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04961                         v5:UpdateFromAnimCode(v3, v4, false)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04962 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04963                         if v9 and v9 ~= "" then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04964                             v8 = true
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04965 
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=4980 range=4978-4982
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04978                             end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04979 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04980                             v5:PlayAnim((if v9 ~= "Knife" then v9 else if not v8 then if not v10 then "Knife" else "Karambit" else "Butterfly") .. "Hold")
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04981                             u1887(v2, v9)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04982                         end
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=4981 range=4979-4983
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04979 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04980                             v5:PlayAnim((if v9 ~= "Knife" then v9 else if not v8 then if not v10 then "Knife" else "Karambit" else "Butterfly") .. "Hold")
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04981                             u1887(v2, v9)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04982                         end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:04983 
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=6079 range=6077-6081
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06077                     and u63 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06078                     local v8 = u1287 + (if not u1302 then 3.8 else 2.2)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06079                     local v9 = u1286 - v5.X
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06080                     local v10 = v8 - v5.Y
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06081                     local v11 = u1288 - v5.Z
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=6082 range=6080-6084
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06080                     local v10 = v8 - v5.Y
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06081                     local v11 = u1288 - v5.Z
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06082                     local v12 = v9 * v9 + v10 * v10 + v11 * v11
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06083 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06084                     if v12 > 4 and v12 < 90000 then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=6085 range=6083-6087
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06083 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06084                     if v12 > 4 and v12 < 90000 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06085                         local v13 = v9 * v7.X + v10 * v7.Y + v11 * v7.Z
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06086 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06087                         if v13 > 0 then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=6113 range=6111-6115
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06111             -- upvalues: u1986 (upval), u2204 (upval), dh (upval)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06112             local ExtendedAngles, HumanoidRootPart, RollAngles, VisualSkin, X, X_2, Y, Y_2, Z, Z_2, slotId,
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06113                 stateFlags, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06114 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06115             if typeof(a1) ~= "buffer" then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=6198 range=6196-6200
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06196                 v8 = bit32.band(stateFlags, STATE_OWNER_CORR) ~= 0
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06197                 v2 = v1.duckByte / 255
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06198                 v9 = v1.tagPenaltyByte / 255
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06199 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06200                 if u3132 == nil or slotId ~= u3132 then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=6286 range=6284-6288
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06284                 else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06285                     v20 = true
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06286                     u2316.OnSnapshot(v21, v22, v1.pos, v1.vel, v3, v5, v2, v7, v9, v4, v8, u14, v26)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06287 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06288                     if v8 or v4 then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=6507 range=6505-6509
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06505                 local v8 = EnumToId[v3] or ""
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06506                 local u16 = u3189[u5]
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06507                 local v9 = true
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06508 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06509                 if u16 ~= u3134 then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=6510 range=6508-6512
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06508 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06509                 if u16 ~= u3134 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06510                     v9 = u5 == u3132
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06511                 end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06512 
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=6515 range=6513-6517
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06513                 da.WeaponEnum[u5] = v3
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06514 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06515                 if not v9 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06516                     da.ScopeLevel[u5] = v4
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06517                 end
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=6520 range=6518-6522
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06518 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06519                 if v2 == 4 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06520                     if not v9 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06521                         if u16 and v4 > 0 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06522                             PlaySpatial("scope", u16, 0.9)
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=6548 range=6546-6550
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06546                 end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06547 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06548                 if u16 and not v9 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06549                     v9 = u3179[u16]
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06550 
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=6549 range=6547-6551
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06547 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06548                 if u16 and not v9 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06549                     v9 = u3179[u16]
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06550 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06551                     if not v9 then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=6551 range=6549-6553
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06549                     v9 = u3179[u16]
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06550 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06551                     if not v9 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06552                         u2512[u5] = {
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06553                             actionType = v2,
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=6580 range=6578-6582
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06578                         end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06579 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06580                         v9:PlayAnim(v4, true)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06581 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06582                         return
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=6589 range=6587-6591
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06587 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06588                         if v1 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06589                             v9:PlayAnim(v1, true)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06590                         end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06591 
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=6618 range=6616-6620
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06616                     if v2 ~= 5 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06617                         if v2 == 6 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06618                             v9:StopLayer(4)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06619 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06620                             if v8 ~= "" then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=6621 range=6619-6623
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06619 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06620                             if v8 ~= "" then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06621                                 v9:PlayAnim((u1452.ResolveWeaponPrefix(v8, u16)) .. "Hold")
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06622                             end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06623                         end
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=6637 range=6635-6639
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06635                     end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06636 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06637                     v9:StopLayer(3)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06638                     v9:StopLayer(4)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06639 
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=6638 range=6636-6640
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06636 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06637                     v9:StopLayer(3)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06638                     v9:StopLayer(4)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06639 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06640                     if v8 ~= "" then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=6642 range=6640-6644
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06640                     if v8 ~= "" then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06641                         local v10 = u1452.ResolveWeaponPrefix(v8, u16)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06642                         v9:PlayAnim(v10 .. "Hold")
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06643                         v9:PlayAnim(v10 .. "Equip", true)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06644                     end
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=6643 range=6641-6645
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06641                         local v10 = u1452.ResolveWeaponPrefix(v8, u16)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06642                         v9:PlayAnim(v10 .. "Hold")
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06643                         v9:PlayAnim(v10 .. "Equip", true)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06644                     end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06645 
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=6683 range=6681-6685
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06681                 -- upvalues: dh (upval), u3134 (upval), u3184 (upval), u3176 (upval), u3179 (upval), EnumToId (upval)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06682                 -- upvalues: u1887 (upval), LocalPlayer (upval), u3205 (upval)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06683                 local Parent, PushSnapshot, _crouchingFlag, _scopeLevel, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11,
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06684                     v12, v13, v14, v15, v16, v17, v18, v19
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06685 
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=6718 range=6716-6720
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06716                     v8 = v21 + 8
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06717                     v5 = buffer.readi16(v23, v8) * 0.125
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06718                     v9 = v21 + 10
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06719                     v6 = buffer.readi16(v23, v9) * 0.125
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06720                     v10 = v21 + 12
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=6719 range=6717-6721
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06717                     v5 = buffer.readi16(v23, v8) * 0.125
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06718                     v9 = v21 + 10
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06719                     v6 = buffer.readi16(v23, v9) * 0.125
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06720                     v10 = v21 + 12
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06721                     v7 = buffer.readu16(v23, v10) * 9.587526218325454e-05
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=6725 range=6723-6727
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06723                     v8 = buffer.readi8(v23, v11) * 0.012368475014133044
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06724                     v12 = v21 + 15
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06725                     v9 = buffer.readi8(v23, v12) * 0.024736950028266088
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06726                     v21 = v21 + 16
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06727                     v10 = bit32.band(v1, 1) ~= 0
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=6745 range=6743-6747
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06743                     da.FakeLag[v17] = v3
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06744                     da.Pitch[v17] = v8
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06745                     da.Twist[v17] = v9
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06746                     da.Yaw[v17] = v7
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06747 
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=6771 range=6769-6773
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06769                     v16 = v3 > 0
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06770 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06771                     PushSnapshot(v12, v13, v14, Vector3.new(0, 0, 0), true, _crouchingFlag, v15, v7, v8, v9, 0, _scopeLevel, 0, 0, v16, true, os.clock())
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06772 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06773                     v12 = u1452.FindSlotCollide(v17)
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=6790 range=6788-6792
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06788                         if v11 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06789                             v8 = (CFrame.new(v4, v5 + 3, v6))
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06790                                 * CFrame.Angles(0, ((v7 - v9 + 3.141592653589793) % 6.283185307179586 + 6.283185307179586) % 6.283185307179586 - 3.141592653589793, 0)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06791                             v11.CFrame = v8
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06792                         end
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=6828 range=6826-6830
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06826                         end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06827                     elseif v17 == u3132 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06828                         v9 = LocalPlayer:GetAttribute("Health") or 0
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06829 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06830                         if LocalPlayer:GetAttribute("IsDead") == true then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=6834 range=6832-6836
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06832                                 da.OnPlayerDied(v17)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06833                             end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06834                         elseif v9 <= 0 and da.OnPlayerDied then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06835                             da.OnPlayerDied(v17)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06836                         end
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=6958 range=6956-6960
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06956                     u3205(v7.Parent, true)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06957 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06958                     local v9 = u3176[v7]
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06959                     local Parent = v9 and v9.Parent
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06960 
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=6959 range=6957-6961
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06957 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06958                     local v9 = u3176[v7]
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06959                     local Parent = v9 and v9.Parent
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06960 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:06961                     if Parent then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=7044 range=7042-7046
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07042                             * CFrame.Angles(0, v6 or 0, 0)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07043 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07044                         if v9 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07045                             v9.CFrame = v10
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07046                         end
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=7045 range=7043-7047
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07043 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07044                         if v9 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07045                             v9.CFrame = v10
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07046                         end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07047 
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=7065 range=7063-7067
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07063 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07064                     local v11 = u3179[v7]
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07065                     v9 = v2 > 0 and EnumToId[v2] or ""
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07066 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07067                     if Parent and Parent:IsA("Model") and u1887 then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=7068 range=7066-7070
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07066 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07067                     if Parent and Parent:IsA("Model") and u1887 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07068                         u1887(Parent, v9)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07069                     end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07070 
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=7075 range=7073-7077
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07073                         v11:StopLayer(4)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07074 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07075                         if v9 ~= "" then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07076                             v11:PlayAnim((u1452.ResolveWeaponPrefix(v9, v7)) .. "Hold")
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07077                         end
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=7076 range=7074-7078
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07074 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07075                         if v9 ~= "" then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07076                             v11:PlayAnim((u1452.ResolveWeaponPrefix(v9, v7)) .. "Hold")
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07077                         end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07078                     end
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=7123 range=7121-7125
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07121                 local Attribute, FireAimbotEvent, Id, Name, Name_2, Name_3, OnHitlog, OnLocalServerHit, Parent,
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07122                     Parent_2, Parent_3, Parent_4, PlayerByUserId, Position, Position_2, Position_3, Position_4, Unit,
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07123                     UserId, hitchance, resolved_yaw, tick, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13,
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07124                     v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32,
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07125                     v33, v34, v35
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=7143 range=7141-7145
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07141                                             elseif dispatch < 3 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07142                                                 v11, v22, v29, v31, v32, v33, v34, v35, v1, v2, v3, v4, v5, v6, v7,
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07143                                                     v8, v9 = ReadHitNotify(a1)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07144                                                 v10 = u3189[v22]
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07145                                                 v12 = u3189[v11]
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=7548 range=7546-7550
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07546                                     if dispatch < 111 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07547                                         OnLocalServerHit = u2109.OnLocalServerHit
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07548                                         dispatch = if v9 == true then 112 else 111
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07549                                     else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07550                                         v30 = false
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=7808 range=7806-7810
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07806                                     else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07807                                         OnHitlog = da.OnHitlog
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07808                                         dispatch = if v9 == true then 179 else 178
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07809                                     end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:07810                                 else
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=8073 range=8071-8075
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08071                         elseif dispatch < 257 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08072                             if dispatch < 256 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08073                                 v9 = Position_3 - Position_4
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08074                                 dispatch = if not (0.01 < (v9:Dot(v9))) then 257 else 256
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08075                             else
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=8074 range=8072-8076
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08072                             if dispatch < 256 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08073                                 v9 = Position_3 - Position_4
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08074                                 dispatch = if not (0.01 < (v9:Dot(v9))) then 257 else 256
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08075                             else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08076                                 Unit = v9.Unit
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=8076 range=8074-8078
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08074                                 dispatch = if not (0.01 < (v9:Dot(v9))) then 257 else 256
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08075                             else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08076                                 Unit = v9.Unit
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08077                                 dispatch = 261
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08078                             end
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=8213 range=8211-8215
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08211 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08212                 local v8 = u2061.HitboxIndexToName(v2)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08213                 local v9 = u3189[v1]
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08214                 local Name = "Unknown"
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08215                 v3 = nil
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=8217 range=8215-8219
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08215                 v3 = nil
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08216 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08217                 if not v9 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08218                     for i, j in u1647:GetPlayers() do
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08219                         Character = j.Character
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=8228 range=8226-8230
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08226                         end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08227                     end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08228                 elseif not v9.Parent then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08229                     for k, n in u1647:GetPlayers() do
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08230                         Character = n.Character
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=8240 range=8238-8242
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08238                     end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08239                 else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08240                     Name = v9.Parent.Name
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08241                     v3 = u1647:FindFirstChild(Name)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08242                 end
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=8249 range=8247-8251
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08247 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08248                 if u2061 and u2061.FireAimbotEvent then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08249                     v9 = if not u2061.GetLastShotId then 0 else u2061.GetLastShotId(v1)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08250                     v6 = if not u2061.GetLastShotData then nil else u2061.GetLastShotData(v1)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08251                     local FireAimbotEvent = u2061.FireAimbotEvent
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=8252 range=8250-8254
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08250                     v6 = if not u2061.GetLastShotData then nil else u2061.GetLastShotData(v1)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08251                     local FireAimbotEvent = u2061.FireAimbotEvent
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08252                     local v10 = {damage = 0, id = v9}
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08253                     v10.tick = v4 or v6 and v6.tick or 0
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08254                     v10.target = v1
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=8584 range=8582-8586
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08582         -- upvalues: u1302 (ref), u1428 (ref), u1429 (ref), u1619 (val), u2061 (val), u3189 (val), u3192 (val), at (val)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08583         -- upvalues: u3176 (val), u3184 (val), u3179 (val), u2204 (val), dh (val), u2486 (ref), u2462 (ref), u3070 (val)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08584         -- upvalues: u2316 (val), u1793 (ref), u2224 (val), u3211 (val), u1266 (val), u69 (ref), u1887 (ref)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08585         -- upvalues: u2010 (val), u2109 (val), u2510 (ref), u1982 (val), u1301 (ref), u1305 (ref), u1303 (ref)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:08586         -- upvalues: u1296 (ref), u1297 (ref), u1298 (ref), u2538 (ref), u1313 (ref), u1314 (ref), u1315 (ref)
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=9044 range=9042-9046
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:09042         u17.GetEffectiveMinDmg = GetEffectiveMinDmgValue
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:09043 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:09044         local function Ye(a1) -- Line: 4; upvalues: u17 (upval), u2316 (upval), u1793 (upval), u2224 (upval)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:09045             local v1 = u17
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:09046             local v2 = v1 and v1.DoubleTap == true
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=9051 range=9049-9053
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:09049             local DoubleTapRechargeCooldownTicks = v1 and v1.DoubleTapRechargeCooldownTicks or 0
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:09050 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:09051             if u1793 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:09052                 return false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:09053             end
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=9105 range=9103-9107
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:09103                 Normal_4, Position, Position_2, Position_3, Position_4, Position_5, PredictMeleeHit_2, RecentShots,
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:09104                 Unit, Unit_2, Unit_3, Walk, damage, hitbox_id, hitchance, hitchance_2, maxReach, partIndex, partName,
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:09105                 resolvedYaw, slot, target, target_2, u4607, u4610, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12,
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:09106                 v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32,
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:09107                 v33, v34, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52,
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=9801 range=9799-9803
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:09799                                 v6 = math.sin(v44)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:09800                                 v7 = math.cos(v60)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:09801                                 v9 = Vector3.new(-math.sin(v60) * v4, v6, -v7 * v4)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:09802                                 v8 = nil
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:09803                                 v7 = nil
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=9999 range=9997-10001
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:09997                                             Unit = (Vector3.new(LookVector.X, 0, LookVector.Z)).Unit
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:09998                                             dispatch4 = if 0.45
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:09999                                                 < (Vector3.new(v9.X, 0, v9.Z).Unit:Dot(Unit)) then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10000                                                 203
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10001                                             else
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=10004 range=10002-10006
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10002                                                 202
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10003                                         elseif dispatch4 < 200 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10004                                             v36, v37, v38 = u2010.TestKnifeHit(v5, v9, v30, v31, v32, v33, v34, v35, 5.5)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10005 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10006                                             if not v36 then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=10026 range=10024-10028
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10024                             end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10025                         elseif dispatch < 206 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10026                             v11 = u2486(v5, v9 * 5.5)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10027                             dispatch = if not v11 then 207 else 206
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10028                         else
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=10062 range=10060-10064
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10060                                     dispatch = if not v7 then 216 else 215
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10061                                 else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10062                                     v15 = u2109.PredictMeleeHit(v7, "Knife", v10, HITBOX_UPPER_TORSO, v5 + v9 * v4, v5, v9, v8, u3176[v8], u1322 % 65536, ho(v8), v14)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10063                                     dispatch = 217
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10064                                 end
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=10198 range=10196-10200
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10196                             elseif dispatch < 288 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10197                                 v7 = Magnitude_2
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10198                                 v9 = nil
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10199                                 v10 = nil
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10200                                 HITBOX_UPPER_TORSO_2 = u2010.HITBOX_UPPER_TORSO
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=10380 range=10378-10382
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10378                                             if not (dispatch5 < 286) then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10379                                                 v7 = v38
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10380                                                 v9 = i15
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10381                                                 v10 = i14
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10382                                                 HITBOX_UPPER_TORSO_2 = v37
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=10433 range=10431-10435
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10431                         u1982.CreateTaserZap(v14, v13)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10432 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10433                         dispatch = if not v9 then 306 else 298
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10434                     end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10435                 elseif dispatch < 443 then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=10444 range=10442-10446
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10442                                             PredictMeleeHit_2 = u2109.PredictMeleeHit
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10443                                             v19 = v4 + LookVector_2 * v7
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10444                                             v24 = u3176[v9]
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10445                                             v25 = u1322 % 65536
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10446                                             v26 = ho(v9)
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=10446 range=10444-10448
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10444                                             v24 = u3176[v9]
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10445                                             v25 = u1322 % 65536
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10446                                             v26 = ho(v9)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10447                                             v27 = not at(v9)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10448                                             dispatch = if v27 then 304 else 301
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=10447 range=10445-10449
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10445                                             v25 = u1322 % 65536
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10446                                             v26 = ho(v9)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10447                                             v27 = not at(v9)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10448                                             dispatch = if v27 then 304 else 301
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10449                                         elseif dispatch < 302 then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=10459 range=10457-10461
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10457                                         dispatch = 304
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10458                                     elseif dispatch < 305 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10459                                         dispatch = if not PredictMeleeHit_2(v10, "Zeus", false, HITBOX_UPPER_TORSO_2, v19, v4, LookVector_2, v9, v24, v25, v26, v27) then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10460                                             306
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10461                                         else
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=10557 range=10555-10559
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10555                             else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10556                                 v8 = u1296
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10557                                 v9 = u1297
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10558                                 v10 = u1298
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10559                                 v11 = u1301
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=10568 range=10566-10570
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10566                                         v13, v14, v15, v16 = u17.GetEffectiveVelocity()
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10567                                         v8 = v13
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10568                                         v9 = v14
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10569                                         v10 = v15
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10570                                         v11 = v16
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=10648 range=10646-10650
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10646                             if dispatch < 350 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10647                                 Walk = u2958.IsActionDown("Walk")
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10648                                 v15 = u1958.GetInaccuracy(u1428, v55, v5, v13, v9, v11, u1302, Walk)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10649                                 dispatch = if not u3070.NoSpread then 351 else 350
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10650                             else
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=10704 range=10702-10706
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10702                                 end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10703                             else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10704                                 v9 = if dispatch < 365 then 350 else 1000
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10705                                 dispatch = 366
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10706                             end
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=10760 range=10758-10762
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10758                             else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10759                                 v26 = GetEffectiveMinDmgValue()
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10760                                 v42, v43, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v56, v57 = u2061.GetTarget(v13, v9, v55, v26, v15, v14, nil, nil)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10761                                 _ = v43
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10762                                 _ = v45
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=10860 range=10858-10862
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10858                             Position_2 = CurrentCamera.CFrame.Position
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10859                             LookVector_3 = CurrentCamera.CFrame.LookVector
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10860                             v17 = v9
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10861                             v18 = u2486(Position_2, LookVector_3 * v9)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10862                             dispatch = if not v18 then 401 else 399
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=10861 range=10859-10863
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10859                             LookVector_3 = CurrentCamera.CFrame.LookVector
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10860                             v17 = v9
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10861                             v18 = u2486(Position_2, LookVector_3 * v9)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10862                             dispatch = if not v18 then 401 else 399
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:10863                         else
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=11132 range=11130-11134
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11130                                 dispatch = 455
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11131                             else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11132                                 v19 = u2085.TraceBulletPath(v13, Unit_3, v9, v55.Damage or 0, v55.RangeModifier or 1, v55.PenetrationPower or 0, u2462, v20)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11133                                 dispatch = if not v20 then 457 else 456
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11134                             end
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=11138 range=11136-11140
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11136                             if dispatch < 459 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11137                                 if dispatch < 457 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11138                                     maxReach = v9
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11139                                     dispatch = 458
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11140                                 elseif dispatch < 458 then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=11159 range=11157-11161
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11157                                 dispatch = 461
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11158                             elseif dispatch < 462 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11159                                 v25, v26, v27 = EvaluateAndPredictGunShot(v13, Unit_3, v9, maxReach, v20, v19, v55, Id_2, v7, v35, v36, v37, v38, v39, v40, v41, v42)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11160                                 v16 = v25
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11161                                 v2 = v26
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=11172 range=11170-11174
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11170                                 dispatch = if not v20 then 465 else 464
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11171                             elseif dispatch < 465 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11172                                 v25 = v13 + Unit_3 * v9
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11173                                 dispatch = 468
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11174                             else
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=11175 range=11173-11177
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11173                                 dispatch = 468
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11174                             else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11175                                 dispatch = if not (v19.maxReach < v9 - 5) then 467 else 466
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11176                             end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11177                         elseif dispatch < 468 then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=11181 range=11179-11183
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11179                                 v13 + Unit_3 * v19.maxReach
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11180                             else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11181                                 v13 + Unit_3 * v9
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11182                             dispatch = 468
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11183                         else
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=11288 range=11286-11290
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11286                                 end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11287                             elseif dispatch < 489 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11288                                 dispatch = if not (v19.maxReach < v9 - 5) then 496 else 489
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11289                             elseif dispatch < 490 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11290                                 v15 = u2486(v25 - Unit_3 * 0.5, Unit_3 * 1.5)
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=11364 range=11362-11366
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11362                     elseif dispatch < 510 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11363                         if dispatch < 509 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11364                             dispatch = if not (v19.maxReach < v9 - 5) then 510 else 509
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11365                         else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11366                             v24 = v25
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=11508 range=11506-11510
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11506                             end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11507                         elseif dispatch < 543 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11508                             v9 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11509                             dispatch = 544
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11510                         elseif dispatch < 544 then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=11511 range=11509-11513
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11509                             dispatch = 544
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11510                         elseif dispatch < 544 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11511                             v9 = true
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11512                             dispatch = 544
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11513                         else
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=11549 range=11547-11551
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11547                             dispatch = 554
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11548                         else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11549                             SendWeaponAction(1, EquippedItem.Id, v7, v60, v44, v4, v6, target_2, hitbox_id, u1286, u1287, u1288, v9, v10, v11)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11550 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:11551                             dispatch = if not da.RecentShots then 559 else 555
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=12097 range=12095-12099
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:12095             local v7 = nil
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:12096             local v8 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:12097             local v9 = RaycastParams.new()
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:12098             v9.FilterType = Enum.RaycastFilterType.Exclude
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:12099 
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=12098 range=12096-12100
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:12096             local v8 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:12097             local v9 = RaycastParams.new()
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:12098             v9.FilterType = Enum.RaycastFilterType.Exclude
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:12099 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:12100             while true do
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=12189 range=12187-12191
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:12187                                         end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:12188 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:12189                                         v9.FilterDescendantsInstances = v6
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:12190                                         v6 = (v5 - Position) * 0.95
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:12191                                         v4 = workspace.Raycast(workspace, Position, v6, v9)
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=12191 range=12189-12193
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:12189                                         v9.FilterDescendantsInstances = v6
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:12190                                         v6 = (v5 - Position) * 0.95
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:12191                                         v4 = workspace.Raycast(workspace, Position, v6, v9)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:12192 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:12193                                         if not v4 then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=12303 range=12301-12305
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:12301             local Ammo, Attribute, AutoStop, AutoStopOptions, AutoStop_2, CFrame_2, CurrentRagebotTargetSlot,
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:12302                 CurrentRagebotTargetSlot_2, EquippedItem, Hitchance, Hitchance_2, Id, LookVector, Magnitude, Parent,
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:12303                 Unit, Unit_2, Unit_3, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18,
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:12304                 v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35, v36, v37, v38,
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:12305                 v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58,
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=13082 range=13080-13084
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13080                                     dispatch = if not u17.AutoStop then 176 else 175
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13081                                 else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13082                                     v9 = v8
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13083                                     dispatch = 177
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13084                                 end
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=13087 range=13085-13089
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13085                             elseif dispatch < 178 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13086                                 if dispatch < 177 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13087                                     v9 = 0
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13088                                     dispatch = 177
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13089                                 else
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=13090 range=13088-13092
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13088                                     dispatch = 177
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13089                                 else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13090                                     dispatch = if not (v59 - u1430 < v5 - v9) then 179 else 178
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13091                                 end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13092                             elseif dispatch < 179 then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=13114 range=13112-13116
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13112                                 dispatch = 184
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13113                             else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13114                                 v9 = v10 * 0.34
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13115                                 v8 = v3
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13116                                 dispatch = if not v8 then 188 else 185
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=13120 range=13118-13122
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13118                         elseif dispatch < 187 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13119                             if dispatch < 186 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13120                                 dispatch = if v4 <= math.max(1.8, v9) then 187 else 186
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13121                             else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13122                                 v8 = false
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=13129 range=13127-13131
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13127                             dispatch = 188
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13128                         elseif dispatch < 189 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13129                             v9 = u1428
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13130                             dispatch = if not v24 then 201 else 189
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13131                         else
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=13175 range=13173-13177
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13173                                     if not u17.AutoScope then 208 else 204
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13174                         elseif dispatch < 200 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13175                             dispatch = if not (v9 < v10) then 208 else 200
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13176                         else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13177                             v9 = v10
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=13177 range=13175-13179
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13175                             dispatch = if not (v9 < v10) then 208 else 200
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13176                         else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13177                             v9 = v10
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13178                             dispatch = 208
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13179                         end
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=13191 range=13189-13193
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13189                         dispatch = 207
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13190                     elseif dispatch < 208 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13191                         v9 = v10
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13192                         dispatch = 208
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13193                     else
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=13205 range=13203-13207
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13203                                             0
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13204                                         else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13205                                             u1958.GetInaccuracy(v9, v24, v57, v4, v60, v3, u1302, v61)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13206                                         dispatch = 211
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13207                                     elseif dispatch < 212 then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=13463 range=13461-13465
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13461                             0
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13462                         else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13463                             u1958.GetInaccuracy(v9, v24, v57, 0, 0, v3, u1302, v61)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13464                         dispatch = 282
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13465                     end
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=13634 range=13632-13636
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13632                                 0
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13633                             else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13634                                 u1958.GetInaccuracy(v9, v24, v57, 0, 0, v3, u1302, v61)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13635                             dispatch = 329
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13636                         elseif dispatch < 330 then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=13855 range=13853-13857
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13853                 end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13854 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13855                 v2 = math.clamp(v9, 0, 1)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13856 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13857                 return true, v5.posX + (v6.posX - v5.posX) * v2,
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=13879 range=13877-13881
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13877                 end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13878 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13879                 v2 = math.clamp(v9, 0, 1)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13880 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:13881                 return true, v5.posX + (v6.posX - v5.posX) * v2,
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=14275 range=14273-14277
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14273 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14274             if EquippedItem and EquippedItem.Id == "Deagle" then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14275                 local GetEffectiveMinDmg, GetRagebotTarget, Unit, X, Y, Z, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10,
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14276                     v11, v12, v13, v14, v15, v16, v17
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14277                 local v18 = EquippedItem.Ammo or 0
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=14314 range=14312-14316
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14312 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14313                             if GetRagebotTarget then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14314                                 v6, v7, v8, v9, v10, v11, v12, v13 = GetRagebotTarget(v2, 350, v14, v17, v5, v4)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14315 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14316                                 if v6 and v7 and v8 and v9 and v10 and v11 and v12 and v13 then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=14316 range=14314-14318
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14314                                 v6, v7, v8, v9, v10, v11, v12, v13 = GetRagebotTarget(v2, 350, v14, v17, v5, v4)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14315 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14316                                 if v6 and v7 and v8 and v9 and v10 and v11 and v12 and v13 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14317                                     Unit = (v6 - v2).Unit
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14318                                     u17.ExecutePrimaryFire(math.clamp(math.asin((math.clamp(Unit.Y, -1, 1))), -1.55, 1.55), (math.atan2(-Unit.X, -Unit.Z)))
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=14363 range=14361-14365
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14361 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14362                         if GetRagebotTarget then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14363                             v6, v7, v8, v9, v10, v11, v12, v13 = GetRagebotTarget(v2, 350, v14, v17, v5, v4)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14364 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14365                             if v6 and v7 and v8 and v9 and v10 and v11 and v12 and v13 then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=14365 range=14363-14367
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14363                             v6, v7, v8, v9, v10, v11, v12, v13 = GetRagebotTarget(v2, 350, v14, v17, v5, v4)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14364 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14365                             if v6 and v7 and v8 and v9 and v10 and v11 and v12 and v13 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14366                                 Unit = (v6 - v2).Unit
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14367                                 u17.ExecutePrimaryFire(math.clamp(math.asin((math.clamp(Unit.Y, -1, 1))), -1.55, 1.55), (math.atan2(-Unit.X, -Unit.Z)))
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=14386 range=14384-14388
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14384         -- upvalues: u1748 (val), ft (val), u1451 (val), u2316 (val), LocalPlayer (val), u1703 (val), u63 (ref)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14385         -- upvalues: u64 (ref), u3132 (ref), da (val), u1296 (ref), u1297 (ref), u1298 (ref), u1323 (ref), u1273 (ref)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14386         -- upvalues: u1272 (ref), u1274 (ref), u1267 (ref), u17 (ref), u1675 (val), u1793 (ref), u2958 (val)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14387         -- upvalues: u2980 (ref), u1301 (ref), u1305 (ref), u1310 (ref), u1311 (ref), u3068 (ref), u1306 (ref)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14388         -- upvalues: u1308 (ref), u1286 (ref), u1288 (ref), u67 (ref), u1958 (val), u1271 (ref), u3070 (val)
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=14503 range=14501-14505
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14501             -- upvalues: u12 (ref), u1296 (upval), u1297 (upval), u1298 (upval), u1323 (upval), u1273 (upval)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14502             -- upvalues: u1272 (upval), u1274 (upval), u1267 (upval), u17 (upval), u1451 (upval), u1675 (upval)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14503             -- upvalues: u1793 (upval), u2958 (upval), u2980 (upval), u11 (ref), u1301 (upval), u1305 (upval), u13 (ref)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14504             -- upvalues: u1310 (upval), u1311 (upval), u3068 (upval), u1306 (upval), u1308 (upval), u1286 (upval)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14505             -- upvalues: u1288 (upval), u67 (upval), u1958 (upval), u1271 (upval), u3070 (upval), u1430 (upval)
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=14570 range=14568-14572
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14568                         end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14569 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14570                         v1 = u1793
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14571                         local v8 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14572 
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=14581 range=14579-14583
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14579                         end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14580 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14581                         local v9 = v1 or v8 or LocalPlayer:GetAttribute("AdminFreeze") == true
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14582                         local u89 = LocalPlayer:GetAttribute("AdminNoclip") == true
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14583                         local Jump = u2958.IsActionDown("Jump")
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=14856 range=14854-14858
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14854                             v15,
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14855                             v6,
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14856                             v9,
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14857                             u89,
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14858                             v1,
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=14929 range=14927-14931
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14927                                 u17.DoubleTapChargedTicks = a1.dtCharged
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14928                                 u17.DoubleTapIsCharging = a1.dtIsCharging
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14929                                 local v9 = u17.DoubleTapRechargeCooldownTicks or 0
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14930 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14931                                 if v9 > 0 then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=14931 range=14929-14933
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14929                                 local v9 = u17.DoubleTapRechargeCooldownTicks or 0
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14930 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14931                                 if v9 > 0 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14932                                     v9 = u17
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14933                                     v9.DoubleTapRechargeCooldownTicks = v9.DoubleTapRechargeCooldownTicks - 1
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=14932 range=14930-14934
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14930 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14931                                 if v9 > 0 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14932                                     v9 = u17
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14933                                     v9.DoubleTapRechargeCooldownTicks = v9.DoubleTapRechargeCooldownTicks - 1
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14934                                 end
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=14933 range=14931-14935
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14931                                 if v9 > 0 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14932                                     v9 = u17
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14933                                     v9.DoubleTapRechargeCooldownTicks = v9.DoubleTapRechargeCooldownTicks - 1
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14934                                 end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:14935 
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=15027 range=15025-15029
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15025                                             if not u1302 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15026                                                 if not u89 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15027                                                     v9 = u16
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15028 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15029                                                     if math.clamp(5.2 / math.sqrt(v8), 0.24, 0.44)
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=15030 range=15028-15032
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15028 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15029                                                     if math.clamp(5.2 / math.sqrt(v8), 0.24, 0.44)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15030                                                         <= v9 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15031                                                         v1 = true
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15032                                                         u16 = 0
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=15063 range=15061-15065
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15061                                                 u15.IgnoreWater = true
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15062                                                 v7 = workspace:FindFirstChild("Characters")
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15063                                                 v9 = u15
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15064 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15065                                                 if not v7 then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=15071 range=15069-15073
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15069                                                 end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15070 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15071                                                 v9.FilterDescendantsInstances = v10
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15072                                             end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15073 
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=15074 range=15072-15076
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15072                                             end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15073 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15074                                             v9 = workspace.Raycast(workspace, Vector3.new(u1286, u1287 + 0.5, u1288), Vector3.new(0, -2, 0), u15)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15075                                             v10 = u14
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15076 
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=15077 range=15075-15079
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15075                                             v10 = u14
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15076 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15077                                             if not v9 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15078                                                 Material = Enum.Material.Concrete
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15079                                             else
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=15080 range=15078-15082
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15078                                                 Material = Enum.Material.Concrete
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15079                                             else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15080                                                 Material = v9.Material
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15081                                             end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15082 
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=15137 range=15135-15139
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15135                                 end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15136 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15137                                 v9 = da
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15138 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15139                                 if not EquippedItem then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=15145 range=15143-15147
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15143                                 end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15144 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15145                                 v9.LocalWeaponId = Id
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15146                                 da.LocalWeaponEnum = EquippedItem
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15147                                     and eh.GetEnumById(EquippedItem.Id)
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=15188 range=15186-15190
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15186                                 if u1267 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15187                                     if not u1270 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15188                                         v9 = os.clock()
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15189 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15190                                         if u1269 <= v9 then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=15190 range=15188-15192
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15188                                         v9 = os.clock()
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15189 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15190                                         if u1269 <= v9 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15191                                             u1270 = true
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15192                                             local EquippedItem_2 = u67:GetEquippedItem()
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=15213 range=15211-15215
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15211 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15212                                 if u1267 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15213                                     v9 = os.clock()
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15214 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15215                                     if u1268 <= v9 then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=15215 range=15213-15217
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15213                                     v9 = os.clock()
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15214 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15215                                     if u1268 <= v9 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15216                                         u1267 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15217                                         u1268 = 0
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=15245 range=15243-15247
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15243 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15244                                 if u1273 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15245                                     v9 = os.clock()
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15246                                     local EquippedItem_4 = u67:GetEquippedItem()
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15247 
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=15274 range=15272-15276
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15272                                             end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15273 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15274                                             if FireRate * v11 <= v9 - u1430 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15275                                                 if u1271 <= v9 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15276                                                     if not (u1274 > 0) then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=15275 range=15273-15277
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15273 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15274                                             if FireRate * v11 <= v9 - u1430 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15275                                                 if u1271 <= v9 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15276                                                     if not (u1274 > 0) then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15277                                                         v2 = 1
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=15535 range=15533-15537
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15533             local e = (math.floor(CurrentLocalAntiAimYaw % 6.283185307179586 * 0.15915494309189535 * 65535))
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15534             local c = (math.clamp(math.round(v6 * 0.6366197723675814 * 127), -127, 127))
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15535             local v9 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15536             v6 = true
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15537 
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=15551 range=15549-15553
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15549 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15550                 if u1451.a < u1451.b and 0 <= u1451.e then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15551                     v9 = true
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15552                     e = u1451.e
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15553 
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=15587 range=15585-15589
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15585 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15586                 u1451.g(e * 9.587526218325454e-05, c * 0.012368475014133044, d * 0.024736950028266088, (f or d) * 0.024736950028266088, v10, false, false)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15587             elseif not v9 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15588                 u1451.a = 0
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15589                 u2058.State.ChokedTicks = 0
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=15797 range=15795-15799
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15795                     LaggedFakeTwist, Parent, Parent_2, Position, PrimaryPart, ServerSimTimeOffset, UpdateSlot,
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15796                     VisualSkin, Walk, WeaponTransparency, X, X_3, X_4, Y, Y_2, Z, Z_4, Z_5, _crouch, _isSpectating,
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15797                     _isSpectating_2, a, a_2, a_3, b, b_2, c, c_2, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12,
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15798                     v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31,
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:15799                     v32, v33, v34, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=16233 range=16231-16235
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16231                                             else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16232                                                 v8 = math.clamp((v4 - 0.3) * 0.9090909090909091, 0, 1)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16233                                                 v9 = v8 * v8 * (3 - v8 * 2)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16234                                                 Position = nil
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16235                                                 dispatch = if u21 then 107 else 99
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=16278 range=16276-16280
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16276                                     elseif dispatch < 112 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16277                                         v14 = CFrame.lookAt(v10 + v14 * 8 + Vector3.new(0, 1.7999999523162842, 0), v10)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16278                                         v12 = u18:Lerp(v14, v9)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16279                                         u20 = v12
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16280                                         CurrentCamera.CFrame = YG(v12)
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=16291 range=16289-16293
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16289                                     if dispatch < 115 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16290                                         v10 = Vector3.new(X, Y + 1.5, Z)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16291                                         v11 = u18.Position + u18.LookVector * (v9 * -4)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16292                                             + Vector3.new(0, v9 * 1.5, 0)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16293                                         CurrentCamera.CFrame = YG(CFrame.lookAt(v11, v10))
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=16292 range=16290-16294
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16290                                         v10 = Vector3.new(X, Y + 1.5, Z)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16291                                         v11 = u18.Position + u18.LookVector * (v9 * -4)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16292                                             + Vector3.new(0, v9 * 1.5, 0)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16293                                         CurrentCamera.CFrame = YG(CFrame.lookAt(v11, v10))
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16294                                         dispatch = 136
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=16342 range=16340-16344
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16340                                         if dispatch < 121 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16341                                             v8 = v35
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16342                                             v9 = u2610
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16343                                             dispatch = if not v9 then 124 else 121
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16344                                         elseif dispatch < 122 then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=16343 range=16341-16345
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16341                                             v8 = v35
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16342                                             v9 = u2610
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16343                                             dispatch = if not v9 then 124 else 121
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16344                                         elseif dispatch < 122 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16345                                             dispatch = if 0.01 < u2610() then 123 else 122
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=16347 range=16345-16349
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16345                                             dispatch = if 0.01 < u2610() then 123 else 122
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16346                                         else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16347                                             v9 = false
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16348                                             dispatch = 124
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16349                                         end
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=16351 range=16349-16353
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16349                                         end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16350                                     elseif dispatch < 124 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16351                                         v9 = true
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16352                                         dispatch = 124
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16353                                     else
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=16357 range=16355-16359
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16355                                             if u17.SmoothCamFollow ~= true then 134 else 125
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16356                                         else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16357                                             if not v9 then 134 else 126
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16358                                     end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16359                                 elseif dispatch < 129 then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=16588 range=16586-16590
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16586                                 dispatch = 184
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16587                             elseif dispatch < 185 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16588                                 v7, v8, v9, v10, v11, v12, v14 = u2634()
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16589                                 dispatch = if not u2706 then 186 else 185
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16590                             else
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=16629 range=16627-16631
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16627                                         elseif dispatch < 193 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16628                                             v16 = CurrentCamera.CFrame
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16629                                                 * CFrame.new((v8 or 0) * 0.15, (-1.5 + (v9 or 0)) * 0.15 * v15, (0.2 + (v10 or 0)) * 0.15)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16630                                             dispatch = if not v11 then 194 else 193
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16631                                         else
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=16713 range=16711-16715
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16711                                         dispatch = if not _isSpectating_2 then 221 else 220
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16712                                     else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16713                                         v9 = if dispatch < 221 then 1 else 0
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16714                                         dispatch = 222
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16715                                     end
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=16848 range=16846-16850
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16846                                 end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16847                             elseif dispatch < 249 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16848                                 dispatch = if v9 == u3162 then 254 else 249
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16849                             elseif dispatch < 254 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16850                                 u3162 = v9
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=16850 range=16848-16852
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16848                                 dispatch = if v9 == u3162 then 254 else 249
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16849                             elseif dispatch < 254 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16850                                 u3162 = v9
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16851                                 a = u3142.a
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16852                                 v11 = #a
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=16869 range=16867-16871
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16867                                         else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16868                                             if not (dispatch4 < 252) then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16869                                                 v35.LocalTransparencyModifier = v9
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16870                                                 break
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:16871                                             end
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=17047 range=17045-17049
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17045                                 end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17046                             elseif dispatch < 286 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17047                                 dispatch = if v9 ~= 0 then 292 else 286
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17048                             elseif dispatch < 288 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17049                                 a_2 = u3142.a
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=17073 range=17071-17075
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17071 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17072                                         for i6 = 1, v12 do
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17073                                             a_3[i6].LocalTransparencyModifier = v9
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17074                                         end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17075 
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=17104 range=17102-17106
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17102                                 dispatch = if u17.FakeDuckRollback == true then 301 else 300
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17103                             else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17104                                 v9 = not (dispatch < 301)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17105                                 dispatch = 302
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17106                             end
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=17117 range=17115-17119
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17115                                         if v49 then 320 else 308
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17116                             elseif dispatch < 303 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17117                                 _crouch = not v9
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17118                                 dispatch = 304
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17119                             elseif dispatch < 304 then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=17130 range=17128-17132
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17128                                 dispatch = if 0.01 < u2610() then 310 else 309
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17129                             else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17130                                 v9 = not (dispatch < 310)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17131                                 dispatch = 311
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17132                             end
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=17134 range=17132-17136
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17132                             end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17133                         elseif dispatch < 312 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17134                             u68.IsFirstPerson = not v9
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17135                             u68.IsLocalPlayer = true
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17136                             v10 = u68
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=17179 range=17177-17181
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17177                                         v14, v15, v16, v17 = u2058.GetTurnStepState()
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17178                                         u68:SetTurnStepState(v14, v15, v16, v17)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17179                                         u2058.StepAnimationFreeze(u68, v1, v9)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17180 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17181                                         dispatch = 320
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=17308 range=17306-17310
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17306                             end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17307                         elseif dispatch < 360 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17308                             v9 = LaggedFakeTwist
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17309                             dispatch = 361
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17310                         elseif dispatch < 361 then
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=17312 range=17310-17314
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17310                         elseif dispatch < 361 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17311                             v48 = localFakeFeetYaw or 0
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17312                             v9 = u3174 or 0
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17313                             dispatch = 361
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17314                         else
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=17347 range=17345-17349
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17345                                     u2036.SetScale(v51)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17346                                 elseif dispatch < 370 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17347                                     u2036.Update(v48, X, v49, Z, u69, u68, FakePitch, v9, _crouch, v46, v51)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17348                                 else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17349                                     u2036.SetVisible(false)
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=17423 range=17421-17425
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17421                                 dispatch = 391
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17422                             else
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17423                                 v9 = u3189
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17424                                 v10 = nil
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17425                                 v11 = nil
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=17428 range=17426-17430
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17426                                 local dispatchExit8 = nil
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17427 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17428                                 for i7, i8 in v9, v10, v11 do
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17429                                     local dispatch7 = 392
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17430 
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=17562 range=17560-17564
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17560                             v50 = math.exp(-18 * v1)
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17561                             v46 = 0
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17562                             v9 = u3176
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17563                             v10 = nil
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17564                             v11 = nil
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=17567 range=17565-17569
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17565                             local dispatchExit9 = nil
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17566 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17567                             for i9, i10 in v9, v10, v11 do
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17568                                 local dispatch8 = 421
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:17569 
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=18680 range=18678-18682
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:18678                         if dispatch < 683 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:18679                             v11 = v46 + 1
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:18680                             v9 = u46
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:18681                             local dispatchExit10 = nil
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:18682 
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=18683 range=18681-18685
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:18681                             local dispatchExit10 = nil
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:18682 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:18683                             for i11 = v11, v9 do
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:18684                                 u42[i11] = nil
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:18685                                 u45[i11] = nil
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=18700 range=18698-18702
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:18698                         end
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:18699                     elseif dispatch < 687 then
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:18700                         v9 = u46
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:18701                         local dispatchExit11 = nil
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:18702 
-00:47:23 -- [PB ROUND TRACE V17] IDENTIFIER_CONTEXT hit_line=18703 range=18701-18705
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:18701                         local dispatchExit11 = nil
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:18702 
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:18703                         for i12 = 1, v9 do
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:18704                             u42[i12] = nil
-00:47:23 -- [PB ROUND TRACE V17] SRC cf:18705                             u45[i12] = nil
-00:47:23 -- [PB ROUND TRACE V17] GC_SCAN functions=15097 cf_candidates=1
-00:47:23 -- [PB ROUND TRACE V17] TARGET_FUNCTION score=22 source==Players.ink_lov2.PlayerScripts.cf linedefined=4 nups=79
-00:47:23 -- [PB ROUND TRACE V17] TARGET_UPVALUES 79
-00:47:23 -- [PB ROUND TRACE V17] TARGET_UPVALUE_DIRECT index=6 type=table value=table<111 keys>
-00:47:23 -- [PB ROUND TRACE V17] TARGET_UPVALUE_TABLE index=6 keys=111
-00:47:23 -- [PB ROUND TRACE V17] TARGET_UPVALUE_FIELD index=6 ResetLocalState function
-00:47:23 -- [PB ROUND TRACE V17] TARGET_UPVALUE_FIELD index=6 OnLocalRespawn function
-00:47:23 -- [PB ROUND TRACE V17] TARGET_UPVALUE_FIELD index=6 LocalVel Vector3(0.000, 0.000, 0.000)
-00:47:23 -- [PB ROUND TRACE V17] TARGET_UPVALUE_FIELD index=6 LocalState Standing
-00:47:23 -- [PB ROUND TRACE V17] TARGET_UPVALUE_DIRECT index=19 type=boolean value=false
-00:47:23 -- [PB ROUND TRACE V17] TARGET_UPVALUE_DIRECT index=20 type=table value=table<19 keys>
-00:47:23 -- [PB ROUND TRACE V17] TARGET_UPVALUE_TABLE index=20 keys=19
-00:47:23 -- [PB ROUND TRACE V17] TARGET_UPVALUE_FIELD index=20 VirtualState table<0 keys>
-00:47:23 -- [PB ROUND TRACE V17] TARGET_UPVALUE_FIELD index=20 MoveForward Enum.KeyCode.W
-00:47:23 -- [PB ROUND TRACE V17] TARGET_UPVALUE_DIRECT index=78 type=table value=table<118 keys>
-00:47:23 -- [PB ROUND TRACE V17] TARGET_UPVALUE_TABLE index=78 keys=118
-00:47:23 -- [PB ROUND TRACE V17] TARGET_UPVALUE_FIELD index=78 State table<44 keys>
-00:47:23 -- [PB ROUND TRACE V17] ========== LIVE TRACE START ==========
-00:47:23 -- [PB ROUND TRACE V17] INSTRUCTION Hold W continuously through Preparation and the start of RoundTime.
-00:47:23 -- [PB ROUND TRACE V17] NOTE u1793 is read directly from movement closure upvalue #19; no value is changed.
-00:47:23 -- [PB ROUND TRACE V17] SAMPLE t=0.00 GameStats.State=RoundTime || GameStats.Round=4 || GameStats.BuyTime=0 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=true || Player.IsDead=true || Player.Team=T || Character.Protected=true || Outer.Protected=true || Collide.Anchored=true || Collide.Position=Vector3(0.000, -10000.000, 0.000) || Input.Held=none || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.000, 0.000, 0.000) || LIVE.movement.LocalState=Standing || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:24 -- [PB ROUND TRACE V17] SAMPLE t=0.51 GameStats.State=RoundEnded || GameStats.Round=4 || GameStats.BuyTime=0 || GameStats.PhaseDuration=7 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=true || Player.IsDead=true || Player.Team=T || Character.Protected=true || Outer.Protected=true || Collide.Anchored=true || Collide.Position=Vector3(0.000, -10000.000, 0.000) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.000, 0.000, 0.000) || LIVE.movement.LocalState=Standing || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:31 -- [PB ROUND TRACE V17] SAMPLE t=7.07 GameStats.State=Preparation || GameStats.Round=5 || GameStats.BuyTime=5 || GameStats.PhaseDuration=5 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=true || Player.IsDead=nil || Player.Team=T || Character.Protected=true || Outer.Protected=true || Collide.Anchored=true || Collide.Position=Vector3(-341.122, 847.370, -753.434) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=true || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.000, 0.000, 0.000) || LIVE.movement.LocalState=Falling || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:31 -- [PB ROUND TRACE V17] SAMPLE t=8.09 GameStats.State=Preparation || GameStats.Round=5 || GameStats.BuyTime=4 || GameStats.PhaseDuration=5 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=true || Player.IsDead=nil || Player.Team=T || Character.Protected=true || Outer.Protected=true || Collide.Anchored=true || Collide.Position=Vector3(-341.122, 847.370, -753.434) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=true || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.000, 0.000, 0.000) || LIVE.movement.LocalState=Falling || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:32 -- [PB ROUND TRACE V17] SAMPLE t=9.09 GameStats.State=Preparation || GameStats.Round=5 || GameStats.BuyTime=3 || GameStats.PhaseDuration=5 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-341.122, 847.370, -753.434) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=true || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.000, 0.000, 0.000) || LIVE.movement.LocalState=Falling || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:33 -- [PB ROUND TRACE V17] SAMPLE t=10.10 GameStats.State=Preparation || GameStats.Round=5 || GameStats.BuyTime=2 || GameStats.PhaseDuration=5 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-341.122, 847.370, -753.434) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=true || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.000, 0.000, 0.000) || LIVE.movement.LocalState=Falling || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:34 -- [PB ROUND TRACE V17] SAMPLE t=11.11 GameStats.State=Preparation || GameStats.Round=5 || GameStats.BuyTime=1 || GameStats.PhaseDuration=5 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-341.122, 847.370, -753.434) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=true || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.000, 0.000, 0.000) || LIVE.movement.LocalState=Falling || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:35 -- [PB ROUND TRACE V17] SAMPLE t=12.11 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=20 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-342.145, 843.120, -752.552) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-4.862, 0.000, 4.194) || LIVE.movement.LocalState=CrouchWalk || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:36 -- [PB ROUND TRACE V17] SAMPLE t=12.62 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=20 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-344.948, 843.120, -750.134) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-5.160, 0.000, 4.451) || LIVE.movement.LocalState=CrouchWalk || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:36 -- [PB ROUND TRACE V17] SAMPLE t=13.12 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=19 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-348.178, 843.820, -748.215) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-11.048, 0.000, 1.353) || LIVE.movement.LocalState=Walk || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:37 -- [PB ROUND TRACE V17] SAMPLE t=13.62 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=19 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-357.358, 843.820, -748.367) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-20.025, 0.000, -0.886) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:37 -- [PB ROUND TRACE V17] SAMPLE t=14.13 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=18 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-367.369, 843.820, -748.844) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-20.020, 0.000, -0.978) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:38 -- [PB ROUND TRACE V17] SAMPLE t=14.63 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=18 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-367.994, 843.820, -748.930) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.002, 0.000, -0.088) || LIVE.movement.LocalState=Standing || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:38 -- [PB ROUND TRACE V17] SAMPLE t=15.13 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=17 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-373.261, 844.011, -751.514) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-18.509, -1.376, -0.909) || LIVE.movement.LocalState=Falling || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:39 -- [PB ROUND TRACE V17] SAMPLE t=15.64 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=17 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-382.813, 837.253, -751.275) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-18.984, -4.616, 3.642) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:39 -- [PB ROUND TRACE V17] SAMPLE t=16.14 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=16 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-391.510, 836.481, -746.026) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-14.752, 0.000, 13.823) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:40 -- [PB ROUND TRACE V17] SAMPLE t=16.65 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=16 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-398.430, 836.481, -738.961) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-17.605, 0.000, 9.163) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:40 -- [PB ROUND TRACE V17] SAMPLE t=17.16 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=15 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-402.370, 836.481, -735.098) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.002, 0.000, 12.771) || LIVE.movement.LocalState=Walk || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:41 -- [PB ROUND TRACE V17] SAMPLE t=17.66 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=15 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-400.038, 836.481, -726.668) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(7.663, 0.000, 18.528) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:41 -- [PB ROUND TRACE V17] SAMPLE t=18.17 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=14 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-396.081, 836.481, -717.119) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(7.788, 0.000, 18.489) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:42 -- [PB ROUND TRACE V17] SAMPLE t=18.67 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=14 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-392.892, 836.481, -707.614) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(4.505, 0.000, 19.541) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:42 -- [PB ROUND TRACE V17] SAMPLE t=19.17 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=13 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-386.910, 836.792, -699.563) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(16.667, 0.000, 11.339) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:43 -- [PB ROUND TRACE V17] SAMPLE t=19.68 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=13 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-381.571, 836.481, -693.776) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(16.439, 0.000, 10.227) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:43 -- [PB ROUND TRACE V17] SAMPLE t=20.19 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=12 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-372.037, 838.118, -690.232) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(19.379, 5.633, 5.170) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:44 -- [PB ROUND TRACE V17] SAMPLE t=20.70 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=12 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-362.267, 840.958, -690.809) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(18.906, 5.496, -6.422) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:44 -- [PB ROUND TRACE V17] SAMPLE t=21.20 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=11 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-358.498, 842.053, -688.064) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-11.813, -3.434, 3.837) || LIVE.movement.LocalState=Walk || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:45 -- [PB ROUND TRACE V17] SAMPLE t=21.70 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=11 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-363.740, 840.530, -687.911) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-19.959, -5.802, -1.840) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:45 -- [PB ROUND TRACE V17] SAMPLE t=22.21 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=10 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-377.703, 836.679, -687.774) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-19.963, 0.000, 2.782) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:46 -- [PB ROUND TRACE V17] SAMPLE t=22.71 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=10 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-387.066, 836.481, -690.618) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-16.124, 0.000, -12.193) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:46 -- [PB ROUND TRACE V17] SAMPLE t=23.22 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=9 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-393.530, 836.481, -698.705) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-8.795, 0.000, -18.142) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:47 -- [PB ROUND TRACE V17] SAMPLE t=23.73 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=9 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-396.144, 836.481, -705.088) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-5.144, 0.000, -19.561) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:47 -- [PB ROUND TRACE V17] SAMPLE t=24.23 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=8 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-398.585, 836.631, -718.322) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-1.733, 0.000, -19.971) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:48 -- [PB ROUND TRACE V17] SAMPLE t=24.74 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=8 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-399.010, 836.631, -723.630) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-1.488, 0.000, -19.989) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:48 -- [PB ROUND TRACE V17] SAMPLE t=25.25 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=7 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-400.148, 836.481, -738.933) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-1.475, 0.000, -19.990) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:49 -- [PB ROUND TRACE V17] SAMPLE t=25.76 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=7 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-399.548, 836.481, -748.555) || Input.Held=W+D || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(8.924, 0.000, -17.092) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:50 -- [PB ROUND TRACE V17] SAMPLE t=26.27 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=6 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-395.742, 836.481, -750.843) || Input.Held=W+D || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(13.374, 0.000, -13.786) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:50 -- [PB ROUND TRACE V17] SAMPLE t=26.77 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=6 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-387.139, 838.962, -760.964) || Input.Held=W+D || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(11.655, 0.000, -16.395) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:51 -- [PB ROUND TRACE V17] SAMPLE t=27.28 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=5 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-381.062, 840.817, -766.416) || Input.Held=W+D || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(12.060, 7.925, -0.000) || LIVE.movement.LocalState=Walk || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:51 -- [PB ROUND TRACE V17] SAMPLE t=27.78 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=5 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-373.345, 843.490, -763.215) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(18.387, 8.794, 5.811) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:52 -- [PB ROUND TRACE V17] SAMPLE t=28.29 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=4 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-363.363, 843.820, -760.677) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(19.536, 0.000, 4.484) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:52 -- [PB ROUND TRACE V17] SAMPLE t=28.79 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=4 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-357.254, 843.820, -759.292) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(19.556, 0.000, 4.397) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:53 -- [PB ROUND TRACE V17] SAMPLE t=29.30 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=3 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-343.504, 843.820, -756.202) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(19.557, 0.000, 4.392) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:53 -- [PB ROUND TRACE V17] SAMPLE t=29.80 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=3 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-333.725, 843.820, -754.007) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(19.557, 0.000, 4.392) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:54 -- [PB ROUND TRACE V17] SAMPLE t=30.31 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=2 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-323.647, 842.652, -751.719) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(19.532, -3.484, 4.502) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:54 -- [PB ROUND TRACE V17] SAMPLE t=30.82 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=2 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-313.883, 840.910, -749.460) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(19.527, -3.483, 4.523) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:55 -- [PB ROUND TRACE V17] SAMPLE t=31.32 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=1 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-310.354, 840.281, -748.088) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.000, -0.000, -0.000) || LIVE.movement.LocalState=Standing || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:55 -- [PB ROUND TRACE V17] SAMPLE t=31.82 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=1 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-310.354, 840.281, -747.732) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-0.002, 0.000, -1.872) || LIVE.movement.LocalState=Walk || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:56 -- [PB ROUND TRACE V17] SAMPLE t=32.33 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-306.700, 839.629, -752.182) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(17.122, -3.054, -1.801) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:56 -- [PB ROUND TRACE V17] SAMPLE t=32.84 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-296.996, 837.898, -751.577) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(19.928, -3.555, 2.393) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:57 -- [PB ROUND TRACE V17] SAMPLE t=33.34 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-286.823, 836.481, -749.723) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(19.384, 0.000, 5.322) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:57 -- [PB ROUND TRACE V17] SAMPLE t=33.85 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-279.773, 836.481, -743.275) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(8.215, 0.000, 18.274) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:58 -- [PB ROUND TRACE V17] SAMPLE t=34.35 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-277.463, 836.481, -733.520) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(3.245, 0.000, 19.782) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:58 -- [PB ROUND TRACE V17] SAMPLE t=34.86 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-274.811, 836.481, -723.523) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(7.705, 0.000, 18.562) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:59 -- [PB ROUND TRACE V17] SAMPLE t=35.37 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-268.222, 836.481, -716.408) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(18.062, 0.000, 9.032) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:47:59 -- [PB ROUND TRACE V17] SAMPLE t=35.87 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-258.805, 836.481, -712.948) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(19.268, 0.000, 5.571) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:00 -- [PB ROUND TRACE V17] SAMPLE t=36.37 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-248.845, 836.481, -710.113) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(18.805, 0.000, 7.598) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:00 -- [PB ROUND TRACE V17] SAMPLE t=36.87 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-245.391, 837.405, -702.859) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-4.019, 10.133, 15.576) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:01 -- [PB ROUND TRACE V17] SAMPLE t=37.38 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-248.903, 842.160, -693.594) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-6.957, 0.000, 18.836) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:01 -- [PB ROUND TRACE V17] SAMPLE t=37.89 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-248.655, 842.159, -683.564) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(7.247, 0.000, 18.792) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:02 -- [PB ROUND TRACE V17] SAMPLE t=38.39 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-244.426, 842.305, -674.473) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(8.912, 0.000, 17.954) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:02 -- [PB ROUND TRACE V17] SAMPLE t=38.89 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-239.936, 842.605, -665.513) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(9.006, 0.000, 17.907) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:03 -- [PB ROUND TRACE V17] SAMPLE t=39.40 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-235.290, 842.578, -656.281) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(9.012, 0.000, 17.904) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:03 -- [PB ROUND TRACE V17] SAMPLE t=39.91 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-230.792, 842.578, -647.325) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(8.854, 0.000, 17.985) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:04 -- [PB ROUND TRACE V17] SAMPLE t=40.41 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-228.344, 842.592, -642.247) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(8.586, 0.000, 18.112) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:04 -- [PB ROUND TRACE V17] SAMPLE t=40.91 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-222.041, 841.957, -628.945) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(8.571, 0.000, 18.119) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:05 -- [PB ROUND TRACE V17] SAMPLE t=41.42 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-217.666, 841.957, -619.918) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(9.982, 0.000, 17.587) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:05 -- [PB ROUND TRACE V17] SAMPLE t=41.92 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-211.719, 841.957, -613.325) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(12.039, 0.000, 8.663) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:06 -- [PB ROUND TRACE V17] SAMPLE t=42.43 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-203.054, 841.957, -612.045) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.000, 0.000, 0.000) || LIVE.movement.LocalState=Standing || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:06 -- [PB ROUND TRACE V17] SAMPLE t=42.93 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-196.834, 841.957, -611.350) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(19.349, 0.000, 6.105) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:07 -- [PB ROUND TRACE V17] SAMPLE t=43.43 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-190.216, 842.581, -604.463) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(8.199, 0.000, 18.459) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:07 -- [PB ROUND TRACE V17] SAMPLE t=43.94 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-189.490, 842.576, -594.572) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-4.246, 0.000, 19.840) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:08 -- [PB ROUND TRACE V17] SAMPLE t=44.45 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-195.080, 842.214, -586.350) || Input.Held=W+A || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-15.722, 0.000, 11.240) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:08 -- [PB ROUND TRACE V17] SAMPLE t=44.95 GameStats.State=RoundTime || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-198.788, 841.137, -579.436) || Input.Held=W+A || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.000, 0.000, 14.827) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:09 -- [PB ROUND TRACE V17] SAMPLE t=45.46 GameStats.State=RoundEnded || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=7 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-198.777, 840.095, -571.579) || Input.Held=W+A || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.214, 0.000, 18.498) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:09 -- [PB ROUND TRACE V17] SAMPLE t=45.96 GameStats.State=RoundEnded || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=7 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-200.184, 837.660, -557.541) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-7.366, -4.997, 18.653) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:10 -- [PB ROUND TRACE V17] SAMPLE t=46.46 GameStats.State=RoundEnded || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=7 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-207.468, 836.993, -551.355) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-19.124, 0.000, 6.249) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:10 -- [PB ROUND TRACE V17] SAMPLE t=46.97 GameStats.State=RoundEnded || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=7 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-217.283, 836.993, -549.295) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-19.848, 0.000, 2.818) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:11 -- [PB ROUND TRACE V17] SAMPLE t=47.48 GameStats.State=RoundEnded || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=7 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-227.533, 836.993, -547.972) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-19.891, 0.000, 2.472) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:11 -- [PB ROUND TRACE V17] SAMPLE t=47.98 GameStats.State=RoundEnded || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=7 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-237.480, 836.993, -546.743) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-19.893, 0.000, 2.455) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:12 -- [PB ROUND TRACE V17] SAMPLE t=48.48 GameStats.State=RoundEnded || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=7 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-247.426, 836.993, -545.516) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-19.893, 0.000, 2.454) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:12 -- [PB ROUND TRACE V17] SAMPLE t=48.98 GameStats.State=RoundEnded || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=7 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-257.373, 837.344, -544.290) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-19.893, 0.000, 2.454) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:13 -- [PB ROUND TRACE V17] SAMPLE t=49.48 GameStats.State=RoundEnded || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=7 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-267.319, 836.994, -543.063) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-19.893, 0.000, 2.454) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:13 -- [PB ROUND TRACE V17] SAMPLE t=49.99 GameStats.State=RoundEnded || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=7 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-270.900, 836.994, -545.123) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(9.295, 0.000, -11.694) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:14 -- [PB ROUND TRACE V17] SAMPLE t=50.49 GameStats.State=RoundEnded || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=7 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-272.798, 837.189, -552.718) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-14.511, 3.570, -11.642) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:14 -- [PB ROUND TRACE V17] SAMPLE t=50.99 GameStats.State=RoundEnded || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=7 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-281.777, 839.398, -554.700) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-20.186, 4.966, 0.494) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:15 -- [PB ROUND TRACE V17] SAMPLE t=51.50 GameStats.State=RoundEnded || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=7 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-291.614, 841.818, -551.712) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-18.655, 4.590, 6.125) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:15 -- [PB ROUND TRACE V17] SAMPLE t=52.00 GameStats.State=RoundEnded || GameStats.Round=5 || GameStats.BuyTime=0 || GameStats.PhaseDuration=7 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-298.071, 843.563, -554.791) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.353, 0.000, -16.467) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:16 -- [PB ROUND TRACE V17] SAMPLE t=52.52 GameStats.State=Preparation || GameStats.Round=6 || GameStats.BuyTime=5 || GameStats.PhaseDuration=5 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=true || Player.IsDead=nil || Player.Team=T || Character.Protected=true || Outer.Protected=true || Collide.Anchored=true || Collide.Position=Vector3(-334.125, 847.375, -753.375) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=true || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.000, 0.000, 0.000) || LIVE.movement.LocalState=Falling || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:16 -- [PB ROUND TRACE V17] SAMPLE t=53.02 GameStats.State=Preparation || GameStats.Round=6 || GameStats.BuyTime=5 || GameStats.PhaseDuration=5 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=true || Player.IsDead=nil || Player.Team=T || Character.Protected=true || Outer.Protected=true || Collide.Anchored=true || Collide.Position=Vector3(-334.122, 847.370, -753.434) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=true || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.000, 0.000, 0.000) || LIVE.movement.LocalState=Falling || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:17 -- [PB ROUND TRACE V17] SAMPLE t=53.53 GameStats.State=Preparation || GameStats.Round=6 || GameStats.BuyTime=4 || GameStats.PhaseDuration=5 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=true || Player.IsDead=nil || Player.Team=T || Character.Protected=true || Outer.Protected=true || Collide.Anchored=true || Collide.Position=Vector3(-334.122, 847.370, -753.434) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=true || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.000, 0.000, 0.000) || LIVE.movement.LocalState=Falling || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:18 -- [PB ROUND TRACE V17] SAMPLE t=54.55 GameStats.State=Preparation || GameStats.Round=6 || GameStats.BuyTime=3 || GameStats.PhaseDuration=5 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-334.122, 847.370, -753.434) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=true || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.000, 0.000, 0.000) || LIVE.movement.LocalState=Falling || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:19 -- [PB ROUND TRACE V17] SAMPLE t=55.55 GameStats.State=Preparation || GameStats.Round=6 || GameStats.BuyTime=2 || GameStats.PhaseDuration=5 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-334.122, 847.370, -753.434) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=true || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.000, 0.000, 0.000) || LIVE.movement.LocalState=Falling || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:20 -- [PB ROUND TRACE V17] SAMPLE t=56.57 GameStats.State=Preparation || GameStats.Round=6 || GameStats.BuyTime=1 || GameStats.PhaseDuration=5 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-334.122, 847.370, -753.434) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=true || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.000, 0.000, 0.000) || LIVE.movement.LocalState=Falling || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:21 -- [PB ROUND TRACE V17] SAMPLE t=57.57 GameStats.State=RoundTime || GameStats.Round=6 || GameStats.BuyTime=20 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-333.522, 846.338, -753.434) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(3.200, -11.006, 0.000) || LIVE.movement.LocalState=Falling || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:21 -- [PB ROUND TRACE V17] SAMPLE t=58.08 GameStats.State=RoundTime || GameStats.Round=6 || GameStats.BuyTime=20 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-328.429, 843.505, -753.434) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(18.356, -3.275, -0.000) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:22 -- [PB ROUND TRACE V17] SAMPLE t=58.58 GameStats.State=RoundTime || GameStats.Round=6 || GameStats.BuyTime=19 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-322.601, 842.465, -753.434) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(20.044, -3.576, -0.000) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:22 -- [PB ROUND TRACE V17] SAMPLE t=59.09 GameStats.State=RoundTime || GameStats.Round=6 || GameStats.BuyTime=19 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-308.193, 839.895, -753.434) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(20.044, -3.576, -0.000) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:23 -- [PB ROUND TRACE V17] SAMPLE t=59.59 GameStats.State=RoundTime || GameStats.Round=6 || GameStats.BuyTime=18 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-301.929, 838.778, -753.375) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(20.025, -3.572, 0.874) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:23 -- [PB ROUND TRACE V17] SAMPLE t=60.10 GameStats.State=RoundTime || GameStats.Round=6 || GameStats.BuyTime=18 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-287.831, 836.481, -752.897) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(20.199, 0.000, -1.601) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:24 -- [PB ROUND TRACE V17] SAMPLE t=60.60 GameStats.State=RoundTime || GameStats.Round=6 || GameStats.BuyTime=17 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-277.920, 836.814, -754.470) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(19.754, 0.000, -3.396) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:24 -- [PB ROUND TRACE V17] SAMPLE t=61.10 GameStats.State=RoundTime || GameStats.Round=6 || GameStats.BuyTime=17 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-274.751, 836.813, -754.964) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-5.841, 0.000, 13.069) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:25 -- [PB ROUND TRACE V17] SAMPLE t=61.61 GameStats.State=RoundTime || GameStats.Round=6 || GameStats.BuyTime=16 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-279.298, 836.481, -744.424) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-4.919, 0.000, 19.534) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:25 -- [PB ROUND TRACE V17] SAMPLE t=62.11 GameStats.State=RoundTime || GameStats.Round=6 || GameStats.BuyTime=16 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-280.882, 836.481, -734.516) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(-1.063, 0.000, 20.076) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:26 -- [PB ROUND TRACE V17] SAMPLE t=62.61 GameStats.State=RoundTime || GameStats.Round=6 || GameStats.BuyTime=15 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-280.904, 836.481, -725.691) || Input.Held=none || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.000, 0.000, 0.000) || LIVE.movement.LocalState=Standing || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:27 -- [PB ROUND TRACE V17] SAMPLE t=63.63 GameStats.State=RoundTime || GameStats.Round=6 || GameStats.BuyTime=14 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-280.904, 836.481, -725.691) || Input.Held=none || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.000, 0.000, 0.000) || LIVE.movement.LocalState=Standing || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:28 -- [PB ROUND TRACE V17] SAMPLE t=64.63 GameStats.State=RoundTime || GameStats.Round=6 || GameStats.BuyTime=13 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-280.904, 836.481, -725.691) || Input.Held=none || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.000, 0.000, 0.000) || LIVE.movement.LocalState=Standing || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:29 -- [PB ROUND TRACE V17] SAMPLE t=65.65 GameStats.State=RoundTime || GameStats.Round=6 || GameStats.BuyTime=12 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-280.904, 836.481, -725.691) || Input.Held=none || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.000, 0.000, 0.000) || LIVE.movement.LocalState=Standing || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:29 -- [PB ROUND TRACE V17] SAMPLE t=66.15 GameStats.State=RoundTime || GameStats.Round=6 || GameStats.BuyTime=12 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-280.128, 836.481, -722.637) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(8.175, 0.000, 13.833) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:30 -- [PB ROUND TRACE V17] SAMPLE t=66.65 GameStats.State=RoundTime || GameStats.Round=6 || GameStats.BuyTime=11 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-274.895, 836.481, -724.036) || Input.Held=W || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(1.003, 0.000, -16.601) || LIVE.movement.LocalState=Run || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:30 -- [PB ROUND TRACE V17] SAMPLE t=67.16 GameStats.State=RoundTime || GameStats.Round=6 || GameStats.BuyTime=11 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-275.666, 836.481, -729.247) || Input.Held=none || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.000, 0.000, 0.000) || LIVE.movement.LocalState=Standing || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:31 -- [PB ROUND TRACE V17] SAMPLE t=68.17 GameStats.State=RoundTime || GameStats.Round=6 || GameStats.BuyTime=10 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-275.666, 836.481, -729.247) || Input.Held=none || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.000, 0.000, 0.000) || LIVE.movement.LocalState=Standing || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:32 -- [PB ROUND TRACE V17] SAMPLE t=69.18 GameStats.State=RoundTime || GameStats.Round=6 || GameStats.BuyTime=9 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-275.666, 836.481, -729.247) || Input.Held=none || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.000, 0.000, 0.000) || LIVE.movement.LocalState=Standing || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:33 -- [PB ROUND TRACE V17] SAMPLE t=70.19 GameStats.State=RoundTime || GameStats.Round=6 || GameStats.BuyTime=8 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-275.666, 836.481, -729.247) || Input.Held=none || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.000, 0.000, 0.000) || LIVE.movement.LocalState=Standing || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:34 -- [PB ROUND TRACE V17] SAMPLE t=71.19 GameStats.State=RoundTime || GameStats.Round=6 || GameStats.BuyTime=7 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-275.666, 836.481, -729.247) || Input.Held=none || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.000, 0.000, 0.000) || LIVE.movement.LocalState=Standing || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:35 -- [PB ROUND TRACE V17] SAMPLE t=71.70 GameStats.State=RoundTime || GameStats.Round=6 || GameStats.BuyTime=6 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-275.666, 836.481, -729.247) || Input.Held=none || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.000, 0.000, 0.000) || LIVE.movement.LocalState=Standing || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:36 -- [PB ROUND TRACE V17] SAMPLE t=72.71 GameStats.State=RoundTime || GameStats.Round=6 || GameStats.BuyTime=5 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-275.666, 836.481, -729.247) || Input.Held=none || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.000, 0.000, 0.000) || LIVE.movement.LocalState=Standing || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:37 -- [PB ROUND TRACE V17] SAMPLE t=73.72 GameStats.State=RoundTime || GameStats.Round=6 || GameStats.BuyTime=4 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-275.666, 836.481, -729.247) || Input.Held=none || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.000, 0.000, 0.000) || LIVE.movement.LocalState=Standing || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:38 -- [PB ROUND TRACE V17] SAMPLE t=74.73 GameStats.State=RoundTime || GameStats.Round=6 || GameStats.BuyTime=3 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-275.666, 836.481, -729.247) || Input.Held=none || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.000, 0.000, 0.000) || LIVE.movement.LocalState=Standing || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:39 -- [PB ROUND TRACE V17] SAMPLE t=75.73 GameStats.State=RoundTime || GameStats.Round=6 || GameStats.BuyTime=2 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-275.666, 836.481, -729.247) || Input.Held=none || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.000, 0.000, 0.000) || LIVE.movement.LocalState=Standing || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:40 -- [PB ROUND TRACE V17] SAMPLE t=76.74 GameStats.State=RoundTime || GameStats.Round=6 || GameStats.BuyTime=1 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-275.666, 836.481, -729.247) || Input.Held=none || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.000, 0.000, 0.000) || LIVE.movement.LocalState=Standing || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:41 -- [PB ROUND TRACE V17] SAMPLE t=77.75 GameStats.State=RoundTime || GameStats.Round=6 || GameStats.BuyTime=0 || GameStats.PhaseDuration=115 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-275.666, 836.481, -729.247) || Input.Held=none || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.000, 0.000, 0.000) || LIVE.movement.LocalState=Standing || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:50 -- [PB ROUND TRACE V17] SAMPLE t=86.84 GameStats.State=RoundEnded || GameStats.Round=6 || GameStats.BuyTime=0 || GameStats.PhaseDuration=7 || Player.AdminFreeze=nil || Player.IsPlanting=nil || Player.IsDefusing=nil || Player.Protected=nil || Player.IsDead=nil || Player.Team=T || Character.Protected=nil || Outer.Protected=nil || Collide.Anchored=true || Collide.Position=Vector3(-275.666, 836.481, -729.247) || Input.Held=none || Input.FocusedTextBox=false || LIVE.u1793_upvalue19=false || LIVE.input_upvalue20=table<19 keys> || LIVE.movement.LocalVel=Vector3(0.000, 0.000, 0.000) || LIVE.movement.LocalState=Standing || LIVE.movement.ResetLocalState=function || LIVE.movement.OnLocalRespawn=function || LIVE.stateTable=table<118 keys>
-00:48:54 -- [PB ROUND TRACE V17] ========== LIVE TRACE END ==========
-00:48:54 -- [PB ROUND TRACE V17] samples=179 elapsed=90.38
-00:48:54 -- [PB ROUND TRACE V17] ========== COMPLETE ==========
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UIS = game:GetService("UserInputService")
+local CAS = game:GetService("ContextActionService")
+local RS = game:GetService("ReplicatedStorage")
+local CoreGui = game:GetService("CoreGui")
+local TweenService = game:GetService("TweenService")
+
+local LP = Players.LocalPlayer
+local ENV = (getgenv and getgenv()) or _G
+
+-- V51: stop UI-owned transient drags before replacing the interface.
+if typeof(ENV.PB_UI_CLEANUP) == "function" then
+    pcall(ENV.PB_UI_CLEANUP)
+end
+ENV.PB_UI_CLEANUP = nil
+local previousUiDragConnections = ENV.PB_UI_NATIVE_DRAG_CONNS
+if typeof(previousUiDragConnections) == "table" then
+    for _, connection in ipairs(previousUiDragConnections) do
+        if connection then pcall(function() connection:Disconnect() end) end
+    end
+end
+ENV.PB_UI_NATIVE_DRAG_CONNS = nil
+
+-- Disconnect global connections left by an earlier execution. Destroying a
+-- ScreenGui does not disconnect listeners attached to UIS/RunService/workspace.
+for _, connectionKey in ipairs({
+    "PB_UI_DRAG_CONN", "PB_UI_DRAG_END_CONN", "PB_UI_DRAG_MOVE_CONN",
+    "PB_BUBBLE_MOVE_CONN", "PB_BUBBLE_END_CONN",
+    "PB_HEARTBEAT_CONN", "PB_FLOOR_GUARD_CONN", "PB_JUMP_REQUEST_CONN", "PB_CHAR_ADDED_CONN",
+    "PB_PLAYER_ADDED_CONN", "PB_PLAYER_REMOVING_CONN", "PB_CAMERA_CHANGED_CONN",
+    "PB_UI_FOCUS_CONN", "PB_UI_REFOCUS_CONN", "PB_UI_VIEWPORT_CONN", "PB_UI_BUBBLE_VIEWPORT_CONN",
+    "PB_EXPOSURE_MOVE_CONN", "PB_EXPOSURE_END_CONN"
+}) do
+    local connection = ENV[connectionKey]
+    if connection then
+        pcall(function() connection:Disconnect() end)
+        ENV[connectionKey] = nil
+    end
+end
+
+-- V26 lifecycle repair: older builds left permanent hooks behind.  Before
+-- invalidating their session, turn their feature flags off and repair the old
+-- s.dr.Step hook's stale-session branch (V25 called the hooked target again).
+local function repairPreviousPBSession()
+    local oldToken = tonumber(ENV.PB_SESSION) or 0
+    local oldClean = ENV.PB_BHOP_CLEAN or ENV.PB_UNLOAD_CLEANUP
+    if oldToken == 0 and typeof(oldClean) ~= "function" then return 0, oldToken, false end
+
+    local dbg = debug
+    local getUp = dbg and dbg.getupvalue
+    local setUp = (dbg and dbg.setupvalue) or ENV.setupvalue or setupvalue
+    local gc = ENV.getgc or getgc
+    local repaired = 0
+    local reset = 0
+
+    if typeof(gc) == "function" and typeof(getUp) == "function" then
+        local ok, objects = pcall(gc, true)
+        if ok and typeof(objects) == "table" then
+            for _, fn in pairs(objects) do
+                if typeof(fn) == "function" then
+                    local values, indexes = {}, {}
+                    for i = 1, 96 do
+                        local readOk, name, value = pcall(getUp, fn, i)
+                        if not readOk or name == nil then break end
+                        values[name] = value
+                        indexes[name] = i
+                    end
+
+                    local oldCfg = values.CFG
+                    if typeof(oldCfg) == "table" and typeof(rawget(oldCfg, "On")) == "table"
+                        and values.ENV == ENV and typeof(values.SESSION) == "number" then
+                        for id in pairs(oldCfg.On) do oldCfg.On[id] = false end
+                        oldCfg.Floor = false
+                        oldCfg.XRay = 0
+                        reset += 1
+                    end
+
+                    -- Exact signature of the legacy s.dr.Step hook callback.
+                    if values.ENV == ENV
+                        and typeof(values.SESSION) == "number"
+                        and typeof(values.step) == "function"
+                        and typeof(values.oldStep) == "function"
+                        and typeof(values.needsStepRewrite) == "function"
+                        and indexes.step and typeof(setUp) == "function"
+                        and values.step ~= values.oldStep then
+                        local writeOk = pcall(setUp, fn, indexes.step, values.oldStep)
+                        if writeOk then
+                            local verifyOk, verifyName, verifyValue = pcall(getUp, fn, indexes.step)
+                            if verifyOk and verifyName == "step" and verifyValue == values.oldStep then
+                                repaired += 1
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end
+
+    -- Keep old cleanup from changing the session token itself. We decide below
+    -- whether old hooks can be invalidated safely; otherwise they stay on the
+    -- same token with every prior feature forced OFF and simply pass through.
+    local cleanSessionPatched = false
+    if typeof(oldClean) == "function" and typeof(getUp) == "function" and typeof(setUp) == "function" then
+        for i = 1, 96 do
+            local readOk, name = pcall(getUp, oldClean, i)
+            if not readOk or name == nil then break end
+            if name == "SESSION" then
+                local writeOk = pcall(setUp, oldClean, i, oldToken + 1)
+                if writeOk then
+                    local verifyOk, verifyName, verifyValue = pcall(getUp, oldClean, i)
+                    cleanSessionPatched = verifyOk and verifyName == "SESSION" and verifyValue == oldToken + 1
+                end
+                break
+            end
+        end
+    end
+
+    if typeof(oldClean) == "function" and cleanSessionPatched then
+        pcall(oldClean)
+    end
+
+    if repaired > 0 then
+        print("[PB V66] repaired legacy Step hook(s): " .. tostring(repaired))
+    elseif oldToken > 0 then
+        warn("[PB V66] no legacy Step hook repaired; previous session will remain pass-through")
+    end
+    if reset > 0 then
+        print("[PB V66] disabled previous feature state(s): " .. tostring(reset))
+    end
+    return repaired, oldToken, typeof(oldClean) == "function"
+end
+
+local repairedLegacyHooks, previousToken, hadPreviousSession = repairPreviousPBSession()
+if previousToken == 0 and not hadPreviousSession then
+    ENV.PB_SESSION = 1
+elseif repairedLegacyHooks > 0 then
+    ENV.PB_SESSION = previousToken + 1
+else
+    -- Do not invalidate an un-repaired permanent hook: V25's old branch would
+    -- call its own hooked target on token mismatch. Its flags were cleared above.
+    ENV.PB_SESSION = previousToken
+end
+local SESSION = ENV.PB_SESSION
+
+pcall(function()
+	if ENV.PB_INPUT_CONN then ENV.PB_INPUT_CONN:Disconnect() end
+	ENV.PB_INPUT_CONN = nil
+end)
+pcall(function()
+	if ENV.PB_MOVE_BEGIN_CONN then ENV.PB_MOVE_BEGIN_CONN:Disconnect() end
+	if ENV.PB_MOVE_END_CONN then ENV.PB_MOVE_END_CONN:Disconnect() end
+	ENV.PB_MOVE_BEGIN_CONN = nil
+	ENV.PB_MOVE_END_CONN = nil
+end)
+pcall(function() RunService:UnbindFromRenderStep("PB_AUTOSTOP") end)
+pcall(function() RunService:UnbindFromRenderStep("PB_LOCK") end)
+pcall(function()
+	for _, name in ipairs({ "PB_BHOP", "PB_BHOP_GUI", "PB_VIP" }) do
+		local o = CoreGui:FindFirstChild(name); if o then o:Destroy() end
+		local p = LP:FindFirstChild(name); if p then p:Destroy() end
+	end
+	-- Remove every orphaned PB_FLOOR, not just the first matching child.
+    -- Older runs could leave a collidable safety platform behind after OFF.
+    for _, oldFloor in ipairs(workspace:GetDescendants()) do
+        if oldFloor.Name == "PB_FLOOR" then
+            pcall(function() oldFloor:Destroy() end)
+        end
+    end
+    local charsFolder = workspace:FindFirstChild("Characters")
+    local rigs = { LP.Character }
+    if charsFolder then table.insert(rigs, charsFolder:FindFirstChild(LP.Name)) end
+    for _, rig in ipairs(rigs) do
+        if rig then
+            for _, obj in ipairs(rig:GetDescendants()) do
+                if obj.Name == "PB_AutoStopPlanarBrake" or obj.Name == "PB_AutoStopBrakeAttachment" then
+                    pcall(function() obj:Destroy() end)
+                end
+            end
+        end
+    end
+end)
+pcall(function() ENV.PB_BHOP_CLEAN = nil end)
+pcall(function()
+    LP:SetAttribute("AdminNoclip", false)
+    LP:SetAttribute("FriendlyFire", false)
+    LP:SetAttribute("ServerVisualizers", false)
+    LP:SetAttribute("AdminMinify", false)
+end)
+task.wait(0.15)
+if SESSION ~= ENV.PB_SESSION then return end
+
+local TOGGLES = {
+	{ id = "custombhop", label = "Custom Bhop" },
+	{ id = "customspeed", label = "Custom Speed" },
+	{ id = "customjump", label = "Custom Jump" },
+	{ id = "infjump", label = "Infinite Jump" },
+	{ id = "autostop", label = "Auto Stop" },
+	{ id = "forcestop", label = "Force Stop" },
+	{ id = "nospread", label = "Nospread" },
+	{ id = "x2bhop", label = "X2 Bhop" },
+	{ id = "friendly", label = "Friendly Fire" },
+	{ id = "servervis", label = "Server Visualizers" },
+	{ id = "minify", label = "Minify" },
+	{ id = "noclip", label = "Noclip" },
+	{ id = "fallmap", label = "Fall Under Map" },
+}
+
+-- V67: tighter Auto Stop acquisition, thin-cover wallbang candidate detection, movement KeyUp + dd.u.Step input neutralization; retains V66 floor cleanup and V65 Noclip Speed.
+local CFG = {
+	Floor = false, Drop = 90, BhopSpeed = 80, WalkSpeed = 200, JumpPower = 50,
+    XRay = 0, NoclipSpeed = 1.0, AS_Reaction = 0.110, AS_Delay = 0.000, AutoStopRange = 350, HeadVisiblePct = 55,
+    AutoStopPhase = "idle", AutoStopSpeed = 0,
+    On = {}, Binds = {}, SliderBinds = {},
+	Pref = { BhopSpeed = 80, WalkSpeed = 200, JumpPower = 50, Drop = 90, XRay = 0, NoclipSpeed = 1.0, AS_Reaction = 0.110, AS_Delay = 0.000, HeadVisiblePct = 55 },
+	BindVal = { bhop = 80, walk = 16, jump = 50, drop = 90, xray = 0, noclipspeed = 1.0, asr = 0.110, asdelay = 0.000 },
+}
+for _, t in ipairs(TOGGLES) do CFG.On[t.id] = false; CFG.Binds[t.id] = nil end
+local BASE_WALK, BASE_JUMP = 16, 50
+
+local keyToId = {}
+-- forward decls (sliders/UI call these before their definitions)
+local refreshAnyFeature, applyXRay, syncUI, showSliderVal, paintHud, toggleFlag
+
+local function rebuildKeys()
+	if table.clear then table.clear(keyToId) else for k in pairs(keyToId) do keyToId[k] = nil end end
+	for id, key in pairs(CFG.Binds) do
+		if typeof(key) == "string" and key ~= "" then keyToId[key] = id end
+	end
+end
+
+local SLIDER_FIELD = {
+	bhop = "BhopSpeed", walk = "WalkSpeed", jump = "JumpPower",
+	drop = "Drop", xray = "XRay", noclipspeed = "NoclipSpeed", asr = "AS_Reaction", asdelay = "AS_Delay",
+}
+local sliderHot = {}
+local sliderBefore = {}
+local sliderKeyToId = {}
+
+local function writeLive(id, v)
+	CFG[SLIDER_FIELD[id]] = v
+	if id == "drop" then floorLockY = nil end
+	if id == "xray" then
+		if refreshAnyFeature then refreshAnyFeature() end
+		if applyXRay then applyXRay() end
+	end
+end
+
+local SLIDERS = {
+	{ id = "bhop", label = "Bhop Speed", field = "BhopSpeed", get = function() return CFG.Pref.BhopSpeed end, set = function(v)
+		if sliderBefore.bhop == nil then sliderBefore.bhop = CFG.BhopSpeed end
+		CFG.Pref.BhopSpeed = v
+		if sliderHot.bhop ~= false then CFG.BhopSpeed = v end
+	end, step = 10, minv = 40, maxv = 800, base = 80 },
+	{ id = "walk", label = "Walk Speed", field = "WalkSpeed", get = function() return CFG.Pref.WalkSpeed end, set = function(v)
+		if sliderBefore.walk == nil then sliderBefore.walk = CFG.WalkSpeed end
+		CFG.Pref.WalkSpeed = v
+		if sliderHot.walk ~= false then CFG.WalkSpeed = v end
+	end, step = 5, minv = 0, maxv = 250, base = 200 },
+	{ id = "jump", label = "Jump Power", field = "JumpPower", get = function() return CFG.Pref.JumpPower end, set = function(v)
+		if sliderBefore.jump == nil then sliderBefore.jump = CFG.JumpPower end
+		CFG.Pref.JumpPower = v
+		if sliderHot.jump ~= false then CFG.JumpPower = v end
+	end, step = 5, minv = 10, maxv = 250, base = 50 },
+	{ id = "drop", label = "Floor drop", field = "Drop", get = function() return CFG.Pref.Drop end, set = function(v)
+		if sliderBefore.drop == nil then sliderBefore.drop = CFG.Drop end
+		CFG.Pref.Drop = v
+		if sliderHot.drop ~= false then CFG.Drop = v; floorLockY = nil end
+	end, step = 10, minv = 25, maxv = 500, base = 90 },
+	{ id = "xray", label = "X-Ray %", field = "XRay", get = function() return CFG.Pref.XRay end, set = function(v)
+		if sliderBefore.xray == nil then sliderBefore.xray = CFG.XRay end
+		CFG.Pref.XRay = v
+		if sliderHot.xray ~= false then
+			CFG.XRay = v
+			if refreshAnyFeature then refreshAnyFeature() end
+			if applyXRay then applyXRay() end
+		end
+	end, step = 5, minv = 0, maxv = 100, base = 0 },
+	{ id = "noclipspeed", label = "Noclip Speed", field = "NoclipSpeed", get = function() return CFG.Pref.NoclipSpeed end, set = function(v)
+		if sliderBefore.noclipspeed == nil then sliderBefore.noclipspeed = CFG.NoclipSpeed end
+		CFG.Pref.NoclipSpeed = math.clamp(v, 0.1, 100)
+		if sliderHot.noclipspeed ~= false then CFG.NoclipSpeed = CFG.Pref.NoclipSpeed end
+	end, step = 0.2, minv = 0.1, maxv = 100, fmt = "decimal", base = 1.0 },
+	{ id = "asr", label = "AS Release Grace", field = "AS_Reaction", get = function() return CFG.Pref.AS_Reaction end, set = function(v)
+		if sliderBefore.asr == nil then sliderBefore.asr = CFG.AS_Reaction end
+		CFG.Pref.AS_Reaction = v
+		if sliderHot.asr ~= false then CFG.AS_Reaction = v end
+	end, step = 0.01, minv = 0.010, maxv = 0.50, fmt = "sec", base = 0.110 },
+	{ id = "asdelay", label = "AS Delay", field = "AS_Delay", get = function() return CFG.Pref.AS_Delay end, set = function(v)
+		if sliderBefore.asdelay == nil then sliderBefore.asdelay = CFG.AS_Delay end
+		CFG.Pref.AS_Delay = v
+		if sliderHot.asdelay ~= false then CFG.AS_Delay = v end
+	end, step = 0.01, minv = 0.000, maxv = 0.50, fmt = "sec", base = 0.000 },
+}
+local function rebuildSliderKeys()
+	if table.clear then table.clear(sliderKeyToId) else for k in pairs(sliderKeyToId) do sliderKeyToId[k] = nil end end
+	for id, key in pairs(CFG.SliderBinds) do
+		if typeof(key) == "string" and key ~= "" then sliderKeyToId[key] = id end
+	end
+end
+local waitingSliderBind = nil
+local sliderBindBtns = {}
+local sliderNumBoxes = {}
+local sliderValLabels = {}
+
+
+local hooked, oldStep, hookHits = false, nil, 0
+local releaseAutoStopBrake -- defined after getRoot(); used by stop/respawn cleanup
+local lastInstallAttempt = 0
+local status, liveSpd = "", 0
+local waitingBind, floorLockY = nil, nil
+local speedLabel, walkLabel, jumpLabel, xrayLabel, asReactLabel
+local visNextScanAt, visLastPositiveAt, visResult = 0, 0, false
+local autoStopActive = false
+local stopHoldUntil = 0
+local autoStopTargetLatched = false
+local autoStopLastTargetAt = 0
+-- A separate acquisition timer: unlike AS_Reaction (release grace), AS_Delay
+-- waits this long after the first valid target observation before engaging.
+local autoStopPendingSince = 0
+local autoStopPendingLastSeenAt = 0
+local AUTO_STOP_ACQUIRE_GRACE = 0.060
+local stopReleaseUntil = 0 -- very short movement-tail guard after the brake pulse
+local lastWriteFlags, flagsDirty = 0, true
+local lastFloorX, lastFloorZ
+local FLOOR_MOVE_THRESHOLD = 12
+local attrQueue, attrQueueLast = {}, 0
+local lastNoclipWrite = 0
+local bindDebounce = {}
+local stopEngaged, stopZeroCount = false, 0
+local jumpArmed = true
+local jumpBoosted = false
+local prevOnGround = true
+local jumpHeldUntil = 0
+local sliderUndo = {}
+
+-- One-tick rollback for impulses / movement modifiers already written by a
+-- custom feature.  Turning a toggle off clears the feature immediately and
+-- cancels its last applied delta on the next physics update.
+local customJumpBoostDeltaY = 0
+local pendingCustomJumpUndo = false
+local customBhopBoostDelta = Vector3.zero
+local pendingCustomBhopUndo = false
+local pendingCustomSpeedReset = false
+
+local xrayParts, xrayOrig, xrayApplying = {}, {}, false
+local lastXRayPos, lastXRayMoveCheck = nil, 0
+local noTargetFrames = 0
+local spawnUnlockUntil = 0
+local anyFeatureOn = false
+local plantPos = nil
+local stopLockPos = nil
+local lastHitName = "-"
+
+local paramsQ = RaycastParams.new()
+paramsQ.FilterType = Enum.RaycastFilterType.Exclude
+paramsQ.IgnoreWater = true
+pcall(function() paramsQ.RespectCanCollide = false end)
+-- Secondary ray checks collidable geometry that deliberately has CanQuery=false.
+-- It is only run when the normal query ray does not hit anything.
+local paramsSolid = RaycastParams.new()
+paramsSolid.FilterType = Enum.RaycastFilterType.Exclude
+paramsSolid.IgnoreWater = true
+pcall(function() paramsSolid.RespectCanCollide = true end)
+
+local function xz(v) return Vector3.new(v.X, 0, v.Z) end
+local function wantNospread() return CFG.On.nospread == true end
+-- Auto Stop only handles movement. It must not silently toggle the separate
+-- NoSpread setting; that feature remains controlled by its own explicit toggle.
+local function wantClientNoSpread()
+    return wantNospread()
+end
+local function wantNoclip()
+	return CFG.On.noclip == true or CFG.On.fallmap == true
+end
+
+-- NoSpread integration is controlled only by its explicit independent toggle.
+-- Auto Stop does not enable, disable, or modify that setting.
+-- not replicated server attributes.
+local nsAdminModifiers = nil
+local nsCombatOwner = nil
+local nsFireFunction = nil
+local nsNextScan = 0
+local nsScanStartedAt = 0
+local nsLastNotice = ""
+local nsAppliedLocal = false
+
+local function isAdminModifiersTable(t)
+	if typeof(t) ~= "table" then return false end
+	local keys = { "NoSpread", "RapidFire", "UnhitableHitboxes", "AlwaysResolve", "InfWallbang", "InfAmmo", "X2Bhop" }
+	for i = 1, #keys do
+		if typeof(rawget(t, keys[i])) ~= "boolean" then return false end
+	end
+	return true
+end
+
+local function readFunctionUpvalues(fn)
+	local getter = ENV.getupvalues or getupvalues
+	if typeof(getter) == "function" then
+		local ok, values = pcall(getter, fn)
+		if ok and typeof(values) == "table" then return values end
+	end
+	local out = {}
+	local dbg = debug
+	if dbg and typeof(dbg.getupvalue) == "function" then
+		for i = 1, 96 do
+			local ok, name, value = pcall(dbg.getupvalue, fn, i)
+			if not ok or name == nil then break end
+			out[i] = value
+		end
+	end
+	return out
+end
+
+local function hasNoSpreadFireConstants(fn)
+	local getter = ENV.getconstants or getconstants
+	-- The exact ExecutePrimaryFire back-reference below is the primary filter.
+	-- If this executor has no constants API, still allow that identity check.
+	if typeof(getter) ~= "function" then return true end
+	local ok, constants = pcall(getter, fn)
+	if not ok or typeof(constants) ~= "table" then return true end
+	local found = {}
+	for _, value in pairs(constants) do
+		if typeof(value) == "string" then found[value] = true end
+	end
+	-- The exact ExecutePrimaryFire owner back-reference and AdminModifiers
+	-- identity are checked below. Constants differ between compiler builds,
+	-- so accept any one of the distinctive weapon-spread markers.
+	return found.CalculateSpreadOffset == true
+		or found.GetInaccuracy == true
+		or found.GetSpread == true
+		or found.SpreadSeed == true
+end
+
+local function discoverNoSpreadController()
+	local gc = ENV.getgc or getgc
+	if typeof(gc) ~= "function" then return nil end
+	local ok, objects = pcall(gc, true)
+	if not ok or typeof(objects) ~= "table" then return nil end
+
+	for _, fn in pairs(objects) do
+		if typeof(fn) == "function" and hasNoSpreadFireConstants(fn) then
+			local ups = readFunctionUpvalues(fn)
+			-- Dump V7: upvalue #2 is u17 and #8 is u3070.
+			local combat = ups[2]
+			local mods = ups[8]
+			if typeof(combat) == "table"
+				and rawget(combat, "ExecutePrimaryFire") == fn
+				and isAdminModifiersTable(mods)
+				and rawget(combat, "AdminModifiers") == mods then
+				return mods, combat, fn
+			end
+
+			-- Fallback for executors that return upvalues in a nonstandard shape.
+			for _, owner in pairs(ups) do
+				if typeof(owner) == "table" and rawget(owner, "ExecutePrimaryFire") == fn then
+					local candidate = rawget(owner, "AdminModifiers")
+					if isAdminModifiersTable(candidate) then
+						return candidate, owner, fn
+					end
+				end
+			end
+		end
+	end
+	return nil
+end
+
+local function serverNoSpreadActive()
+	local stats = RS:FindFirstChild("GameStats")
+	local roundFlag = false
+	pcall(function() roundFlag = stats and stats:GetAttribute("NoSpreadRound") == true end)
+	local allMods
+	pcall(function() allMods = workspace:GetAttribute("AllAdminMods") end)
+	local bitFlag = typeof(allMods) == "number" and bit32.band(allMods, 1) ~= 0
+	return roundFlag or bitFlag
+end
+
+local function nsControllerIsCurrent()
+	return isAdminModifiersTable(nsAdminModifiers)
+		and typeof(nsCombatOwner) == "table"
+		and typeof(nsFireFunction) == "function"
+		and rawget(nsCombatOwner, "AdminModifiers") == nsAdminModifiers
+		and rawget(nsCombatOwner, "ExecutePrimaryFire") == nsFireFunction
+end
+
+local function syncGameNoSpread()
+	if not wantClientNoSpread() then return end
+	if not nsControllerIsCurrent() and os.clock() >= nsNextScan then
+		if nsScanStartedAt == 0 then nsScanStartedAt = os.clock() end
+		nsNextScan = os.clock() + 2
+		local found, owner, fireFn = discoverNoSpreadController()
+		if found then
+			nsAdminModifiers, nsCombatOwner, nsFireFunction = found, owner, fireFn
+		end
+	end
+
+	if nsControllerIsCurrent() then
+		local ok = pcall(rawset, nsAdminModifiers, "NoSpread", true)
+		if ok and rawget(nsAdminModifiers, "NoSpread") == true then
+			nsAppliedLocal = true
+			if nsLastNotice ~= "active" then
+				print("[PB NS] live PlayerScripts.cf fire path: NoSpread enabled locally")
+				nsLastNotice = "active"
+			end
+		else
+			nsAppliedLocal = false
+			nsAdminModifiers = nil
+			nsCombatOwner = nil
+			nsFireFunction = nil
+			nsLastNotice = "write-failed"
+		end
+	elseif nsScanStartedAt > 0 and os.clock() - nsScanStartedAt >= 8 and nsLastNotice ~= "not-found" then
+		warn("[PB NS] live ExecutePrimaryFire/AdminModifiers not found; retrying every 2 seconds")
+		nsLastNotice = "not-found"
+	end
+end
+
+local function releaseGameNoSpread(clearCache)
+	if nsControllerIsCurrent() and nsAppliedLocal then
+		local authoritative = serverNoSpreadActive()
+		pcall(rawset, nsAdminModifiers, "NoSpread", authoritative)
+	end
+	nsAppliedLocal = false
+	if clearCache == true then
+		nsAdminModifiers = nil
+		nsCombatOwner = nil
+		nsFireFunction = nil
+		nsNextScan = 0
+		nsScanStartedAt = 0
+		nsLastNotice = ""
+	end
+end
+
+local nsLastSyncAt = 0
+local function updateGameNoSpreadForState(force)
+	if wantClientNoSpread() then
+        local now = os.clock()
+        if force == true or now - nsLastSyncAt >= 0.25 then
+            nsLastSyncAt = now
+            pcall(syncGameNoSpread)
+        end
+	elseif nsAppliedLocal then
+		-- Restore the replicated state but retain the verified controller
+		-- reference as a warm cache for the next explicit NoSpread toggle.
+		pcall(releaseGameNoSpread, false)
+        nsLastSyncAt = 0
+	end
+end
+
+local IS_MOBILE = UIS.TouchEnabled
+
+local function isJumpDown()
+	if UIS:IsKeyDown(Enum.KeyCode.Space) then return true end
+	if UIS:IsKeyDown(Enum.KeyCode.ButtonA) then return true end -- gamepad
+	if os.clock() < jumpHeldUntil then return true end -- mobile JumpRequest / touch jump
+	return false
+end
+
+-- mobile jump hold window
+pcall(function()
+    ENV.PB_JUMP_REQUEST_CONN = UIS.JumpRequest:Connect(function()
+        if SESSION ~= ENV.PB_SESSION then return end
+        jumpHeldUntil = os.clock() + 0.35
+    end)
+end)
+
+
+local restoreStopCharacter -- assigned with the character stop helpers below
+
+local function hardUnlock(clearForce)
+	autoStopActive = false
+	stopHoldUntil = 0
+	CFG.AutoStopPhase = "idle"
+	autoStopTargetLatched = false
+	autoStopLastTargetAt = 0
+    autoStopPendingSince = 0
+    autoStopPendingLastSeenAt = 0
+	stopReleaseUntil = 0
+    stopEngaged = false
+    noTargetFrames = 0
+	plantPos = nil
+	stopLockPos = nil
+	if releaseAutoStopBrake then pcall(releaseAutoStopBrake) end
+	if clearForce ~= false then CFG.On.forcestop = false end
+end
+
+refreshAnyFeature = function()
+	anyFeatureOn = CFG.On.custombhop or CFG.On.customspeed or CFG.On.customjump
+		or CFG.On.infjump or CFG.On.autostop or CFG.On.forcestop
+		or CFG.On.nospread or CFG.On.noclip or CFG.On.fallmap
+		or CFG.On.friendly or CFG.On.servervis or CFG.On.minify
+		or CFG.Floor or (CFG.XRay or 0) > 0
+end
+
+local function isStopping()
+	if os.clock() < spawnUnlockUntil then return false end
+	if CFG.On.forcestop then return true end
+	if CFG.On.autostop and (autoStopActive or os.clock() < stopHoldUntil) then return true end
+	return false
+end
+
+-- V52 regression fix: movement suppression callers use wantMoveBlock(),
+-- while the V52 rebuild retained the predicate under the name isStopping().
+-- Keep one canonical predicate so render/input hooks never call nil.
+local function wantMoveBlock()
+	return isStopping()
+end
+
+local MOVE_KEYS = {
+	[Enum.KeyCode.W] = true,
+	[Enum.KeyCode.A] = true,
+	[Enum.KeyCode.S] = true,
+	[Enum.KeyCode.D] = true,
+	[Enum.KeyCode.Up] = true,
+	[Enum.KeyCode.Down] = true,
+	[Enum.KeyCode.Left] = true,
+	[Enum.KeyCode.Right] = true,
+	[Enum.KeyCode.Thumbstick1] = true,
+}
+-- Movement input blocking is installed in independent pieces. A failed hook
+-- must not mark the whole system as installed; missing pieces are retried.
+local MOVE_SINK_ACTION = "PB_AUTOSTOP_MOVE_SINK"
+local MOVE_SINK_PRIORITY = 10000
+local MOVE_INPUTS = {
+	Enum.KeyCode.W, Enum.KeyCode.A, Enum.KeyCode.S, Enum.KeyCode.D,
+	Enum.KeyCode.Up, Enum.KeyCode.Down, Enum.KeyCode.Left, Enum.KeyCode.Right,
+	Enum.KeyCode.Thumbstick1,
+}
+local KEYBOARD_MOVE_KEYS = {
+	[Enum.KeyCode.W] = true, [Enum.KeyCode.A] = true,
+	[Enum.KeyCode.S] = true, [Enum.KeyCode.D] = true,
+	[Enum.KeyCode.Up] = true, [Enum.KeyCode.Down] = true,
+	[Enum.KeyCode.Left] = true, [Enum.KeyCode.Right] = true,
+}
+local KEYBOARD_MOVE_LIST = {
+	Enum.KeyCode.W, Enum.KeyCode.A, Enum.KeyCode.S, Enum.KeyCode.D,
+	Enum.KeyCode.Up, Enum.KeyCode.Down, Enum.KeyCode.Left, Enum.KeyCode.Right,
+}
+local moveSinkBound = false
+local moveHookState = {
+	isKeyDown = false,
+	getKeysPressed = false,
+	humanoidMove = false,
+	playerModule = false,
+	stepTick = false,
+	stepTickAttempt = 0,
+	stepTickFreezeSeen = false,	stepFreezeSeen = false,	stepLastActiveAt = 0,	ddStep = false,	ddStepAttempt = 0,	ddStepCalls = 0,	ddStepHeldCalls = 0,	ddStepLastActiveAt = 0,	dpFreeze = false,	dpFreezeAttempt = 0,	dpFreezeHits = 0,	dpFreezeSeen = false,	dpFreezeLastActiveAt = 0,	fallbackBrakeAt = 0, bhopStopUnwindDelta = Vector3.zero, bhopStopUnwindSteps = 0,
+}
+local moveWrappedMethods = setmetatable({}, { __mode = "k" })
+local moveHookedHumanoids = setmetatable({}, { __mode = "k" })
+local lastMoveHookAttempt = 0
+
+local moveSuppressionActive = false
+local moveSuppressionWasActive = false
+local deferredMoveKeys = {}
+local syntheticKeyUpPending = {}
+local moveOriginalIsKeyDown = nil
+local moveKeyReleaseCount = 0
+local moveVirtualMode = "NO"
+local executorKeyRelease = nil
+local moveVirtualInputManager = nil
+
+pcall(function()
+    executorKeyRelease = ENV.keyrelease or _G.keyrelease
+    if typeof(executorKeyRelease) == "function" then moveVirtualMode = "EX" end
+end)
+pcall(function()
+    local candidate = game:GetService("VirtualInputManager")
+    if candidate and typeof(candidate.SendKeyEvent) == "function" then
+        moveVirtualInputManager = candidate
+        if moveVirtualMode == "NO" then moveVirtualMode = "VIM" end
+    end
+end)
+
+local MOVE_VK = {
+    [Enum.KeyCode.W] = 0x57, [Enum.KeyCode.A] = 0x41,
+    [Enum.KeyCode.S] = 0x53, [Enum.KeyCode.D] = 0x44,
+    [Enum.KeyCode.Up] = 0x26, [Enum.KeyCode.Down] = 0x28,
+    [Enum.KeyCode.Left] = 0x25, [Enum.KeyCode.Right] = 0x27,
+}
+
+local function sendVirtualMoveKeyUp(key)
+    local vk = MOVE_VK[key]
+    local ok, err = false, nil
+    if vk and typeof(executorKeyRelease) == "function" then
+        ok, err = pcall(executorKeyRelease, vk)
+        if ok then moveVirtualMode = "EX"; return true end
+    end
+    if moveVirtualInputManager then
+        ok, err = pcall(function()
+            moveVirtualInputManager:SendKeyEvent(false, key, false, game)
+        end)
+        if ok then moveVirtualMode = "VIM"; return true end
+        moveVirtualInputManager = nil
+    end
+    moveVirtualMode = "NO"
+    return false, tostring(err or "key-release API unavailable")
+end
+
+local function scheduleSyntheticKeyUp(key)
+    if not KEYBOARD_MOVE_KEYS[key] or syntheticKeyUpPending[key] then return false end
+    syntheticKeyUpPending[key] = true
+    local ok = sendVirtualMoveKeyUp(key)
+    if not ok then
+        syntheticKeyUpPending[key] = nil
+        return false
+    end
+    moveKeyReleaseCount += 1
+    task.delay(0.15, function()
+        if syntheticKeyUpPending[key] then syntheticKeyUpPending[key] = nil end
+    end)
+    return true
+end
+
+local function rawMoveKeyDown(key)
+    if typeof(moveOriginalIsKeyDown) == "function" then
+        local ok, value = pcall(moveOriginalIsKeyDown, UIS, key)
+        if ok then return value == true end
+    end
+    local ok, value = pcall(function() return UIS:IsKeyDown(key) end)
+    return ok and value == true
+end
+
+local function syncMoveKeySuppression()
+    local shouldSuppress = wantMoveBlock()
+    moveSuppressionActive = shouldSuppress
+    if shouldSuppress then
+        if not moveSuppressionWasActive then
+            -- Send a single KeyUp at the stop edge so game-side input listeners
+            -- clear their cached WASD state too. Never synthesize KeyDown on exit.
+            for _, key in ipairs(KEYBOARD_MOVE_LIST) do
+                if rawMoveKeyDown(key) then scheduleSyntheticKeyUp(key) end
+            end
+        end
+        moveSuppressionWasActive = true
+    else
+        moveSuppressionWasActive = false
+        for key in pairs(deferredMoveKeys) do deferredMoveKeys[key] = nil end
+        for key in pairs(syntheticKeyUpPending) do syntheticKeyUpPending[key] = nil end
+        if restoreStopCharacter then pcall(restoreStopCharacter) end
+    end
+end
+
+-- Sink movement presses while stopped and deliver key-up events to game listeners.
+-- A single synthetic key-up at stop entry clears game-side cached WASD state; no
+-- synthetic key-down is emitted on exit, avoiding phantom movement.
+local function moveSinkCallback(_, inputState, inputObject)
+    local key = inputObject and inputObject.KeyCode
+    -- Always let KeyUp/Cancel reach game listeners. In particular, synthetic
+    -- KeyUp at the stop edge must clear the game's cached movement-key state.
+    if inputState == Enum.UserInputState.End or inputState == Enum.UserInputState.Cancel then
+        if key ~= nil then deferredMoveKeys[key] = nil end
+        return Enum.ContextActionResult.Pass
+    end
+    if not wantMoveBlock() then return Enum.ContextActionResult.Pass end
+    if KEYBOARD_MOVE_KEYS[key] and inputState == Enum.UserInputState.Begin then
+        deferredMoveKeys[key] = true
+    end
+    return Enum.ContextActionResult.Sink
+end
+
+local function wrapMoveMethods(obj)
+	if typeof(obj) ~= "table" then return false end
+	local names = { "GetMoveVector", "getMoveVector", "GetMoveVector2" }
+	local wrappedAny = false
+	local state = moveWrappedMethods[obj]
+	if not state then
+		state = {}
+		moveWrappedMethods[obj] = state
+	end
+	for _, name in ipairs(names) do
+		if not state[name] then
+			local original
+			original = rawget(obj, name) or obj[name]
+			if typeof(original) == "function" then
+				local ok = pcall(function()
+					obj[name] = function(...)
+						if wantMoveBlock() then return Vector3.zero end
+						return original(...)
+					end
+				end)
+				if ok and typeof(obj[name]) == "function" then
+					state[name] = true
+					wrappedAny = true
+				end
+			end
+		end
+	end
+
+	local active = obj.activeController or obj.ActiveController
+	if typeof(active) == "table" and active ~= obj then
+		local activeState = moveWrappedMethods[active]
+		if not activeState then
+			activeState = {}
+			moveWrappedMethods[active] = activeState
+		end
+		for _, name in ipairs({ "GetMoveVector", "getMoveVector" }) do
+			if not activeState[name] then
+				local original
+				original = rawget(active, name) or active[name]
+				if typeof(original) == "function" then
+					local ok = pcall(function()
+						active[name] = function(...)
+							if wantMoveBlock() then return Vector3.zero end
+							return original(...)
+						end
+					end)
+					if ok and typeof(active[name]) == "function" then
+						activeState[name] = true
+						wrappedAny = true
+					end
+				end
+			end
+		end
+	end
+	return wrappedAny
+end
+
+local function installMoveKeyBlock(force)
+	local now = os.clock()
+	if not force and now - lastMoveHookAttempt < 1 then return end
+	lastMoveHookAttempt = now
+
+	-- High-priority pass-through keeps input state synchronized; output is blocked below.
+	if not moveSinkBound then
+		local ok = pcall(function()
+			CAS:BindActionAtPriority(
+				MOVE_SINK_ACTION,
+				moveSinkCallback,
+				false,
+				MOVE_SINK_PRIORITY,
+				unpack(MOVE_INPUTS)
+			)
+		end)
+		if ok then moveSinkBound = true end
+	end
+
+	local hf = hookfunction or ENV.hookfunction
+	if typeof(hf) == "function" then
+		if not moveHookState.isKeyDown then
+			local original
+			local ok = pcall(function()
+				original = hf(UIS.IsKeyDown, function(self, key)
+					if wantMoveBlock() and MOVE_KEYS[key] then return false end
+					return original(self, key)
+				end)
+			end)
+			if ok and typeof(original) == "function" then
+				moveOriginalIsKeyDown = original
+				moveHookState.isKeyDown = true
+			end
+		end
+
+		if not moveHookState.getKeysPressed then
+			local original
+			local ok = pcall(function()
+				original = hf(UIS.GetKeysPressed, function(self)
+					local keys = original(self)
+					if not wantMoveBlock() or typeof(keys) ~= "table" then return keys end
+					local filtered = {}
+					for i = 1, #keys do
+						local entry = keys[i]
+						if not (entry and MOVE_KEYS[entry.KeyCode]) then
+							filtered[#filtered + 1] = entry
+						end
+					end
+					return filtered
+				end)
+			end)
+			if ok and typeof(original) == "function" then
+				moveHookState.getKeysPressed = true
+			end
+		end
+
+		-- IMPORTANT: Do not hook Humanoid:Move globally. Roblox exposes this as a
+		-- shared engine method; hookfunction on one instance can affect every
+		-- Humanoid using that method on this client. Auto Stop uses the local
+		-- PlayerModule input path and hardLockRoot()'s local-Humanoid fallback.
+
+	end
+
+	-- PlayerModule may not exist when the script first starts. Retry later;
+	-- wrappedMethods prevents wrapping the same function more than once.
+	pcall(function()
+		local scripts = LP:FindFirstChild("PlayerScripts")
+		local playerModule = scripts and (scripts:FindFirstChild("PlayerModule")
+			or scripts:FindFirstChild("PlayerModule", true))
+		if not playerModule then return end
+		local ok, module = pcall(require, playerModule)
+		if not ok or typeof(module) ~= "table" then return end
+		local controls = module
+		if typeof(module.GetControls) == "function" then
+			local okControls, result = pcall(function() return module:GetControls() end)
+			if okControls and typeof(result) == "table" then controls = result end
+		elseif typeof(module.controls) == "table" then
+			controls = module.controls
+		end
+		local wrapped = wrapMoveMethods(controls)
+		if typeof(controls.GetActiveController) == "function" then
+			local okController, controller = pcall(function()
+				return controls:GetActiveController()
+			end)
+			if okController and wrapMoveMethods(controller) then wrapped = true end
+		end
+		if wrapped then moveHookState.playerModule = true end
+	end)
+end
+
+-- Track real key state only. No synthetic key events are generated during Auto Stop.
+ENV.PB_MOVE_BEGIN_CONN = UIS.InputBegan:Connect(function(input)
+	if SESSION ~= ENV.PB_SESSION or not moveSuppressionActive then return end
+	local key = input and input.KeyCode
+	if not KEYBOARD_MOVE_KEYS[key] then return end
+	deferredMoveKeys[key] = true
+end)
+ENV.PB_MOVE_END_CONN = UIS.InputEnded:Connect(function(input)
+    if SESSION ~= ENV.PB_SESSION then return end
+    local key = input and input.KeyCode
+    if not KEYBOARD_MOVE_KEYS[key] then return end
+    deferredMoveKeys[key] = nil
+end)
+
+local function countDeferredMoveKeys()
+	local count = 0
+	for _ in pairs(deferredMoveKeys) do count += 1 end
+	return count
+end
+
+local function needsStepRewrite()
+	if os.clock() < spawnUnlockUntil then return false end
+	return isStopping()
+		or CFG.On.autostop
+		or CFG.On.custombhop or CFG.On.customspeed or CFG.On.customjump
+		or CFG.On.infjump or wantNoclip()
+        or pendingCustomJumpUndo or pendingCustomBhopUndo or pendingCustomSpeedReset
+end
+
+local floorPart = Instance.new("Part")
+floorPart.Name = "PB_FLOOR"
+floorPart.Anchored = true
+floorPart.CanCollide = false
+floorPart.CanQuery = false
+floorPart.CanTouch = false
+floorPart.Transparency = 0.25
+floorPart.CastShadow = false
+floorPart.Color = Color3.fromRGB(40, 120, 70)
+floorPart.Material = Enum.Material.Neon
+floorPart.Size = Vector3.new(4000, 120, 4000)
+floorPart.CFrame = CFrame.new(0, -8000, 0)
+floorPart.Parent = workspace
+
+-- A disabled safety floor must be physically absent, not merely ignored by
+-- the update loop. Otherwise its last CanCollide=true state can trap a respawn.
+local function disableSafetyFloor()
+    if floorPart then
+        floorPart.CanCollide = false
+        floorPart.CanQuery = false
+        floorPart.CanTouch = false
+        floorPart.CFrame = CFrame.new(0, -8000, 0)
+    end
+    floorLockY = nil
+    lastFloorX, lastFloorZ = nil, nil
+end
+
+local function getChar()
+	local chars = workspace:FindFirstChild("Characters")
+	if chars then
+		local c = chars:FindFirstChild(LP.Name)
+		if c then return c end
+	end
+	return LP.Character
+end
+local function getRoot()
+	local char = getChar()
+	if not char then return nil end
+	return char:FindFirstChild("Collide") or char:FindFirstChild("HumanoidRootPart") or char.PrimaryPart
+end
+
+local autoStopBrakeActive = false
+local AUTO_STOP_SOLVER_RATE = 82.0       -- stronger secondary planar braking; primary movement flag is neutralized in dd.u.Step
+local AUTO_STOP_SOLVER_DEADBAND = 0.22
+local autoStopSolverLastAt = 0
+
+releaseAutoStopBrake = function()
+    -- V58 has no external VectorForce actuator. Clear legacy V56 objects from
+    -- the local rig only; the custom s.dr solver is the single braking path.
+    local char = getChar()
+    if char then
+        for _, obj in ipairs(char:GetDescendants()) do
+            if obj.Name == "PB_AutoStopPlanarBrake" or obj.Name == "PB_AutoStopBrakeAttachment" then
+                pcall(function() obj:Destroy() end)
+            end
+        end
+    end
+    autoStopBrakeActive = false
+    autoStopSolverLastAt = 0
+    CFG.AutoStopSpeed = 0
+end
+
+local function updateAutoStopBrake()
+    -- Telemetry only. Do not overwrite solver-output speed with AssemblyLinearVelocity:
+    -- this game advances movement through s.dr.Step and the two values can differ.
+    if not wantMoveBlock() then
+        autoStopBrakeActive = false
+        autoStopSolverLastAt = 0
+        CFG.AutoStopSpeed = 0
+        return
+    end
+    autoStopBrakeActive = moveHookState.solverStopApplied == true
+end
+
+local function getTeamOf(obj)
+	if not obj then return nil end
+	local t
+	pcall(function() t = obj:GetAttribute("Team") end)
+	if t ~= nil and t ~= "" and t ~= "None" then return tostring(t) end
+	local plr = nil
+	pcall(function()
+		plr = obj:IsA("Player") and obj or Players:FindFirstChild(obj.Name)
+	end)
+	if plr then
+		t = plr:GetAttribute("Team")
+		if t ~= nil and t ~= "" and t ~= "None" then return tostring(t) end
+		local team
+		pcall(function() team = plr.Team end)
+		if team then return tostring(team.Name) end
+		local neutral = true
+		pcall(function() neutral = plr.Neutral end)
+		if neutral == false then
+			local color
+			pcall(function() color = plr.TeamColor end)
+			if color then return "TeamColor:" .. tostring(color.Name) end
+		end
+	end
+	return nil
+end
+
+local function isDeadOrProtected(char, cachedHumanoid, cachedPlayer)
+	if not char or not char.Parent then return true end
+	local plr = cachedPlayer or Players:FindFirstChild(char.Name)
+	if plr then
+		if plr:GetAttribute("IsDead") == true or plr:GetAttribute("Protected") == true then return true end
+		local hp = plr:GetAttribute("Health")
+		if typeof(hp) == "number" and hp <= 0 then return true end
+	end
+	if char:GetAttribute("Protected") == true or char:GetAttribute("IsDead") == true then return true end
+	local chp = char:GetAttribute("Health")
+	if typeof(chp) == "number" and chp <= 0 then return true end
+	-- The target cache already searched the model once; do not recursively
+	-- search again on every 20 Hz scan when a game rig has no Humanoid.
+	local hum = cachedHumanoid
+	if hum and (hum.Health <= 0 or hum:GetState() == Enum.HumanoidStateType.Dead) then return true end
+	return false
+end
+
+local function isTeammateChar(char)
+	if not char or char.Name == LP.Name then return true end
+	local myT, ot = getTeamOf(LP), getTeamOf(char)
+	-- Penablox is team-based: fail closed when either side's team is unresolved.
+	-- Auto Stop may target only a player whose team is positively identified
+	-- and differs from the local player's team. Never assume FFA.
+	if myT == nil or ot == nil then return true end
+	return myT == ot
+end
+
+local function rebuildFilter()
+    local list = {}
+    local myChar = getChar()
+    if myChar then list[#list + 1] = myChar end
+    list[#list + 1] = floorPart
+    paramsQ.FilterDescendantsInstances = list
+    paramsSolid.FilterDescendantsInstances = list
+end
+
+-- Cached target-part lookup. Character hierarchy is stable for most of a life;
+-- refresh periodically instead of performing recursive lookups on every 15Hz scan. Weak keys allow removed character models to be collected.
+ENV.PB_TARGET_PART_CACHE = setmetatable({}, { __mode = "k" })
+ENV.PB_GET_TARGET_INFO = function(enemyChar)
+    if not enemyChar or not enemyChar.Parent then return nil end
+    local cache = ENV.PB_TARGET_PART_CACHE
+    local now = os.clock()
+    local info = cache[enemyChar]
+    if info then
+        local age = now - (info.updatedAt or 0)
+        local headOk = info.head and info.head.Parent and info.head:IsDescendantOf(enemyChar)
+        local rootOk = info.root and info.root.Parent and info.root:IsDescendantOf(enemyChar)
+        local humOk = info.humanoid == nil or (info.humanoid.Parent and info.humanoid:IsDescendantOf(enemyChar))
+        local refreshInterval = (headOk and rootOk and humOk) and 0.40 or 0.12
+        if age < refreshInterval then return info end
+    end
+
+    local skin = enemyChar:FindFirstChild("VisualSkin")
+    local head = skin and skin:FindFirstChild("Head")
+    if not (head and head:IsA("BasePart")) then
+        head = enemyChar:FindFirstChild("Head", true)
+    end
+    if not (head and head:IsA("BasePart")) then head = nil end
+
+    local root = enemyChar:FindFirstChild("Collide")
+    if not (root and root:IsA("BasePart")) then root = enemyChar.PrimaryPart end
+    if not (root and root:IsA("BasePart")) then root = enemyChar:FindFirstChild("HumanoidRootPart", true) end
+    if not (root and root:IsA("BasePart")) then root = enemyChar:FindFirstChild("RootPart", true) end
+    if not (root and root:IsA("BasePart")) then root = nil end
+
+    info = {
+        head = head,
+        root = root,
+        humanoid = enemyChar:FindFirstChildWhichIsA("Humanoid", true),
+        player = Players:FindFirstChild(enemyChar.Name),
+        updatedAt = now,
+        team = nil,
+        teamUpdatedAt = 0,
+    }
+    cache[enemyChar] = info
+    return info
+end
+
+-- Estimate visible head area with nine deterministic probes. The slider accepts
+-- every integer 1..100; measured exposure has 9-sample resolution (~11.1%).
+local function getHeadExposurePercent(enemyChar, head, origin, requiredExposure)
+    if not (head and head.Parent and head:IsDescendantOf(enemyChar)) then return 0, false end
+    requiredExposure = math.clamp(tonumber(requiredExposure) or 55, 1, 100)
+    local cf, sz = head.CFrame, head.Size
+    -- Spread the grid toward the outer head area so a narrow exposed edge
+    -- is less likely to fall between the sample points.
+    local rx = cf.RightVector * (sz.X * 0.33)
+    local uy = cf.UpVector * (sz.Y * 0.33)
+    local center = head.Position
+    local function isHeadAccessoryPart(part)
+        if not part or not part:IsA("BasePart") then return false end
+        if not part:IsDescendantOf(enemyChar) then return false end
+        local accessory = part:FindFirstAncestorOfClass("Accessory")
+        if not accessory then return false end
+        local handle = accessory:FindFirstChild("Handle")
+        if not (handle and handle:IsA("BasePart")) then handle = part end
+        -- Only count accessories physically fitted close to this head. A backpack
+        -- or a weapon elsewhere on the rig must not make an occluded head visible.
+        local headRadius = math.max(head.Size.Magnitude * 0.65, 0.75)
+        return (handle.Position - head.Position).Magnitude <= headRadius
+    end
+    local function isVisibleHeadHit(instance)
+        return instance == head
+            or instance:IsDescendantOf(head)
+            or isHeadAccessoryPart(instance)
+    end
+    local function sampleVisible(pos)
+        local to = pos - origin
+        if to.Magnitude < 1e-4 then return false end
+        local hit = workspace:Raycast(origin, to, paramsQ)
+        if hit then
+            return isVisibleHeadHit(hit.Instance)
+        end
+        -- Only pay for the collision-respecting fallback when the chosen
+        -- visual head is non-queryable. Queryable heads never need a second ray.
+        if head.CanQuery == false then
+            local solidHit = workspace:Raycast(origin, to, paramsSolid)
+            if solidHit then
+                return isVisibleHeadHit(solidHit.Instance)
+            end
+            -- No ray hit means no queryable or collidable blocker was found.
+            -- Roblox cannot expose a fully non-queryable/non-collidable wall to
+            -- Raycast; in that edge case the head's own CanQuery=false is the
+            -- only available indication that its visual surface is non-queryable.
+            return true
+        end
+        return false
+    end
+
+    local samples = {
+        center,
+        center + rx, center - rx,
+        center + uy, center - uy,
+        center + rx + uy, center - rx + uy,
+        center + rx - uy, center - rx - uy,
+    }
+    local visible = 0
+    for i = 1, 9 do
+        if sampleVisible(samples[i]) then visible += 1 end
+        local pct = math.floor((visible * 100 / 9) + 0.5)
+        if pct >= requiredExposure then return pct, true end
+        local maxPossible = math.floor(((visible + 9 - i) * 100 / 9) + 0.5)
+        if maxPossible < requiredExposure then return pct, false end
+    end
+    return math.floor((visible * 100 / 9) + 0.5), false
+end
+
+-- Wallbang fallback is intentionally conservative: without the game's exact
+-- weapon penetration table, only one thin, common penetrable material is accepted.
+-- If the discovered client modifier explicitly confirms InfWallbang, any single
+-- collidable blocker can qualify. This never treats thick concrete/metal as safe.
+local WALLBANG_MATERIAL_LIMITS = {
+    [Enum.Material.Glass] = 5.0,
+    [Enum.Material.Wood] = 3.25,
+    [Enum.Material.WoodPlanks] = 3.25,
+    [Enum.Material.Plastic] = 2.5,
+    [Enum.Material.SmoothPlastic] = 2.5,
+    [Enum.Material.Fabric] = 1.5,
+}
+
+local function isPotentialWallbangTarget(origin, targetPos, enemyChar)
+    local to = targetPos - origin
+    local distance = to.Magnitude
+    if distance < 1e-4 or distance > 180 then return false end
+    local hit = workspace:Raycast(origin, to, paramsQ)
+    if not hit or not hit.Instance then return false end
+    if hit.Instance:IsDescendantOf(enemyChar) then return true end
+    local blocker = hit.Instance
+    if not blocker:IsA("BasePart") then return false end
+
+    local infWallbang = false
+    if isAdminModifiersTable(nsAdminModifiers) then
+        infWallbang = rawget(nsAdminModifiers, "InfWallbang") == true
+    end
+    if infWallbang then return true end
+    if blocker.CanCollide ~= true then return false end
+
+    local maxThickness = WALLBANG_MATERIAL_LIMITS[blocker.Material]
+    if not maxThickness then return false end
+    local localDirection = blocker.CFrame:VectorToObjectSpace(to.Unit)
+    local estimatedThickness = math.abs(localDirection.X) * blocker.Size.X
+        + math.abs(localDirection.Y) * blocker.Size.Y
+        + math.abs(localDirection.Z) * blocker.Size.Z
+    return estimatedThickness <= maxThickness
+end
+
+local function getBestAimPart(info, cam, range)
+    -- Target alignment is measured against the actual head, not an arbitrary
+    -- torso/root part. This prevents a centered torso from validating a hidden head.
+    if not (info and info.head and info.head.Parent) then return nil, -1, math.huge end
+    local delta = info.head.Position - cam.CFrame.Position
+    local d2 = delta:Dot(delta)
+    local range2 = range * range
+    if d2 <= 0.5 or d2 > range2 then return nil, -1, math.huge end
+    local dist = math.sqrt(d2)
+    local dot = cam.CFrame.LookVector:Dot(delta / dist)
+    -- Require the head to be genuinely close to the crosshair. The previous
+    -- 0.72/0.78 cone was ~40 degrees wide and engaged far too early on corner peeks.
+    local threshold = dist > 140 and 0.975 or 0.985
+    if dot < threshold then return nil, dot, dist end
+    return info.head, dot, dist
+end
+
+local targetCandidateCursor = 1
+local targetRoster = {}
+local targetRosterFolder = nil
+local targetRosterRefreshAt = 0
+local TARGET_ROSTER_INTERVAL = 0.10 -- refresh candidate roster at 10 Hz; team lookups remain cached
+
+local function refreshTargetRoster(chars)
+    local now = os.clock()
+    if targetRosterFolder == chars and now < targetRosterRefreshAt then return end
+    targetRosterFolder = chars
+    targetRosterRefreshAt = now + TARGET_ROSTER_INTERVAL
+    table.clear(targetRoster)
+
+    local myTeam = getTeamOf(LP)
+    if myTeam == nil then
+        lastHitName = "local-team-unknown"
+        return
+    end
+    for _, char in ipairs(chars:GetChildren()) do
+        if char.Name ~= LP.Name and char.Name ~= "PlantedBomb" then
+            local info = ENV.PB_GET_TARGET_INFO(char)
+            if info and info.head and info.root and info.head.Parent and info.root.Parent then
+                if now - (info.teamUpdatedAt or 0) >= 0.65 then
+                    info.team = getTeamOf(info.player or char)
+                    info.teamUpdatedAt = now
+                end
+                local enemyTeam = info.team
+                if enemyTeam ~= nil and enemyTeam ~= myTeam
+                    and not isDeadOrProtected(char, info.humanoid, info.player) then
+                    targetRoster[#targetRoster + 1] = { info = info, char = char }
+                end
+            end
+        end
+    end
+end
+
+local function hasTargetableEnemy()
+    local chars = workspace:FindFirstChild("Characters")
+    if not chars then lastHitName = "no-characters-folder"; return false end
+    local myRoot = getRoot()
+    if not myRoot then lastHitName = "no-local-root"; return false end
+    local cam = workspace.CurrentCamera
+    if not cam then lastHitName = "no-camera"; return false end
+
+    refreshTargetRoster(chars)
+    if #targetRoster == 0 then
+        if lastHitName ~= "local-team-unknown" then lastHitName = "no-enemy-roster" end
+        return false
+    end
+
+    local eye = cam.CFrame.Position
+    local myPos = myRoot.Position
+    local range = tonumber(CFG.AutoStopRange) or 350
+    local range2 = range * range
+    local candidates = {}
+    local CHECK_LIMIT = 2
+    local targetableInCone = 0
+    targetCandidateCursor = math.max(1, targetCandidateCursor or 1)
+
+    -- Cheap vector/range/angle math runs at 15Hz. Character enumeration,
+    -- team resolution, and part discovery run in the 4Hz roster refresh.
+    for _, entry in ipairs(targetRoster) do
+        local info, char = entry.info, entry.char
+        local root, head = info.root, info.head
+        if char.Parent and root and root.Parent and head and head.Parent
+            and root:IsDescendantOf(char) and head:IsDescendantOf(char) then
+            local offset = root.Position - myPos
+            local d2 = offset:Dot(offset)
+            if d2 > 0.25 and d2 <= range2 then
+                local part, dot, dist = getBestAimPart(info, cam, range)
+                if part then
+                    targetableInCone += 1
+                    candidates[#candidates + 1] = {
+                        info = info, char = char, head = part, dot = dot, dist = dist,
+                    }
+                end
+            end
+        end
+    end
+
+    local requiredExposure = math.clamp(tonumber(CFG.HeadVisiblePct) or 55, 1, 100)
+    if #candidates == 0 then
+        targetCandidateCursor = 1
+        lastHitName = targetableInCone == 0 and "no-head-in-aim-cone" or "no-valid-head"
+        return false
+    end
+
+    -- The best-aligned candidate is always checked first. The remaining two
+    -- raycast budget slots rotate through ALL other candidates, so a hidden
+    -- top candidate cannot starve visible lower-ranked targets.
+    table.sort(candidates, function(a, b)
+        if a.dot ~= b.dot then return a.dot > b.dot end
+        return a.dist < b.dist
+    end)
+    local checkIndices = { 1 }
+    local rotatingCount = math.min(CHECK_LIMIT - 1, #candidates - 1)
+    local rotatingStart = 2
+    if #candidates > 1 then
+        rotatingStart = 2 + ((math.max(2, targetCandidateCursor) - 2) % (#candidates - 1))
+        for offset = 0, rotatingCount - 1 do
+            local index = 2 + ((rotatingStart - 2 + offset) % (#candidates - 1))
+            checkIndices[#checkIndices + 1] = index
+        end
+        targetCandidateCursor = 2 + ((rotatingStart - 2 + rotatingCount) % (#candidates - 1))
+    else
+        targetCandidateCursor = 1
+    end
+
+    local bestExposure = 0
+    for _, index in ipairs(checkIndices) do
+        local candidate = candidates[index]
+        if candidate and candidate.char.Parent and candidate.head.Parent then
+            local exposure, qualified = getHeadExposurePercent(candidate.char, candidate.head, eye, requiredExposure)
+            if exposure > bestExposure then bestExposure = exposure end
+            if qualified then
+                lastHitName = string.format("head-pass-%d%%", requiredExposure)
+                targetCandidateCursor = (#candidates > 1 and (index >= #candidates and 2 or index + 1)) or 1
+                return true
+            end
+            -- Only the best-aligned candidate may use the thin-cover fallback.
+            -- This allows a deliberate wallbang peek without stopping for every
+            -- enemy elsewhere in the broad player roster.
+            if index == 1 and candidate.dot >= 0.985
+                and isPotentialWallbangTarget(eye, candidate.head.Position, candidate.char) then
+                lastHitName = "wallbang-ready"
+                targetCandidateCursor = (#candidates > 1 and 2) or 1
+                return true
+            end
+        end
+    end
+    lastHitName = string.format("head-occluded-%d%%", bestExposure)
+    return false
+end
+
+local AUTO_STOP_SCAN_INTERVAL = 0.016 -- ~60 Hz target acquisition for fast corner-peeks
+local AUTO_STOP_TARGET_STICKY = 0.045 -- brief LOS flicker only; avoid carrying a stale corner-peek lock
+local function hasTargetableEnemyCached()
+	local now = os.clock()
+	if now >= visNextScanAt then
+		visNextScanAt = now + AUTO_STOP_SCAN_INTERVAL
+		visResult = hasTargetableEnemy()
+		if visResult then
+			visLastPositiveAt = now
+		elseif visLastPositiveAt > 0 and now - visLastPositiveAt <= AUTO_STOP_TARGET_STICKY then
+			return true
+		end
+	end
+	return visResult or (visLastPositiveAt > 0 and now - visLastPositiveAt <= AUTO_STOP_TARGET_STICKY)
+end
+
+local SKIP_MAT = {
+	[Enum.Material.Glass] = true,
+	[Enum.Material.Neon] = true,
+	[Enum.Material.ForceField] = true,
+}
+local function paintPart(p, t)
+	if xrayOrig[p] == nil then xrayOrig[p] = p.LocalTransparencyModifier end
+	p.LocalTransparencyModifier = t
+end
+local function rebuildXRayCache()
+	xrayParts = {}
+	local root = getRoot()
+	local cam = workspace.CurrentCamera
+	lastXRayPos = (root and root.Position) or (cam and cam.CFrame.Position) or Vector3.zero
+	local chars = workspace:FindFirstChild("Characters")
+	local myChar = getChar()
+	local r2 = 150 * 150
+	local origin = lastXRayPos
+	for _, d in ipairs(workspace:GetDescendants()) do
+		if d:IsA("BasePart") and d.Name ~= "PB_FLOOR" and d.Transparency <= 0.02
+			and not SKIP_MAT[d.Material] and d.Size.Magnitude >= 2 then
+			if chars and d:IsDescendantOf(chars) then
+			elseif myChar and d:IsDescendantOf(myChar) then
+			else
+				local p = d.Position
+				local dx, dy, dz = p.X - origin.X, p.Y - origin.Y, p.Z - origin.Z
+				if dx * dx + dy * dy + dz * dz <= r2 then
+					xrayParts[#xrayParts + 1] = d
+				end
+			end
+		end
+	end
+end
+applyXRay = function()
+	local t = math.clamp((CFG.XRay or 0) / 100, 0, 1)
+	if t <= 0 then
+		xrayApplying = false
+		local list = xrayOrig
+		xrayOrig, xrayParts, lastXRayPos = {}, {}, nil
+		task.spawn(function()
+			local n = 0
+			for p, o in pairs(list) do
+				if typeof(p) == "Instance" and p.Parent then
+					pcall(function() p.LocalTransparencyModifier = (typeof(o) == "number") and o or 0 end)
+				end
+				n += 1
+				if n % 500 == 0 then task.wait() end
+			end
+		end)
+		return
+	end
+	if xrayApplying then return end
+	xrayApplying = true
+	task.spawn(function()
+		pcall(function()
+			rebuildXRayCache()
+			local keep = {}
+			local n = 0
+			for i = 1, #xrayParts do
+				if (CFG.XRay or 0) <= 0 then return end
+				local p = xrayParts[i]
+				if p and p.Parent then paintPart(p, t); keep[p] = true end
+				n += 1
+				if n % 400 == 0 then task.wait() end
+			end
+			for p in pairs(xrayOrig) do
+				if not keep[p] then
+					local o = xrayOrig[p]
+					if typeof(p) == "Instance" and p.Parent then
+						pcall(function() p.LocalTransparencyModifier = (typeof(o) == "number") and o or 0 end)
+					end
+					xrayOrig[p] = nil
+				end
+			end
+		end)
+		xrayApplying = false
+	end)
+end
+local function maybeRefreshXRay()
+	if (CFG.XRay or 0) <= 0 or xrayApplying then return end
+	local now = os.clock()
+	if now - lastXRayMoveCheck < 0.4 then return end
+	lastXRayMoveCheck = now
+	local root = getRoot()
+	local pos = root and root.Position
+	if not pos then return end
+	if not lastXRayPos or (pos - lastXRayPos).Magnitude > 20 then applyXRay() end
+end
+
+local function boostVel(vel, onGround)
+	-- Suppress the custom boost while stopping, but never replace the solver's
+	-- current physical velocity with an abrupt zero vector.
+	if isStopping() or os.clock() < stopReleaseUntil then
+		return vel
+	end
+	if typeof(vel) ~= "Vector3" or onGround == true or CFG.On.custombhop ~= true then return vel end
+	local cap = CFG.BhopSpeed
+	if typeof(cap) ~= "number" or cap < 1 then return vel end
+	local flat = xz(vel)
+	if flat.Magnitude > 0.35 then
+		local n = flat.Unit * cap
+		return Vector3.new(n.X, vel.Y, n.Z)
+	end
+	local cam = workspace.CurrentCamera
+	local look = cam and xz(cam.CFrame.LookVector) or Vector3.new(0, 0, -1)
+	if look.Magnitude < 0.05 then look = Vector3.new(0, 0, -1) else look = look.Unit end
+	local right = cam and xz(cam.CFrame.RightVector) or Vector3.new(1, 0, 0)
+	if right.Magnitude > 0.05 then right = right.Unit end
+	local dir = Vector3.zero
+	local function down(k) return UIS:IsKeyDown(k) end
+	if down(Enum.KeyCode.W) then dir += look end
+	if down(Enum.KeyCode.S) then dir -= look end
+	if down(Enum.KeyCode.A) then dir -= right end
+	if down(Enum.KeyCode.D) then dir += right end
+	if dir.Magnitude < 0.05 then return vel end
+	dir = dir.Unit * cap
+	return Vector3.new(dir.X, vel.Y, dir.Z)
+end
+
+local function findDrModule()
+	local se = RS:FindFirstChild("SharedEngine")
+	if not se then return nil end
+	local ev = se:FindFirstChild("ev")
+	if not ev then return nil end
+	local s = ev:FindFirstChild("s")
+	if not s then return nil end
+	local dr = s:FindFirstChild("dr")
+	if dr and dr:IsA("ModuleScript") then return dr end
+	return nil
+end
+
+-- Auto Stop has one target latch and one input-neutralization path.
+-- It deliberately does not snap CFrame/AssemblyLinearVelocity: abrupt local
+-- teleports are likely to be corrected by the server and can invalidate a shot.
+local AUTO_STOP_TAIL = 0.035
+-- AS_Reaction is release grace after losing a target.
+-- AS_Delay is the user-adjustable wait before the first stop engagement.
+local AUTO_STOP_MIN_LOSS_GRACE = 0.010
+
+local function getAutoStopReleaseGrace()
+    return math.clamp(tonumber(CFG.AS_Reaction) or 0.110,
+        AUTO_STOP_MIN_LOSS_GRACE, 0.50)
+end
+
+local function getAutoStopReactionDelay()
+    return math.clamp(tonumber(CFG.AS_Delay) or 0.000, 0, 0.50)
+end
+
+local function engageAutoStopNow()
+    local now = os.clock()
+    autoStopPendingSince = 0
+    autoStopPendingLastSeenAt = 0
+    autoStopActive = true
+    autoStopTargetLatched = true
+    autoStopLastTargetAt = now
+    stopHoldUntil = now + getAutoStopReleaseGrace()
+    stopReleaseUntil = 0
+    stopEngaged = true
+    CFG.AutoStopPhase = "tracking"
+    local root = getRoot()
+    local velocity = Vector3.zero
+    if root then pcall(function() velocity = root.AssemblyLinearVelocity end) end
+    -- Telemetry only; no direct velocity/position snap.
+    CFG.AutoStopSpeed = Vector3.new(velocity.X, 0, velocity.Z).Magnitude
+end
+
+local function updateAutoStopTargetState(sawTarget)
+    local now = os.clock()
+    if sawTarget then
+        -- Start the reaction timer on the first valid observation. Keep a short
+        -- acquisition grace so one missed scan does not restart the configured delay.
+        autoStopPendingLastSeenAt = now
+        if not autoStopActive then
+            if autoStopPendingSince <= 0 then
+                autoStopPendingSince = now
+                -- A previous stop tail must not bypass the newly configured
+                -- reaction delay on a fresh acquisition.
+                stopHoldUntil = 0
+                stopReleaseUntil = 0
+                stopEngaged = false
+            end
+            local reactionDelay = getAutoStopReactionDelay()
+            if (now - autoStopPendingSince) < reactionDelay then
+                CFG.AutoStopPhase = "reaction-delay"
+                return
+            end
+        end
+        -- Do not use a low-speed threshold to release the stop. Doing so causes
+        -- the stop to disengage the instant velocity reaches zero, then re-engage
+        -- when the held movement key accelerates again (the old run-in-place loop).
+        engageAutoStopNow()
+        return
+    end
+
+    if not autoStopActive and autoStopPendingSince > 0 then
+        if (now - (autoStopPendingLastSeenAt or 0)) <= AUTO_STOP_ACQUIRE_GRACE then
+            CFG.AutoStopPhase = "reaction-delay"
+            return
+        end
+        autoStopPendingSince = 0
+        autoStopPendingLastSeenAt = 0
+        CFG.AutoStopPhase = "idle"
+    end
+
+    local timeSinceTarget = now - (autoStopLastTargetAt or 0)
+    if autoStopActive and timeSinceTarget <= getAutoStopReleaseGrace() then
+        CFG.AutoStopPhase = "release-grace"
+        return
+    end
+
+    if autoStopActive then
+        autoStopActive = false
+        autoStopTargetLatched = false
+        stopEngaged = false
+        stopHoldUntil = now + AUTO_STOP_TAIL
+        stopReleaseUntil = now + AUTO_STOP_TAIL
+        CFG.AutoStopPhase = "tail"
+    elseif now >= stopHoldUntil then
+        stopHoldUntil = 0
+        autoStopTargetLatched = false
+        CFG.AutoStopPhase = "idle"
+    end
+end
+
+-- Target acquisition feeds the local input suppressor. No shared movement
+-- module is rewritten because the known Step signatures do not identify the
+-- LocalPlayer model with enough certainty.
+local function refreshAutoStopFromCachedTarget()
+	if CFG.On.autostop and not CFG.On.forcestop and os.clock() >= spawnUnlockUntil then
+		updateAutoStopTargetState(hasTargetableEnemyCached())
+	end
+end
+
+-- dd.u.Step is the game's movement-command serialization boundary. The earlier
+-- module dump identified arg2 as the moving flag and arg3 as movement direction.
+-- Neutralizing both here clears the game's own movement state, not just local input.
+local function installDDMoveInputHook()
+    if moveHookState.ddStep then return true end
+    local now = os.clock()
+    if now - (moveHookState.ddStepAttempt or 0) < 1 then return false end
+    moveHookState.ddStepAttempt = now
+
+    local hf = hookfunction or ENV.hookfunction
+    if typeof(hf) ~= "function" then return false end
+    local se = RS:FindFirstChild("SharedEngine")
+    local ev = se and se:FindFirstChild("ev")
+    local dd = ev and ev:FindFirstChild("dd")
+    local mod = dd and dd:FindFirstChild("u")
+    if not (mod and mod:IsA("ModuleScript")) then return false end
+
+    local okApi, api = pcall(require, mod)
+    if not okApi or typeof(api) ~= "table" then return false end
+    local target = rawget(api, "Step")
+    if typeof(target) ~= "function" then return false end
+
+    local original
+    local okHook = pcall(function()
+        original = hf(target, function(...)
+            if SESSION ~= ENV.PB_SESSION then return original(...) end
+            if CFG.On.autostop and not CFG.On.forcestop and os.clock() >= spawnUnlockUntil then
+                refreshAutoStopFromCachedTarget()
+            end
+            if not wantMoveBlock() then return original(...) end
+
+            local n = select("#", ...)
+            if n < 3 then return original(...) end
+            local args = { ... }
+            if typeof(args[2]) ~= "boolean" or typeof(args[3]) ~= "number" then
+                return original(...)
+            end
+            if args[2] == true then moveHookState.ddStepHeldCalls += 1 end
+            args[2] = false
+            args[3] = 0
+            moveHookState.ddStepCalls += 1
+            moveHookState.ddStepLastActiveAt = os.clock()
+            return original(unpack(args, 1, n))
+        end)
+    end)
+    if okHook and typeof(original) == "function" then
+        moveHookState.ddStep = true
+    end
+    return moveHookState.ddStep
+end
+
+local function installStepHook()
+    pcall(installDDMoveInputHook)
+    -- Hook the local s.dr solver path; remote calls are filtered by position scope.
+	if hooked then return true end
+	local now = os.clock()
+	if now - lastInstallAttempt < 3 then return false end
+	lastInstallAttempt = now
+	local hf = hookfunction or ENV.hookfunction
+	if typeof(hf) ~= "function" then status = "no hookfunction"; return false end
+	local mod = findDrModule()
+	if not mod then status = "no s.dr"; return false end
+	local ok, api = pcall(require, mod)
+	if not ok or typeof(api) ~= "table" then status = "require fail"; return false end
+	local step = rawget(api, "Step")
+	if typeof(step) ~= "function" then status = "no Step"; return false end
+
+	oldStep = hf(step, function(...)
+		if SESSION ~= ENV.PB_SESSION then
+            -- Never call `step` here: it is the hooked target and can recurse.
+			return oldStep(...)
+		end
+        -- Update target state at the movement/weapon simulation boundary to avoid one-frame lag.
+        if CFG.On.autostop and not CFG.On.forcestop and os.clock() >= spawnUnlockUntil then
+            refreshAutoStopFromCachedTarget()
+        end
+		if not needsStepRewrite() then
+            -- Do not carry a partially staged Bhop correction through a period
+            -- when every movement feature is disabled.
+            moveHookState.bhopStopUnwindDelta = Vector3.zero
+            moveHookState.bhopStopUnwindSteps = 0
+			plantPos = nil
+			stopEngaged = false
+			local rets = { oldStep(...) }
+			if #rets >= 3 and typeof(rets[3]) == "boolean" then
+				prevOnGround = rets[3]
+				if rets[3] then jumpArmed = true end
+			end
+			return unpack(rets, 1, #rets)
+		end
+
+		local n = select("#", ...)
+		local args = { ... }
+        -- s.dr.Step is a shared ModuleScript function. Only alter calls whose
+        -- predicted position matches the local player's own collision root.
+        -- This prevents accidental effects on remote character simulations.
+        local localRootForStep = getRoot()
+        local localStepCall = false
+        if localRootForStep and typeof(args[1]) == "Vector3" then
+            local okScope, scopeDistance = pcall(function()
+                return (args[1] - localRootForStep.Position).Magnitude
+            end)
+            localStepCall = okScope and scopeDistance <= 18
+        end
+        if not localStepCall then
+            moveHookState.solverScopeMisses = (moveHookState.solverScopeMisses or 0) + 1
+            return oldStep(...)
+        end
+		-- same-tick engage from cached LOS (RenderStep updates cache fast)
+		local stopNow = wantMoveBlock()
+        local stopStepDt = 1 / 60
+        if stopNow then
+            local nowStep = os.clock()
+            if autoStopSolverLastAt > 0 then
+                stopStepDt = math.clamp(nowStep - autoStopSolverLastAt, 1 / 240, 1 / 20)
+            end
+            autoStopSolverLastAt = nowStep
+            moveHookState.stepLastActiveAt = nowStep
+        else
+            autoStopSolverLastAt = 0
+            moveHookState.solverStopApplied = false
+        end
+		local fall = CFG.On.fallmap == true
+
+        if n >= 16 then
+            if pendingCustomSpeedReset then
+                args[16] = 1
+                pendingCustomSpeedReset = false
+            elseif wantNoclip() or (stopNow and CFG.On.customspeed) then
+                -- Noclip Speed is a separate multiplier for standalone Noclip.
+                -- Fall Under Map keeps the native multiplier so falling is not cancelled.
+                if CFG.On.noclip and not CFG.On.fallmap and not stopNow then
+                    args[16] = math.clamp(tonumber(CFG.NoclipSpeed) or 1.0, 0.1, 100)
+                else
+                    args[16] = 1
+                end
+            elseif CFG.On.customspeed then
+                local w = CFG.WalkSpeed
+                if typeof(w) == "number" then
+                    args[16] = (w <= 0) and 0 or (w / BASE_WALK)
+                end
+            end
+        end
+
+		if not stopNow and CFG.On.infjump then
+			jumpArmed = true
+			if isJumpDown() and n >= 12 then
+				args[12] = true
+			end
+		end
+
+        if stopNow then
+            -- Local input is already suppressed by CAS/PlayerModule. Leave native
+            -- solver flags and predicted position untouched; damp only its output.
+            moveHookState.stepLastActiveAt = os.clock()
+        else
+            stopLockPos = nil
+        end
+		if not stopNow and fall and typeof(args[2]) == "Vector3" then
+			local v = args[2]
+			local holdAtSafetyFloor = false
+			if floorLockY ~= nil and typeof(args[1]) == "Vector3" then
+				local halfY = math.max(localRootForStep.Size.Y * 0.5, 2)
+				local safeCenterY = floorLockY + 60 + halfY + 0.15
+				holdAtSafetyFloor = args[1].Y <= safeCenterY + 3
+			end
+			if holdAtSafetyFloor then
+				-- Once Fall Under Map reaches the lower Mirage safety platform,
+				-- stop forcing downward motion but keep full horizontal control so
+				-- the player can run around on the underside of the map.
+				args[2] = Vector3.new(v.X, 0, v.Z)
+			elseif v.Y > -90 then
+				args[2] = Vector3.new(v.X * 0.35, -110, v.Z * 0.35)
+			end
+		end
+
+		local rets = { oldStep(unpack(args, 1, n)) }
+		hookHits += 1
+
+        -- Undo the last custom movement deltas exactly once after a feature is
+        -- switched OFF.  This prevents the previous boosted value being carried
+        -- into another movement tick while allowing native movement to resume.
+        if typeof(rets[2]) == "Vector3" then
+            if stopNow then
+                -- Do not subtract a stale Bhop delta from the new solver result.
+                -- The exponential brake below damps the complete planar output once.
+                customBhopBoostDelta = Vector3.zero
+                moveHookState.bhopStopUnwindDelta = Vector3.zero
+                moveHookState.bhopStopUnwindSteps = 0
+            elseif moveHookState.bhopStopUnwindSteps > 0 then
+                -- If the target disappears before the unwind finishes, preserve
+                -- the remaining movement rather than carrying a stale correction
+                -- into a later, unrelated movement step.
+                moveHookState.bhopStopUnwindDelta = Vector3.zero
+                moveHookState.bhopStopUnwindSteps = 0
+            end
+            if not stopNow and pendingCustomJumpUndo then
+                if rets[3] ~= true and customJumpBoostDeltaY ~= 0 then
+                    rets[2] = Vector3.new(rets[2].X, rets[2].Y - customJumpBoostDeltaY, rets[2].Z)
+                end
+                pendingCustomJumpUndo = false
+                customJumpBoostDeltaY = 0
+                jumpBoosted = false
+            end
+            if pendingCustomBhopUndo and not stopNow then
+                if rets[3] ~= true and customBhopBoostDelta.Magnitude > 0 then
+                    rets[2] = Vector3.new(rets[2].X - customBhopBoostDelta.X, rets[2].Y,
+                        rets[2].Z - customBhopBoostDelta.Z)
+                end
+                pendingCustomBhopUndo = false
+                customBhopBoostDelta = Vector3.zero
+            elseif stopNow then
+                pendingCustomBhopUndo = false
+            end
+        end
+
+        if stopNow then
+            stopEngaged = true
+            stopZeroCount += 1
+            if #rets >= 3 and typeof(rets[3]) == "boolean" then
+                prevOnGround = rets[3]
+                if rets[3] then jumpArmed = true end
+            end
+
+            -- Apply one smooth exponential brake to the LOCAL solver's returned
+            -- velocity. Preserve vertical velocity and the solver's position
+            -- result; never pin CFrame or write AssemblyLinearVelocity.
+            if typeof(rets[2]) == "Vector3" then
+                local outVel = rets[2]
+                local planarOut = Vector3.new(outVel.X, 0, outVel.Z)
+                local damping = math.exp(-AUTO_STOP_SOLVER_RATE * stopStepDt)
+                planarOut *= damping
+                if planarOut.Magnitude <= AUTO_STOP_SOLVER_DEADBAND then
+                    planarOut = Vector3.zero
+                end
+                rets[2] = Vector3.new(planarOut.X, outVel.Y, planarOut.Z)
+                CFG.AutoStopSpeed = planarOut.Magnitude
+                liveSpd = planarOut.Magnitude
+                moveHookState.solverStopApplied = true
+                moveHookState.solverDampFactor = damping
+            else
+                moveHookState.solverStopApplied = false
+                CFG.AutoStopSpeed = 0
+                liveSpd = 0
+            end
+            autoStopBrakeActive = moveHookState.solverStopApplied == true
+            return unpack(rets, 1, #rets)
+        end
+
+		plantPos = nil
+		stopLockPos = nil
+		stopEngaged = false
+        moveHookState.solverStopApplied = false
+        moveHookState.solverDampFactor = 1
+        autoStopBrakeActive = false
+        autoStopSolverLastAt = 0
+		if #rets >= 2 and typeof(rets[2]) == "Vector3" then
+			local preVel = args[2]
+			local jy = CFG.JumpPower or BASE_JUMP
+			local onGroundNow = rets[3] == true
+			local space = isJumpDown()
+			local leftGround = prevOnGround and not onGroundNow
+			local dy = 0
+			if typeof(preVel) == "Vector3" then
+				dy = rets[2].Y - preVel.Y
+			end
+
+
+			-- infinite jump
+			if CFG.On.infjump == true and not onGroundNow and space then
+				if rets[2].Y < jy * 0.35 then
+					rets[2] = Vector3.new(rets[2].X, jy * 0.85, rets[2].Z)
+				end
+			end
+
+			if fall then
+				local v = rets[2]
+				local atFallMapBarrier = false
+				local halfY = 2
+				if localRootForStep and localRootForStep:IsA("BasePart") then
+					halfY = math.max(localRootForStep.Size.Y * 0.5, 2)
+				end
+				local safeCenterY = floorLockY and (floorLockY + 60 + halfY + 0.15) or nil
+				if safeCenterY then
+					if typeof(args[1]) == "Vector3" and args[1].Y <= safeCenterY + 2.5 then
+						atFallMapBarrier = true
+					end
+					if typeof(rets[1]) == "Vector3" and rets[1].Y <= safeCenterY + 2.5 then
+						atFallMapBarrier = true
+					end
+				end
+				if atFallMapBarrier then
+					-- Treat the invisible lower Mirage platform as the floor: retain
+					-- normal X/Z movement and stop the forced fall at its top surface.
+					if typeof(rets[1]) == "Vector3" and safeCenterY then
+						rets[1] = Vector3.new(rets[1].X, safeCenterY, rets[1].Z)
+					end
+					rets[2] = Vector3.new(v.X, 0, v.Z)
+					if typeof(rets[3]) == "boolean" then rets[3] = true end
+				else
+					rets[2] = Vector3.new(v.X * 0.4, math.min(v.Y, -95), v.Z * 0.4)
+					if typeof(rets[3]) == "boolean" then rets[3] = false end
+					if typeof(rets[1]) == "Vector3" then
+						rets[1] = rets[1] - Vector3.new(0, 2.2, 0)
+					end
+				end
+			else
+				-- horizontal bhop first (keeps Y). Remember the last injected delta
+                -- so the OFF transition can remove it on the next physics tick.
+                local beforeBhop = rets[2]
+				rets[2] = boostVel(rets[2], onGroundNow)
+                if CFG.On.custombhop == true and not onGroundNow then
+                    customBhopBoostDelta = xz(rets[2] - beforeBhop)
+                elseif onGroundNow then
+                    customBhopBoostDelta = Vector3.zero
+                end
+				if CFG.On.noclip and not CFG.On.fallmap then
+					if typeof(rets[3]) == "boolean" then rets[3] = true end
+				end
+			end
+
+			-- Apply Jump Power on the frame you actually leave the ground while holding jump.
+			-- Do not boost while still grounded: the ground eats it, then the real hop stays vanilla.
+			-- Do not boost a ledge drop if jump is not held.
+			if CFG.On.customjump == true and CFG.On.infjump ~= true and not fall then
+				if onGroundNow then
+					jumpBoosted = false
+                    customJumpBoostDeltaY = 0
+				end
+				if isJumpDown() and not jumpBoosted and leftGround then
+                    local nativeJumpY = rets[2].Y
+					rets[2] = Vector3.new(rets[2].X, jy, rets[2].Z)
+                    customJumpBoostDeltaY = jy - nativeJumpY
+					jumpBoosted = true
+				end
+			end
+
+			-- Anti Map Fall: clamp the LOCAL solver's predicted root position to the
+			-- safety plane. Use the actual collision-root half-height instead of a
+			-- fixed +3/+4 offset, which could leave small rigs below the platform.
+			if (CFG.Floor == true or CFG.On.fallmap == true) and floorLockY ~= nil and typeof(rets[1]) == "Vector3" then
+				local top = floorLockY + 60
+				local halfY = 2
+				if localRootForStep and localRootForStep:IsA("BasePart") then
+					halfY = math.max(localRootForStep.Size.Y * 0.5, 2)
+				end
+				local safeCenterY = top + halfY + 0.15
+				if rets[1].Y < safeCenterY then
+					rets[1] = Vector3.new(rets[1].X, safeCenterY, rets[1].Z)
+					if typeof(rets[2]) == "Vector3" and rets[2].Y < 0 then
+						rets[2] = Vector3.new(rets[2].X, 0, rets[2].Z)
+					end
+					if typeof(rets[3]) == "boolean" and not fall then
+						rets[3] = true
+					end
+				end
+			end
+
+			prevOnGround = (rets[3] == true)
+			-- re-arm only after the hop lock, and only on the ground.
+			-- re-arming the same frame (old code) + held jump = fly.
+			if onGroundNow and os.clock() >= (jumpLockUntil or 0) then
+				jumpArmed = true
+			end
+			liveSpd = xz(rets[2]).Magnitude
+		end
+
+		return unpack(rets, 1, #rets)
+	end)
+	hooked = true
+	return true
+end
+
+local function forceWriteNoclip()
+	pcall(function() LP:SetAttribute("AdminNoclip", wantNoclip()) end)
+end
+local function queueAttr(obj, name, val)
+	if not obj then return end
+	if name == "AdminNoclip" then
+		pcall(function() obj:SetAttribute(name, val) end)
+		return
+	end
+	local ok, cur = pcall(obj.GetAttribute, obj, name)
+	if ok and cur == val then return end
+	for i = 1, #attrQueue do
+		local it = attrQueue[i]
+		if it.obj == obj and it.name == name then it.val = val; return end
+	end
+	attrQueue[#attrQueue + 1] = { obj = obj, name = name, val = val }
+end
+local function flushAttrQueue()
+	if #attrQueue == 0 then return end
+	local now = os.clock()
+	if now - attrQueueLast < 0.15 then return end
+	attrQueueLast = now
+	local item = table.remove(attrQueue, 1)
+	pcall(function() item.obj:SetAttribute(item.name, item.val) end)
+end
+local function writeFlags(force)
+	if not force and not flagsDirty and os.clock() - lastWriteFlags < 0.5 then
+		if wantNoclip() and os.clock() - lastNoclipWrite > 0.5 then
+			forceWriteNoclip(); lastNoclipWrite = os.clock()
+		end
+		return
+	end
+	flagsDirty = false
+	lastWriteFlags = os.clock()
+	forceWriteNoclip()
+	lastNoclipWrite = os.clock()
+	queueAttr(LP, "FriendlyFire", CFG.On.friendly == true)
+	queueAttr(LP, "ServerVisualizers", CFG.On.servervis == true)
+	queueAttr(LP, "AdminMinify", CFG.On.minify == true)
+end
+
+local function floorTopY()
+	if floorLockY == nil then return nil end
+	return floorLockY + 60
+end
+
+-- Find the nearest real, collidable map surface below the player. The old
+-- implementation always put the safety plane exactly CFG.Drop studs below
+-- the player; with the default 90 this often placed it underneath the map.
+-- Clamp that offset to the map surface so Fall Under Map cannot bypass the
+-- safety plane just by disabling the character's normal collisions.
+local function resolveSafeFloorTop(pos, root)
+	local drop = math.max(tonumber(CFG.Drop) or 90, 25)
+	local desiredTop = pos.Y - drop
+	local halfY = 2
+	if root and root:IsA("BasePart") then
+		halfY = math.max(root.Size.Y * 0.5, 2)
+	end
+	local origin = pos + Vector3.new(0, halfY + 2, 0)
+	local downHit, upHit
+	pcall(function()
+		downHit = workspace:Raycast(origin, Vector3.new(0, -4096, 0), paramsSolid)
+	end)
+	pcall(function()
+		upHit = workspace:Raycast(pos, Vector3.new(0, 4096, 0), paramsSolid)
+	end)
+	-- If the player is already under the map, the underside above them can
+	-- be much closer than another floor far below. Prefer that nearby ceiling
+	-- only when it is clearly closer; on normal ground the downward surface wins.
+	local underMap = upHit and (not downHit or (upHit.Position - pos).Magnitude + 12 < (downHit.Position - origin).Magnitude)
+	if underMap then
+		desiredTop = upHit.Position.Y - math.max(halfY + 5, 8)
+	elseif downHit then
+		-- Keep the emergency plane just below the actual map surface, unless
+		-- the configured drop already puts it safely above that surface.
+		desiredTop = math.max(desiredTop, downHit.Position.Y - 0.5)
+	end
+	return desiredTop
+end
+
+-- Mirage Fall Under Map support: resolve the lower, collidable safety
+-- platform below the map instead of locking the PB safety plane to the map's
+-- walkable surface. The game map surface is the first ray hit; the invisible
+-- barrier below it is normally the next distinct collidable hit (~20 studs).
+local function raycastBelowIgnoring(instance, origin, distance)
+	local rp = RaycastParams.new()
+	rp.FilterType = Enum.RaycastFilterType.Exclude
+	rp.IgnoreWater = true
+	pcall(function() rp.RespectCanCollide = true end)
+	local list = {}
+	local existing = paramsSolid.FilterDescendantsInstances
+	for i = 1, #existing do list[#list + 1] = existing[i] end
+	if instance then list[#list + 1] = instance end
+	rp.FilterDescendantsInstances = list
+	return workspace:Raycast(origin, Vector3.new(0, -distance, 0), rp)
+end
+
+local function resolveFallMapBarrierTop(pos, root)
+	local halfY = 2
+	if root and root:IsA("BasePart") then
+		halfY = math.max(root.Size.Y * 0.5, 2)
+	end
+	local origin = pos + Vector3.new(0, halfY + 2, 0)
+	local downHit, upHit
+	pcall(function()
+		downHit = workspace:Raycast(origin, Vector3.new(0, -4096, 0), paramsSolid)
+	end)
+	pcall(function()
+		upHit = workspace:Raycast(pos, Vector3.new(0, 4096, 0), paramsSolid)
+	end)
+	if downHit then
+		-- When enabling the feature from underneath the map, the first lower
+		-- hit is already the invisible barrier. Do not skip it and accidentally
+		-- target some deeper floor beneath the barrier.
+		if upHit then
+			local roofGap = upHit.Position.Y - downHit.Position.Y
+			local upDistance = (upHit.Position - pos).Magnitude
+			local downDistance = (origin - downHit.Position).Magnitude
+			if roofGap >= 4 and roofGap <= 100 and upDistance <= downDistance + 3 then
+				return downHit.Position.Y + 0.45
+			end
+		end
+		local secondHit
+		pcall(function()
+			secondHit = raycastBelowIgnoring(downHit.Instance,
+				downHit.Position - Vector3.new(0, 0.15, 0), 4096)
+		end)
+		if secondHit then
+			local gap = downHit.Position.Y - secondHit.Position.Y
+			-- Prefer a distinct lower platform close to the map's underside.
+			-- The Mirage barrier is roughly 20 studs below the map; the wider
+			-- range tolerates map height/mesh differences without grabbing deep void.
+			if gap >= 4 and gap <= 100 then
+				return secondHit.Position.Y + 0.45
+			end
+		end
+		-- If already underneath the map, the first hit below the character is
+		-- the safety barrier itself. Keep the PB plane just above that surface.
+		if upHit then
+			local roofGap = upHit.Position.Y - downHit.Position.Y
+			if roofGap >= 4 and roofGap <= 100 then
+				return downHit.Position.Y + 0.45
+			end
+		end
+	end
+	-- If the lower platform is not queryable in this place/version, preserve
+	-- the existing safety-floor fallback rather than guessing a world Y value.
+	return resolveSafeFloorTop(pos, root)
+end
+
+local function clampRootToFloor()
+	if not (CFG.Floor == true or CFG.On.fallmap == true) then return end
+	if floorLockY == nil then return end
+	local root = getRoot()
+	if not (root and root:IsA("BasePart")) then return end
+	local pos = root.Position
+	local top = floorLockY + 60
+	local halfY = math.max(root.Size.Y * 0.5, 2)
+	local fixedY = top + halfY + 0.15
+	if pos.Y < fixedY - 0.5 then
+		pcall(function()
+			root.CFrame = CFrame.new(pos.X, fixedY, pos.Z) * (root.CFrame - root.CFrame.Position)
+			local v = root.AssemblyLinearVelocity
+			if v.Y < 0 then
+				root.AssemblyLinearVelocity = Vector3.new(v.X, 0, v.Z)
+			end
+		end)
+	end
+end
+
+local function updateFloor()
+	local need = CFG.Floor == true or CFG.On.fallmap == true
+	floorPart.CanCollide = need
+	floorPart.CanQuery = need
+	if not need then
+        -- Always force it off, even if floorLockY was already cleared.
+        -- The old branch only disabled it when floorLockY ~= nil, which could
+        -- leave a stale collidable part after toggling the last feature OFF.
+        disableSafetyFloor()
+		return
+	end
+	local root = getRoot()
+	if not (root and root:IsA("BasePart")) then return end
+	local pos = root.Position
+
+	-- Lock the vertical plane once. It follows X/Z but never follows the fall.
+	if floorLockY == nil then
+		local safeTop
+		if CFG.On.fallmap == true then
+			safeTop = resolveFallMapBarrierTop(pos, root)
+		else
+			safeTop = resolveSafeFloorTop(pos, root)
+		end
+		floorLockY = safeTop - 60
+		lastFloorX, lastFloorZ = nil, nil
+	end
+
+	-- Keep the large safety plane centered under the local collision root.
+	floorPart.Size = Vector3.new(8000, 120, 8000)
+	floorPart.CFrame = CFrame.new(pos.X, floorLockY, pos.Z)
+	lastFloorX, lastFloorZ = pos.X, pos.Z
+
+	-- The plane is a secondary backup; direct local rescue is authoritative
+	-- because this game's noclip/custom solver can ignore CanCollide.
+	clampRootToFloor()
+end
+
+
+local moveClearHumanoids = 0
+local moveClearCalls = 0
+local stopBrakeCalls = 0
+local stopBrakeWrites = 0
+
+restoreStopCharacter = function()
+    -- V35 avoids conflicting writes to duplicated Humanoids and assembly velocities, so there is
+    -- nothing to restore. This remains as a compatibility cleanup entry point.
+    moveClearHumanoids = 0
+end
+
+local function hardLockRoot()
+    if not wantMoveBlock() then
+        moveClearHumanoids = 0
+        return
+    end
+
+    local now = os.clock()
+    -- The command hook only suppresses the outgoing movement flag; it is not
+    -- a physical brake. Keep the local Humanoid move request neutral as well.
+    -- RenderStep is the sole caller; rate-limit fallback work to 30 Hz.
+    if now - (moveHookState.fallbackBrakeAt or 0) < (1 / 30) then return end
+    moveHookState.fallbackBrakeAt = now
+    stopBrakeCalls += 1
+    moveClearHumanoids = 0
+    local model = getChar()
+    if not model then return end
+
+    local hum = model:FindFirstChildWhichIsA("Humanoid", true)
+    if hum then
+        local ok = pcall(function() hum:Move(Vector3.zero, false) end)
+        if ok then
+            moveClearHumanoids = 1
+            stopBrakeWrites += 1
+        end
+    end
+
+    -- No AssemblyLinearVelocity or CFrame writes here. If the native movement
+    -- boundary is unavailable, clear only the Humanoid's requested move vector.
+    moveClearCalls += 1
+end
+
+-- V58 safety: do not hook shared movement-speed functions.
+-- It has no caller/character identity in this script, so returning zero can
+-- affect movement animation/state for every model rendered by the client.
+local moveSpoofDone = true
+local moveSpoofAttemptAt = 0
+local moveSpoofMethods = {}
+local function installMoveSpoof()
+    return false
+end
+
+local function tickLive()
+	if not hooked then installStepHook() end
+	local stopTag = "as-off"
+	if CFG.On.forcestop then stopTag = "FORCE"
+	elseif autoStopActive or os.clock() < stopHoldUntil then stopTag = "STOP"
+	elseif CFG.On.autostop then stopTag = "as-ready" end
+	local extra = ""
+	if stopEngaged then extra ..= " LOCK" end
+	if CFG.On.fallmap then extra ..= " FALL" elseif CFG.Floor then extra ..= " FLOOR" end
+	if not needsStepRewrite() then extra ..= " passthru" end
+	local nsState = nsControllerIsCurrent() and (wantClientNoSpread() and "ON" or "CACHED")
+		or (wantClientNoSpread() and "SCAN" or "OFF")
+	status = string.format("AS=%s spd=%.2f scope=%s damp=%.3f brake=%s dd=%s/%d keyup=%s:%d cas=%s key=%s/%s pm=%s mv=%d clr=%d fallback=%d/%d hits=%d steps=%d hit=%s scopeMiss=%d LOCAL %s%s r=%.2f delay=%.2f NS=%s",
+        CFG.AutoStopPhase, CFG.AutoStopSpeed,
+        moveHookState.solverStopApplied and "LOCAL" or "--",
+        moveHookState.solverDampFactor or 1,
+        autoStopBrakeActive and "SOLVER" or "off",
+        moveHookState.ddStep and "ON" or "off", moveHookState.ddStepCalls or 0,
+        moveVirtualMode, moveKeyReleaseCount,
+        moveSinkBound and "SINK" or "-",
+        moveHookState.isKeyDown and "Y" or "-",
+        moveHookState.getKeysPressed and "Y" or "-",
+        moveHookState.playerModule and "Y" or "-",
+        moveClearHumanoids, moveClearCalls, stopBrakeCalls, stopBrakeWrites,
+        hookHits, stopZeroCount, lastHitName,
+        moveHookState.solverScopeMisses or 0, stopTag, extra,
+        CFG.AS_Reaction or 0, CFG.AS_Delay or 0, nsState)
+    status ..= string.format(" bhopUnwind=%d", moveHookState.bhopStopUnwindSteps)
+    status ..= string.format(" JUMP=%s BHOP=%s SPEED=%s undoJ=%s undoB=%s undoS=%s",
+        CFG.On.customjump and "ON" or "off",
+        CFG.On.custombhop and "ON" or "off",
+        CFG.On.customspeed and "ON" or "off",
+        pendingCustomJumpUndo and "yes" or "no",
+        pendingCustomBhopUndo and "yes" or "no",
+        pendingCustomSpeedReset and "yes" or "no")
+end
+
+-- Keep GUI state and the large builder off the crowded main chunk.
+-- Luau limits a function/chunk to 200 local registers.
+ENV.PB_GUI = nil
+ENV.PB_BUILD_GUI = function()
+	ENV.PB_GUI = Instance.new("ScreenGui")
+ENV.PB_GUI.Name = "PB_BHOP"
+ENV.PB_GUI.ResetOnSpawn = false
+ENV.PB_GUI.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ENV.PB_GUI.IgnoreGuiInset = true
+ENV.PB_GUI.DisplayOrder = 10000
+ENV.PB_GUI.Enabled = true
+-- PlayerGui is the reliable path on touch clients; CoreGui is only a fallback.
+local playerGui = LP:FindFirstChildOfClass("PlayerGui")
+if not playerGui then
+    pcall(function() playerGui = LP:WaitForChild("PlayerGui", 5) end)
+end
+if playerGui then
+    local oldGui = playerGui:FindFirstChild("PB_BHOP")
+    if oldGui then pcall(function() oldGui:Destroy() end) end
+    ENV.PB_GUI.Parent = playerGui
+else
+    pcall(function() ENV.PB_GUI.Parent = CoreGui end)
+end
+if not ENV.PB_GUI.Parent then
+    warn("[PB V64] ScreenGui could not be parented to PlayerGui/CoreGui")
+    return
+end
+
+local UI_W = IS_MOBILE and 720 or 820
+local UI_H = IS_MOBILE and 500 or 540
+local ROW_H = IS_MOBILE and 34 or 31
+
+-- Dragging is delegated to Roblox UIDragDetector (native mouse/touch tracking).
+-- Script code applies only the detector's screen-space delta to root UDim2 offsets.
+local TXT = IS_MOBILE and 14 or 14
+local TITLE_H = 52
+
+-- Neutral liquid-glass palettes: no pink/white default and readable contrast.
+local THEMES = {
+	obsidian = {
+		-- True obsidian base with champagne-bronze glass reflections.
+		bg = Color3.fromRGB(8, 10, 14), bg2 = Color3.fromRGB(36, 32, 28),
+		row = Color3.fromRGB(34, 35, 39), rowOff = Color3.fromRGB(43, 45, 49),
+		on = Color3.fromRGB(214, 183, 137), onSoft = Color3.fromRGB(110, 82, 52),
+		accent = Color3.fromRGB(255, 228, 190), text = Color3.fromRGB(255, 253, 248),
+		muted = Color3.fromRGB(224, 216, 203), gold = Color3.fromRGB(250, 209, 155),
+		g0 = Color3.fromRGB(51, 40, 29), g1 = Color3.fromRGB(2, 3, 6),
+		title0 = Color3.fromRGB(75, 55, 37), title1 = Color3.fromRGB(10, 12, 16),
+	},
+	lime = {
+		-- Deep olive glass with crisp chartreuse highlights.
+		bg = Color3.fromRGB(10, 15, 7), bg2 = Color3.fromRGB(34, 47, 22),
+		row = Color3.fromRGB(35, 46, 28), rowOff = Color3.fromRGB(43, 56, 34),
+		on = Color3.fromRGB(164, 213, 82), onSoft = Color3.fromRGB(83, 112, 43),
+		accent = Color3.fromRGB(216, 255, 143), text = Color3.fromRGB(247, 255, 232),
+		muted = Color3.fromRGB(213, 232, 185), gold = Color3.fromRGB(205, 239, 133),
+		g0 = Color3.fromRGB(58, 83, 30), g1 = Color3.fromRGB(3, 6, 2),
+		title0 = Color3.fromRGB(77, 107, 38), title1 = Color3.fromRGB(11, 17, 7),
+	},
+	pearl = {
+		bg = Color3.fromRGB(29, 32, 36), bg2 = Color3.fromRGB(110, 108, 101),
+		row = Color3.fromRGB(65, 68, 69), rowOff = Color3.fromRGB(76, 78, 78),
+		on = Color3.fromRGB(218, 211, 195), onSoft = Color3.fromRGB(132, 129, 120),
+		accent = Color3.fromRGB(247, 239, 222), text = Color3.fromRGB(255, 253, 247),
+		muted = Color3.fromRGB(231, 226, 214), gold = Color3.fromRGB(239, 221, 184),
+		g0 = Color3.fromRGB(126, 123, 113), g1 = Color3.fromRGB(17, 21, 25),
+		title0 = Color3.fromRGB(144, 141, 130), title1 = Color3.fromRGB(39, 43, 46),
+	},
+	graphite = {
+		bg = Color3.fromRGB(18, 23, 28), bg2 = Color3.fromRGB(77, 94, 99),
+		row = Color3.fromRGB(53, 63, 67), rowOff = Color3.fromRGB(64, 74, 78),
+		on = Color3.fromRGB(180, 203, 205), onSoft = Color3.fromRGB(87, 116, 122),
+		accent = Color3.fromRGB(218, 238, 239), text = Color3.fromRGB(250, 253, 251),
+		muted = Color3.fromRGB(207, 225, 226), gold = Color3.fromRGB(226, 220, 195),
+		g0 = Color3.fromRGB(88, 114, 120), g1 = Color3.fromRGB(10, 15, 19),
+		title0 = Color3.fromRGB(88, 123, 129), title1 = Color3.fromRGB(27, 36, 41),
+	},
+	stone = {
+		bg = Color3.fromRGB(30, 26, 24), bg2 = Color3.fromRGB(112, 82, 57),
+		row = Color3.fromRGB(65, 56, 49), rowOff = Color3.fromRGB(77, 65, 55),
+		on = Color3.fromRGB(211, 174, 129), onSoft = Color3.fromRGB(133, 96, 63),
+		accent = Color3.fromRGB(248, 219, 180), text = Color3.fromRGB(255, 250, 241),
+		muted = Color3.fromRGB(230, 211, 188), gold = Color3.fromRGB(246, 205, 151),
+		g0 = Color3.fromRGB(137, 99, 67), g1 = Color3.fromRGB(16, 14, 13),
+		title0 = Color3.fromRGB(154, 111, 73), title1 = Color3.fromRGB(39, 30, 25),
+	},
+}
+local themeName = "obsidian"
+local GLASS_MAIN_OPACITY = 0.45
+local GLASS_PANEL_OPACITY = 0.48
+local COL = {}
+for k, v in pairs(THEMES[themeName]) do COL[k] = v end
+
+local function addCorner(p, r)
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, r or 8)
+	c.Parent = p
+	return c
+end
+local function addGrad(p, c0, c1, rot)
+	local g = Instance.new("UIGradient")
+	g.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, c0),
+		ColorSequenceKeypoint.new(1, c1),
+	})
+	g.Rotation = rot or 90
+	g.Parent = p
+	return g
+end
+local function addStroke(p, color, th)
+	local st = Instance.new("UIStroke")
+	st.Color = color or COL.accent
+	st.Thickness = th or 1
+	st.Transparency = 0.5
+	st.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	st.Parent = p
+	return st
+end
+local function addLayeredShadow(host, w, h)
+	for i, transparency in ipairs({ 0.925, 0.955, 0.978 }) do
+		local sh = Instance.new("Frame")
+		sh.Name = "Shadow" .. i
+		local pad = 6 + i * 5
+		sh.Size = UDim2.fromOffset(w + pad, h + pad)
+		sh.Position = UDim2.fromOffset(-pad * 0.38, 4 + i * 2.5)
+		sh.BackgroundColor3 = Color3.fromRGB(8, 10, 13)
+		sh.BackgroundTransparency = transparency
+		sh.BorderSizePixel = 0
+		sh.ZIndex = 1
+		sh.Parent = host
+		addCorner(sh, 24)
+	end
+end
+local function addGloss(parent, heightScale)
+	local gloss = Instance.new("Frame")
+	gloss.Name = "Gloss"
+	gloss.Size = UDim2.new(1, 0, heightScale or 0.34, 0)
+	gloss.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	gloss.BackgroundTransparency = 0.86
+	gloss.BorderSizePixel = 0
+	gloss.ZIndex = (parent.ZIndex or 1) + 1
+	gloss.Active = false
+	gloss.Parent = parent
+	addCorner(gloss, 20)
+	local gg = addGrad(gloss, Color3.fromRGB(255, 255, 255), Color3.fromRGB(255, 255, 255), 90)
+	gg.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.42),
+		NumberSequenceKeypoint.new(0.55, 0.84),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	return gloss
+end
+
+local function bindGlassButtonMotion(button, baseTransparency)
+    if not button or button:GetAttribute("PB_GlassMotionBound") then return end
+    button:SetAttribute("PB_GlassMotionBound", true)
+    button.AutoButtonColor = false
+    local scale = Instance.new("UIScale")
+    scale.Name = "GlassPressScale"
+    scale.Scale = 1
+    scale.Parent = button
+    local stroke = button:FindFirstChildOfClass("UIStroke")
+    local activeTween
+    local pressed = false
+    local function animate(down, hovered)
+        if activeTween then activeTween:Cancel() end
+        local targetScale = down and 0.965 or (hovered and 1.012 or 1)
+        activeTween = TweenService:Create(scale,
+            TweenInfo.new(down and 0.075 or 0.15, Enum.EasingStyle.Quart,
+                down and Enum.EasingDirection.Out or Enum.EasingDirection.Out),
+            { Scale = targetScale }
+        )
+        activeTween:Play()
+        if stroke then
+            local st = TweenService:Create(stroke,
+                TweenInfo.new(0.14, Enum.EasingStyle.Sine, Enum.EasingDirection.Out),
+                { Transparency = down and 0.08 or (hovered and 0.16 or 0.40) }
+            )
+            st:Play()
+        end
+        if button:IsA("TextButton") then
+            local targetTransparency = down and 0.08 or (hovered and 0.20 or baseTransparency or 0.34)
+            TweenService:Create(button,
+                TweenInfo.new(0.14, Enum.EasingStyle.Sine, Enum.EasingDirection.Out),
+                { BackgroundTransparency = targetTransparency }
+            ):Play()
+        end
+    end
+    button.MouseButton1Down:Connect(function()
+        pressed = true
+        animate(true, true)
+    end)
+    button.MouseButton1Up:Connect(function()
+        pressed = false
+        animate(false, true)
+    end)
+    button.MouseEnter:Connect(function()
+        if not pressed then animate(false, true) end
+    end)
+    button.MouseLeave:Connect(function()
+        pressed = false
+        animate(false, false)
+    end)
+end
+
+
+local shell = Instance.new("Frame")
+shell.Name = "Shell"
+shell.Size = UDim2.fromOffset(UI_W + 20, UI_H + 20)
+shell.AnchorPoint = Vector2.new(0.5, 0.5)
+shell.Position = UDim2.fromScale(0.5, 0.5)
+shell.BackgroundTransparency = 1
+shell.BorderSizePixel = 0
+shell.Parent = ENV.PB_GUI
+local responsiveScale = Instance.new("UIScale")
+responsiveScale.Name = "ResponsiveScale"
+responsiveScale.Parent = shell
+local viewportConn
+local bubbleViewportConn
+local function updateResponsiveScale()
+    local camera = workspace.CurrentCamera
+    local viewport = camera and camera.ViewportSize or Vector2.new(1280, 720)
+    local availableW = math.max(240, viewport.X - (IS_MOBILE and 18 or 36))
+    local availableH = math.max(220, viewport.Y - (IS_MOBILE and 48 or 36))
+    local fit = math.min(availableW / (UI_W + 20), availableH / (UI_H + 20), 1)
+    responsiveScale.Scale = math.max(0.36, fit)
+end
+updateResponsiveScale()
+local function bindViewportCamera()
+    if viewportConn then pcall(function() viewportConn:Disconnect() end); viewportConn = nil end
+    ENV.PB_UI_VIEWPORT_CONN = nil
+    local camera = workspace.CurrentCamera
+    if camera then
+        viewportConn = camera:GetPropertyChangedSignal("ViewportSize"):Connect(updateResponsiveScale)
+        ENV.PB_UI_VIEWPORT_CONN = viewportConn
+    end
+    updateResponsiveScale()
+end
+bindViewportCamera()
+addLayeredShadow(shell, UI_W, UI_H)
+
+local main = Instance.new("Frame")
+main.Name = "Main"
+main.Size = UDim2.fromOffset(UI_W, UI_H)
+main.Position = UDim2.fromOffset(10, 6)
+main.BackgroundColor3 = COL.bg
+main.BackgroundTransparency = GLASS_MAIN_OPACITY
+main.BorderSizePixel = 0
+main.Active = true
+main.ClipsDescendants = true
+main.ZIndex = 2
+main.Parent = shell
+local uiMotionScale = Instance.new("UIScale")
+uiMotionScale.Name = "GlassMotionScale"
+uiMotionScale.Scale = 1
+uiMotionScale.Parent = main
+addCorner(main, 24)
+local mainGrad = addGrad(main, COL.g0, COL.g1, 135)
+mainGrad.Transparency = NumberSequence.new({
+	NumberSequenceKeypoint.new(0, 0.38),
+	NumberSequenceKeypoint.new(0.48, 0.52),
+	NumberSequenceKeypoint.new(1, 0.66),
+})
+addStroke(main, Color3.fromRGB(255, 236, 204), 1.25)
+local mainStroke = main:FindFirstChildOfClass("UIStroke")
+if mainStroke then
+	mainStroke.Color = COL.accent
+	mainStroke.Transparency = 0.12
+	mainStroke.Thickness = 1.1
+end
+
+-- Liquid-glass engraving layer: topographic contours, faceted diagrams, instrument ticks,
+-- circuit traces and floating dust. Decorations stay behind the functional panels.
+local innerGlassRim = Instance.new("Frame")
+innerGlassRim.Name = "InnerGlassRim"
+innerGlassRim.Size = UDim2.new(1, -6, 1, -6)
+innerGlassRim.Position = UDim2.fromOffset(3, 3)
+innerGlassRim.BackgroundTransparency = 1
+innerGlassRim.BorderSizePixel = 0
+innerGlassRim.ZIndex = 3
+innerGlassRim.Active = false
+innerGlassRim.Parent = main
+addCorner(innerGlassRim, 21)
+local innerRimStroke = Instance.new("UIStroke")
+innerRimStroke.Color = COL.accent
+innerRimStroke.Thickness = 0.7
+innerRimStroke.Transparency = 0.54
+innerRimStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+innerRimStroke.Parent = innerGlassRim
+
+local patternA = COL.accent
+local patternB = COL.gold
+local patternRoot = Instance.new("Frame")
+patternRoot.Name = "GlassPattern"
+patternRoot.Size = UDim2.fromScale(1, 1)
+patternRoot.BackgroundTransparency = 1
+patternRoot.BorderSizePixel = 0
+patternRoot.ZIndex = 3
+patternRoot.Active = false
+patternRoot.Parent = main
+
+local function addPatternLine(name, x1, y1, x2, y2, color, transparency, thickness)
+    local dx, dy = x2 - x1, y2 - y1
+    local length = math.sqrt(dx * dx + dy * dy)
+    local line = Instance.new("Frame")
+    line.Name = name
+    line.AnchorPoint = Vector2.new(0.5, 0.5)
+    line.Size = UDim2.fromOffset(length, thickness or 1)
+    line.Position = UDim2.fromOffset((x1 + x2) * 0.5, (y1 + y2) * 0.5)
+    line.Rotation = math.deg(math.atan2(dy, dx))
+    line.BackgroundColor3 = color
+    line.BackgroundTransparency = transparency or 0
+    line.BorderSizePixel = 0
+    line.ZIndex = 3
+    line.Active = false
+    line.Parent = patternRoot
+    return line
+end
+
+local function addPatternRing(name, x, y, diameter, color, transparency, thickness)
+    local ring = Instance.new("Frame")
+    ring.Name = name
+    ring.Size = UDim2.fromOffset(diameter, diameter)
+    ring.Position = UDim2.fromOffset(x, y)
+    ring.BackgroundTransparency = 1
+    ring.BorderSizePixel = 0
+    ring.ZIndex = 3
+    ring.Active = false
+    ring.Parent = patternRoot
+    addCorner(ring, math.floor(diameter / 2))
+    local stroke = Instance.new("UIStroke")
+    stroke.Color = color
+    stroke.Thickness = thickness or 1
+    stroke.Transparency = transparency
+    stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+    stroke.Parent = ring
+    return stroke
+end
+
+local function addPatternDiamond(name, x, y, size, color, transparency)
+    local diamond = Instance.new("Frame")
+    diamond.Name = name
+    diamond.AnchorPoint = Vector2.new(0.5, 0.5)
+    diamond.Size = UDim2.fromOffset(size, size)
+    diamond.Position = UDim2.fromOffset(x, y)
+    diamond.Rotation = 45
+    diamond.BackgroundColor3 = color
+    diamond.BackgroundTransparency = transparency or 0
+    diamond.BorderSizePixel = 0
+    diamond.ZIndex = 3
+    diamond.Active = false
+    diamond.Parent = patternRoot
+    addCorner(diamond, 2)
+    return diamond
+end
+
+local function addDotCluster(name, x, y, rows, columns, spacing, color, transparency)
+    local dots = {}
+    local dotSize = 2.5
+    for row = 0, rows - 1 do
+        for column = 0, columns - 1 do
+            local dot = Instance.new("Frame")
+            dot.Name = name .. "_" .. row .. "_" .. column
+            dot.Size = UDim2.fromOffset(dotSize, dotSize)
+            dot.Position = UDim2.fromOffset(
+                x + column * spacing,
+                y + row * spacing
+            )
+            dot.BackgroundColor3 = color
+            dot.BackgroundTransparency = transparency or 0
+            dot.BorderSizePixel = 0
+            dot.ZIndex = 3
+            dot.Active = false
+            dot.Parent = patternRoot
+            addCorner(dot, 2)
+            dots[#dots + 1] = dot
+        end
+    end
+    return dots
+end
+
+local orbitStrokes = {}
+local contourAccents = {}
+local animatedDiamonds = {}
+
+-- Dense, fine topographic contours. The loops are separated into corner islands
+-- so the pattern reads as intentional glass engraving rather than tangled scribbles.
+local function addContourLoop(name, cx, cy, rx, ry, color, transparency, phase, segments)
+    local result = {}
+    local count = segments or 26
+    local previous
+    for step = 0, count do
+        local angle = (step / count) * math.pi * 2
+        local ripple = 1 + 0.035 * math.sin(angle * 3 + (phase or 0))
+                    + 0.018 * math.cos(angle * 5 + (phase or 0) * 0.7)
+        local point = Vector2.new(
+            cx + math.cos(angle) * rx * ripple,
+            cy + math.sin(angle) * ry * ripple
+        )
+        if previous then
+            local line = addPatternLine(name .. "_" .. step,
+                previous.X, previous.Y, point.X, point.Y,
+                color, transparency, 0.9)
+            result[#result + 1] = line
+        end
+        previous = point
+    end
+    if #result > 0 then
+        contourAccents[#contourAccents + 1] = result[math.floor(#result * 0.32) + 1]
+        contourAccents[#contourAccents + 1] = result[math.floor(#result * 0.76) + 1]
+    end
+    return result
+end
+
+local function addHexFrame(name, cx, cy, radius, color, transparency)
+    local pts = {}
+    for i = 0, 5 do
+        local a = math.rad(30 + i * 60)
+        pts[#pts + 1] = Vector2.new(cx + math.cos(a) * radius, cy + math.sin(a) * radius)
+    end
+    local lines = {}
+    for i = 1, 6 do
+        local a, b = pts[i], pts[(i % 6) + 1]
+        lines[#lines + 1] = addPatternLine(name .. "_Edge" .. i,
+            a.X, a.Y, b.X, b.Y, color, transparency, 1.05)
+    end
+    for i = 1, 3 do
+        local a, b = pts[i], pts[i + 3]
+        lines[#lines + 1] = addPatternLine(name .. "_Spoke" .. i,
+            a.X, a.Y, b.X, b.Y, color, math.min(0.96, transparency + 0.12), 0.8)
+    end
+    return lines
+end
+
+local function addRadialTicks(name, cx, cy, innerRadius, outerRadius, count, color, transparency)
+    for i = 0, count - 1 do
+        local a = (i / count) * math.pi * 2
+        local r2 = outerRadius - ((i % 3 == 0) and 0 or 5)
+        local x1, y1 = cx + math.cos(a) * innerRadius, cy + math.sin(a) * innerRadius
+        local x2, y2 = cx + math.cos(a) * r2, cy + math.sin(a) * r2
+        addPatternLine(name .. "_" .. i, x1, y1, x2, y2,
+            color, transparency + ((i % 2 == 0) and 0 or 0.08), 0.9)
+    end
+end
+
+-- Upper-left: layered topographic map + a fine radial instrument ring.
+for i = 1, 5 do
+    addContourLoop("TopoNorthWest_" .. i, 98, 134,
+        30 + i * 13, 18 + i * 8, patternA, 0.78 + i * 0.025, i * 0.7, 28)
+end
+orbitStrokes[#orbitStrokes + 1] = addPatternRing("NorthWestInstrumentRing",
+    34, 72, 76, patternB, 0.68, 1.0)
+addRadialTicks("NorthWestTicks", 72, 110, 53, 65, 16, patternB, 0.70)
+
+-- Upper-right: a faceted hex / molecule diagram with detached satellite nodes.
+addHexFrame("HexPrismNorth", UI_W - 100, 118, 45, patternB, 0.68)
+addHexFrame("HexPrismNorthInner", UI_W - 100, 118, 23, patternA, 0.76)
+for i, pnt in ipairs({
+    { UI_W - 154, 80 }, { UI_W - 47, 80 },
+    { UI_W - 154, 156 }, { UI_W - 47, 156 }
+}) do
+    local node = Instance.new("Frame")
+    node.Name = "PrismSatellite" .. i
+    node.Size = UDim2.fromOffset(5, 5)
+    node.Position = UDim2.fromOffset(pnt[1] - 2.5, pnt[2] - 2.5)
+    node.BackgroundColor3 = patternB
+    node.BackgroundTransparency = 0.34
+    node.BorderSizePixel = 0
+    node.ZIndex = 3
+    node.Active = false
+    node.Parent = patternRoot
+    addCorner(node, 5)
+end
+
+-- Lower-right: broad flowing contour lines, like etched topographic glass.
+for i = 1, 5 do
+    addContourLoop("TopoSouthEast_" .. i, UI_W - 72, UI_H - 83,
+        34 + i * 15, 20 + i * 10, patternA, 0.80 + i * 0.022, i * 0.9, 30)
+end
+orbitStrokes[#orbitStrokes + 1] = addPatternRing("SouthEastHalo",
+    UI_W - 148, UI_H - 146, 104, patternB, 0.70, 1.0)
+addRadialTicks("SouthEastTicks", UI_W - 96, UI_H - 94, 58, 72, 20, patternB, 0.74)
+
+-- Lower-left: connected circuit paths and a second faceted element.
+local circuit = {
+    { 24, UI_H - 106 }, { 24, UI_H - 66 }, { 66, UI_H - 66 },
+    { 66, UI_H - 30 }, { 112, UI_H - 30 }, { 112, UI_H - 73 },
+    { 154, UI_H - 73 }, { 154, UI_H - 48 }, { 194, UI_H - 48 }
+}
+for i = 1, #circuit - 1 do
+    local a, b = circuit[i], circuit[i + 1]
+    local line = addPatternLine("CircuitTrace" .. i,
+        a[1], a[2], b[1], b[2], patternA, 0.66, 1.15)
+    if i == 2 or i == 5 or i == 7 then contourAccents[#contourAccents + 1] = line end
+end
+for i, point in ipairs({ circuit[1], circuit[3], circuit[5], circuit[7], circuit[9] }) do
+    local node = Instance.new("Frame")
+    node.Name = "CircuitNode" .. i
+    node.Size = UDim2.fromOffset(i % 2 == 0 and 6 or 4, i % 2 == 0 and 6 or 4)
+    node.Position = UDim2.fromOffset(point[1] - 2, point[2] - 2)
+    node.BackgroundColor3 = patternB
+    node.BackgroundTransparency = 0.30
+    node.BorderSizePixel = 0
+    node.ZIndex = 3
+    node.Active = false
+    node.Parent = patternRoot
+    addCorner(node, 5)
+end
+addHexFrame("HexPrismSouth", 202, UI_H - 119, 26, patternB, 0.76)
+
+-- Center spine: a few precise guide marks make the space between the two panels intentional.
+for i = 0, 6 do
+    local y = 112 + i * 46
+    local x = UI_W * 0.5
+    addPatternLine("CenterSpineLeft" .. i, x - 7, y, x - 2, y, patternB, 0.63, 1.1)
+    addPatternLine("CenterSpineRight" .. i, x + 2, y, x + 7, y, patternA, 0.72, 1.1)
+end
+
+-- Three separated dot matrices, used as texture rather than a single tiny patch.
+addDotCluster("GlassDotsNorthWest", 28, 206, 4, 7, 10, patternB, 0.70)
+addDotCluster("GlassDotsNorthEast", UI_W - 105, 206, 4, 7, 10, patternA, 0.74)
+addDotCluster("GlassDotsSouthCenter", UI_W * 0.5 - 24, UI_H - 34, 3, 5, 9, patternB, 0.76)
+
+-- A handful of glass facets with animated tilt, spaced away from one another.
+local diamondA = addPatternDiamond("GlassDiamondNorth", UI_W - 185, 72, 16, patternB, 0.42)
+local diamondB = addPatternDiamond("GlassDiamondMid", 250, UI_H - 58, 12, patternA, 0.50)
+local diamondC = addPatternDiamond("GlassDiamondLower", UI_W - 240, UI_H - 45, 19, patternB, 0.48)
+animatedDiamonds = { diamondA, diamondB, diamondC }
+
+local lightBloom = Instance.new("Frame")
+lightBloom.Name = "LiquidBloom"
+lightBloom.Size = UDim2.new(0.92, 0, 0.68, 0)
+lightBloom.Position = UDim2.fromOffset(-30, -35)
+lightBloom.BackgroundColor3 = patternA
+lightBloom.BackgroundTransparency = 0.88
+lightBloom.BorderSizePixel = 0
+lightBloom.ZIndex = 3
+lightBloom.Active = false
+lightBloom.Parent = patternRoot
+addCorner(lightBloom, 80)
+local bloomGradient = addGrad(lightBloom, patternA, patternB, 22)
+bloomGradient.Transparency = NumberSequence.new({
+    NumberSequenceKeypoint.new(0, 0.72),
+    NumberSequenceKeypoint.new(0.42, 0.90),
+    NumberSequenceKeypoint.new(1, 1),
+})
+
+local glassSweep = Instance.new("Frame")
+glassSweep.Name = "GlassReflection"
+glassSweep.Size = UDim2.fromOffset(190, UI_H + 120)
+glassSweep.Position = UDim2.fromOffset(145, -45)
+glassSweep.Rotation = 18
+glassSweep.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+glassSweep.BackgroundTransparency = 0.89
+glassSweep.BorderSizePixel = 0
+glassSweep.ZIndex = 3
+glassSweep.Active = false
+glassSweep.Parent = patternRoot
+local sweepGradient = addGrad(glassSweep, Color3.fromRGB(255, 255, 255), Color3.fromRGB(255, 255, 255), 0)
+sweepGradient.Transparency = NumberSequence.new({
+    NumberSequenceKeypoint.new(0, 1),
+    NumberSequenceKeypoint.new(0.35, 0.68),
+    NumberSequenceKeypoint.new(0.50, 0.34),
+    NumberSequenceKeypoint.new(0.65, 0.68),
+    NumberSequenceKeypoint.new(1, 1),
+})
+local sweepTween = TweenService:Create(sweepGradient,
+    TweenInfo.new(10, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
+    { Offset = Vector2.new(0.72, 0) }
+)
+sweepTween:Play()
+
+local titleBar = Instance.new("Frame")
+titleBar.Name = "TitleBar"
+titleBar.Size = UDim2.new(1, 0, 0, TITLE_H)
+titleBar.BackgroundColor3 = COL.bg2
+titleBar.BackgroundTransparency = 0.32
+titleBar.BorderSizePixel = 0
+titleBar.ZIndex = 3
+titleBar.Parent = main
+addCorner(titleBar, 24)
+local titleGrad = addGrad(titleBar, COL.title0, COL.title1, 0)
+titleGrad.Transparency = NumberSequence.new({
+	NumberSequenceKeypoint.new(0, 0.20),
+	NumberSequenceKeypoint.new(0.55, 0.40),
+	NumberSequenceKeypoint.new(1, 0.62),
+})
+addGloss(titleBar, 0.88)
+local titleStroke = addStroke(titleBar, Color3.fromRGB(255, 250, 239), 1.2)
+titleStroke.Transparency = 0.10
+
+local brandDot = Instance.new("Frame")
+brandDot.Name = "BrandDot"
+brandDot.Size = UDim2.fromOffset(9, 9)
+brandDot.Position = UDim2.fromOffset(21, 17)
+brandDot.BackgroundColor3 = COL.accent
+brandDot.BorderSizePixel = 0
+brandDot.ZIndex = 5
+brandDot.Parent = titleBar
+addCorner(brandDot, 5)
+
+local title = Instance.new("TextLabel")
+title.Name = "Title"
+title.Size = UDim2.new(1, -92, 0, 24)
+title.Position = UDim2.fromOffset(39, 5)
+title.BackgroundTransparency = 1
+title.Font = Enum.Font.GothamBold
+title.TextSize = IS_MOBILE and 16 or 18
+title.Font = Enum.Font.GothamBlack
+title.TextColor3 = Color3.fromRGB(255, 231, 194)
+title.TextStrokeColor3 = Color3.fromRGB(62, 43, 25)
+title.TextStrokeTransparency = 0.38
+Instance.new("UIGradient", title).Color = ColorSequence.new(Color3.fromRGB(255, 246, 224), Color3.fromRGB(224, 181, 124))
+title.TextXAlignment = Enum.TextXAlignment.Left
+title.Text = "PB  /  CONTROL CENTER"
+title.Active = true
+title.ZIndex = 5
+title.Parent = titleBar
+
+local subTitle = Instance.new("TextLabel")
+subTitle.Name = "SubTitle"
+subTitle.Size = UDim2.new(1, -92, 0, 15)
+subTitle.Position = UDim2.fromOffset(40, 29)
+subTitle.BackgroundTransparency = 1
+subTitle.Font = Enum.Font.GothamSemibold
+subTitle.TextSize = 10
+subTitle.TextColor3 = Color3.fromRGB(218, 191, 157)
+subTitle.TextStrokeColor3 = Color3.fromRGB(37, 27, 18)
+subTitle.TextStrokeTransparency = 0.48
+subTitle.TextTransparency = 0.02
+subTitle.TextXAlignment = Enum.TextXAlignment.Left
+subTitle.Text = "MOVEMENT  •  VISUALS  •  MODIFIERS"
+subTitle.ZIndex = 5
+subTitle.Parent = titleBar
+
+local minBtn = Instance.new("TextButton")
+minBtn.Name = "Minimize"
+minBtn.Size = UDim2.fromOffset(34, 30)
+minBtn.Position = UDim2.new(1, -47, 0.5, -15)
+minBtn.BackgroundColor3 = COL.onSoft
+minBtn.BackgroundTransparency = 0.32
+minBtn.Text = "—"
+minBtn.TextColor3 = Color3.fromRGB(250, 231, 202)
+minBtn.Font = Enum.Font.GothamBold
+minBtn.TextSize = 18
+minBtn.BorderSizePixel = 0
+minBtn.ZIndex = 6
+minBtn.Parent = titleBar
+addCorner(minBtn, 12)
+addStroke(minBtn, Color3.fromRGB(255, 255, 255), 0.9)
+bindGlassButtonMotion(minBtn, 0.32)
+local menuOpen = true
+
+local panelTop = TITLE_H + 13
+local panelH = UI_H - panelTop - 14
+local panelW = math.floor((UI_W - 40) / 2)
+local panelLeft = Instance.new("Frame")
+panelLeft.Name = "FeaturesGlass"
+panelLeft.Size = UDim2.fromOffset(panelW, panelH)
+panelLeft.Position = UDim2.fromOffset(12, panelTop)
+panelLeft.BackgroundColor3 = COL.bg
+panelLeft.BackgroundTransparency = GLASS_PANEL_OPACITY
+panelLeft.BorderSizePixel = 0
+panelLeft.ZIndex = 3
+panelLeft.Parent = main
+addCorner(panelLeft, 19)
+local leftStroke = addStroke(panelLeft, Color3.fromRGB(255, 255, 255), 1)
+leftStroke.Transparency = 0.16
+
+local panelRight = Instance.new("Frame")
+panelRight.Name = "SettingsGlass"
+panelRight.Size = UDim2.fromOffset(panelW, panelH)
+panelRight.Position = UDim2.fromOffset(28 + panelW, panelTop)
+panelRight.BackgroundColor3 = COL.bg
+panelRight.BackgroundTransparency = GLASS_PANEL_OPACITY
+panelRight.BorderSizePixel = 0
+panelRight.ZIndex = 3
+panelRight.Parent = main
+addCorner(panelRight, 19)
+local rightStroke = addStroke(panelRight, Color3.fromRGB(255, 255, 255), 1)
+rightStroke.Transparency = 0.16
+
+local panelGradients = {}
+for _, glassPanel in ipairs({ panelLeft, panelRight }) do
+	local panelGradient = addGrad(glassPanel, COL.g0, COL.bg, 90)
+	panelGradient.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.40),
+		NumberSequenceKeypoint.new(0.48, 0.56),
+		NumberSequenceKeypoint.new(1, 0.72),
+	})
+	panelGradients[#panelGradients + 1] = panelGradient
+	local panelGloss = addGloss(glassPanel, 0.54)
+	panelGloss.ZIndex = 4
+    panelGloss.BackgroundTransparency = 0.88
+	local innerEdge = Instance.new("UIStroke")
+	innerEdge.Color = Color3.fromRGB(255, 239, 211)
+	innerEdge.Thickness = 0.8
+	innerEdge.Transparency = 0.32
+	innerEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	innerEdge.Parent = glassPanel
+end
+
+local function sectionLabel(parent, text)
+	local l = Instance.new("TextLabel")
+	l.Size = UDim2.new(1, -24, 0, 20)
+	l.Position = UDim2.fromOffset(13, 9)
+	l.BackgroundTransparency = 1
+	l.Font = Enum.Font.GothamSemibold
+	l.TextSize = 12
+	l.TextColor3 = Color3.fromRGB(247, 216, 174)
+	l.TextStrokeColor3 = Color3.fromRGB(35, 25, 16)
+	l.TextStrokeTransparency = 0.40
+	Instance.new("UIGradient", l).Color = ColorSequence.new(Color3.fromRGB(255, 239, 211), Color3.fromRGB(218, 174, 119))
+	l.TextTransparency = 0.00
+	l.TextXAlignment = Enum.TextXAlignment.Left
+	l.Text = text
+	l.ZIndex = 5
+	l.Parent = parent
+	return l
+end
+sectionLabel(panelLeft, "FEATURES  /  TOGGLES")
+sectionLabel(panelRight, "TUNING  /  SETTINGS")
+
+local function makeScroll(parent, name)
+	local sf = Instance.new("ScrollingFrame")
+	sf.Name = name
+	sf.Size = UDim2.new(1, -18, 1, -43)
+	sf.Position = UDim2.fromOffset(9, 34)
+	sf.BackgroundTransparency = 1
+	sf.BorderSizePixel = 0
+	sf.ScrollBarThickness = IS_MOBILE and 5 or 3
+	sf.ScrollBarImageColor3 = COL.accent
+	sf.ScrollingDirection = Enum.ScrollingDirection.Y
+	sf.CanvasSize = UDim2.fromOffset(0, 0)
+	sf.AutomaticCanvasSize = Enum.AutomaticSize.Y
+	sf.ZIndex = 4
+	sf.Parent = parent
+	local lay = Instance.new("UIListLayout")
+	lay.Padding = UDim.new(0, 6)
+	lay.SortOrder = Enum.SortOrder.LayoutOrder
+	lay.Parent = sf
+	local pad = Instance.new("UIPadding")
+	pad.PaddingLeft = UDim.new(0, 2)
+	pad.PaddingRight = UDim.new(0, 4)
+	pad.PaddingBottom = UDim.new(0, 8)
+	pad.Parent = sf
+	return sf
+end
+local scroll = makeScroll(panelLeft, "FeatureList")
+local settingsScroll = makeScroll(panelRight, "SettingsList")
+
+
+-- Multiple traveling specular highlights across the full glass surface.
+-- They are visual-only and remain below interactive controls/text.
+local glintRoot = Instance.new("Frame")
+glintRoot.Name = "TravelingGlassHighlights"
+glintRoot.Size = UDim2.fromScale(1, 1)
+glintRoot.BackgroundTransparency = 1
+glintRoot.BorderSizePixel = 0
+glintRoot.ClipsDescendants = true
+glintRoot.Active = false
+glintRoot.ZIndex = 4
+glintRoot.Parent = main
+
+local glassFxTweens = { sweepTween }
+
+-- Slow, out-of-phase edge and ornament breathing keeps the glass from looking flat.
+local function pulseGlassProperty(object, propertyGoal, duration, delay)
+	if not object then return end
+	local tw = TweenService:Create(object,
+		TweenInfo.new(duration, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true, delay or 0),
+		propertyGoal
+	)
+	glassFxTweens[#glassFxTweens + 1] = tw
+	tw:Play()
+end
+pulseGlassProperty(mainStroke, { Transparency = 0.25 }, 5.8, 0.2)
+pulseGlassProperty(titleStroke, { Transparency = 0.26 }, 6.7, 0.8)
+pulseGlassProperty(leftStroke, { Transparency = 0.30 }, 7.4, 1.4)
+pulseGlassProperty(rightStroke, { Transparency = 0.30 }, 8.1, 2.0)
+pulseGlassProperty(innerRimStroke, { Transparency = 0.73 }, 9.0, 0.6)
+for i, ringStroke in ipairs(orbitStrokes) do
+	pulseGlassProperty(ringStroke, { Transparency = math.min(0.95, ringStroke.Transparency + 0.10) }, 12 + i * 0.55, i * 0.38)
+end
+for i, line in ipairs(contourAccents) do
+	pulseGlassProperty(line, { BackgroundTransparency = math.max(0.58, line.BackgroundTransparency - 0.12) }, 7.5 + (i % 5) * 0.7, (i % 7) * 0.31)
+end
+for i, diamond in ipairs(animatedDiamonds) do
+	local baseRotation = diamond.Rotation
+	local tw = TweenService:Create(diamond,
+		TweenInfo.new(8 + i * 2, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true, i * 0.8),
+		{ Rotation = baseRotation + 28 }
+	)
+	glassFxTweens[#glassFxTweens + 1] = tw
+	tw:Play()
+end
+
+local streakSpecs = {
+	{ width = 148, rotation = 17, y = -50, brightness = 0.035, duration = 16.0, delay = 0.4 },
+	{ width = 88, rotation = -13, y = -20, brightness = 0.075, duration = 21.0, delay = 9.0 },
+}
+for i, spec in ipairs(streakSpecs) do
+	local streak = Instance.new("Frame")
+	streak.Name = "TravelingGlint" .. i
+	streak.Size = UDim2.fromOffset(spec.width, UI_H + 180)
+	streak.Position = UDim2.fromOffset(-spec.width - 80, spec.y)
+	streak.Rotation = spec.rotation
+	streak.BackgroundColor3 = Color3.fromRGB(255, 245, 224)
+	streak.BackgroundTransparency = 0.68
+	streak.BorderSizePixel = 0
+	streak.ZIndex = 3
+	streak.Active = false
+	streak.Parent = glintRoot
+	local round = Instance.new("UICorner")
+	round.CornerRadius = UDim.new(0, math.floor(spec.width / 2))
+	round.Parent = streak
+	local shine = Instance.new("UIGradient")
+	shine.Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(255, 225, 183))
+	shine.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 1),
+		NumberSequenceKeypoint.new(0.24, 0.79),
+		NumberSequenceKeypoint.new(0.50, spec.brightness),
+		NumberSequenceKeypoint.new(0.76, 0.79),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	shine.Rotation = 0
+	shine.Parent = streak
+	local travel = TweenService:Create(streak,
+		TweenInfo.new(spec.duration, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, false, spec.delay),
+		{ Position = UDim2.fromOffset(UI_W + spec.width + 100, spec.y + 24) }
+	)
+	glassFxTweens[#glassFxTweens + 1] = travel
+	travel:Play()
+end
+
+-- Small luminous motes drift diagonally at different speeds.
+local moteSpecs = {
+	{ x = 130, y = 90, dx = 460, dy = 240, d = 14.0, delay = 1.0, size = 3 },
+	{ x = 690, y = 340, dx = -420, dy = -210, d = 17.0, delay = 7.0, size = 3 },
+    { x = 390, y = 45, dx = 210, dy = 90, d = 19.0, delay = 3.2, size = 2 },
+    { x = 735, y = 80, dx = -120, dy = 230, d = 15.0, delay = 5.4, size = 4 },
+    { x = 80, y = 305, dx = 250, dy = -140, d = 18.0, delay = 8.6, size = 2 },
+    { x = 560, y = 450, dx = -330, dy = -160, d = 20.0, delay = 2.4, size = 3 },
+    { x = 300, y = 250, dx = 180, dy = 160, d = 22.0, delay = 11.0, size = 2 },
+    { x = 770, y = 385, dx = -230, dy = -100, d = 16.0, delay = 13.0, size = 3 },
+}
+for i, spec in ipairs(moteSpecs) do
+	local mote = Instance.new("Frame")
+	mote.Name = "GlassMote" .. i
+	mote.Size = UDim2.fromOffset(spec.size, spec.size)
+	mote.Position = UDim2.fromOffset(spec.x, spec.y)
+	mote.BackgroundColor3 = Color3.fromRGB(255, 232, 194)
+	mote.BackgroundTransparency = 0.16
+	mote.BorderSizePixel = 0
+	mote.ZIndex = 3
+	mote.Parent = glintRoot
+	addCorner(mote, spec.size)
+	local moteStroke = Instance.new("UIStroke")
+	moteStroke.Color = Color3.fromRGB(255, 255, 255)
+	moteStroke.Thickness = 1
+	moteStroke.Transparency = 0.45
+	moteStroke.Parent = mote
+	local drift = TweenService:Create(mote,
+		TweenInfo.new(spec.d, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true, spec.delay),
+		{ Position = UDim2.fromOffset(spec.x + spec.dx, spec.y + spec.dy), BackgroundTransparency = 0.62 }
+	)
+	glassFxTweens[#glassFxTweens + 1] = drift
+	drift:Play()
+end
+
+local function ensureGloss(b)
+	-- Do not place an overlay above a TextButton's glyphs; the panel glass already carries the reflections.
+	-- Keeping this helper as a no-op preserves existing rowBtn call sites without hiding their text.
+	return
+end
+
+local function rowBtn(order, text)
+	local b = Instance.new("TextButton")
+	b.Size = UDim2.new(1, 0, 0, ROW_H)
+	b.BackgroundColor3 = COL.rowOff
+	b.BackgroundTransparency = 0.58
+	b.Font = Enum.Font.GothamSemibold
+	b.TextSize = TXT
+	b.TextColor3 = Color3.fromRGB(247, 226, 196)
+	b.TextStrokeColor3 = Color3.fromRGB(42, 30, 18)
+	b.TextStrokeTransparency = 0.48
+	b.Text = text
+	b.BorderSizePixel = 0
+	b.AutoButtonColor = false
+	b.LayoutOrder = order
+	b.ZIndex = 5
+	b.ClipsDescendants = true
+	b.Parent = settingsScroll
+	addCorner(b, 12)
+	local g = addGrad(b, COL.rowOff, COL.bg, 90)
+	g.Transparency = NumberSequence.new(0.57)
+	local rowStroke = addStroke(b, Color3.fromRGB(255, 255, 255), 1.0)
+	rowStroke.Transparency = 0.42
+	ensureGloss(b)
+    bindGlassButtonMotion(b, 0.58)
+	return b
+end
+local function paint(b, on)
+	if not b then return end
+	b.Font = Enum.Font.GothamSemibold
+	b.TextSize = math.max(TXT, 13)
+	-- Keep toggle labels bright in BOTH states. Active toggles use a deeper bronze
+	-- plate so warm-white text remains readable instead of turning charcoal.
+	b.BackgroundTransparency = on and 0.18 or 0.34
+	b.TextColor3 = Color3.fromRGB(250, 232, 204)
+	b.TextTransparency = 0
+	b.TextStrokeColor3 = Color3.fromRGB(48, 33, 19)
+	b.TextStrokeTransparency = on and 0.30 or 0.38
+	b.BackgroundColor3 = on and COL.onSoft or COL.rowOff
+	local g = b:FindFirstChildOfClass("UIGradient")
+	if g then
+		-- UIGradient also affects TextButton glyphs. Keep it neutral and fully opaque;
+		-- the button's BackgroundColor3/BackgroundTransparency provide the glass plate.
+		g.Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(255, 255, 255))
+		g.Transparency = NumberSequence.new(0)
+	end
+	local st = b:FindFirstChildOfClass("UIStroke")
+	if st then
+		st.Color = on and COL.accent or Color3.fromRGB(255, 255, 255)
+		st.Thickness = on and 1.2 or 0.85
+		st.Transparency = on and 0.18 or 0.42
+	end
+	local gloss = b:FindFirstChild("Gloss")
+	if gloss then gloss.BackgroundTransparency = on and 0.86 or 0.92 end
+    local switchTrack = b:FindFirstChild("ToggleTrack")
+    local switchKnob = switchTrack and switchTrack:FindFirstChild("ToggleKnob")
+    if switchTrack and switchKnob then
+        local previous = b:GetAttribute("PB_ToggleVisualOn")
+        b:SetAttribute("PB_ToggleVisualOn", on == true)
+        local trackGoal = on and COL.onSoft or Color3.fromRGB(58, 62, 70)
+        local knobGoal = on and UDim2.new(1, -14, 0.5, -6) or UDim2.new(0, 2, 0.5, -6)
+        local trackAlpha = on and 0.12 or 0.24
+        if previous == nil or previous == (on == true) then
+            switchTrack.BackgroundColor3 = trackGoal
+            switchTrack.BackgroundTransparency = trackAlpha
+            switchKnob.BackgroundColor3 = on and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(220, 226, 232)
+            if previous == nil then switchKnob.Position = knobGoal end
+        elseif previous ~= (on == true) then
+            TweenService:Create(switchTrack,
+                TweenInfo.new(0.22, Enum.EasingStyle.Quint, Enum.EasingDirection.Out),
+                { BackgroundColor3 = trackGoal, BackgroundTransparency = trackAlpha }
+            ):Play()
+            TweenService:Create(switchKnob,
+                TweenInfo.new(0.24, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+                { Position = knobGoal, BackgroundColor3 = on and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(220, 226, 232) }
+            ):Play()
+        end
+    end
+end
+
+showSliderVal = function(val, n, fmt)
+	if not val then return end
+	if fmt == "sec" then val.Text = string.format("%.2f", n)
+	elseif fmt == "decimal" then val.Text = string.format("%.1f", n)
+	else val.Text = tostring(math.floor(n + 1e-6)) end
+end
+
+-- Keep the committed number visible and select it for replacement.
+-- ClearTextOnFocus is deliberately false: Roblox clearing the displayed text
+-- while CFG still stores the old value made the field look blank/stale.
+local function selectNumericTextOnFocus(textBox)
+    textBox.ClearTextOnFocus = false
+    textBox.TextTransparency = 0
+    textBox.TextStrokeTransparency = 1
+    textBox.Focused:Connect(function()
+        task.defer(function()
+            if not textBox.Parent or not textBox:IsFocused() then return end
+            local length = #tostring(textBox.Text or "")
+            if length > 0 then
+                -- Roblox TextBox uses SelectionStart + CursorPosition as the
+                -- two ends of the selection. Set both after focus has settled.
+                textBox.SelectionStart = 1
+                textBox.CursorPosition = length + 1
+            end
+        end)
+    end)
+end
+
+local function mkSliderRowEx(order, spec)
+	local row = Instance.new("Frame")
+	row.Name = "SliderRow"
+	row.Size = UDim2.new(1, 0, 0, 42)
+	row.BackgroundColor3 = COL.row
+	row.BackgroundTransparency = 0.64
+	row.BorderSizePixel = 0
+	row.LayoutOrder = order
+	row.ZIndex = 5
+	row.Parent = settingsScroll
+	addCorner(row, 13)
+	local rowGrad = addGrad(row, COL.row, COL.bg, 90)
+	rowGrad.Transparency = NumberSequence.new(0.56)
+	local rowStroke = addStroke(row, Color3.fromRGB(255, 255, 255), 0.9)
+	rowStroke.Transparency = 0.42
+	local lay = Instance.new("UIListLayout")
+	lay.FillDirection = Enum.FillDirection.Horizontal
+	lay.VerticalAlignment = Enum.VerticalAlignment.Center
+	lay.HorizontalAlignment = Enum.HorizontalAlignment.Left
+	lay.Padding = UDim.new(0, 4)
+	lay.SortOrder = Enum.SortOrder.LayoutOrder
+	lay.Parent = row
+	local pad = Instance.new("UIPadding")
+	pad.PaddingLeft = UDim.new(0, 8)
+	pad.PaddingRight = UDim.new(0, 7)
+	pad.Parent = row
+
+	local lab = Instance.new("TextLabel")
+	lab.Name = "SliderName"
+	lab.Size = UDim2.new(0, 88, 1, 0)
+	lab.BackgroundTransparency = 1
+	lab.Font = Enum.Font.GothamMedium
+	lab.TextSize = 13
+	lab.TextColor3 = Color3.fromRGB(238, 216, 184)
+	lab.TextXAlignment = Enum.TextXAlignment.Left
+	lab.TextTruncate = Enum.TextTruncate.AtEnd
+	lab.Text = spec.label
+	lab.LayoutOrder = 1
+	lab.ZIndex = 6
+	lab.Parent = row
+
+	local val = Instance.new("TextBox")
+	val.Size = UDim2.new(0, 43, 0, 25)
+	val.BackgroundColor3 = Color3.fromRGB(22, 23, 24)
+	val.BackgroundTransparency = 0.40
+	val.BorderSizePixel = 0
+	val.Font = Enum.Font.GothamBold
+	val.TextSize = 14
+	val.TextColor3 = Color3.fromRGB(255, 226, 184)
+	val.ClearTextOnFocus = false
+	val.LayoutOrder = 2
+	val.ZIndex = 6
+	val.Parent = row
+	selectNumericTextOnFocus(val)
+	addCorner(val, 8)
+	local valStroke = addStroke(val, COL.accent, 0.8)
+	valStroke.Transparency = 0.34
+	showSliderVal(val, CFG[spec.field], spec.fmt)
+	sliderValLabels[spec.id] = { lab = val, fmt = spec.fmt, get = function() return CFG[spec.field] end }
+	val.FocusLost:Connect(function()
+		local raw = tostring(val.Text or ""):gsub("%s+", ""):gsub(",", ".")
+		local n = tonumber(raw)
+		if n == nil or n ~= n then
+			showSliderVal(val, spec.get(), spec.fmt)
+			return
+		end
+		local low, high = math.min(spec.minv, spec.maxv), math.max(spec.minv, spec.maxv)
+		n = math.max(low, math.min(high, n))
+		if spec.fmt == "sec" then n = math.floor(n * 100 + 0.5) / 100
+		elseif spec.fmt == "decimal" then n = math.floor(n * 10 + 0.5) / 10 end
+		local ok = pcall(function()
+			spec.set(n)
+			writeLive(spec.id, n)
+			sliderUndo[spec.id] = nil
+		end)
+		if not ok then
+			showSliderVal(val, spec.get(), spec.fmt)
+			return
+		end
+		showSliderVal(val, n, spec.fmt)
+		if syncUI then syncUI() end
+	end)
+
+	local box = Instance.new("TextBox")
+	box.Size = UDim2.new(0, 43, 0, 25)
+	box.BackgroundColor3 = Color3.fromRGB(22, 23, 24)
+	box.BackgroundTransparency = 0.46
+	box.BorderSizePixel = 0
+	box.Font = Enum.Font.GothamBold
+	box.TextSize = 13
+	box.TextColor3 = COL.gold
+	box.ClearTextOnFocus = false
+	box.Text = tostring(CFG.BindVal[spec.id])
+	box.PlaceholderText = "value"
+	box.LayoutOrder = 3
+	box.ZIndex = 6
+	box.Parent = row
+	selectNumericTextOnFocus(box)
+	addCorner(box, 8)
+	sliderNumBoxes[spec.id] = box
+	box.FocusLost:Connect(function()
+		local raw = tostring(box.Text or ""):gsub("%s+", ""):gsub(",", ".")
+		local n = tonumber(raw)
+		if n == nil or n ~= n then
+			n = tonumber(CFG.BindVal[spec.id]) or spec.get()
+		end
+		local low, high = math.min(spec.minv, spec.maxv), math.max(spec.minv, spec.maxv)
+		n = math.max(low, math.min(high, n))
+		if spec.fmt == "sec" then n = math.floor(n * 100 + 0.5) / 100
+		elseif spec.fmt == "decimal" then n = math.floor(n * 10 + 0.5) / 10 end
+		CFG.BindVal[spec.id] = n
+		if spec.fmt == "sec" then box.Text = string.format("%.2f", n)
+		elseif spec.fmt == "decimal" then box.Text = string.format("%.1f", n)
+		else box.Text = tostring(math.floor(n + 1e-6)) end
+		if sliderHot[spec.id] == true then writeLive(spec.id, n) end
+		if syncUI then syncUI() end
+	end)
+
+	local kb = Instance.new("TextButton")
+	kb.Size = UDim2.new(0, 39, 0, 25)
+	kb.BackgroundColor3 = COL.rowOff
+	kb.BackgroundTransparency = 0.50
+	kb.Font = Enum.Font.GothamBold
+	kb.TextSize = 12
+	kb.TextColor3 = Color3.fromRGB(244, 221, 188)
+	kb.Text = CFG.SliderBinds[spec.id] or "bind"
+	kb.BorderSizePixel = 0
+	kb.LayoutOrder = 4
+	kb.ZIndex = 6
+	kb.Parent = row
+	addCorner(kb, 8)
+	local kbStroke = addStroke(kb, Color3.fromRGB(255, 255, 255), 0.8)
+	kbStroke.Transparency = 0.38
+	sliderBindBtns[spec.id] = kb
+    bindGlassButtonMotion(kb, 0.50)
+	kb.MouseButton1Click:Connect(function()
+		if waitingSliderBind == spec.id then
+			waitingSliderBind = nil
+			kb.Text = CFG.SliderBinds[spec.id] or "bind"
+			kb.BackgroundColor3 = COL.rowOff
+			return
+		end
+		waitingSliderBind = spec.id
+		waitingBind = nil
+		kb.Text = "key?"
+		kb.BackgroundColor3 = COL.onSoft
+		kb.TextColor3 = Color3.fromRGB(244, 221, 188)
+		kb.TextTransparency = 0
+		kb.TextStrokeColor3 = Color3.fromRGB(5, 7, 10)
+		kb.TextStrokeTransparency = 0.34
+	end)
+
+	local function mk(txt, d, ord)
+		local b = Instance.new("TextButton")
+		b.Size = UDim2.new(0, 25, 0, 25)
+		b.BackgroundColor3 = COL.onSoft
+		b.BackgroundTransparency = 0.24
+		b.Text = txt
+		b.Font = Enum.Font.GothamBold
+		b.TextSize = 15
+		b.ZIndex = 6
+		b.TextColor3 = Color3.fromRGB(255, 255, 255)
+		b.BorderSizePixel = 0
+		b.LayoutOrder = ord
+		b.Parent = row
+		addCorner(b, 8)
+		b.MouseButton1Click:Connect(function()
+			local nv = math.clamp(spec.get() + d, spec.minv, spec.maxv)
+			if spec.fmt == "sec" then nv = math.floor(nv * 100 + 0.5) / 100
+			elseif spec.fmt == "decimal" then nv = math.floor(nv * 10 + 0.5) / 10 end
+			pcall(function()
+				spec.set(nv)
+				CFG.BindVal[spec.id] = nv
+				sliderUndo[spec.id] = nil
+				if showSliderVal and not val:IsFocused() then showSliderVal(val, nv, spec.fmt) end
+				local numberBox = sliderNumBoxes[spec.id]
+				if numberBox and not numberBox:IsFocused() then
+					if spec.fmt == "sec" then
+						numberBox.Text = string.format("%.2f", nv)
+					elseif spec.fmt == "decimal" then
+						numberBox.Text = string.format("%.1f", nv)
+					else
+						numberBox.Text = tostring(math.floor(nv + 1e-6))
+					end
+				end
+				if syncUI then syncUI() end
+			end)
+		end)
+	end
+	mk("−", -spec.step, 5)
+	mk("+", spec.step, 6)
+	return val
+end
+
+-- build slider rows from SLIDERS (order 2+)
+do
+	local orderMap = { drop = 2, bhop = 3, walk = 4, jump = 5, xray = 6, asr = 7, asdelay = 8 }
+	for _, spec in ipairs(SLIDERS) do
+		local ord = orderMap[spec.id] or 3
+		local vlab = mkSliderRowEx(ord, spec)
+		if spec.id == "bhop" then speedLabel = vlab end
+		if spec.id == "walk" then walkLabel = vlab end
+		if spec.id == "jump" then jumpLabel = vlab end
+		if spec.id == "xray" then xrayLabel = vlab end
+		if spec.id == "asr" then asReactLabel = vlab end
+	end
+end
+
+-- Dedicated real slider for minimum visible head exposure (1..100%, step 1).
+local stopExposureDragUi
+ do
+    local row = Instance.new("Frame")
+    row.Name = "HeadVisibilitySliderRow"
+    row.Size = UDim2.new(1, 0, 0, 52)
+    row.BackgroundColor3 = COL.row
+    row.BackgroundTransparency = 0.48
+    row.BorderSizePixel = 0
+    row.LayoutOrder = 9
+    row.ZIndex = 5
+    row.Parent = settingsScroll
+    addCorner(row, 13)
+    addStroke(row, COL.accent, 0.68).Transparency = 0.42
+    local label = Instance.new("TextLabel")
+    label.BackgroundTransparency = 1
+    label.Position = UDim2.fromOffset(10, 4)
+    label.Size = UDim2.new(1, -70, 0, 19)
+    label.Font = Enum.Font.GothamMedium
+    label.TextSize = 12
+    label.TextXAlignment = Enum.TextXAlignment.Left
+    label.TextColor3 = Color3.fromRGB(238, 226, 205)
+    label.Text = "Head visible to Auto Stop"
+    label.ZIndex = 6
+    label.Parent = row
+    local value = Instance.new("TextBox")
+    value.Name = "HeadExposureValue"
+    value.BackgroundColor3 = Color3.fromRGB(20, 22, 25)
+    value.BackgroundTransparency = 0.28
+    value.BorderSizePixel = 0
+    value.AnchorPoint = Vector2.new(1, 0)
+    value.Position = UDim2.new(1, -10, 0, 2)
+    value.Size = UDim2.fromOffset(58, 23)
+    value.Font = Enum.Font.GothamBold
+    value.TextSize = 13
+    value.TextColor3 = COL.accent
+    value.TextXAlignment = Enum.TextXAlignment.Center
+    value.ClearTextOnFocus = false
+    value.ZIndex = 7
+    value.Parent = row
+    selectNumericTextOnFocus(value)
+    addCorner(value, 7)
+    addStroke(value, COL.accent, 0.62)
+    local track = Instance.new("TextButton")
+    track.Name = "HeadExposureTrack"
+    track.Text = ""
+    track.AutoButtonColor = false
+    track.Position = UDim2.fromOffset(10, 30)
+    track.Size = UDim2.new(1, -20, 0, 10)
+    track.BackgroundColor3 = Color3.fromRGB(20, 22, 25)
+    track.BorderSizePixel = 0
+    track.ZIndex = 6
+    track.Parent = row
+    addCorner(track, 8)
+    local fill = Instance.new("Frame")
+    fill.BorderSizePixel = 0
+    fill.BackgroundColor3 = COL.accent
+    fill.Size = UDim2.fromScale(0, 1)
+    fill.ZIndex = 7
+    fill.Parent = track
+    addCorner(fill, 8)
+    local knob = Instance.new("Frame")
+    knob.AnchorPoint = Vector2.new(0.5, 0.5)
+    knob.Size = UDim2.fromOffset(14, 14)
+    knob.Position = UDim2.fromScale(0, 0.5)
+    knob.BackgroundColor3 = Color3.fromRGB(255,255,255)
+    knob.BorderSizePixel = 0
+    knob.ZIndex = 8
+    knob.Parent = track
+    addCorner(knob, 9)
+    addStroke(knob, COL.accent, 0.15)
+    local dragging = false
+    local exposureMoveConn, exposureEndConn
+    local function stopExposureDrag()
+        dragging = false
+        if exposureMoveConn then pcall(function() exposureMoveConn:Disconnect() end); exposureMoveConn = nil end
+        if exposureEndConn then pcall(function() exposureEndConn:Disconnect() end); exposureEndConn = nil end
+        ENV.PB_EXPOSURE_MOVE_CONN = nil
+        ENV.PB_EXPOSURE_END_CONN = nil
+    end
+    stopExposureDragUi = stopExposureDrag
+    local function setExposureFromX(x)
+        local width = math.max(1, track.AbsoluteSize.X)
+        local alpha = math.clamp((x - track.AbsolutePosition.X) / width, 0, 1)
+        local pct = math.clamp(math.floor(1 + alpha * 99 + 0.5), 1, 100)
+        CFG.HeadVisiblePct = pct
+        CFG.Pref.HeadVisiblePct = pct
+        local a = (pct - 1) / 99
+        fill.Size = UDim2.fromScale(a, 1)
+        knob.Position = UDim2.fromScale(a, 0.5)
+        if not value:IsFocused() then value.Text = tostring(pct) .. "%" end
+    end
+    value.FocusLost:Connect(function()
+        local raw = tostring(value.Text or ""):gsub("%%", ""):gsub("%s+", ""):gsub(",", ".")
+        local entered = tonumber(raw)
+        if entered == nil or entered ~= entered then
+            entered = tonumber(CFG.HeadVisiblePct) or 55
+        end
+        local pct = math.clamp(math.floor(entered + 0.5), 1, 100)
+        CFG.HeadVisiblePct = pct
+        CFG.Pref.HeadVisiblePct = pct
+        local a = (pct - 1) / 99
+        fill.Size = UDim2.fromScale(a, 1)
+        knob.Position = UDim2.fromScale(a, 0.5)
+        value.Text = tostring(pct) .. "%"
+    end)
+    do
+        local initialPct = math.clamp(tonumber(CFG.HeadVisiblePct) or 55, 1, 100)
+        CFG.HeadVisiblePct = initialPct
+        CFG.Pref.HeadVisiblePct = initialPct
+        local initialAlpha = (initialPct - 1) / 99
+        fill.Size = UDim2.fromScale(initialAlpha, 1)
+        knob.Position = UDim2.fromScale(initialAlpha, 0.5)
+        value.Text = tostring(initialPct) .. "%"
+    end
+    track.Active = true
+    track.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            if value:IsFocused() then pcall(function() value:ReleaseFocus() end) end
+            stopExposureDrag()
+            dragging = true
+            setExposureFromX(input.Position.X)
+            exposureMoveConn = UIS.InputChanged:Connect(function(moveInput)
+                if not dragging then return end
+                if moveInput.UserInputType == Enum.UserInputType.MouseMovement
+                    or moveInput.UserInputType == Enum.UserInputType.Touch then
+                    setExposureFromX(moveInput.Position.X)
+                end
+            end)
+            exposureEndConn = UIS.InputEnded:Connect(function(endInput)
+                if endInput.UserInputType == Enum.UserInputType.MouseButton1
+                    or endInput.UserInputType == Enum.UserInputType.Touch then
+                    stopExposureDrag()
+                end
+            end)
+            ENV.PB_EXPOSURE_MOVE_CONN = exposureMoveConn
+            ENV.PB_EXPOSURE_END_CONN = exposureEndConn
+        end
+    end)
+end
+
+local info = Instance.new("TextLabel")
+info.Size = UDim2.new(1, -4, 0, 54)
+info.BackgroundTransparency = 1
+info.Font = Enum.Font.Gotham
+info.TextSize = 13
+info.TextColor3 = Color3.fromRGB(225, 207, 180)
+info.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+info.TextStrokeTransparency = 0.48
+info.TextXAlignment = Enum.TextXAlignment.Left
+info.TextYAlignment = Enum.TextYAlignment.Top
+info.TextWrapped = true
+info.LayoutOrder = 10
+info.Parent = settingsScroll
+local rescanBtn = rowBtn(11, "Rescan")
+local sep1 = rowBtn(12, "— Modifiers —")
+sep1.AutoButtonColor = false
+-- Anti Map Fall sits with the other feature toggles (bottom block)
+local floorBtn = rowBtn(50, "Anti Map Fall OFF")
+
+local flagBtns, bindBtns = {}, {}
+
+syncUI = function()
+	floorBtn.Text = CFG.Floor and "Anti Map Fall ON" or "Anti Map Fall OFF"
+	paint(floorBtn, CFG.Floor == true)
+	for id, meta in pairs(sliderValLabels) do
+		if meta.lab then
+            -- Never replace text while the user is editing. The old implementation
+            -- refreshed the textbox from CFG every few seconds, which reinserted
+            -- the committed value into the in-progress edit.
+            if not meta.lab:IsFocused() then
+                showSliderVal(meta.lab, meta.get(), meta.fmt)
+            end
+			meta.lab.TextColor3 = COL.accent
+		end
+	end
+	for id, kb in pairs(sliderBindBtns) do
+		if kb and waitingSliderBind ~= id then
+			kb.Text = CFG.SliderBinds[id] or "bind"
+			kb.BackgroundColor3 = sliderHot[id] == true and COL.onSoft or COL.rowOff
+			kb.TextColor3 = Color3.fromRGB(244, 221, 188)
+			kb.TextTransparency = 0
+			kb.TextStrokeColor3 = Color3.fromRGB(5, 7, 10)
+			kb.TextStrokeTransparency = 0.34
+		end
+	end
+	for _, spec in ipairs(TOGGLES) do
+		local b = flagBtns[spec.id]
+		if b then
+			b.Text = spec.label .. (CFG.On[spec.id] and " ON" or " OFF")
+			paint(b, CFG.On[spec.id] == true)
+			b.TextTransparency = 0
+		end
+		local kb = bindBtns[spec.id]
+		if kb and waitingBind ~= spec.id then
+			kb.Text = CFG.Binds[spec.id] or "bind"
+			kb.BackgroundColor3 = COL.rowOff
+			kb.TextColor3 = Color3.fromRGB(244, 221, 188)
+			kb.TextTransparency = 0
+			kb.TextStrokeColor3 = Color3.fromRGB(5, 7, 10)
+			kb.TextStrokeTransparency = 0.34
+		end
+	end
+	info.Text = string.format("%s\nspd=%.0f  walk=%s  jump=%s  asR=%.2f", status, liveSpd,
+		tostring(math.floor(CFG.WalkSpeed)), tostring(math.floor(CFG.JumpPower)),
+		CFG.AS_Reaction or 0)
+	info.TextColor3 = Color3.fromRGB(225, 207, 180)
+	info.TextStrokeTransparency = 0.48
+	-- force-repaint every known button so none stay on dark theme bg
+	paint(rescanBtn, false)
+	paint(sep1, false)
+	sep1.TextColor3 = Color3.fromRGB(242, 211, 170)
+end
+
+local function applyToggleNumbers(id, turningOn)
+	if id == "custombhop" then
+		if turningOn then CFG.BhopSpeed = CFG.Pref.BhopSpeed or CFG.BhopSpeed end
+	elseif id == "customspeed" then
+		if turningOn then CFG.WalkSpeed = CFG.Pref.WalkSpeed or CFG.WalkSpeed end
+	elseif id == "customjump" then
+		if turningOn then CFG.JumpPower = CFG.Pref.JumpPower or CFG.JumpPower end
+	end
+end
+
+toggleFlag = function(id)
+    local turningOn = not CFG.On[id]
+    CFG.On[id] = turningOn
+    flagsDirty = true
+
+    if id == "customjump" then
+        if turningOn then
+            jumpBoosted = false
+        else
+            pendingCustomJumpUndo = (customJumpBoostDeltaY ~= 0) and not prevOnGround
+            jumpBoosted = false
+        end
+    elseif id == "custombhop" then
+        if turningOn then
+            pendingCustomBhopUndo = false
+        else
+            pendingCustomBhopUndo = customBhopBoostDelta.Magnitude > 0
+        end
+    elseif id == "customspeed" and not turningOn then
+        pendingCustomSpeedReset = true
+    elseif id == "infjump" and not turningOn then
+        jumpArmed = true
+        jumpHeldUntil = 0
+    elseif id == "fallmap" then
+        floorLockY = nil
+        if not turningOn and not CFG.Floor then
+            disableSafetyFloor()
+        end
+    end
+
+    refreshAnyFeature()
+    applyToggleNumbers(id, turningOn)
+    if id == "nospread" then
+        if turningOn then
+            nsNextScan = 0
+            nsScanStartedAt = 0
+            nsLastNotice = ""
+        end
+        pcall(updateGameNoSpreadForState)
+    end
+    if id == "autostop" and CFG.On.autostop then pcall(installDDMoveInputHook) end
+    if id == "forcestop" and CFG.On.forcestop then pcall(installDDMoveInputHook) end
+    if id == "autostop" and not CFG.On.autostop then hardUnlock(false) end
+    if id == "forcestop" and not CFG.On.forcestop then hardUnlock(false) end
+    if not isStopping() then
+        stopEngaged = false
+        plantPos = nil
+        stopLockPos = nil
+        stopReleaseUntil = 0
+        pcall(syncMoveKeySuppression)
+        pcall(updateGameNoSpreadForState)
+        if restoreStopCharacter then pcall(restoreStopCharacter) end
+    end
+    if id == "noclip" or id == "fallmap" then forceWriteNoclip() end
+    -- Recompute immediately; turning OFF the last feature must not leave the
+    -- heartbeat/render callbacks in an active feature state.
+    refreshAnyFeature()
+    pcall(updateGameNoSpreadForState)
+    writeFlags(true)
+    syncUI()
+end
+
+for i, spec in ipairs(TOGGLES) do
+	local row = Instance.new("Frame")
+	row.Name = "FeatureRow"
+	row.Size = UDim2.new(1, 0, 0, ROW_H)
+	row.BackgroundColor3 = COL.row
+	row.BackgroundTransparency = 0.42
+	row.BorderSizePixel = 0
+	row.LayoutOrder = 11 + i
+	row.ZIndex = 5
+	row.Parent = scroll
+	addCorner(row, 12)
+	local rowStroke = addStroke(row, Color3.fromRGB(255, 255, 255), 0.8)
+	rowStroke.Transparency = 0.48
+    row.MouseEnter:Connect(function()
+        TweenService:Create(rowStroke, TweenInfo.new(0.16, Enum.EasingStyle.Sine, Enum.EasingDirection.Out),
+            { Transparency = 0.20, Thickness = 1.15 }):Play()
+    end)
+    row.MouseLeave:Connect(function()
+        TweenService:Create(rowStroke, TweenInfo.new(0.20, Enum.EasingStyle.Sine, Enum.EasingDirection.Out),
+            { Transparency = 0.48, Thickness = 0.8 }):Play()
+    end)
+	local b = Instance.new("TextButton")
+	b.Size = UDim2.new(0.73, -5, 1, 0)
+	b.BackgroundColor3 = COL.rowOff
+	b.BackgroundTransparency = 0.34
+	b.Font = Enum.Font.GothamBold
+	b.TextSize = math.max(TXT, 14)
+	b.TextColor3 = Color3.fromRGB(255, 255, 255)
+	b.TextXAlignment = Enum.TextXAlignment.Left
+	b.TextStrokeColor3 = Color3.fromRGB(8, 10, 14)
+	b.TextStrokeTransparency = 0.20
+	b.Text = spec.label .. " OFF"
+	b.BorderSizePixel = 0
+	b.AutoButtonColor = false
+	b.ZIndex = 6
+	b.Parent = row
+	addCorner(b, 11)
+	local bp = Instance.new("UIPadding")
+	bp.PaddingLeft = UDim.new(0, 12)
+    bp.PaddingRight = UDim.new(0, 47)
+	bp.Parent = b
+    local switchTrack = Instance.new("Frame")
+    switchTrack.Name = "ToggleTrack"
+    switchTrack.AnchorPoint = Vector2.new(1, 0.5)
+    switchTrack.Size = UDim2.fromOffset(36, 18)
+    switchTrack.Position = UDim2.new(1, -8, 0.5, 0)
+    switchTrack.BackgroundColor3 = Color3.fromRGB(58, 62, 70)
+    switchTrack.BackgroundTransparency = 0.24
+    switchTrack.BorderSizePixel = 0
+    switchTrack.ZIndex = 8
+    switchTrack.Active = false
+    switchTrack.Parent = b
+    addCorner(switchTrack, 10)
+    addStroke(switchTrack, Color3.fromRGB(255, 255, 255), 0.8).Transparency = 0.48
+    local switchKnob = Instance.new("Frame")
+    switchKnob.Name = "ToggleKnob"
+    switchKnob.Size = UDim2.fromOffset(12, 12)
+    switchKnob.Position = UDim2.new(0, 2, 0.5, -6)
+    switchKnob.BackgroundColor3 = Color3.fromRGB(220, 226, 232)
+    switchKnob.BorderSizePixel = 0
+    switchKnob.ZIndex = 9
+    switchKnob.Active = false
+    switchKnob.Parent = switchTrack
+    addCorner(switchKnob, 7)
+    addStroke(switchKnob, Color3.fromRGB(255, 255, 255), 0.6).Transparency = 0.55
+	local toggleStroke = addStroke(b, Color3.fromRGB(255, 255, 255), 1.0)
+	toggleStroke.Transparency = 0.40
+	flagBtns[spec.id] = b
+    bindGlassButtonMotion(b, 0.34)
+	b.MouseButton1Click:Connect(function() toggleFlag(spec.id) end)
+	paint(b, CFG.On[spec.id] == true)
+	local kb = Instance.new("TextButton")
+	kb.Size = UDim2.new(0.27, -2, 1, 0)
+	kb.Position = UDim2.new(0.73, 2, 0, 0)
+	kb.BackgroundColor3 = COL.rowOff
+	kb.BackgroundTransparency = 0.42
+	kb.Font = Enum.Font.GothamBold
+	kb.TextSize = 12
+	kb.TextColor3 = Color3.fromRGB(255, 253, 248)
+	kb.TextStrokeTransparency = 0.54
+	kb.Text = "bind"
+	kb.BorderSizePixel = 0
+	kb.ZIndex = 6
+	kb.Parent = row
+	addCorner(kb, 11)
+	local kbStroke = addStroke(kb, Color3.fromRGB(255, 255, 255), 0.8)
+	kbStroke.Transparency = 0.40
+	bindBtns[spec.id] = kb
+    bindGlassButtonMotion(kb, 0.42)
+	kb.MouseButton1Click:Connect(function()
+		if waitingBind == spec.id then
+			waitingBind = nil
+			kb.Text = CFG.Binds[spec.id] or "bind"
+			kb.BackgroundColor3 = COL.rowOff
+			return
+		end
+		waitingBind = spec.id
+		kb.Text = "..."
+		kb.BackgroundColor3 = COL.onSoft
+		kb.TextColor3 = Color3.fromRGB(244, 221, 188)
+		kb.TextTransparency = 0
+		kb.TextStrokeColor3 = Color3.fromRGB(5, 7, 10)
+		kb.TextStrokeTransparency = 0.34
+	end)
+end
+
+floorBtn.MouseButton1Click:Connect(function()
+	CFG.Floor = not CFG.Floor
+    if CFG.Floor or CFG.On.fallmap then
+        floorLockY = nil
+        updateFloor()
+    else
+        disableSafetyFloor()
+    end
+	refreshAnyFeature()
+	syncUI()
+end)
+rescanBtn.MouseButton1Click:Connect(function()
+	task.spawn(function()
+		rebuildFilter()
+		installStepHook()
+        local cache = ENV.PB_TARGET_PART_CACHE
+        if cache then
+            if table.clear then table.clear(cache) else for k in pairs(cache) do cache[k] = nil end end
+        end
+        visNextScanAt, visLastPositiveAt, visResult = 0, 0, false
+		if CFG.XRay and CFG.XRay > 0 then applyXRay() end
+		syncUI()
+	end)
+end)
+
+ENV.PB_INPUT_CONN = UIS.InputBegan:Connect(function(input, gpe)
+	if SESSION ~= ENV.PB_SESSION then return end
+	-- keyboard + gamepad
+	local isKey = input.UserInputType == Enum.UserInputType.Keyboard
+		or input.UserInputType == Enum.UserInputType.Gamepad1
+	if not isKey then return end
+	local name = input.KeyCode.Name
+	if name == "Unknown" or name == "" then return end
+
+	if waitingSliderBind then
+		local sid = waitingSliderBind
+		waitingSliderBind = nil
+		for other, key in pairs(CFG.SliderBinds) do
+			if key == name then CFG.SliderBinds[other] = nil end
+		end
+		CFG.SliderBinds[sid] = name
+		rebuildSliderKeys()
+		bindDebounce[name] = os.clock()
+		syncUI()
+		return
+	end
+
+	if waitingBind then
+		local id = waitingBind
+		waitingBind = nil
+		for other, key in pairs(CFG.Binds) do
+			if key == name then CFG.Binds[other] = nil end
+		end
+		CFG.Binds[id] = name
+		rebuildKeys()
+		bindDebounce[name] = os.clock()
+		syncUI()
+		return
+	end
+	if gpe then return end
+
+	local now = os.clock()
+	if bindDebounce[name] and (now - bindDebounce[name]) < 0.18 then return end
+
+	-- slider bind: +step, with Shift/ButtonL2 = -step
+	local sid = sliderKeyToId[name]
+	if sid then
+		bindDebounce[name] = now
+		local spec = nil
+		for _, s in ipairs(SLIDERS) do if s.id == sid then spec = s break end end
+		if spec then
+			local custom = CFG.BindVal[sid]
+			if typeof(custom) ~= "number" then custom = CFG.Pref[spec.field] end
+			if sliderHot[sid] ~= true then
+				sliderBefore[sid] = CFG[spec.field]
+				sliderHot[sid] = true
+				writeLive(sid, custom)
+			else
+				sliderHot[sid] = false
+				writeLive(sid, sliderBefore[sid] ~= nil and sliderBefore[sid] or spec.base)
+			end
+			syncUI()
+		end
+		return
+	end
+
+	local id = keyToId[name]
+	if not id then return end
+	bindDebounce[name] = now
+	toggleFlag(id)
+end)
+
+local function onChar(char)
+	if not char then return end
+	hardUnlock()
+	if restoreStopCharacter then pcall(restoreStopCharacter) end
+	spawnUnlockUntil = os.clock() + 0.5
+    if not CFG.Floor and not CFG.On.fallmap then
+        disableSafetyFloor()
+    else
+        floorLockY = nil
+    end
+	jumpArmed = true
+	prevOnGround = true
+	task.defer(rebuildFilter)
+end
+if LP.Character then onChar(LP.Character) end
+ENV.PB_CHAR_ADDED_CONN = LP.CharacterAdded:Connect(onChar)
+ENV.PB_PLAYER_ADDED_CONN = Players.PlayerAdded:Connect(function()
+    targetRosterRefreshAt = 0
+    task.spawn(rebuildFilter)
+end)
+ENV.PB_PLAYER_REMOVING_CONN = Players.PlayerRemoving:Connect(function()
+    targetRosterRefreshAt = 0
+    task.spawn(rebuildFilter)
+end)
+
+task.spawn(function()
+	task.wait(0.2)
+	if SESSION ~= ENV.PB_SESSION then return end
+	for _, t in ipairs(TOGGLES) do CFG.On[t.id] = false end
+	CFG.Floor = false
+	CFG.XRay = 0
+	hardUnlock()
+	spawnUnlockUntil = os.clock() + 0.5
+    disableSafetyFloor()
+	refreshAnyFeature()
+	forceWriteNoclip()
+	rebuildFilter()
+	installStepHook()
+	syncUI()
+end)
+
+ENV.PB_FLOOR_GUARD_CONN = RunService.PostSimulation:Connect(function()
+    if SESSION ~= ENV.PB_SESSION then return end
+    if CFG.Floor == true or CFG.On.fallmap == true then
+        pcall(clampRootToFloor)
+    end
+end)
+
+ENV.PB_HEARTBEAT_CONN = RunService.Heartbeat:Connect(function()
+    if SESSION ~= ENV.PB_SESSION then return end
+	installMoveKeyBlock()
+    if CFG.On.autostop or CFG.On.forcestop then pcall(installDDMoveInputHook) end
+    pcall(updateAutoStopBrake)
+	pcall(updateGameNoSpreadForState)
+	if not anyFeatureOn then
+        -- Attribute OFF writes are queued by writeFlags(true). Flush them even
+        -- when the last feature has just been disabled; otherwise this early
+        -- return leaves FriendlyFire/Visualizer/Minify stuck at their old value.
+        flushAttrQueue()
+		if not hooked then installStepHook() end
+		if LP:GetAttribute("AdminNoclip") == true then forceWriteNoclip() end
+        -- Keep the floor state synchronized even when every feature is OFF.
+        -- updateFloor() now actively disables and parks the part in that state.
+        updateFloor()
+		if os.clock() % 4 < 0.05 then
+			tickLive()
+			syncUI()
+		end
+		return
+	end
+	writeFlags(false)
+	flushAttrQueue()
+	updateFloor()
+	if not wantNoclip() and LP:GetAttribute("AdminNoclip") == true then forceWriteNoclip() end
+	if isStopping() and not CFG.On.forcestop then
+		if not autoStopActive and os.clock() >= stopHoldUntil then
+			noTargetFrames += 1
+			if noTargetFrames > 6 then hardUnlock() end
+		else
+			noTargetFrames = 0
+		end
+	else
+		noTargetFrames = 0
+	end
+	if CFG.XRay and CFG.XRay > 0 then maybeRefreshXRay() end
+	if os.clock() % 3 < 0.05 then
+		tickLive()
+		syncUI()
+	end
+end)
+
+pcall(function()
+	RunService:BindToRenderStep("PB_AUTOSTOP", Enum.RenderPriority.Last.Value + 10, function()
+		if SESSION ~= ENV.PB_SESSION then return end
+        if not CFG.On.autostop and not CFG.On.forcestop then
+            autoStopActive = false
+            stopHoldUntil = 0
+            CFG.AutoStopPhase = "idle"
+            autoStopTargetLatched = false
+            autoStopLastTargetAt = 0
+            autoStopPendingSince = 0
+            autoStopPendingLastSeenAt = 0
+            stopReleaseUntil = 0
+                visResult = false
+            visLastPositiveAt = 0
+            visNextScanAt = 0
+            return
+        end
+		if os.clock() < spawnUnlockUntil then
+            autoStopActive = false
+            stopHoldUntil = 0
+            CFG.AutoStopPhase = "idle"
+            autoStopTargetLatched = false
+            autoStopLastTargetAt = 0
+            autoStopPendingSince = 0
+            autoStopPendingLastSeenAt = 0
+                visResult = false
+            visLastPositiveAt = 0
+            visNextScanAt = 0
+			return
+		end
+		if CFG.On.autostop then
+			local saw = hasTargetableEnemyCached()
+			updateAutoStopTargetState(saw)
+        else
+            autoStopActive = false
+            stopHoldUntil = 0
+            autoStopTargetLatched = false
+            autoStopLastTargetAt = 0
+            autoStopPendingSince = 0
+            autoStopPendingLastSeenAt = 0
+            CFG.AutoStopPhase = CFG.On.forcestop and "force" or "idle"
+            if not CFG.On.forcestop then stopReleaseUntil = 0 end
+        end
+	end)
+end)
+
+pcall(function()
+	-- Run after Roblox's normal character/control render callbacks.
+	RunService:BindToRenderStep("PB_LOCK", Enum.RenderPriority.Last.Value + 50, function()
+		if SESSION ~= ENV.PB_SESSION then return end
+		syncMoveKeySuppression()
+        if wantMoveBlock() then hardLockRoot() end
+	end)
+end)
+
+
+ENV.PB_BHOP_CLEAN = function()
+    -- Hard-disable every feature before invalidating this session. This is
+    -- important because hookfunction wrappers cannot be physically unhooked.
+    for id in pairs(CFG.On) do CFG.On[id] = false end
+    CFG.Floor = false
+    pendingCustomJumpUndo = false
+    pendingCustomBhopUndo = false
+    pendingCustomSpeedReset = false
+    customJumpBoostDeltaY = 0
+    customBhopBoostDelta = Vector3.zero
+    moveHookState.bhopStopUnwindDelta = Vector3.zero
+    moveHookState.bhopStopUnwindSteps = 0
+    jumpBoosted = false
+	-- Restore the server-replicated NoSpread value before disconnecting.
+	CFG.On.nospread = false
+	pcall(releaseGameNoSpread, true)
+	-- Restore values temporarily zeroed by Auto Stop before disconnecting its loop.
+	CFG.On.autostop = false
+	CFG.On.forcestop = false
+    autoStopActive = false
+    stopHoldUntil = 0
+    CFG.AutoStopPhase = "idle"
+    autoStopTargetLatched = false
+	autoStopLastTargetAt = 0
+    autoStopPendingSince = 0
+    autoStopPendingLastSeenAt = 0
+	stopReleaseUntil = 0
+	stopEngaged = false
+    if releaseAutoStopBrake then pcall(releaseAutoStopBrake) end
+	pcall(syncMoveKeySuppression)
+	pcall(updateGameNoSpreadForState)
+	if restoreStopCharacter then pcall(restoreStopCharacter) end
+	if ENV.PB_SESSION == SESSION then ENV.PB_SESSION += 1 end
+	pcall(function()
+		for _, tw in ipairs(glassFxTweens) do tw:Cancel() end
+	end)
+	pcall(function()
+		CAS:UnbindAction(MOVE_SINK_ACTION)
+		moveSinkBound = false
+	end)
+    pcall(function()
+        if typeof(ENV.PB_UI_CLEANUP) == "function" then ENV.PB_UI_CLEANUP() end
+        ENV.PB_UI_CLEANUP = nil
+        for _, connectionKey in ipairs({
+            "PB_INPUT_CONN", "PB_MOVE_BEGIN_CONN", "PB_MOVE_END_CONN",
+            "PB_HEARTBEAT_CONN", "PB_FLOOR_GUARD_CONN", "PB_JUMP_REQUEST_CONN", "PB_CHAR_ADDED_CONN",
+            "PB_PLAYER_ADDED_CONN", "PB_PLAYER_REMOVING_CONN", "PB_CAMERA_CHANGED_CONN",
+            "PB_UI_DRAG_END_CONN", "PB_UI_DRAG_MOVE_CONN",
+            "PB_BUBBLE_MOVE_CONN", "PB_BUBBLE_END_CONN",
+            "PB_EXPOSURE_MOVE_CONN", "PB_EXPOSURE_END_CONN", "PB_UI_FOCUS_CONN"
+        }) do
+            local connection = ENV[connectionKey]
+            if connection then pcall(function() connection:Disconnect() end); ENV[connectionKey] = nil end
+        end
+    end)
+	pcall(function() RunService:UnbindFromRenderStep("PB_AUTOSTOP") end)
+pcall(function() RunService:UnbindFromRenderStep("PB_LOCK") end)
+	pcall(function() if sweepTween then sweepTween:Cancel() end end)
+	pcall(function()
+        LP:SetAttribute("AdminNoclip", false)
+        LP:SetAttribute("FriendlyFire", false)
+        LP:SetAttribute("ServerVisualizers", false)
+        LP:SetAttribute("AdminMinify", false)
+    end)
+	CFG.XRay = 0
+	pcall(applyXRay)
+	if floorPart then
+		pcall(function() floorPart:Destroy() end)
+		floorPart = nil
+	end
+	if viewportConn then pcall(function() viewportConn:Disconnect() end); viewportConn = nil end
+    if bubbleViewportConn then pcall(function() bubbleViewportConn:Disconnect() end); bubbleViewportConn = nil end
+    for _, connectionKey in ipairs({
+        "PB_UI_DRAG_CONN", "PB_UI_DRAG_END_CONN", "PB_UI_DRAG_MOVE_CONN",
+        "PB_BUBBLE_MOVE_CONN", "PB_BUBBLE_END_CONN"
+    }) do
+        local connection = ENV[connectionKey]
+        if connection then
+            pcall(function() connection:Disconnect() end)
+            ENV[connectionKey] = nil
+        end
+    end
+	if ENV.PB_GUI then
+		pcall(function() ENV.PB_GUI:Destroy() end)
+		ENV.PB_GUI = nil
+	end
+end
+ENV.PB_UNLOAD_CLEANUP = ENV.PB_BHOP_CLEAN
+
+-- Floating reopen bubble — glossy black disc, accent ring, ???
+local bubble = Instance.new("TextButton")
+bubble.Name = "OpenBubble"
+bubble.Size = UDim2.fromOffset(58, 58)
+bubble.Position = UDim2.new(0.02, 12, IS_MOBILE and 0.08 or 0.05, 12)
+bubble.BackgroundColor3 = Color3.fromRGB(48, 47, 44)
+bubble.Text = ""
+bubble.BorderSizePixel = 0
+bubble.Visible = false
+bubble.ZIndex = 20
+bubble.AutoButtonColor = false
+bubble.Parent = ENV.PB_GUI
+addCorner(bubble, 32)
+local bubbleStroke = Instance.new("UIStroke")
+bubbleStroke.Color = COL.accent
+bubbleStroke.Thickness = 1.8
+bubbleStroke.Transparency = 0.05
+bubbleStroke.Parent = bubble
+-- Intentionally no UIScale press animation on the drag handle: its bounds stay fixed.
+addGrad(bubble, Color3.fromRGB(40, 40, 44), Color3.fromRGB(6, 6, 8), 120)
+addGloss(bubble, 0.45)
+local bubbleLbl = Instance.new("TextLabel")
+bubbleLbl.Size = UDim2.fromScale(1, 1)
+bubbleLbl.BackgroundTransparency = 1
+bubbleLbl.Text = "PB"
+bubbleLbl.Font = Enum.Font.GothamBlack
+bubbleLbl.TextSize = 17
+bubbleLbl.TextColor3 = COL.accent
+bubbleLbl.ZIndex = 22
+bubbleLbl.Parent = bubble
+bubbleLbl.Active = false
+bubbleLbl.Selectable = false
+-- soft outer glow ring
+local bubbleGlow = Instance.new("Frame")
+bubbleGlow.Size = UDim2.fromOffset(70, 70)
+bubbleGlow.Position = UDim2.fromOffset(-6, -6)
+bubbleGlow.BackgroundColor3 = COL.accent
+bubbleGlow.BackgroundTransparency = 0.85
+bubbleGlow.BorderSizePixel = 0
+bubbleGlow.ZIndex = 19
+bubbleGlow.Parent = bubble
+addCorner(bubbleGlow, 38)
+
+local menuTransitionToken = 0
+local menuScaleTween
+local menuFadeTween
+
+-- All movable UI is clamped in screen-space. IgnoreGuiInset is enabled on this
+-- ScreenGui, so (0,0) is the actual top-left of the viewport.
+local function getUiViewport()
+    local camera = workspace.CurrentCamera
+    return camera and camera.ViewportSize or Vector2.new(1280, 720)
+end
+local function clampBubblePosition(x, y)
+    local viewport = getUiViewport()
+    local size = bubble.AbsoluteSize
+    local pad = 8
+    local maxX = math.max(pad, viewport.X - size.X - pad)
+    local maxY = math.max(pad, viewport.Y - size.Y - pad)
+    return math.clamp(x, pad, maxX), math.clamp(y, pad, maxY)
+end
+local function setBubblePosition(x, y)
+    x, y = clampBubblePosition(x, y)
+    local current = bubble.AbsolutePosition
+    local dx, dy = x - current.X, y - current.Y
+    local p = bubble.Position
+    bubble.Position = UDim2.new(p.X.Scale, p.X.Offset + dx,
+        p.Y.Scale, p.Y.Offset + dy)
+end
+local function clampShellCenter(x, y)
+    local viewport = getUiViewport()
+    local halfW = shell.AbsoluteSize.X * 0.5
+    local halfH = shell.AbsoluteSize.Y * 0.5
+    local margin = 8
+    local minX = math.min(halfW + margin, viewport.X * 0.5)
+    local maxX = math.max(viewport.X - halfW - margin, viewport.X * 0.5)
+    local minY = math.min(halfH + margin, viewport.Y * 0.5)
+    local maxY = math.max(viewport.Y - halfH - margin, viewport.Y * 0.5)
+    return math.clamp(x, minX, maxX), math.clamp(y, minY, maxY)
+end
+local function setShellCenter(x, y)
+    x, y = clampShellCenter(x, y)
+    local current = shell.AbsolutePosition + shell.AbsoluteSize * 0.5
+    local dx, dy = x - current.X, y - current.Y
+    local p = shell.Position
+    shell.Position = UDim2.new(p.X.Scale, p.X.Offset + dx,
+        p.Y.Scale, p.Y.Offset + dy)
+end
+-- UIDragDetector provides a native screen-space pointer stream.
+-- TranslatePlane + CustomOffset keeps the detector from moving its own parent;
+-- we apply the exact DragStart-to-DragContinue delta to the intended root.
+local uiDragConnections = {}
+ENV.PB_UI_NATIVE_DRAG_CONNS = uiDragConnections
+local function keepUiDragConnection(connection)
+    uiDragConnections[#uiDragConnections + 1] = connection
+    return connection
+end
+local function makeNativeUiDragDetector(parent, detectorName)
+    local ok, detector = pcall(Instance.new, "UIDragDetector")
+    if not ok or not detector then return nil end
+    local configured = pcall(function()
+        detector.Name = detectorName
+        detector.DragStyle = Enum.UIDragDetectorDragStyle.TranslatePlane
+        detector.ResponseStyle = Enum.UIDragDetectorResponseStyle.CustomOffset
+        detector.DragSpace = Enum.UIDragDetectorDragSpace.LayerCollector
+        -- CustomOffset deliberately leaves the detector's parent untouched;
+        -- our DragContinue handler moves the intended root using screen delta.
+        detector.Parent = parent
+        detector.Enabled = true
+    end)
+    if not configured then
+        pcall(function() detector:Destroy() end)
+        return nil
+    end
+    return detector
+end
+local function clampShellTopLeft(x, y)
+    local viewport = getUiViewport()
+    local size = shell.AbsoluteSize
+    local pad = 8
+    return math.clamp(x, pad, math.max(pad, viewport.X - size.X - pad)),
+        math.clamp(y, pad, math.max(pad, viewport.Y - size.Y - pad))
+end
+local function moveShellFromDrag(startPosition, startAbs, delta)
+    local p = startPosition
+    shell.Position = UDim2.new(p.X.Scale, p.X.Offset + delta.X,
+        p.Y.Scale, p.Y.Offset + delta.Y)
+    local actual = shell.AbsolutePosition
+    local desiredX, desiredY = clampShellTopLeft(startAbs.X + delta.X, startAbs.Y + delta.Y)
+    local correctionX, correctionY = desiredX - actual.X, desiredY - actual.Y
+    if math.abs(correctionX) > 0.01 or math.abs(correctionY) > 0.01 then
+        local nowPos = shell.Position
+        shell.Position = UDim2.new(nowPos.X.Scale, nowPos.X.Offset + correctionX,
+            nowPos.Y.Scale, nowPos.Y.Offset + correctionY)
+    end
+end
+local function moveBubbleFromDrag(startPosition, startAbs, delta)
+    local p = startPosition
+    bubble.Position = UDim2.new(p.X.Scale, p.X.Offset + delta.X,
+        p.Y.Scale, p.Y.Offset + delta.Y)
+    local actual = bubble.AbsolutePosition
+    local desiredX, desiredY = clampBubblePosition(startAbs.X + delta.X, startAbs.Y + delta.Y)
+    local correctionX, correctionY = desiredX - actual.X, desiredY - actual.Y
+    if math.abs(correctionX) > 0.01 or math.abs(correctionY) > 0.01 then
+        local nowPos = bubble.Position
+        bubble.Position = UDim2.new(nowPos.X.Scale, nowPos.X.Offset + correctionX,
+            nowPos.Y.Scale, nowPos.Y.Offset + correctionY)
+    end
+end
+
+titleBar.Active = true
+local mainDragPointerOrigin
+local titleDragDetector = makeNativeUiDragDetector(titleBar, "PB_TitleDragDetector")
+local mainDragStartPosition, mainDragStartAbs
+if titleDragDetector then
+    keepUiDragConnection(titleDragDetector.DragStart:Connect(function(pointer)
+        mainDragPointerOrigin = pointer
+        mainDragStartPosition = shell.Position
+        mainDragStartAbs = shell.AbsolutePosition
+    end))
+    keepUiDragConnection(titleDragDetector.DragContinue:Connect(function(pointer)
+        if not (mainDragPointerOrigin and mainDragStartPosition and mainDragStartAbs)
+            or SESSION ~= ENV.PB_SESSION then return end
+        moveShellFromDrag(mainDragStartPosition, mainDragStartAbs,
+            pointer - mainDragPointerOrigin)
+    end))
+    keepUiDragConnection(titleDragDetector.DragEnd:Connect(function()
+        mainDragPointerOrigin, mainDragStartPosition, mainDragStartAbs = nil, nil, nil
+    end))
+else
+    warn("[PB V64] UIDragDetector unavailable for title bar; drag handle disabled")
+end
+
+local function setMenuOpen(open)
+    menuOpen = open
+    menuTransitionToken += 1
+    local myToken = menuTransitionToken
+    if menuScaleTween then menuScaleTween:Cancel() end
+    if menuFadeTween then menuFadeTween:Cancel() end
+    if open then
+        shell.Visible = true
+        local currentCenter = shell.AbsolutePosition + shell.AbsoluteSize * 0.5
+        setShellCenter(currentCenter.X, currentCenter.Y)
+        bubble.Visible = false
+        scroll.Visible = true
+        main.Size = UDim2.fromOffset(UI_W, UI_H)
+        shell.Size = UDim2.fromOffset(UI_W + 20, UI_H + 20)
+        minBtn.Text = "—"
+        uiMotionScale.Scale = 0.965
+        main.BackgroundTransparency = math.min(0.82, GLASS_MAIN_OPACITY + 0.18)
+        menuScaleTween = TweenService:Create(uiMotionScale,
+            TweenInfo.new(0.20, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
+            { Scale = 1 }
+        )
+        menuFadeTween = TweenService:Create(main,
+            TweenInfo.new(0.24, Enum.EasingStyle.Sine, Enum.EasingDirection.Out),
+            { BackgroundTransparency = GLASS_MAIN_OPACITY }
+        )
+        menuScaleTween:Play()
+        menuFadeTween:Play()
+    else
+        bubble.Visible = true
+        setBubblePosition(bubble.AbsolutePosition.X, bubble.AbsolutePosition.Y)
+        scroll.Visible = false
+        menuScaleTween = TweenService:Create(uiMotionScale,
+            TweenInfo.new(0.14, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
+            { Scale = 0.94 }
+        )
+        menuFadeTween = TweenService:Create(main,
+            TweenInfo.new(0.16, Enum.EasingStyle.Sine, Enum.EasingDirection.In),
+            { BackgroundTransparency = math.min(0.9, GLASS_MAIN_OPACITY + 0.3) }
+        )
+        menuScaleTween:Play()
+        menuFadeTween:Play()
+        task.delay(0.18, function()
+            if menuTransitionToken == myToken and not menuOpen and shell and shell.Parent then
+                shell.Visible = false
+                uiMotionScale.Scale = 1
+                main.BackgroundTransparency = GLASS_MAIN_OPACITY
+            end
+        end)
+    end
+end
+
+minBtn.MouseButton1Click:Connect(function()
+    local center = shell.AbsolutePosition + shell.AbsoluteSize * 0.5
+    setBubblePosition(center.X - bubble.AbsoluteSize.X * 0.5,
+        center.Y - bubble.AbsoluteSize.Y * 0.5)
+    setMenuOpen(false)
+end)
+
+-- Floating button uses the same detector coordinates; a tap opens, a drag moves.
+bubble.AnchorPoint = Vector2.zero
+bubble.Active = true
+local bubbleDragPointerOrigin
+local bubbleDragStartPosition, bubbleDragStartAbs
+local bubbleDragMoved = false
+local bubbleDragDetector = makeNativeUiDragDetector(bubble, "PB_BubbleDragDetector")
+if bubbleDragDetector then
+    keepUiDragConnection(bubbleDragDetector.DragStart:Connect(function(pointer)
+        bubbleDragPointerOrigin = pointer
+        bubbleDragStartPosition = bubble.Position
+        bubbleDragStartAbs = bubble.AbsolutePosition
+        bubbleDragMoved = false
+    end))
+    keepUiDragConnection(bubbleDragDetector.DragContinue:Connect(function(pointer)
+        if not (bubbleDragPointerOrigin and bubbleDragStartPosition and bubbleDragStartAbs)
+            or SESSION ~= ENV.PB_SESSION then return end
+        local delta = pointer - bubbleDragPointerOrigin
+        if delta.Magnitude > 3 then bubbleDragMoved = true end
+        if bubbleDragMoved then
+            moveBubbleFromDrag(bubbleDragStartPosition, bubbleDragStartAbs, delta)
+        end
+    end))
+    keepUiDragConnection(bubbleDragDetector.DragEnd:Connect(function(pointer)
+        if bubbleDragPointerOrigin and bubbleDragStartPosition and bubbleDragStartAbs then
+            local delta = pointer - bubbleDragPointerOrigin
+            if delta.Magnitude > 3 then bubbleDragMoved = true end
+            if not bubbleDragMoved and bubble and bubble.Parent then
+                local center = bubble.AbsolutePosition + bubble.AbsoluteSize * 0.5
+                setShellCenter(center.X, center.Y)
+                setMenuOpen(true)
+            end
+        end
+        bubbleDragPointerOrigin, bubbleDragStartPosition, bubbleDragStartAbs = nil, nil, nil
+        bubbleDragMoved = false
+    end))
+else
+    warn("[PB V64] UIDragDetector unavailable for floating button; drag handle disabled")
+end
+
+-- Keep the reopen control reachable when Roblox changes viewport dimensions.
+local function refreshFloatingControl()
+    if bubble and bubble.Parent and bubble.Visible then
+        setBubblePosition(bubble.AbsolutePosition.X, bubble.AbsolutePosition.Y)
+    end
+    if shell and shell.Parent and shell.Visible then
+        local center = shell.AbsolutePosition + shell.AbsoluteSize * 0.5
+        setShellCenter(center.X, center.Y)
+    end
+end
+local function bindFloatingViewport()
+    if bubbleViewportConn then pcall(function() bubbleViewportConn:Disconnect() end); bubbleViewportConn = nil end
+    ENV.PB_UI_BUBBLE_VIEWPORT_CONN = nil
+    local camera = workspace.CurrentCamera
+    if camera then
+        bubbleViewportConn = camera:GetPropertyChangedSignal("ViewportSize"):Connect(refreshFloatingControl)
+        ENV.PB_UI_BUBBLE_VIEWPORT_CONN = bubbleViewportConn
+    end
+    refreshFloatingControl()
+end
+bindFloatingViewport()
+ENV.PB_CAMERA_CHANGED_CONN = workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(function()
+    bindViewportCamera()
+    bindFloatingViewport()
+end)
+ENV.PB_UI_FOCUS_CONN = UIS.WindowFocusReleased:Connect(function()
+    mainDragPointerOrigin, mainDragStartPosition, mainDragStartAbs = nil, nil, nil
+    bubbleDragPointerOrigin, bubbleDragStartPosition, bubbleDragStartAbs = nil, nil, nil
+    bubbleDragMoved = false
+    if stopExposureDragUi then pcall(stopExposureDragUi) end
+    -- Toggling Enabled cancels any detector-owned capture when focus is lost.
+    if titleDragDetector then pcall(function() titleDragDetector.Enabled = false end) end
+    if bubbleDragDetector then pcall(function() bubbleDragDetector.Enabled = false end) end
+end)
+ENV.PB_UI_REFOCUS_CONN = UIS.WindowFocused:Connect(function()
+    if SESSION ~= ENV.PB_SESSION then return end
+    if titleDragDetector and titleDragDetector.Parent then
+        pcall(function() titleDragDetector.Enabled = true end)
+    end
+    if bubbleDragDetector and bubbleDragDetector.Parent then
+        pcall(function() bubbleDragDetector.Enabled = true end)
+    end
+end)
+ENV.PB_UI_CLEANUP = function()
+    mainDragPointerOrigin, mainDragStartPosition, mainDragStartAbs = nil, nil, nil
+    bubbleDragPointerOrigin, bubbleDragStartPosition, bubbleDragStartAbs = nil, nil, nil
+    bubbleDragMoved = false
+    if stopExposureDragUi then
+        pcall(stopExposureDragUi)
+    else
+        for _, key in ipairs({"PB_EXPOSURE_MOVE_CONN", "PB_EXPOSURE_END_CONN"}) do
+            local connection = ENV[key]
+            if connection then pcall(function() connection:Disconnect() end) end
+            ENV[key] = nil
+        end
+    end
+    if ENV.PB_UI_FOCUS_CONN then
+        pcall(function() ENV.PB_UI_FOCUS_CONN:Disconnect() end)
+        ENV.PB_UI_FOCUS_CONN = nil
+    end
+    if ENV.PB_UI_REFOCUS_CONN then
+        pcall(function() ENV.PB_UI_REFOCUS_CONN:Disconnect() end)
+        ENV.PB_UI_REFOCUS_CONN = nil
+    end
+    if ENV.PB_CAMERA_CHANGED_CONN then
+        pcall(function() ENV.PB_CAMERA_CHANGED_CONN:Disconnect() end)
+        ENV.PB_CAMERA_CHANGED_CONN = nil
+    end
+    if viewportConn then pcall(function() viewportConn:Disconnect() end); viewportConn = nil end
+    if bubbleViewportConn then pcall(function() bubbleViewportConn:Disconnect() end); bubbleViewportConn = nil end
+    ENV.PB_UI_VIEWPORT_CONN = nil
+    ENV.PB_UI_BUBBLE_VIEWPORT_CONN = nil
+    if ENV.PB_UI_NATIVE_DRAG_CONNS then
+        for _, connection in ipairs(ENV.PB_UI_NATIVE_DRAG_CONNS) do
+            if connection then pcall(function() connection:Disconnect() end) end
+        end
+        ENV.PB_UI_NATIVE_DRAG_CONNS = nil
+    end
+    if titleDragDetector then pcall(function() titleDragDetector:Destroy() end) end
+    if bubbleDragDetector then pcall(function() bubbleDragDetector:Destroy() end) end
+end
+
+-- theme chips
+local themeRow = Instance.new("Frame")
+themeRow.Size = UDim2.new(1, 0, 0, 28)
+themeRow.BackgroundTransparency = 1
+themeRow.LayoutOrder = 0
+themeRow.ZIndex = 4
+themeRow.Parent = settingsScroll
+local themeLay = Instance.new("UIListLayout")
+themeLay.FillDirection = Enum.FillDirection.Horizontal
+themeLay.Padding = UDim.new(0, 4)
+themeLay.VerticalAlignment = Enum.VerticalAlignment.Center
+themeLay.Parent = themeRow
+
+local customPrimaryHex = nil
+local customBaseHex = nil
+
+local function applyTheme(name)
+	local t = THEMES[name]
+	if not t then return end
+	themeName = name
+	for k, v in pairs(t) do COL[k] = v end
+	if customPrimaryHex then
+		COL.accent = customPrimaryHex
+		COL.on = customPrimaryHex
+		COL.gold = customPrimaryHex:Lerp(Color3.new(1, 1, 1), 0.22)
+	end
+	if customBaseHex then
+		COL.bg = customBaseHex
+		COL.bg2 = customBaseHex:Lerp(Color3.new(1, 1, 1), 0.14)
+		COL.g1 = customBaseHex:Lerp(Color3.new(0, 0, 0), 0.72)
+		COL.title1 = COL.g1
+		COL.row = customBaseHex:Lerp(Color3.new(1, 1, 1), 0.10)
+		COL.rowOff = customBaseHex:Lerp(Color3.new(1, 1, 1), 0.16)
+	end
+	patternA = COL.accent
+	patternB = COL.gold
+	for _, deco in ipairs(patternRoot:GetDescendants()) do
+		if deco:IsA("UIStroke") then
+			if deco.Parent and deco.Parent.Name:match("Inner") then deco.Color = patternB else deco.Color = patternA end
+		elseif deco:IsA("Frame") then
+            if deco.Name == "LiquidBloom" or deco.Name:match("^Topo")
+                or deco.Name:match("^CircuitTrace") or deco.Name:match("^CenterSpineLeft")
+                or deco.Name:match("^HexPrism") or deco.Name:match("^SouthEastTicks")
+                or deco.Name:match("^NorthWestTicks") then
+                deco.BackgroundColor3 = patternA
+            elseif deco.Name:match("Node") or deco.Name:match("Satellite")
+                or deco.Name:match("GlassDot") or deco.Name:match("GlassDiamond") then
+                deco.BackgroundColor3 = patternB
+            end
+		end
+	end
+	main.BackgroundColor3 = COL.bg
+	main.BackgroundTransparency = GLASS_MAIN_OPACITY
+	if mainGrad then
+		mainGrad.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, COL.g0),
+			ColorSequenceKeypoint.new(1, COL.g1),
+		})
+		mainGrad.Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.38),
+			NumberSequenceKeypoint.new(0.48, 0.52),
+			NumberSequenceKeypoint.new(1, 0.66),
+		})
+	end
+	if mainStroke then
+		mainStroke.Color = COL.accent
+		mainStroke.Transparency = 0.12
+		mainStroke.Thickness = 1.1
+	end
+	if innerRimStroke then innerRimStroke.Color = COL.accent end
+	titleBar.BackgroundColor3 = COL.bg2
+	if titleGrad then
+		titleGrad.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, COL.title0),
+			ColorSequenceKeypoint.new(1, COL.title1),
+		})
+	end
+	local titleTextGradient = title:FindFirstChildOfClass("UIGradient")
+	if titleTextGradient then titleTextGradient.Color = ColorSequence.new(COL.text, COL.accent) end
+	title.TextColor3 = COL.text
+	subTitle.TextColor3 = COL.muted
+	brandDot.BackgroundColor3 = COL.accent
+	minBtn.BackgroundColor3 = COL.onSoft
+	minBtn.TextColor3 = Color3.fromRGB(250, 231, 202)
+	for index, panel in ipairs({ panelLeft, panelRight }) do
+		panel.BackgroundColor3 = COL.bg
+		panel.BackgroundTransparency = GLASS_PANEL_OPACITY
+		local st = panel:FindFirstChildOfClass("UIStroke")
+		if st then st.Color = COL.accent; st.Transparency = 0.16; st.Thickness = 1 end
+		local pg = panelGradients[index]
+		if pg then
+			pg.Color = ColorSequence.new(COL.g0, COL.bg)
+			pg.Transparency = NumberSequence.new({
+				NumberSequenceKeypoint.new(0, 0.48),
+				NumberSequenceKeypoint.new(0.48, 0.64),
+				NumberSequenceKeypoint.new(1, 0.78),
+			})
+		end
+	end
+	if titleStroke then titleStroke.Color = COL.accent end
+	scroll.ScrollBarImageColor3 = COL.accent
+	settingsScroll.ScrollBarImageColor3 = COL.accent
+	bubbleStroke.Color = COL.accent
+	bubbleLbl.TextColor3 = COL.accent
+	bubbleGlow.BackgroundColor3 = COL.accent
+	pcall(function()
+		paint(floorBtn, CFG.Floor == true)
+		paint(rescanBtn, false)
+		if sep1 then
+			sep1.TextColor3 = COL.muted
+			paint(sep1, false)
+		end
+		for id, b in pairs(flagBtns) do
+			paint(b, CFG.On[id] == true)
+		end
+		for id, kb in pairs(bindBtns) do
+			kb.BackgroundColor3 = COL.rowOff
+			kb.TextColor3 = Color3.fromRGB(244, 221, 188)
+			kb.TextTransparency = 0
+			kb.TextStrokeColor3 = Color3.fromRGB(5, 7, 10)
+			kb.TextStrokeTransparency = 0.34
+			local st = kb:FindFirstChildOfClass("UIStroke")
+			if st then st.Color = Color3.fromRGB(255, 255, 255) end
+		end
+		for _, child in ipairs(settingsScroll:GetChildren()) do
+			if child.Name == "SliderRow" then
+				child.BackgroundColor3 = COL.row
+				local g = child:FindFirstChildOfClass("UIGradient")
+				if g then g.Color = ColorSequence.new(COL.row, COL.bg) end
+				local st = child:FindFirstChildOfClass("UIStroke")
+				if st then st.Color = Color3.fromRGB(255, 255, 255) end
+			end
+		end
+		for _, child in ipairs(themeRow:GetChildren()) do
+			if child:IsA("TextButton") then
+				local st = child:FindFirstChildOfClass("UIStroke")
+				if st then
+					st.Color = COL.accent
+					st.Transparency = (child.Name == name) and 0.05 or 0.58
+					st.Thickness = (child.Name == name) and 1.5 or 0.9
+				end
+			end
+		end
+		if syncUI then syncUI() end
+		if paintHud then paintHud() end
+	end)
+end
+
+local themeOrder = { "obsidian", "lime", "pearl", "graphite", "stone" }
+local themeColors = {
+	obsidian = Color3.fromRGB(57, 47, 37),
+	lime = Color3.fromRGB(164, 213, 82),
+	pearl = Color3.fromRGB(84, 79, 69),
+	graphite = Color3.fromRGB(37, 54, 59),
+	stone = Color3.fromRGB(74, 49, 32),
+}
+for i, name in ipairs(themeOrder) do
+	local chip = Instance.new("TextButton")
+	chip.Name = name
+	chip.Size = UDim2.fromOffset(IS_MOBILE and 55 or 70, 24)
+	chip.BackgroundColor3 = themeColors[name]
+	chip.BackgroundTransparency = 0.14
+	chip.Text = string.upper(name)
+	chip.TextColor3 = Color3.fromRGB(250, 231, 202)
+	chip.Font = Enum.Font.GothamBold
+	chip.TextSize = 9
+	chip.AutoButtonColor = false
+	chip.BorderSizePixel = 0
+	chip.LayoutOrder = i
+	chip.ZIndex = 5
+	chip.Parent = themeRow
+	addCorner(chip, 12)
+	addStroke(chip, Color3.fromRGB(255, 255, 255), 0.9)
+    bindGlassButtonMotion(chip, 0.14)
+	chip.MouseButton1Click:Connect(function()
+		applyTheme(name)
+	end)
+end
+-- Custom color controls: enter any RGB hex value (e.g. #A6FF4D).
+-- Primary controls accents/highlights; Base controls the glass/background.
+
+local function parseHexColor(value)
+    if typeof(value) ~= "string" then return nil end
+    local hex = value:gsub("#", ""):gsub("%s", "")
+    if #hex ~= 6 or not hex:match("^%x%x%x%x%x%x$") then return nil end
+    local ok, color = pcall(function() return Color3.fromHex(hex) end)
+    return ok and color or nil
+end
+
+local function applyCustomPalette()
+    if customPrimaryHex then
+        COL.accent = customPrimaryHex
+        COL.on = customPrimaryHex
+        COL.gold = customPrimaryHex:Lerp(Color3.new(1, 1, 1), 0.22)
+    end
+    if customBaseHex then
+        COL.bg = customBaseHex
+        COL.bg2 = customBaseHex:Lerp(Color3.new(1, 1, 1), 0.14)
+        COL.g1 = customBaseHex:Lerp(Color3.new(0, 0, 0), 0.72)
+        COL.title1 = COL.g1
+        COL.row = customBaseHex:Lerp(Color3.new(1, 1, 1), 0.10)
+        COL.rowOff = customBaseHex:Lerp(Color3.new(1, 1, 1), 0.16)
+    end
+    -- Re-run the normal full theme painter so every widget receives the palette.
+    applyTheme(themeName)
+end
+
+local function addHexSetting(labelText, placeholder, order, initial)
+    local wrap = Instance.new("Frame")
+    wrap.Name = "CustomColor_" .. labelText
+    wrap.Size = UDim2.new(1, 0, 0, 38)
+    wrap.BackgroundTransparency = 1
+    wrap.LayoutOrder = order
+    wrap.ZIndex = 5
+    wrap.Parent = settingsScroll
+
+    local label = Instance.new("TextLabel")
+    label.Size = UDim2.new(0.42, -4, 1, 0)
+    label.BackgroundTransparency = 1
+    label.Text = labelText
+    label.TextColor3 = COL.text
+    label.Font = Enum.Font.GothamSemibold
+    label.TextSize = 11
+    label.TextXAlignment = Enum.TextXAlignment.Left
+    label.ZIndex = 6
+    label.Parent = wrap
+
+    local input = Instance.new("TextBox")
+    input.Size = UDim2.new(0.58, -4, 0, 30)
+    input.Position = UDim2.new(0.42, 4, 0.5, -15)
+    input.BackgroundColor3 = COL.rowOff
+    input.BackgroundTransparency = 0.18
+    input.BorderSizePixel = 0
+    input.Text = initial
+    input.PlaceholderText = placeholder
+    input.PlaceholderColor3 = COL.muted
+    input.TextColor3 = COL.text
+    input.Font = Enum.Font.GothamBold
+    input.TextSize = 12
+    input.ClearTextOnFocus = false
+    input.ZIndex = 6
+    input.Parent = wrap
+    addCorner(input, 8)
+    addStroke(input, COL.accent, 0.8)
+
+    input.FocusLost:Connect(function()
+        local color = parseHexColor(input.Text)
+        if not color then
+            input.Text = initial
+            return
+        end
+        if labelText == "Primary color" then
+            customPrimaryHex = color
+        else
+            customBaseHex = color
+        end
+        applyCustomPalette()
+    end)
+    return wrap
+end
+
+addHexSetting("Primary color", "#A6FF4D", 1, "#D8FF8F")
+addHexSetting("Base color", "#101510", 2, "#0A0F07")
+
+-- push floor button order so themes stay on top
+floorBtn.LayoutOrder = 50
+
+-- floating mobile quick toggles (always reachable with thumb)
+local hud = Instance.new("Frame")
+hud.Name = "MobileHUD"
+hud.Size = UDim2.fromOffset(IS_MOBILE and 118 or 100, IS_MOBILE and 160 or 0)
+hud.Position = UDim2.new(1, IS_MOBILE and -122 or -110, 0.42, 0)
+hud.ZIndex = 100
+hud.BackgroundTransparency = 1
+hud.Visible = IS_MOBILE
+hud.Parent = ENV.PB_GUI
+
+local function hudBtn(text, y, color)
+	local b = Instance.new("TextButton")
+	b.Size = UDim2.fromOffset(IS_MOBILE and 110 or 96, IS_MOBILE and 44 or 36)
+	b.Position = UDim2.fromOffset(0, y)
+	b.BackgroundColor3 = color
+	b.BackgroundTransparency = 0.20
+	b.Text = text
+	b.TextColor3 = Color3.fromRGB(250, 231, 202)
+	b.Font = Enum.Font.GothamSemibold
+	b.TextSize = IS_MOBILE and 14 or 12
+	b.BorderSizePixel = 0
+	b.Parent = hud
+	addCorner(b, 13)
+	addStroke(b, Color3.fromRGB(255, 255, 255), 0.9)
+	return b
+end
+
+local hudAS = hudBtn("AutoStop", 0, COL.rowOff)
+local hudFS = hudBtn("ForceStop", 52, COL.rowOff)
+local hudMenu = hudBtn("Menu", 104, COL.onSoft)
+
+paintHud = function()
+	hudAS.BackgroundColor3 = CFG.On.autostop and COL.on or COL.rowOff
+	hudFS.BackgroundColor3 = CFG.On.forcestop and COL.on or COL.rowOff
+	hudAS.Text = CFG.On.autostop and "AS ON" or "AutoStop"
+	hudFS.Text = CFG.On.forcestop and "FORCE" or "ForceStop"
+end
+
+hudAS.MouseButton1Click:Connect(function()
+	toggleFlag("autostop")
+	paintHud()
+end)
+hudFS.MouseButton1Click:Connect(function()
+	toggleFlag("forcestop")
+	paintHud()
+end)
+hudMenu.MouseButton1Click:Connect(function()
+	main.Visible = not main.Visible
+end)
+
+-- keep HUD colors in sync
+local oldSync = syncUI
+syncUI = function()
+	oldSync()
+	pcall(paintHud)
+end
+
+refreshAnyFeature()
+syncUI()
+
+-- Hard legibility guard for feature toggles: white text must not inherit a dark/faded gradient.
+for _, toggleButton in pairs(flagBtns) do
+	if toggleButton and toggleButton.Parent then
+		toggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+		toggleButton.TextTransparency = 0
+		toggleButton.TextStrokeColor3 = Color3.fromRGB(3, 5, 8)
+		toggleButton.TextStrokeTransparency = 0.20
+		local textGradient = toggleButton:FindFirstChildOfClass("UIGradient")
+		if textGradient then textGradient:Destroy() end
+	end
+end
+
+-- Final legibility pass, after the first syncUI repaint.
+-- Keep the decorative watermark faint; all functional labels get opaque text and a soft dark keyline.
+do
+	for _, textObject in ipairs(ENV.PB_GUI:GetDescendants()) do
+		if textObject:IsA("TextLabel") or textObject:IsA("TextButton") or textObject:IsA("TextBox") then
+			if textObject.Name ~= "GlassWatermark" then
+				textObject.TextTransparency = 0
+				textObject.TextStrokeColor3 = Color3.fromRGB(8, 10, 14)
+				if textObject.TextStrokeTransparency > 0.54 then
+					textObject.TextStrokeTransparency = 0.54
+				end
+			end
+		end
+	end
+end
+print("[PB] V67 Auto Stop aim-cone + wallbang + movement-state KeyUp fix / dd.u Step neutralizer / Head visible 55")
+end -- buildGUI
+
+ENV.PB_BUILD_GUI()
+ENV.PB_BUILD_GUI = nil
