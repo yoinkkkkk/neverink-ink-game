@@ -1,249 +1,1558 @@
-PB WALLSHOT TARGETED CLIENT DUMP v2
-Timestamp: 20261225_040451_UTC
+AQUELIS LAGCOMP / CHARACTER REPLICATION DUMP
 PlaceId: 122764594952227
-LocalPlayer: ink_lov2
-Target: Players.ink_lov2.PlayerScripts.cf
-Class: LocalScript
-SourceLength: 871616
-PreviousDumpLimit: 260000
-MatchesAfterPreviousLimit: 53
-MergedRanges: 6
---- MATCH INDEX ---
-ReadMissNotify @ byte 299190
-ReadMissNotify @ byte 299500
-SV_ADMIN_SYNC @ byte 306789
-SV_ADMIN_SYNC @ byte 306816
-AdminSync @ byte 306848
-AdminSync @ byte 306881
-SV_ADMIN_SYNC @ byte 312553
-AdminSync @ byte 312657
-AdminSync @ byte 312846
-InfWallbang @ byte 313183
-InfWallbang @ byte 313358
-InfWallbang @ byte 313376
-SendWeaponAction @ byte 318367
-WeaponAction @ byte 318371
-SendWeaponAction @ byte 318392
-WeaponAction @ byte 318396
-SendWeaponAction @ byte 322818
-WeaponAction @ byte 322822
-SendWeaponAction @ byte 325239
-WeaponAction @ byte 325243
-SendWeaponAction @ byte 335222
-WeaponAction @ byte 335226
-SendWeaponAction @ byte 346167
-WeaponAction @ byte 346171
-SendWeaponAction @ byte 350469
-WeaponAction @ byte 350473
-InfWallbang @ byte 452500
-SendWeaponAction @ byte 475255
-WeaponAction @ byte 475259
-SendWeaponAction @ byte 492298
-WeaponAction @ byte 492302
-SendWeaponAction @ byte 496898
-WeaponAction @ byte 496902
-SendWeaponAction @ byte 499317
-WeaponAction @ byte 499321
-SendWeaponAction @ byte 499684
-WeaponAction @ byte 499688
-SendWeaponAction @ byte 500105
-WeaponAction @ byte 500109
-SendWeaponAction @ byte 506612
-WeaponAction @ byte 506616
-SendWeaponAction @ byte 506982
-WeaponAction @ byte 506986
-SendWeaponAction @ byte 507362
-WeaponAction @ byte 507366
-SendWeaponAction @ byte 509174
-WeaponAction @ byte 509178
-SendWeaponAction @ byte 661466
-WeaponAction @ byte 661470
-SendWeaponAction @ byte 871145
-WeaponAction @ byte 871149
-SendWeaponAction @ byte 871504
-WeaponAction @ byte 871508
---- SOURCE CONTEXTS ---
+Player: ink_lov2
+Sources: 236
+Matched: 173
+Decompile failures: 0
 
-===== BYTES 294190-361473 | MATCHES: ReadMissNotify@299190, ReadMissNotify@299500, SV_ADMIN_SYNC@306789, SV_ADMIN_SYNC@306816, AdminSync@306848, AdminSync@306881, SV_ADMIN_SYNC@312553, AdminSync@312657, AdminSync@312846, InfWallbang@313183, InfWallbang@313358, InfWallbang@313376, SendWeaponAction@318367, WeaponAction@318371, SendWeaponAction@318392, WeaponAction@318396, SendWeaponAction@322818, WeaponAction@322822, SendWeaponAction@325239, WeaponAction@325243, SendWeaponAction@335222, WeaponAction@335226, SendWeaponAction@346167, WeaponAction@346171, SendWeaponAction@350469, WeaponAction@350473 =====
+========== REMOTE INVENTORY ==========
+RemoteFunction | ReplicatedStorage.ex.MedalAdminAction
+RemoteEvent | ReplicatedStorage.ex.InventoryPacketEvent
+RemoteEvent | ReplicatedStorage.ex.WeaponDropSwap
+RemoteFunction | ReplicatedStorage.ex.LuaTextFilter
+RemoteFunction | ReplicatedStorage.ex.LuaHttpProxy
+RemoteFunction | ReplicatedStorage.ex.AdminModeration
+RemoteFunction | ReplicatedStorage.ex.GetServerList
+RemoteEvent | ReplicatedStorage.ex.dx
+UnreliableRemoteEvent | ReplicatedStorage.ex.aq
+RemoteEvent | ReplicatedStorage.Http
 
-else
-                                    dispatch = if v31 ~= u2010.HITBOX_LEFT_LEG then 241 else 240
-                                end
-                            elseif dispatch < 241 then
-                                v16 = v6:FindFirstChild("Left Leg")
-                                dispatch = 241
-                            else
-                                dispatch = if not v16 then 243 else 242
-                            end
-                        elseif dispatch < 246 then
-                            if dispatch < 244 then
-                                if dispatch < 243 then
-                                    Position_3 = v16.Position
-                                    dispatch = 249
-                                else
-                                    dispatch = if not v10 then 245 else 244
-                                end
-                            elseif dispatch < 245 then
-                                Position_3 = v10.Position + Vector3.new(0, 1.5, 0)
-                                dispatch = 249
-                            else
-                                dispatch = if not u3134 then 248 else 246
-                            end
-                        elseif dispatch < 248 then
-                            if dispatch < 247 then
-                                dispatch = if not v15 then 248 else 247
-                            else
-                                Position_3 = u3134.Position + Vector3.new(0, 1.5, 0)
-                                dispatch = 249
-                            end
-                        elseif dispatch < 249 then
-                            Position_3 = Vector3.new(0, 0, 0)
-                            dispatch = 249
-                        elseif dispatch < 250 then
-                            dispatch = if not v14 then 251 else 250
-                        else
-                            Position_4 = Vector3.new(u1286, u1287, u1288)
-                            dispatch = 254
-                        end
-                    elseif dispatch < 259 then
-                        if dispatch < 255 then
-                            if dispatch < 253 then
-                                if dispatch < 252 then
-                                    dispatch = if not v12 then 253 else 252
-                                else
-                                    Position_4 = v12.Position
-                                    dispatch = 254
-                                end
-                            elseif dispatch < 254 then
-                                Position_4 = nil
-                                dispatch = 254
-                            else
-                                dispatch = if not Position_4 then 258 else 255
-                            end
-                        elseif dispatch < 257 then
-                            if dispatch < 256 then
-                                v9 = Position_3 - Position_4
-                                dispatch = if not (0.01 < (v9:Dot(v9))) then 257 else 256
-                            else
-                                Unit = v9.Unit
-                                dispatch = 261
-                            end
-                        elseif dispatch < 258 then
-                            Unit = Vector3.new(0, 0, -1)
-                            dispatch = 261
-                        else
-                            dispatch = if not v10 then 260 else 259
-                        end
-                    elseif dispatch < 263 then
-                        if dispatch < 261 then
-                            Unit = if dispatch < 260 then
-                                v10.CFrame.LookVector
-                            else
-                                Vector3.new(0, 0, -1)
-                            dispatch = 261
-                        elseif dispatch < 262 then
-                            u2016.OnPlayerHit(Position_3, -Unit, v7 and v2)
+========== MATCHED SOURCE CONTEXTS ==========
 
-                            dispatch = 262
-                        else
-                            dispatch = if not v15 then 267 else 263
-                        end
-                    elseif dispatch < 265 then
-                        if dispatch < 264 then
-                            v25 = u1313
-                            dispatch = if not v32 then 265 else 264
-                        else
-                            v26 = 4
-                            dispatch = 266
-                        end
-                    elseif dispatch < 266 then
-                        v26 = 2
-                        dispatch = 266
-                    else
-                        if not (dispatch < 267) then
-                            return
-                        end
+SOURCE: PlayerScripts/Players.ink_lov2.PlayerScripts.cf | matched terms: 21
+TERM: Interpolate
+TERM: CFrame
+TERM: HumanoidRootPart
+TERM: MoveDirection
+TERM: FireServer
+TERM: ServerSimTimeOffset
+TERM: Ping
+TERM: Network
+TERM: Tick
+TERM: Timestamp
+TERM: Character
+TERM: RemotePrevPositions
+TERM: AdaptiveInterpDelay
+TERM: RootPart
+TERM: Stepped
+TERM: Velocity
+TERM: Position
+TERM: RemoteRenderTick
+TERM: Heartbeat
+TERM: RenderStepped
+TERM: RemoteRenderAlpha
 
-                        u1313 = math.clamp(v25 - v26, -10, 10)
-                        dispatch = 267
+--- SOURCE BYTES 5782-8869 ---
+h = 0
+        camYaw = 0
+        camRoll = 0
+        vpX = 0
+        vpY = 0
+        vpZ = 0
+        apX = 0
+        apY = 0
+        apZ = 0
+        u64 = false
+        u63 = true
+        u1817 = false
+        u1841 = false
+        ClientState.IsDeathCamActive = false
+
+        if mySlotId then
+            ClientState.IsDead[mySlotId] = false
+            ClientState.Health[mySlotId] = 100
+        end
+
+        if u17 then
+            u17.DoubleTapIsCharging = false
+            u17.DoubleTapChargedTicks = 0
+            u17.DoubleTapShifting = false
+        end
+
+        if localCollide then
+            local u48 = CFrame.new(a1 + Vector3.new(0, 2.5, 0))
+            localCollide.CFrame = u48
+
+            if localCollide.Parent then
+                pcall(function() -- Line: 4; upvalues: u48 (val)
+                    localCollide.Parent:PivotTo(u48)
+                end)
+            end
+        end
+
+        CurrentCamera = workspace.CurrentCamera or CurrentCamera
+
+        if CurrentCamera then
+            CurrentCamera.CameraType = Enum.CameraType.Scriptable
+            local v1 = u2538(a1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+            CurrentCamera.CFrame = v1
+            CurrentCamera.Focus = v1
+        end
+    end
+
+    if v14 then
+        v14(function() -- Line: 4; upvalues: LocalPlayer (val), Rk (val)
+            local Characters = workspace:FindFirstChild("Characters")
+            local Character = Characters and Characters:FindFirstChild(LocalPlayer.Name)
+                or LocalPlayer.Character
+            local _localCollide = Character and Character:FindFirstChild("Collide") or localCollide
+            local v1 = if LocalPlayer:GetAttribute("Team") ~= "T" then
+                Vector3.new(-224.47000122070312, 838, -542.9000244140625)
+            else
+                Vector3.new(-334.1199951171875, 845, -759.4299926757812)
+
+            Rk(if not _localCollide then v1 else if not ((math.abs(_localCollide.Position.Y)) < 5000) then v1 else _localCollide.Position)
+        end)
+    end
+end
+
+local u2180 = require(u1748:WaitForChild("ds"))
+u2180.Init()
+
+local u2729 = u1934.GetUnreliableEvent()
+local u2752 = u1934.GetReliableEvent()
+local u2775 = 0
+local u2818 = nil
+local u2841 = nil
+local u2864 = nil
+local u2887 = nil
+local da = require(u1748:WaitForChild("da"))
+
+function da.OnLocalJumped(a1) -- Line: 4; upvalues: u2180 (val)
+    if u2180 and u2180.OnLocalPlayerJump then
+        u2180.OnLocalPlayerJump(a1)
+    end
+end
+
+function da.OnLocalLanded(a1) -- Line: 4; upvalues: u2180 (val)
+    if u2180 and u2180.OnLocalPlayerLand then
+        u2180.OnLocalPlayerLand(a1)
+    end
+end
+
+local EnumToId = eh.EnumToId
+local IdToEnum = eh.IdToEnum
+local u2958 = require(u1748:WaitForChild("en"))
+local u2980 = true
+local u3002 = false
+local u3024 = true
+local u3046 = false
+local u3068 = false
+local u409 = false
+local u410 = 0
+
+u2316.SetMovementOptions(u2980, u3002, u3024, u3046, u3068)
+
+local u419 = false
+local u420 = nil
+
+local function RB(a1)
+    -- Line: 4
+    -- upvalues: u419 (ref), u2058 (val), u409 (ref), u410 (ref), u17 (ref), u3024 (ref), u3046 (ref), u
+
+--- SOURCE BYTES 16444-19733 ---
+          RightLeg = false,
+        },
+        Multipoints = {
+            Head = false,
+            UpperTorso = false,
+            LowerTorso = false,
+            LeftArm = false,
+            RightArm = false,
+            LeftLeg = false,
+            RightLeg = false,
+        },
+        MultipointScale = 0,
+        FakeLag = false,
+        FakeLagLimit = 14,
+        FakeLagVariability = 0,
+        ShowFake = false,
+        FakeLagVisualizer = false,
+        Backtrack = false,
+        BacktrackTicks = 4,
+        Manuals = false,
+        ActiveManual = nil,
+        ManualIndicators = false,
+        ManualIndicatorsOffset = 80,
+        ManualIndicatorsScale = 1,
+        LastSentPos = Vector3.new(0, 0, 0),
+        LastSentYaw = 0,
+        LastSentFeetYaw = 0,
+        LastSentFakeFeetYaw = nil,
+        LastSentFakeTwist = nil,
+        LastSentPitch = nil,
+        LaggedFeetYaw = 0,
+        LaggedFakeFeetYaw = nil,
+        LaggedFakeTwist = nil,
+        LaggedPitch = nil,
+        FakeLagChoking = false,
+        FakeLagUnchokeTriggered = false,
+        ChokedAnimDuration = 0,
+        FlushChokedPackets = nil,
+        UnchokeFakeLag = nil,
+        PendingShot = false,
+        PendingShotYaw = nil,
+        PendingShotPitch = nil,
+        NoViewmodelBob = false,
+        VMScale = 0.2,
+        NoRecoil = false,
+        BodyYaw = false,
+        BodyYawInverter = false,
+        BodyYawLeftLimit = 84,
+        BodyYawRightLimit = 84,
+        BodyYawFreestandingMode = "Off",
+        BodyYawFreestanding = false,
+        FreestandingDisableModifiers = false,
+        FreestandingInverter = nil,
+        FreestandingYaw = nil,
+        FreestandingDebugData = nil,
+        BodyYawOptions = {Jitter = false, RandomizeJitter = false, AntiBruteforce = false, AvoidOverlap = false},
+        BodyYawAntiBruteforceInvert = false,
+        BodyYawAntiBruteforceLastHitTime = 0,
+        BodyYawJitterState = false,
+        BodyYawJitterNextTime = 0,
+        TriggerAntiBruteforce = nil,
+        DoubleTap = false,
+        DoubleTapActive = false,
+        DoubleTapChargedTicks = 0,
+        DoubleTapIsCharging = false,
+        DoubleTapShifting = false,
+        DoubleTapRechargeCooldownTicks = 0,
+        DoubleTapKey = "NONE",
+        DoubleTapMode = "Toggle",
+        DoubleTapKeybind = nil,
+        ExecuteDoubleTapShift = nil,
+        ResetDoubleTap = nil,
+        SetDoubleTapActive = nil,
+        FakeDuck = false,
+        FakeDuckActive = false,
+        FakeDuckKey = "NONE",
+        FakeDuckMode = "Hold",
+        FakeDuckKeybind = nil,
+        SetFakeDuckActive = nil,
+        GetFakeDuckActive = nil,
+        SyncMoveConfig = nil,
+        Knifebot = false,
+        Karambit = false,
+        Butterfly = false,
+        SmoothCamFollow = false,
+        SmoothCamFollowAmount = 50,
+        CurrentRagebotTargetSlot = nil,
+    }
+    v1.LastRagebotSlotId = nil
+
+    return v1
+end)()
+u17.SyncMoveConfig = u2795
+u2514.HvHCombat = u17
+
+if da then
+    da.HvHCombat = u17
+end
+
+do
+    local function Ru()
+        -- Line: 4
+        -- upvalues: LocalPlayer (val), u17 (ref), u1934 (val), u67 (ref), u68 (ref), u69 (ref), u1887 (ref)
+        local v1 = LocalPlayer:GetAttribute("Karambit") == true
+        u17.Karambit = v1
+
+        if u1934 and u1934.SendSetKarambit then
+            u1934.S
+
+--- SOURCE BYTES 23585-27126 ---
+ = false,
+                LowerTorso = false,
+                LeftArm = false,
+                RightArm = false,
+                LeftLeg = false,
+                RightLeg = false,
+            },
+            MultipointScale = 50,
+            Autowall = true,
+            Awall = true,
+        }
+    end
+
+    u2514.HvHWeaponConfigs = {Global = v15(true), ["SSG 08"] = v15(false), ["Desert Eagle"] = v15(false)}
+end
+
+function u17.ResetDoubleTap() -- Line: 4; upvalues: u17 (ref)
+    u17.DoubleTapChargedTicks = 0
+    u17.DoubleTapIsCharging = false
+    u17.DoubleTapShifting = false
+    u17.DoubleTapRechargeCooldownTicks = 0
+    u17.DoubleTapActive = false
+
+    if u17.DoubleTapKeybind and u17.DoubleTapKeybind.SetActive then
+        u17.DoubleTapKeybind:SetActive(false, true)
+    end
+end
+
+do
+    local u522 = 0
+
+    function u17.SetDoubleTapActive(a1)
+        -- Line: 4
+        -- upvalues: u17 (ref), u2316 (val), u522 (ref), u2795 (ref), u1793 (ref), u2224 (val)
+        local v1 = a1 == true
+        local v2 = u17.DoubleTapActive == true
+        local v3, v4 = u2316.GetDTStats()
+
+        if v1 == v2 then
+            return
+        end
+
+        local v5 = os.clock()
+
+        if v5 - u522 < 0.22 then
+            if u17.DoubleTapKeybind and u17.DoubleTapKeybind.SetActive then
+                u17.DoubleTapKeybind:SetActive(v2, true)
+            end
+
+            return
+        end
+
+        u522 = v5
+        u17.DoubleTapActive = v1
+
+        if v1 then
+            u17.DoubleTapChargedTicks = 0
+            u17.DoubleTapIsCharging = false
+
+            if u17.FlushChokedPackets then
+                u17.FlushChokedPackets()
+            end
+
+            if not u2795 then
+                return
+            end
+
+            u2795(true)
+
+            return
+        end
+
+        if u17.FlushChokedPackets then
+            u17.FlushChokedPackets()
+        end
+
+        if not v2 or not (v4 <= v3) then
+            if not u17.CancelDoubleTapCharge then
+                u17.DoubleTapChargedTicks = 0
+                u17.DoubleTapIsCharging = false
+                u17.DoubleTapRechargeCooldownTicks = 0
+
+                u2316.ResetDTState()
+            else
+                u17.CancelDoubleTapCharge()
+            end
+        elseif not u1793 then
+            u2316.QueueDTRelease()
+
+            u17.DoubleTapChargedTicks = 0
+            u17.DoubleTapIsCharging = false
+            u17.DoubleTapRechargeCooldownTicks = u2224.DT_COOLDOWN_TICKS
+        elseif not u17.CancelDoubleTapCharge then
+            u17.DoubleTapChargedTicks = 0
+            u17.DoubleTapIsCharging = false
+            u17.DoubleTapRechargeCooldownTicks = 0
+
+            u2316.ResetDTState()
+        else
+            u17.CancelDoubleTapCharge()
+        end
+
+        if u2795 then
+            u2795(true)
+        end
+    end
+end
+
+u2514.SetDoubleTapActive = u17.SetDoubleTapActive
+
+do
+    local u538 = {"Head", "LeftArm", "RightArm", "LeftLeg", "RightLeg"}
+
+    function u17.SyncActiveCombatConfig(a1)
+        -- Line: 4
+        -- upvalues: u2514 (val), u2061 (val), u17 (ref), u538 (val), u2795 (ref)
+        local Awall, v1, v2, v3
+        local HvHWeaponConfigs = u2514.HvHWeaponConfigs or {}
+        local Global = HvHWeaponConfigs.Global or {}
+        local v4 = HvHWeaponConfigs["SSG 08"]
+        local v5 = HvHWeaponConfigs["Desert Eagle"]
+        local v6 = false
+        local v7 = Global
+
+        if a1 ~= "Scout" or not v4 then
+            if a1 == "Deagle" and v5 and v5.Enabled == true then
+                v7 = v5
+                v6 = true
+            end
+
+
+--- SOURCE BYTES 42797-44407 ---
+pvalues: u17 (ref), u2056 (val)
+    u17.BacktrackVisualize = a1 == true
+
+    if a1 ~= true and u2056 and u2056.SetAllVisible then
+        u2056.SetAllVisible(false)
+    end
+end
+
+function u17.GetBacktrackVisualize() -- Line: 4; upvalues: u17 (ref)
+    return u17.BacktrackVisualize == true
+end
+
+local u3090 = nil
+local u3110 = nil
+
+function u17.GetBacktrackSnapshot(a1) -- Line: 4; upvalues: u3090 (ref)
+    if u3090 then
+        return u3090(a1)
+    end
+
+    return nil
+end
+
+function u17.GetBacktrackInterpolated(a1, a2) -- Line: 4; upvalues: u3110 (ref)
+    if u3110 then
+        return u3110(a1, a2)
+    end
+
+    return false, 0, 0, 0, 0, 0, 0, 0, false, nil
+end
+
+function u17.SetManualsEnabled(a1) -- Line: 4; upvalues: u17 (ref), u2058 (val), u2795 (ref)
+    u17.Manuals = a1 == true
+    u2058.SetManualsEnabled(a1)
+
+    if not u17.Manuals then
+        u17.ActiveManual = nil
+        u2058.SetActiveManual(nil)
+    end
+
+    u2795()
+end
+
+function u17.GetManualsEnabled() -- Line: 4; upvalues: u2058 (val)
+    return u2058.GetManualsEnabled()
+end
+
+function u17.SetActiveManual(a1) -- Line: 4; upvalues: u17 (ref), u2058 (val), u2795 (ref)
+    u17.ActiveManual = a1
+    u2058.SetActiveManual(a1)
+    u2795()
+end
+
+function u17.GetActiveManual() -- Line: 4; upvalues: u2058 (val)
+    return u2058.GetActiveManual()
+end
+
+function u17.SetManualIndicators(a1) -- Line: 4; upvalues: u17 (ref)
+    u17.ManualIndicators = a1 == true
+end
+
+function u17.GetManualIndicators() -- Line: 4; upvalues: u17 (ref)
+    return u17.ManualIndicators == true
+end
+
+function u17.SetManualIndicatorsOffset(a1) -- Line: 4; upvalues: u17
+
+--- SOURCE BYTES 52023-54080 ---
+AfterMisses()
+    end
+
+    return u17.ResolverBaimAfterMisses or 2
+end
+
+u67 = da.LocalInventory or require(u1748:WaitForChild("ax")).New(9)
+da.LocalInventory = u67
+u2514.localInventory = u67
+
+if not u67:GetItem(3) then
+    u67:SetItem(
+        3,
+        {
+            Id = "Knife",
+            Name = "Knife",
+            Slot = 3,
+            Category = "Melee",
+            Ammo = 0,
+            Reserve = 0,
+        }
+    )
+end
+
+if u67:GetEquippedSlot() == 0 then
+    u67:EquipSlot(3)
+end
+
+local Characters = workspace:WaitForChild("Characters")
+u17.FsRaycastParams = RaycastParams.new()
+u17.FsRaycastParams.FilterType = Enum.RaycastFilterType.Exclude
+u17.FsRaycastParams.RespectCanCollide = false
+u17.FsRaycastParams.IgnoreWater = true
+
+do
+    local v16 = workspace:FindFirstChild("GhostFolder")
+
+    if not v16 then
+        v16 = Instance.new("Folder")
+        v16.Name = "GhostFolder"
+        v16.Parent = workspace
+    end
+
+    local v17 = {Characters, v16}
+    local v18 = workspace:FindFirstChild("fe")
+
+    if v18 then
+        table.insert(v17, v18)
+    end
+
+    v18 = workspace:FindFirstChild("BulletHoles")
+
+    if v18 then
+        table.insert(v17, v18)
+    end
+
+    v18 = workspace:FindFirstChild("PlayerChams")
+
+    if v18 then
+        table.insert(v17, v18)
+    end
+
+    v18 = CurrentCamera:FindFirstChild("VMTempStorage")
+
+    if v18 then
+        table.insert(v17, v18)
+    end
+
+    v18 = workspace:FindFirstChild("ServerBulletVisualizers")
+
+    if v18 then
+        table.insert(v17, v18)
+    end
+
+    v18 = workspace:FindFirstChild("HitboxVisualizers")
+
+    if v18 then
+        table.insert(v17, v18)
+    end
+
+    v18 = ReplicatedStorage:FindFirstChild("Weapons")
+
+    if v18 then
+        for i, j in v18:GetChildren() do
+            if j:IsA("Tool") then
+                for k, n in j:GetDescendants() do
+                    if n:IsA("BasePart") then
+                        n.CanCollide = false
+                        n.CanQuery = false
+                        n.CanTouch = false
                     end
+                end
+            
+
+--- SOURCE BYTES 56175-57813 ---
+ot u17.Karambit then "KnifeHold" else "KarambitHold"
+    else
+        "ButterflyHold"
+    u68:PlayAnim(v19)
+end
+
+local u3165 = 0
+local u3168 = 0
+local u3171 = 0
+local u3174 = 0
+local u3176 = {}
+
+function da.GetVisualRig(a1) -- Line: 4; upvalues: u3176 (val)
+    return u3176[a1]
+end
+
+local u3179 = {}
+local u3182 = {}
+local u3184 = {}
+local u3187 = {}
+local u3189 = {}
+local u3192 = {}
+local u3195 = {}
+local u3198 = {}
+
+do
+    local u3200 = {}
+    local u3203 = {}
+
+    if u2061 and u2061.SetSlotMappings then
+        u2061.SetSlotMappings(u3189, u3192)
+    end
+
+    local u2512 = {}
+    local u3205 = nil
+    local u3207 = nil
+    local u2414 = {
+        ArmsEnabled = false,
+        ArmsMaterial = "Default",
+        ArmsTransparency = 0,
+        WeaponEnabled = false,
+        WeaponMaterial = "Default",
+        WeaponTransparency = 0,
+    }
+    u2414.ArmsColor = Color3.fromRGB(255, 255, 255)
+    u2414.WeaponColor = Color3.fromRGB(255, 255, 255)
+    u2514.CustomVM = u2414
+
+    local function at(a1) -- Line: 4; upvalues: u3070 (val), LocalPlayer (val), u3200 (val), u1647 (val)
+        if a1 and not u3070.FriendlyFire then
+            local Attribute = LocalPlayer:GetAttribute("Team")
+
+            if Attribute and Attribute ~= "None" and Attribute ~= "" then
+                local v1
+                local v2 = u3200[a1]
+
+                if v2 ~= nil then
+                    v1 = false
+
+                    if v2 ~= "" then
+                        v1 = false
+
+                        if v2 ~= "None" then
+                            v1 = v2 == Attribute
+                        end
+                    end
+
+                    
+
+--- SOURCE BYTES 74572-78171 ---
+Part.CanQuery = false
+                Part.CastShadow = false
+                Part.Anchored = true
+                Part.Parent = workspace.CurrentCamera
+                local ImageHandleAdornment = Instance.new("ImageHandleAdornment")
+                ImageHandleAdornment.Name = "Adornment"
+                ImageHandleAdornment.Adornee = Part
+                ImageHandleAdornment.AlwaysOnTop = true
+                ImageHandleAdornment.Size = Vector2.new(v1, v1)
+                ImageHandleAdornment.CFrame = CFrame.Angles(-1.5707963267948966, 0, 0)
+                ImageHandleAdornment.Image = "rbxassetid://80534883972788"
+                ImageHandleAdornment.Color3 = PeekAssistColorActive
+                ImageHandleAdornment.Transparency = v2
+                ImageHandleAdornment.ZIndex = 1
+                ImageHandleAdornment.Parent = Part
+                local SurfaceGui = Instance.new("SurfaceGui")
+                SurfaceGui.Name = "SurfaceGui"
+                SurfaceGui.Adornee = Part
+                SurfaceGui.Face = Enum.NormalId.Top
+                SurfaceGui.AlwaysOnTop = true
+                SurfaceGui.LightInfluence = 0
+                SurfaceGui.PixelsPerStud = 50
+                SurfaceGui.Parent = Part
+                local ImageLabel = Instance.new("ImageLabel")
+                ImageLabel.Name = "Glow"
+                ImageLabel.Size = UDim2.new(1, 0, 1, 0)
+                ImageLabel.BackgroundTransparency = 1
+                ImageLabel.Image = "rbxassetid://80534883972788"
+                ImageLabel.ImageColor3 = PeekAssistColorActive
+                ImageLabel.ImageTransparency = v2
+                ImageLabel.Parent = SurfaceGui
+                u17.PeekMarkerPart = Part
+                PeekMarkerPart = Part
+            end
+
+            local PeekAssistOrigin = u17.PeekAssistOrigin
+            local v3 = u17.PeekAssistNormal or Vector3.new(0, 1, 0)
+            PeekMarkerPart.Size = Vector3.new(v1, 0.05, v1)
+            local v4 = math.abs(v3.Y)
+
+            if not (v4 < 0.999) or not (0.5 < v3.Magnitude) then
+                PeekMarkerPart.CFrame = CFrame.new(PeekAssistOrigin.X, PeekAssistOrigin.Y + 0.04, PeekAssistOrigin.Z)
+            else
+                v4 = Vector3.new(0, 1, 0):Cross(v3)
+
+                if v4.Magnitude < 0.001 then
+                    v4 = Vector3.new(1, 0, 0):Cross(v3)
+                end
+
+                local Unit = v4.Unit
+                local Unit_2 = (v3:Cross(Unit)).Unit
+                PeekMarkerPart.CFrame = CFrame.fromMatrix(Vector3.new(PeekAssistOrigin.X, PeekAssistOrigin.Y + 0.04, PeekAssistOrigin.Z), Unit, v3, Unit_2)
+            end
+
+            local Adornment = PeekMarkerPart:FindFirstChild("Adornment")
+
+            if Adornment then
+                Adornment.Size = Vector2.new(v1, v1)
+                Adornment.Color3 = PeekAssistColorActive
+                Adornment.Transparency = v2
+            end
+
+            local SurfaceGui_2 = PeekMarkerPart:FindFirstChild("SurfaceGui")
+            local v5 = SurfaceGui_2 and SurfaceGui_2:FindFirstChild("Glow")
+
+            if not v5 then
+                return
+            end
+
+            v5.ImageColor3 = PeekAssistColorActive
+            v5.ImageTransparency = v2
+
+            return
+        end
+
+        if u17.PeekMarkerPart then
+            u17.PeekMarkerPart:Destroy()
+
+            u17.PeekMarkerPart = nil
+        end
+    end
+
+    function u17.ResetPeekAssist() -- Line: 4; upvalues: u17 (ref)
+        u17.PeekAssistActive = false
+        u17.PeekAssistOrigin = nil
+        u17.PeekAssistNormal = nil
+        u17.PeekAssistIsRetreating = false
+
+  
+
+--- SOURCE BYTES 79163-82804 ---
+            end
+        end
+
+        if u17.PeekAssist and u63 and not v3 then
+            if not a1 then
+                u17.PeekAssistActive = false
+                u17.PeekAssistOrigin = nil
+                u17.PeekAssistNormal = nil
+            else
+                u17.PeekAssistActive = true
+                local X = u1286
+                local Y_2 = u1287
+                local Z = u1288
+                local Y = Y_2
+
+                if u3134 and u3134.Parent then
+                    local Position = u3134.Position
+                    X = Position.X
+                    Y_2 = Position.Y - (if not u1302 then 5 else 3.6) * 0.5
+                    Z = Position.Z
+                    Y = Position.Y
+                end
+
+                local v4 = Vector3.new(X, Y + 1.2, Z)
+                local v5 = u2438 and u2438(v4, (Vector3.new(0, -35, 0)))
+                local Normal = Vector3.new(0, 1, 0)
+
+                if v5 then
+                    Y_2 = v5.Position.Y
+                    Normal = v5.Normal
+                end
+
+                u17.PeekAssistOrigin = Vector3.new(X, Y_2, Z)
+                u17.PeekAssistNormal = Normal
+            end
+
+            u17.PeekAssistIsRetreating = false
+            u17.UpdatePeekMarker()
+
+            return
+        end
+
+        u17.PeekAssistActive = false
+        u17.PeekAssistOrigin = nil
+        u17.PeekAssistNormal = nil
+        u17.PeekAssistIsRetreating = false
+
+        u17.UpdatePeekMarker()
+
+        if not a1 and u17.ResetPeekAssistUI then
+            u17.ResetPeekAssistUI()
+        end
+    end
+
+    function u17.SetPeekAssistEnabled(a1) -- Line: 4; upvalues: u17 (ref)
+        u17.PeekAssist = a1
+
+        if not a1 then
+            u17.SetPeekAssistActive(false)
+        end
+    end
+
+    function u17.SetPeekAssistRetreatMode(a1) -- Line: 4; upvalues: u17 (ref)
+        u17.PeekAssistRetreatMode = a1
+    end
+
+    function u17.SetPeekAssistColors(a1, a2) -- Line: 4; upvalues: u17 (ref)
+        if a1 then
+            u17.PeekAssistColorInactive = a1
+        end
+
+        if a2 then
+            u17.PeekAssistColorActive = a2
+        end
+
+        if u17.UpdatePeekMarker then
+            u17.UpdatePeekMarker()
+        end
+    end
+
+    function u17.SetPeekAssistVisuals(a1, a2) -- Line: 4; upvalues: u17 (ref)
+        if a1 then
+            u17.PeekAssistSize = a1
+        end
+
+        if a2 then
+            u17.PeekAssistTransparency = a2
+        end
+
+        if u17.UpdatePeekMarker then
+            u17.UpdatePeekMarker()
+        end
+    end
+
+    LocalPlayer.CharacterAdded:Connect(function() -- Line: 4; upvalues: u17 (ref)
+        if u17.ResetPeekAssist then
+            u17.ResetPeekAssist()
+        end
+    end)
+
+    local u1451 = {}
+    local u1452 = {}
+
+    ;(function()
+        -- Line: 4
+        -- upvalues: u1748 (val), ReplicatedStorage (val), ft (val), CurrentCamera (ref), u2414 (val), u2610 (ref)
+        -- upvalues: u3142 (val), u69 (ref), u3150 (val), u3154 (val), u3146 (ref), LocalPlayer (val), u64 (ref)
+        -- upvalues: u3132 (ref), da (val), u3192 (val), u3195 (val), u1647 (val), u67 (ref), u17 (ref), u3162 (ref)
+        -- upvalues: u3200 (val), u1887 (ref), u3134 (ref), u3138 (ref), u68 (ref), u3176 (val), u3179 (val)
+        -- upvalues: u3158 (ref), u3205 (ref), u3207 (ref), u3165 (ref), u1310 (ref), u3168 (ref), u1286 (ref)
+        -- upvalues: u1287 (ref), u1288 (ref), u1986 (val), u1311 (ref), u1267 (ref), u1268 (ref), u1272 (ref)
+        -- upvalues: u1273 (ref), u1274 (ref), u1429 (ref), u1428 (ref), u1269 (ref), u1270 (ref), u1958 (val)
+        -- upvalues: u1271 (ref), u1266 (val), IdToEnum (val), eh (val), u3203 (val),
+
+--- SOURCE BYTES 94262-96938 ---
+TempStorage)
+        end
+
+        function u2414.SetWeaponEffectOfHolding(a1) -- Line: 4; upvalues: u2414 (upval), bf (val), VMTempStorage (ref)
+            u2414.EffectOfHolding = a1 == true
+            u2414.ApplyWeapon()
+            bf.ApplyCustom(u2414.WeaponEnabled, u2414.EffectOfHolding, u2414.WeaponColor, u2414.WeaponMaterial, u2414.WeaponTransparency, VMTempStorage)
+        end
+
+        function u2414.GetWeaponCenter() -- Line: 4; upvalues: u3142 (upval), u3146 (upval)
+            local Position, v1
+            local b = u3142.b
+            local v2 = 0
+            local v3 = 0
+            local v4 = 0
+            local v5 = 0
+            local v6 = #b
+
+            for i = 1, v6 do
+                v1 = b[i]
+
+                if v1 and v1.Parent and v1.Transparency < 1 then
+                    Position = v1.Position
+                    v2 = v2 + Position.X
+                    v3 = v3 + Position.Y
+                    v4 = v4 + Position.Z
+                    v5 = v5 + 1
+                end
+            end
+
+            if v5 > 0 then
+                local v7 = 1 / v5
+                return (Vector3.new(v2 * v7, v3 * v7, v4 * v7))
+            end
+
+            if u3146 and u3146.Parent then
+                return u3146.Position
+            end
+
+            return nil
+        end
+
+        function u2414.GetWeaponMuzzle() -- Line: 4; upvalues: u3142 (upval), u2414 (upval)
+            local BulletStart, CFrame_3, Size, v1, v2, v3
+            local CurrentCamera = workspace.CurrentCamera
+            local CFrame_2 = CurrentCamera and CurrentCamera.CFrame
+            local LookVector = if not CFrame_2 then Vector3.new(0, 0, -1) else CFrame_2.LookVector
+            local Position = if not CFrame_2 then Vector3.new(0, 0, 0) else CFrame_2.Position
+            local b = u3142.b
+            local v4 = nil
+            local v5 = (-1 / 0)
+            local v6 = #b
+
+            for i = 1, v6 do
+                v3 = b[i]
+
+                if v3 and v3.Parent then
+                    BulletStart = v3:FindFirstChild("BulletStart") or v3:FindFirstChild("Muzzle")
+
+                    if BulletStart and BulletStart:IsA("Attachment") then
+                        return BulletStart.WorldPosition
+                    end
+
+                    if v3.Name ~= "BulletStart" and v3.Name ~= "Muzzle" then
+                        if v3.Transparency < 1 then
+                            CFrame_3 = v3.CFrame
+                            Size = v3.Size
+                            v1 = CFrame_3.Position
+                                + LookVector
+                                    * ((math.abs((CFrame_3.RightVector:Dot(LookVector))))
+                               
+
+--- SOURCE BYTES 131414-141505 ---
+ v6:IsA("BasePart") then
+                        if v6:IsA("Decal") then
+                            v8 = if not v11 then 1 else 0
+
+                            if v6.Transparency ~= v8 then
+                                v6.Transparency = v8
+                            end
+                        end
+                    elseif not v11 or not v7 then
+                        v8 = if not v11 then
+                            1
+                        else
+                            if v6.Name == "HumanoidRootPart" then
+                                1
+                            else
+                                if v6.Name ~= "Collide" then 0 else 1
+
+                        if v6.Transparency ~= v8 then
+                            v6.Transparency = v8
+                        end
+                    end
+
+                    Children_2 = v6:GetChildren()
+                    v1 = #Children_2
+
+                    for j = 1, v1 do
+                        v6 = Children_2[j]
+                        v2 = v9 and (v7 or v6.Name == "EquippedWeapon")
+
+                        if not v6:IsA("BasePart") then
+                            if v6:IsA("Decal") then
+                                v3 = if not v11 then 1 else 0
+
+                                if v6.Transparency ~= v3 then
+                                    v6.Transparency = v3
+                                end
+                            end
+                        elseif not v11 or not v2 then
+                            v3 = if not v11 then
+                                1
+                            else
+                                if v6.Name == "HumanoidRootPart" then
+                                    1
+                                else
+                                    if v6.Name ~= "Collide" then 0 else 1
+
+                            if v6.Transparency ~= v3 then
+                                v6.Transparency = v3
+                            end
+                        end
+
+                        Children_3 = v6:GetChildren()
+                        v4 = #Children_3
+
+                        for k = 1, v4 do
+                            v6 = Children_3[k]
+
+                            if not v6:IsA("BasePart") then
+                                if v6:IsA("Decal") then
+                                    v5 = if not v11 then 1 else 0
+
+                                    if v6.Transparency ~= v5 then
+                                        v6.Transparency = v5
+                                    end
+                                end
+                            elseif not v11 or not v2 then
+                                v5 = if not v11 then
+                                    1
+                                else
+                                    if v6.Name == "HumanoidRootPart" then
+                                        1
+                                    else
+                                        if v6.Name ~= "Collide" then 0 else 1
+
+                                if v6.Transparency ~= v5 then
+                                    v6.Transparency = v5
+                                end
+                            end
+                        end
+                    end
+                elseif v6 ~= u69 and v6.Name ~= "VisualSkin" then
+                    v7 = v9
+
+                    if v7 then
+                        v7 = true
+
+                        if v6.Name ~= "Right Arm" then
+                            v7 = true
+
+                            if v6.Name ~= "Left Arm" then
+                                v7 = v6.Name == "EquippedWeapon"
+                            end
+                        end
+                    end
+
+                    if not v6:IsA("BasePart") then
+                        if v6:IsA("Decal") then
+                            v8 = if not v11 then 1 else 0
+
+                            if v6.Transparency ~= v8 then
+                                v6.Transparency = v8
+                            end
+                        end
+                    elseif not v11 or not v7 then
+                        v8 = if not v11 then
+                            1
+                        else
+                            if v6.Name == "HumanoidRootPart" then
+                                1
+                            else
+                                if v6.Name ~= "Collide" then 0 else 1
+
+                        if v6.Transparency ~= v8 then
+                            v6.Transparency = v8
+                        end
+                    end
+
+                    Children_2 = v6:GetChildren()
+                    v1 = #Children_2
+
+                    for n = 1, v1 do
+                        v6 = Children_2[n]
+                        v2 = v9 and (v7 or v6.Name == "EquippedWeapon")
+
+                        if not v6:IsA("BasePart") then
+                            if v6:IsA("Decal") then
+                                v3 = if not v11 then 1 else 0
+
+                                if v6.Transparency ~= v3 then
+                                    v6.Transparency = v3
+                                end
+                            end
+                        elseif not v11 or not v2 then
+                            v3 = if not v11 then
+                                1
+                            else
+                                if v6.Name == "HumanoidRootPart" then
+                                    1
+                                else
+                                    if v6.Name ~= "Collide" then 0 else 1
+
+                            if v6.Transparency ~= v3 then
+                                v6.Transparency = v3
+                            end
+                        end
+
+                        Children_3 = v6:GetChildren()
+                        v4 = #Children_3
+
+                        for m = 1, v4 do
+                            v6 = Children_3[m]
+
+                            if not v6:IsA("BasePart") then
+                                if v6:IsA("Decal") then
+                                    v5 = if not v11 then 1 else 0
+
+                                    if v6.Transparency ~= v5 then
+                                        v6.Transparency = v5
+                                    end
+                                end
+                            elseif not v11 or not v2 then
+                                v5 = if not v11 then
+                                    1
+                                else
+                                    if v6.Name == "HumanoidRootPart" then
+                                        1
+                                    else
+                                        if v6.Name ~= "Collide" then 0 else 1
+
+                                if v6.Transparency ~= v5 then
+                                    v6.Transparency = v5
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+
+            if v9 and v11 then
+                u2414.ApplyArms()
+                u2414.ApplyWeapon()
+            end
+        end
+
+        function u3207(a1, a2) -- Line: 4; upvalues: u69 (upval)
+            local Children_2, Children_3, v1, v2, v3
+            local v4 = math.clamp(a2, 0, 1)
+            local Children = a1:GetChildren()
+            local v5 = #Children
+
+            for i = 1, v5 do
+                v2 = Children[i]
+
+                if v2 ~= u69 and v2.Name ~= "VisualSkin" then
+                    if not v2:IsA("BasePart") then
+                        if v2:IsA("Decal") and v2.Transparency ~= v4 then
+                            v2.Transparency = v4
+                        end
+                    elseif v2.Name ~= "HumanoidRootPart"
+                        and v2.Name ~= "Collide"
+                        and v2.Transparency ~= v4 then
+                        v2.Transparency = v4
+                    end
+
+                    Children_2 = v2:GetChildren()
+                    v3 = #Children_2
+
+                    for j = 1, v3 do
+                        v2 = Children_2[j]
+
+                        if not v2:IsA("BasePart") then
+                            if v2:IsA("Decal") and v2.Transparency ~= v4 then
+                                v2.Transparency = v4
+                            end
+                        elseif v2.Name ~= "HumanoidRootPart"
+                            and v2.Name ~= "Collide"
+                            and v2.Transparency ~= v4 then
+                            v2.Transparency = v4
+                        end
+
+                        Children_3 = v2:GetChildren()
+                        v1 = #Children_3
+
+                        for k = 1, v1 do
+                            v2 = Children_3[k]
+
+                            if not v2:IsA("BasePart") then
+                                if v2:IsA("Decal") and v2.Transparency ~= v4 then
+                                    v2.Transparency = v4
+                                end
+                            elseif v2.Name ~= "HumanoidRootPart"
+                                and v2.Name ~= "Collide"
+                                and v2.Transparency ~= v4 then
+                                v2.Transparency = v4
+                            end
+                        end
+                    end
+                end
+            end
+        end
+
+        local function hW(a1) -- Line: 4; upvalues: cx (val)
+            return (cx.BuildR6Rig(a1 or "FallbackRig"))
+        end
+
+        local u110 = nil
+
+        local function hP() -- Line: 4; upvalues: u110 (ref), cx (val)
+            if not u110 or not u110.Parent then
+                u110 = cx.BuildR6Rig("Default")
+            end
+
+            return u110
+        end
+
+        local function YR(a1) -- Line: 4; upvalues: AppearanceCache (val), u110 (ref), cx (val)
+            if a1 ~= "" then
+                local v1 = AppearanceCache:FindFirstChild(a1)
+
+                if v1 and v1:IsA("Model") then
+                    return v1
+                end
+            end
+
+            local Default = AppearanceCache:FindFirstChild("Default")
+
+            if Default and Default:IsA("Mo
+
+--- SOURCE BYTES 141937-143905 ---
+(upval), u3162 (upval), u3165 (upval), u1310 (upval), u3168 (upval)
+            -- upvalues: u1286 (upval), u1287 (upval), u1288 (upval), u68 (upval), u1986 (upval), u1311 (upval)
+            -- upvalues: u67 (upval), u17 (upval), u1887 (upval)
+            local Children_2, v1, v2, v3
+
+            if u69 then
+                u69:Destroy()
+
+                u69 = nil
+                u3138 = nil
+            end
+
+            local v4 = a1:Clone()
+            v4.Name = "VisualSkin"
+            local HumanoidRootPart = v4:FindFirstChild("HumanoidRootPart") or v4.PrimaryPart
+
+            for i, j in v4:GetDescendants() do
+                if j:IsA("BasePart") then
+                    j.CanCollide = false
+                    j.CanTouch = false
+                    j.CanQuery = false
+                    j.CastShadow = true
+
+                    if j ~= HumanoidRootPart then
+                        j.Anchored = false
+                        j.Massless = true
+                    else
+                        j.Anchored = true
+                    end
+                end
+            end
+
+            EnforceSlimRig(v4)
+
+            v4.Parent = a2
+            u69 = v4
+
+            table.clear(u3142.c)
+            table.clear(u3142.a)
+            table.clear(u3142.b)
+            table.clear(u3150)
+
+            u3146 = nil
+            local Children = v4:GetChildren()
+            local v5 = #Children
+
+            for k = 1, v5 do
+                v3 = Children[k]
+
+                if not v3:IsA("BasePart") then
+                    if v3:IsA("Accessory") then
+                        Children_2 = v3:GetChildren()
+                        v1 = #Children_2
+
+                        for n = 1, v1 do
+                            v2 = Children_2[n]
+
+                            if v2:IsA("BasePart") then
+                                table.insert(u3142.a, v2)
+                            end
+                        end
+                    end
+                elseif v3
+
+--- SOURCE BYTES 164036-165644 ---
+it") == true
+                            end
+
+                            v5:PlayAnim((if v9 ~= "Knife" then v9 else if not v8 then if not v10 then "Knife" else "Karambit" else "Butterfly") .. "Hold")
+                            u1887(v2, v9)
+                        end
+
+                        if Attribute and u2512[Attribute] then
+                            local v11 = u2512[Attribute]
+                            u2512[Attribute] = nil
+                            local v12 = os.clock() - v11.timestamp
+
+                            if v12 <= 1.5 then
+                                local v13 = true
+
+                                if Collide:GetAttribute("Butterfly") ~= true then
+                                    v13 = u3195
+                                        and u3195[Collide]
+                                            and u3195[Collide]:GetAttribute("Butterfly") == true
+                                end
+
+                                v12 = true
+
+                                if Collide:GetAttribute("Karambit") ~= true then
+                                    v12 = u3195
+                                        and u3195[Collide]
+                                            and u3195[Collide]:GetAttribute("Karambit") == true
+                                end
+
+                                local v14 = if not v13 then
+                                    if not v12 then "Knife" else "Karambit"
+                                else
+                                    "Butterfly"
+
+                                if v11.actionType == 1 then
+                               
+
+--- SOURCE BYTES 193797-195497 ---
+ Line: 4; upvalues: u18 (ref), u17_2 (ref)
+            if u18 == -1 then
+                u18 = a1
+                return a1
+            end
+
+            local v1 = (a1 - u18) % 65536
+
+            if v1 > 32768 then
+                v1 = v1 - 65536
+            end
+
+            u18 = a1
+            u17_2 = u17_2 + v1
+
+            return u17_2
+        end
+
+        function u1452.GetCurrentServerSimTime() -- Line: 4; upvalues: da (upval), u19 (ref)
+            local v1 = os.clock()
+            local ServerSimTimeOffset = da.ServerSimTimeOffset or u19 or 0
+
+            return v1 + ServerSimTimeOffset
+        end
+
+        function u1452.GetEstimatedServerTick() -- Line: 4; upvalues: u20 (ref), u18 (ref), u19 (ref), u2224 (upval)
+            if not u20 then
+                return u18 >= 0 and u18 or 0
+            end
+
+            return (os.clock() + u19) * u2224.TICK_RATE
+        end
+
+        function u1452.FindSlotCollide(a1) -- Line: 4; upvalues: u3189 (upval), Characters (upval), u3192 (upval)
+            local v1 = u3189[a1]
+
+            if v1 then
+                return v1
+            end
+
+            if Characters then
+                for i, j in Characters:GetChildren() do
+                    v1 = j:FindFirstChild("Collide")
+
+                    if v1 then
+                        if v1:GetAttribute("SlotId") ~= a1 and j:GetAttribute("SlotId") ~= a1 then
+                            continue
+                        end
+
+                        u3189[a1] = v1
+                        u3192[v1] = a1
+
+                        return v1
+                    end
+                end
+            end
+
+            return nil
+        end
+
+        function u1452.ResolveWeaponPrefix(a1, a2
+
+--- SOURCE BYTES 197305-198913 ---
+     if a2 == "Knife" then 0.2 else if a2 ~= "Zeus" then 0.07 else 0.2
+                        else
+                            0.2
+                    else
+                        0.5
+
+                if u9 - v2 < v3 then
+                    return
+                end
+
+                u11[a1] = u9
+                v3 = u3179[a3]
+
+                if not v3 then
+                    u2512[a1] = {
+                        actionType = 1,
+                        weaponId = a2,
+                        timestamp = u9,
+                        shotYaw = a4,
+                        shotPitch = a5,
+                        shotOrigin = a6,
+                    }
+                    return
+                end
+
+                u3187[a3] = 0
+                v3:SetFrozen(false)
+
+                v2 = if a2 ~= "Knife" then
+                    u3211[a2]
+                else
+                    (u1452.ResolveWeaponPrefix("Knife", a3)) .. "Attack"
+
+                if v2 then
+                    v3:PlayAnim(v2, true)
+                end
+
+                if a2 == "Knife" then
+                    task.delay(
+                        0.04,
+                        function()
+                            -- Line: 4
+                            -- upvalues: u12 (upval), a1 (val), u9 (val), a4 (val), u2204 (upval), dh (upval)
+                            -- upvalues: da (upval), a5 (val), a6 (val), a3 (val), u2486 (upval), u2510 (upval)
+                            -- upvalues: PlaySpatial (upval), u1982 (upval)
+                            if (u12[a1] or 0) < u9 then
+                                local v1, v2, v3
+  
+
+--- SOURCE BYTES 205426-207170 ---
+.15
+                end
+            end
+
+            u15 = v25
+            u16 = v18
+
+            if u20 then
+                v18 = v26 - u19
+                v20 = math.abs(v18)
+
+                if not (v20 > 1.5) then
+                    v20 = u19
+                    u19 = v20 + v18 * (if not (v18 > 0) then 0.025 else 0.12)
+                else
+                    u19 = v26
+                end
+            else
+                u19 = v26
+                u20 = true
+            end
+
+            da.AdaptiveInterpDelay = math.clamp(2 * FIXED_DT + u14 * 2, 0.015625, 0.046875)
+            da.PredictiveLead = 0
+            da.ServerSimTimeOffset = u19
+
+            if v23 == 0 then
+                u2316.OnAckOnly(v22, u14)
+                return
+            end
+
+            v26 = u2157.GetSharedParams()
+            v20 = false
+
+            for i = 1, v23 do
+                v1 = v24[i]
+                slotId = v1.slotId
+                stateFlags = v1.stateFlags
+                v3 = bit32.band(stateFlags, STATE_ON_GROUND) ~= 0
+                v4 = bit32.band(stateFlags, STATE_FORCE_SNAP) ~= 0
+                v5 = bit32.band(stateFlags, STATE_CROUCHING) ~= 0
+                v6 = bit32.band(stateFlags, STATE_FAKELAG) ~= 0
+                v7 = bit32.band(stateFlags, STATE_CLIMBING) ~= 0
+                v8 = bit32.band(stateFlags, STATE_OWNER_CORR) ~= 0
+                v2 = v1.duckByte / 255
+                v9 = v1.tagPenaltyByte / 255
+
+                if u3132 == nil or slotId ~= u3132 then
+                    v10 = u3189[slotId]
+
+                    if not v10 and Characters and 0.05 < v25 - u13 then
+                        u13 = v25
+                        v10 = u1452.FindSlotCollide(slotId)
+                    end
+
+          
+
+--- SOURCE BYTES 218189-219798 ---
+d
+
+                    u17.DoubleTapChargedTicks = 0
+                    u17.DoubleTapIsCharging = false
+                    u17.DoubleTapShifting = false
+                    u17.DoubleTapRechargeCooldownTicks = 14
+
+                    if u17.ResetPeekAssist then
+                        u17.ResetPeekAssist()
+                    end
+
+                    if u17.ResetFakeLagQueue then
+                        u17.ResetFakeLagQueue()
+                    end
+                end
+
+                u2752.FireServer(u2752, WriteWorldSync(u2980, u3002, u3024))
+                u2795(true, true)
+            end
+        )
+
+        u1452.RegisterHandler(
+            SV_BACKPACK_SYNC,
+            function(a1, a2) -- Line: 4; upvalues: u67 (upval), da (upval)
+                if a2 < 3 then
+                    return
+                end
+
+                u67:Deserialize(a1, 1)
+
+                if da.OnLocalInventorySynced then
+                    da.OnLocalInventorySynced()
                 end
             end
         )
 
         u1452.RegisterHandler(
-            SV_MISS_NOTIFY,
+            SV_WEAPON_ACTION,
             function(a1, a2)
                 -- Line: 4
-                -- upvalues: ReadMissNotify (val), u2109 (upval), da (upval), LocalPlayer (upval), u2061 (upval)
-                -- upvalues: u3189 (upval), u1647 (upval)
-                local Character, Collide
+                -- upvalues: ReadServerWeaponAction (val), EnumToId (upval), u3189 (upval), u3134 (upval), u3132 (upval)
+                -- upvalues: da (upval), u1272 (upval), u67 (upval), u1645 (upval), u1273 (upval), u1274 (upval)
+                -- upvalues: PlaySpatial (val), u3179 (upval), u2512 (upval), ft (upval), u1452 (upval), u3212 (upval)
+                -- upvalues: u1586 (upval), PlaySequence (val), u3176 (upval), u1887 (upval), u30 (val)
+                loca
 
-                if a2 < 4 then
+--- SOURCE BYTES 220953-222561 ---
+ 0
+                            u1273 = false
+                            u1274 = 0
+                            da.LocalScopeLevel = 0
+                        end
+                    end
+
                     return
                 end
 
-                local v1, v2, v3, v4, v5, v6 = ReadMissNotify(a1)
-                u2109.OnServerMiss(v1, v4)
+                if u16 and not v9 then
+                    v9 = u3179[u16]
 
-                local v7 = if not v4 then
-                    nil
-                else
-                    if not (v4 > 0) then
-                        nil
-                    else
-                        if not da.RecentShots then nil else da.RecentShots[v4 % 512]
-                local inacc = if not v6 then
-                    v7 and v7.inacc or nil
-                else
-                    if not (v6 > 0) then
-                        v7 and v7.inacc or nil
-                    else
-                        if v3 ~= 1 then v7 and v7.inacc or nil else v6 / 100000
-                local hitchance = if not v5 then
-                    v7 and v7.hitchance or nil
-                else
-                    if not (v5 > 0) then v7 and v7.hitchance or nil else v5
-                v7 = "unknown"
+                    if not v9 then
+                        u2512[u5] = {
+                            actionType = v2,
+                            weaponId = v8,
+                            timestamp = os.clock(),
+                            shotYaw = v5,
+                            shotPitch = v6,
+                            shotOrigin = v7,
+                        }
+                        return
+                    end
 
-                if v3 == 1 then
-                    v7 = if not inacc then
-                        if not inacc then
-                            if not hitchance then
-                                "spread"
-                            else
-                                if not (hitchance > 0) then
-                                    "spread"
-                                else
-                                    string.format("spread [hc: %d%%]", (math.round(hitchance)))
+                    if v2 == 1 then
+                        ft.StopSequence(u16)
+                        u1452.ExecuteRemoteAttack(u5, v8, u16, v5, v6, v7)
+
+                        return
+                    end
+
+                    if v2 == 2 then
+                        v4 = if v8 ~= "Knife" then
+                            u3212[v8]
                         else
-                            string.format("spread [inacc: %.4f]", inacc)
-                    else
-                        if not hitchance then
-                            if not inacc then
-                                if not hitchance then
-                                    "spread"
-                                else
-                                    if not (hitchance > 0) then
-                                        "spread"
-                                    else
-                                        string.format("spread [hc: %d%%]", (math.round(hitchance)))
-                            else
-                                string.format("spread [inacc: %.4f]", inacc)
-                        else
-                            if not (hitchance > 0) then
-                                if not inacc then
-                                    if not hitchance then
-                                        "spread"
-                                    else
-                                        if not (hitchance > 0) then
-                                            "spread"
-                                        else
-                                            string.format("spread [hc: %d%%]", (math.round(hitchance)))
-                                else
-                                    string.format("spread [inacc: %.4f]", inacc)
-                            else
-                                string.format("spread [inacc: %.4f | hc: %d%%]", inacc, (math.round(hitchance)))
+                            (u1452.ResolveWeaponPrefix("Knife", u16)) .. "Inspect"
+
+                        if not v4 then
+                            return
+                        end
+
+                        v9:PlayAnim(v4, true)
+
+                        return
+                    end
+
+                    if v2 == 3 then
+                        v1 = u1586[v8]
+
+                        if v1 then
+                            v9:PlayAnim(v1, true)
+                        end
+
+                        f
+
+--- SOURCE BYTES 302328-304290 ---
+c: %d%%]", inacc, (math.round(hitchance)))
                 elseif v3 == 2 then
                     v7 = "resolver"
                 elseif v3 == 3 then
@@ -287,278 +1596,10 @@ else
                             v3 = n
                             break
                         end
-                    end
-                else
-                    Name = v9.Parent.Name
-                    v3 = u1647:FindFirstChild(Name)
-                end
 
-                if da.OnMisslog and da.HitlogsEnabled ~= false then
-                    da.OnMisslog(Name, v8, v7)
-                end
 
-                if u2061 and u2061.FireAimbotEvent then
-                    v9 = if not u2061.GetLastShotId then 0 else u2061.GetLastShotId(v1)
-                    v6 = if not u2061.GetLastShotData then nil else u2061.GetLastShotData(v1)
-                    local FireAimbotEvent = u2061.FireAimbotEvent
-                    local v10 = {damage = 0, id = v9}
-                    v10.tick = v4 or v6 and v6.tick or 0
-                    v10.target = v1
-                    v10.player = v3
-                    v10.hitbox = v8
-                    v10.hitbox_id = v2
-                    v10.hitchance = v5 and v5 > 0 and v5 or v6 and v6.hitchance or 0
-                    v10.reason = v7
-                    v10.resolved_yaw = v6 and v6.resolved_yaw or 0
-
-                    FireAimbotEvent("aim_miss", v10)
-                end
-            end
-        )
-
-        u1452.RegisterHandler(
-            SV_BULLET_IMPACT,
-            function(a1, a2) -- Line: 4; upvalues: ReadBulletImpact (val), u1982 (upval)
-                if a2 < 15 then
-                    return
-                end
-
-                local v1, v2, v3, v4, v5 = ReadBulletImpact(a1)
-
-                if u1982 and u1982.CorrectBulletImpact then
-                    u1982.CorrectBulletImpact(v1, v2, v3, v4, v5)
-                end
-            end
-        )
-    end)()
-
-    ;(function()
-        -- Line: 4
-        -- upvalues: u1748 (val), u1452 (val), u2818 (ref), u3070 (val), u2085 (val), LocalPlayer (val), u2752 (val)
-        -- upvalues: u2864 (ref), u1934 (val), u2887 (ref), u2980 (ref), u3002 (ref), u3024 (ref)
-        local bs = require(u1748:WaitForChild("bs"))
-        local db = require(u1748:WaitForChild("db"))
-        local di = require(u1748:WaitForChild("di"))
-        local es = require(u1748:WaitForChild("es"))
-        local SV_CONFIG_RESPONSE = db.Opcodes.SV_CONFIG_RESPONSE
-        local ReadConfigResponse = db.Packets.Config.ReadConfigResponse
-        local SV_USER_CONFIGS = db.Opcodes.SV_USER_CONFIGS
-        local ReadUserConfigs = db.Packets.Config.ReadUserConfigs
-        local SV_SYNC_CROSSHAIR = db.Opcodes.SV_SYNC_CROSSHAIR
-        local ReadSyncCrosshair = db.Packets.Config.ReadSyncCrosshair
-        local SV_ADMIN_SYNC = db.Opcodes.SV_ADMIN_SYNC
-        local ReadAdminSync = db.Packets.Admin.ReadAdminSync
-        local SV_ANNOUNCE = db.Opcodes.SV_ANNOUNCE
-        local ReadServerAnnounce = db.Packets.ReadServerAnnounce
-        local u52 = nil
-
-        local function hy(a1) -- Line: 4; upvalues: u52 (ref), u1748 (upval)
-            local v1 = tostring(a1 or ""):sub(1, 16)
-
-            if v1 == "" then
-                return "config"
-            end
-
-            if not u52 then
-                local p = u1748:FindFirstChild("p")
-                local de = p and p:FindFirstChild("de")
-
-                if de and de:IsA("ModuleScript") then
-                    local success, err = pcall(require, de)
-
-                    if success then
-                        u52 = err
-                    end
-                end
-            end
-
-            if u52 and u52.SanitizeProfanity then
-                return u52.SanitizeProfanity(v1)
-            end
-
-            return v1
-        end
-
-        u1452.RegisterHandler(
-            SV_CONFIG_RESPONSE,
-            function(a1, a2) -- Line: 4; upvalues: ReadConfigResponse (val), bs (val), hy (val)
-                if a2 < 3 then
-                    return
-                end
-
-                local v1, v2, v3 = ReadConfigResponse(a1)
-                local _Window = bs or Window and Window.Library
-
-                if v1 and v3 ~= "" then
-                    local v4 = hy(v2)
-
-                    if _Window and _Window.LoadConfig then
-                        _Window:LoadConfig(v3)
-
-                        if _Window.Notification then
-                            _Window:Notification({
-                                Title = "Cloud Config Loaded",
-                                Duration = 3,
-                                Text = string.format("Config '%s' imported!", v4),
-                            })
-                            return
-                        end
-                    end
-
-                    return
-                end
-
-                if _Window and _Window.Notification then
-                    _Window:Notification({Title = "Import Failed", Text = "Config not found on cloud!", Duration = 3})
-                end
-            end
-        )
-
-        u1452.RegisterHandler(
-            SV_USER_CONFIGS,
-            function(a1, a2) -- Line: 4; upvalues: ReadUserConfigs (val), bs (val), hy (val)
-                if a2 < 2 then
-                    return
-                end
-
-                local v1, v2 = ReadUserConfigs(a1)
-                local _Window = bs or Window and Window.Library
-
-                if _Window and _Window.LoadedConfigs then
-                    local v3 = nil
-
-                    for i, j in v1, v3 do
-                        _Window.LoadedConfigs[hy(i)] = j
-                    end
-
-                    if _Window.ConfigIds and v2 then
-                        for k, n in v2 do
-                            _Window.ConfigIds[hy(k)] = n
-                        end
-                    end
-
-                    if _Window.PendingSavedConfigName then
-                        local PendingSavedConfigName = _Window.PendingSavedConfigName
-                        v3 = hy(PendingSavedConfigName)
-                        _Window.PendingSavedConfigName = nil
-                        local ConfigIds = _Window.ConfigIds
-                            and (_Window.ConfigIds[v3]
-                                or _Window.ConfigIds[PendingSavedConfigName])
-
-                        if not ConfigIds or not (ConfigIds > 0) then
-                            _Window.PendingCopyCodeConfigName = nil
-
-                            if _Window.LoadedConfigs then
-                                _Window.LoadedConfigs[v3] = nil
-                                _Window.LoadedConfigs[PendingSavedConfigName] = nil
-                            end
-
-                            _Window:Notification({
-                                Title = "Config Limit",
-                                Duration = 4,
-                                Text = string.format("Cannot save '%s': limit of 10 configs reached!", v3),
-                            })
-                        elseif _Window.PendingCopyCodeConfigName == PendingSavedConfigName
-                            or _Window.PendingCopyCodeConfigName == v3 then
-                            _Window.PendingCopyCodeConfigName = nil
-
-                            if _Window.IdToBase62 then
-                                local v4 = _Window:IdToBase62(ConfigIds)
-                                _Window:Notification({
-                                    Title = "Code Ready",
-                                    Duration = 3,
-                                    Text = "Code: " .. v4 .. " (copied to box)",
-                                })
-
-                                if _Window.OnShareCodeUpdated then
-                                    pcall(_Window.OnShareCodeUpdated, v4)
-                                end
-                            end
-                        end
-                    end
-
-                    if _Window.OnConfigListUpdated then
-                        pcall(_Window.OnConfigListUpdated)
-                    end
-                end
-            end
-        )
-
-        u1452.RegisterHandler(
-            SV_SYNC_CROSSHAIR,
-            function(a1, a2) -- Line: 4; upvalues: ReadSyncCrosshair (val), es (val), u2818 (upval)
-                if a2 < 3 then
-                    return
-                end
-
-                local v1 = ReadSyncCrosshair(a1)
-
-                if v1 ~= "" then
-                    local v2 = es.Deserialize(v1)
-
-                    if u2818 then
-                        u2818(v2)
-                    end
-                end
-            end
-        )
-
-        u1452.RegisterHandler(
-            SV_ADMIN_SYNC,
-            function(a1, a2)
-                -- Line: 4
-                -- upvalues: ReadAdminSync (val), u3070 (upval), u2085 (upval), LocalPlayer (upval)
-                if a2 < 2 then
-                    return
-                end
-
-                local v1, v2, v3, v4 = ReadAdminSync(a1)
-                u3070.NoSpread = bit32.band(v1, 1) ~= 0
-                u3070.FriendlyFire = bit32.band(v1, 512) ~= 0
-                u3070.RapidFire = bit32.band(v1, 2) ~= 0
-                u3070.UnhitableHitboxes = bit32.band(v1, 4) ~= 0
-                u3070.AlwaysResolve = bit32.band(v1, 8) ~= 0
-                u3070.InfWallbang = bit32.band(v1, 16) ~= 0
-                u3070.InfAmmo = bit32.band(v1, 32) ~= 0
-                u3070.X2Bhop = bit32.band(v1, 64) ~= 0
-
-                u2085.SetInfWallbang(u3070.InfWallbang)
-                LocalPlayer:SetAttribute("EffectiveMods", v1)
-                LocalPlayer:SetAttribute("AdminRole", v4)
-                LocalPlayer:SetAttribute("ServerVisualizers", v2)
-                LocalPlayer:SetAttribute("AdminStateMask", v3)
-            end
-        )
-
-        u1452.RegisterHandler(
-            SV_ANNOUNCE,
-            function(a1, a2) -- Line: 4; upvalues: ReadServerAnnounce (val), di (val)
-                if a2 < 6 then
-                    return
-                end
-
-                local v1, v2, v3, v4, v5 = ReadServerAnnounce(a1)
-
-                if v5 ~= "" and di and di.Show then
-                    di.Show({
-                        Scope = v1,
-                        Duration = v2,
-                        Style = v3,
-                        Sender = v4,
-                        Text = v5,
-                    })
-                end
-            end
-        )
-
-        u2752.OnClientEvent:Connect(function(a1) -- Line: 4; upvalues: u1452 (upval)
-            if typeof(a1) ~= "buffer" then
-                return
-            end
-
-            local v1 = buffer.len(a1)
-
-            if v1 < 1 then
+--- SOURCE BYTES 314519-317413 ---
+en
                 return
             end
 
@@ -633,422 +1674,10 @@ else
         -- upvalues: u1322 (ref), u1773 (ref), u1271 (ref), u67 (ref), u1645 (ref), u1430 (ref), u1275 (ref)
         -- upvalues: u1302 (ref), u1428 (ref), u1429 (ref), u1619 (val), u2061 (val), u3189 (val), u3192 (val), at (val)
         -- upvalues: u3176 (val), u3184 (val), u3179 (val), u2204 (val), dh (val), u2486 (ref), u2462 (ref), u3070 (val)
-        -- upvalues: u2316 (val), u1793 (ref), u2224 (val), u3211 (val), u1266 (val), u69 (ref), u1887 (ref)
-        -- upvalues: u2010 (val), u2109 (val), u2510 (ref), u1982 (val), u1301 (ref), u1305 (ref), u1303 (ref)
-        -- upvalues: u1296 (ref), u1297 (ref), u1298 (ref), u2538 (ref), u1313 (ref), u1314 (ref), u1315 (ref)
-        -- upvalues: u1316 (ref), u1317 (ref), u1318 (ref), u2775 (ref), u2085 (val), u1319 (ref), u1320 (ref)
-        -- upvalues: u1400 (ref), u1323 (ref), ReplicatedStorage (val), u1703 (val)
-        local PlaySpatial = ft.PlaySpatial
-        local PlaySequence = ft.PlaySequence
-        local StopDeploy = ft.StopDeploy
-        local PlayDeploy = ft.PlayDeploy
-        local PlayLocalShoot = ft.PlayLocalShoot
-        local u10 = {}
+        -- upvalues: u2316 (val), u1793 (ref)
 
-        for i, j in eh.Weapons do
-            if 0 < (j.ClipSize or 0) and j.Recoil then
-                u10[i] = (table.freeze(u1958.GenerateRecoilTable(j)))
-            end
-        end
-
-        table.freeze(u10)
-
-        local SendWeaponAction = u1934.SendWeaponAction
-        local u28 = nil
-        local u29 = nil
-
-        local function hg() -- Line: 4; upvalues: u2414 (upval)
-            if u2414.TriggerInspect then
-                u2414.TriggerInspect()
-            end
-        end
-
-        local function hm(a1) -- Line: 4; upvalues: u17 (upval)
-            if u17.SyncActiveCombatConfig then
-                u17.SyncActiveCombatConfig(a1)
-            end
-        end
-
-        local function ho(a1) -- Line: 4; upvalues: u3198 (upval), u1647 (upval)
-            local v1 = u3198[a1]
-
-            if v1 ~= nil then
-                return v1
-            end
-
-            v1 = false
-            local Parent = a1.Parent
-
-            if Parent then
-                if Parent:GetAttribute("Protected") ~= true then
-                    local v2 = u1647:FindFirstChild(Parent.Name)
-
-                    if v2 and v2:GetAttribute("Protected") == true then
-                        v1 = true
-                    end
-                else
-                    v1 = true
-                end
-            end
-
-            if not v1 and a1:GetAttribute("Protected") == true then
-                v1 = true
-            end
-
-            u3198[a1] = v1
-
-            return v1
-        end
-
-        u1345()
-
-        u1675.InputChanged:Connect(function(a1, a2)
-            -- Line: 4
-            -- upvalues: LocalPlayer (upval), u63 (upval), u64 (upval), u3132 (upval), da (upval), u1344 (upval)
-            -- upvalues: u2610 (upval), u1272 (upval), u2658 (upval), CurrentCamera (upval), u1310 (upval)
-            -- upvalues: u1311 (upval), u2586 (upval)
-            if a1.UserInputType ~= Enum.UserInputType.MouseMovement then
-                return
-            end
-
-            local Attribute = LocalPlayer:GetAttribute("Team")
-            local Attribute_2 = LocalPlayer:GetAttribute("Health")
-            local v1 = true
-
-            if LocalPlayer:GetAttribute("IsDead") ~= true then
-                v1 = false
-
-                if Attribute_2 ~= nil then
-                    v1 = Attribute_2 <= 0
-                end
-            end
-
-            local v2 = Attribute == "Spectator"
-
-            if u63 and not u64 then
-                if u3132 and da.IsDead[u3132] then
-                    return
-                end
-
-                if not v1 and not v2 and not u1344() then
-                    local Delta = a1.Delta
-                    v2 = 0.01 < u2610()
-                    local v3 = 1
-
-                    if not v2 and u1272 > 0 then
-                        local v4 = u2658()
-
-                        if v4 > 0 then
-                            v3 = math.clamp(CurrentCamera.FieldOfView / v4, 0.05, 1)
-                        end
-                    end
-
-                    v2 = v3 * 0.003
-                    u1310 = u1310 - Delta.X * v2
-                    u1311 = math.clamp(u1311 - Delta.Y * v2, -u2586, u2586)
-                end
-            end
-        end)
-
-        local KeyToSlot = u2958.KeyToSlot
-
-        local function hW(a1, a2)
-            -- Line: 4
-            -- upvalues: u1267 (upval), u1272 (upval), u1273 (upval), u1274 (upval), u1268 (upval), u1269 (upval)
-            -- upvalues: u1270 (upval), u1586 (upval), u68 (upval), StopDeploy (val), u3134 (upval), u1286 (upval)
-            -- upvalues: u1287 (upval), u1288 (upval), eh (upval), PlaySequence (val), u1934 (upval), u1322 (upval)
-            -- upvalues: u1310 (upval), u1311 (upval)
-            if u1267 then
-                return
-            end
-
-            local v1 = os.clock()
-            u1267 = true
-            u1272 = 0
-            u1273 = false
-            u1274 = 0
-            u1268 = v1 + (a2.ReloadTime or 2.2)
-            local ReloadAmmoTime = a2.ReloadAmmoTime or (a2.ReloadTime or 2.2) * 0.5
-            u1269 = v1 + ReloadAmmoTime
-            u1270 = false
-            v1 = u1586[a1.Id]
-
-            if v1 and u68 then
-                u68:PlayAnim(v1, true)
-            end
-
-            StopDeploy()
-
-            v1 = u3134 or Vector3.new(u1286, u1287, u1288)
-            local v2 = eh.Get(a1.Id)
-
-            if v2 and v2.Sounds.Reload then
-                PlaySequence(
-                    v2.Sounds.Reload,
-                    v1,
-                    0.85,
-                    function() -- Line: 4; upvalues: u1267 (upval)
-                        return not u1267
-                    end,
-                    "LOCAL"
-                )
-            end
-
-            u1934.SendWeaponAction(3, a1.Id, u1322, u1310, u1311, 0)
-        end
-
-        local u46 = 0
-
-        local function hP()
-            -- Line: 4
-            -- upvalues: u1773 (upval), u1271 (upval), u1267 (upval), u1268 (upval), u67 (upval), u1645 (upval)
-            -- upvalues: eh (upval), u1430 (upval), u46 (ref), u1272 (upval), u1275 (upval), u1273 (upval)
-            -- upvalues: u1274 (upval), u68 (upval), PlaySpatial (val), u3134 (upval), u1286 (upval), u1287 (upval)
-            -- upvalues: u1288 (upval), u1302 (upval), u1428 (upval), u1934 (upval), u1322 (upval), u1310 (upval)
-            -- upvalues: u1311 (upval)
-            local Attribute = u1773 and u1773:GetAttribute("State")
-
-            if Attribute ~= "Preparation" and Attribute ~= "MatchEnded" then
-                local v1 = os.clock()
-
-                if v1 < u1271 then
-                    return
-                end
-
-                if u1267 and u1268 <= v1 then
-                    u1267 = false
-                end
-
-                local EquippedItem = u67:GetEquippedItem()
-
-                if EquippedItem and u1645(EquippedItem.Id) and not u1267 then
-                    local v2 = eh.Weapons[EquippedItem.Id]
-                    local FireRate = v2 and v2.FireRate or 1.25
-
-                    if v1 - u1430 < FireRate then
-                        return
-                    end
-
-                    local DelayBetweenSwitch = v2
-                        and v2.AltFunction and v2.AltFunction.DelayBetweenSwitch
-                        or 0.225
-
-                    if v1 - u46 < DelayBetweenSwitch then
-                        return
-                    end
-
-                    u46 = v1
-
-                    if u1272 == 0 then
-                        u1275 = v1 + 0.03
-                    end
-
-                    u1272 = (u1272 + 1) % 3
-                    u1273 = false
-                    u1274 = 0
-
-                    if u68 then
-                        u68:StopLayer(4)
-                    end
-
-                    PlaySpatial("scope", u3134 or Vector3.new(u1286, u1287, u1288), 0.9)
-
-                    if u1272 > 0 and v2 and v2.Inaccuracy then
-                        local v3 = u1302 and v2.Inaccuracy.Duck[2]
-                            or v2.Inaccuracy.Stand[2]
-
-                        if v3 < u1428 then
-                            u1428 = v3
-                        end
-                    end
-
-                    u1934.SendWeaponAction(4, EquippedItem.Id, u1322, u1310, u1311, u1272)
-                end
-            end
-        end
-
-        local function YR()
-            -- Line: 4
-            -- upvalues: u1773 (upval), u1271 (upval), u67 (upval), u1958 (upval), u1267 (upval), hW (val)
-            local Attribute = u1773 and u1773:GetAttribute("State")
-
-            if Attribute ~= "Preparation" and Attribute ~= "MatchEnded" then
-                if os.clock() < u1271 then
-                    return
-                end
-
-                local EquippedItem = u67:GetEquippedItem()
-
-                if EquippedItem then
-                    local v1 = u1958.Weapons[EquippedItem.Id]
-
-                    if v1 then
-                        local v2 = v1.ClipSize or 0
-
-                        if v2 > 0 then
-                            v2 = EquippedItem.Ammo or 0
-                            local v3 = EquippedItem.Reserve or 0
-
-                            if not u1267 and v2 < v1.ClipSize and v3 > 0 then
-                                hW(EquippedItem, v1)
-                            end
-                        end
-                    end
-                end
-            end
-        end
-
-        local function Ya() -- Line: 4; upvalues: u1272 (upval), u1273 (upval), u1274 (upval), da (upval)
-            u1272 = 0
-            u1273 = false
-            u1274 = 0
-            da.LocalScopeLevel = 0
-        end
-
-        local function Yh(a1)
-            -- Line: 4
-            -- upvalues: u67 (upval), LocalPlayer (upval), u63 (upval), u64 (upval), u3132 (upval), da (upval)
-            -- upvalues: u1675 (upval), hg (val), u2414 (upval), u1429 (upval), u1428 (upval), u1272 (upval)
-            -- upvalues: u1273 (upval), u1274 (upval), u1267 (upval), u1268 (upval), u1269 (upval), u1270 (upval)
-            -- upvalues: u1958 (upval), u1271 (upval), u1934 (upval)
-            if not u67 then
-                return
-            end
-
-            local Attribute = LocalPlayer:GetAttribute("Team")
-            local Attribute_2 = LocalPlayer:GetAttribute("Health")
-            local v1 = true
-
-            if LocalPlayer:GetAttribute("IsDead") ~= true then
-                v1 = false
-
-                if Attribute_2 ~= nil then
-                    v1 = Attribute_2 <= 0
-                end
-            end
-
-            local v2 = Attribute == "Spectator"
-
-            if u63 and not u64 then
-                if u3132 and da.IsDead[u3132] then
-                    return
-                end
-
-                if not v1 and not v2 then
-                    local EquippedSlot = u67:GetEquippedSlot()
-
-                    if EquippedSlot == 3 and a1 ~= 3 then
-                        v2 = u67:GetItem(3)
-                        local v3 = u67:GetItem(7)
-
-                        if v2 and v2.Id == "Zeus" and v3 and v3.Id == "Knife" then
-                            u67:SetItem(3, v3)
-                            u67:SetItem(7, v2)
-                        end
-                    end
-
-                    local v4 = false
-                    local v5 = false
-
-                    if a1 == 4 then
-                        local Item = u67:GetItem(4)
-                        local Item_2 = u67:GetItem(6)
-
-                        if Item then
-                            if EquippedSlot == 4 and Item and Item_2 then
-                                u67:SetItem(4, Item_2)
-                                u67:SetItem(6, Item)
-
-                                v4 = true
-                            end
-                        elseif Item_2 then
-                            u67:SetItem(4, Item_2)
-                            u67:SetItem(6, nil)
-                        elseif EquippedSlot == 4 and Item and Item_2 then
-                            u67:SetItem(4, Item_2)
-                            u67:SetItem(6, Item)
-
-                            v4 = true
-                        end
-                    elseif a1 == 3 then
-                        local Item_3 = u67:GetItem(3)
-                        local Item_4 = u67:GetItem(7)
-
-                        if EquippedSlot == 3 then
-                            if Item_3 and Item_4 then
-                                u67:SetItem(3, Item_4)
-                                u67:SetItem(7, Item_3)
-
-                                v5 = true
-                            end
-                        elseif not Item_4 or Item_4.Id ~= "Knife" or not Item_3 then
-                            if not Item_3 and Item_4 then
-                                u67:SetItem(3, Item_4)
-                                u67:SetItem(7, nil)
-                            end
-                        elseif Item_3.Id == "Zeus" then
-                            u67:SetItem(3, Item_4)
-                            u67:SetItem(7, Item_3)
-                        elseif not Item_3 and Item_4 then
-                            u67:SetItem(3, Item_4)
-                            u67:SetItem(7, nil)
-                        end
-                    end
-
-                    if EquippedSlot == a1 and not v4 and not v5 then
-                        if u1675.TouchEnabled
-                            and not u1675.KeyboardEnabled
-                            and hg
-                            and u2414.TriggerInspect then
-                            u2414.TriggerInspect()
-                        end
-
-                        return
-                    end
-
-                    if not u67:EquipSlot(a1, v4 or v5) then
-                        return
-                    end
-
-                    u1429 = 0
-                    u1428 = 0
-                    u1272 = 0
-                    u1273 = false
-                    u1274 = 0
-                    da.LocalScopeLevel = 0
-                    u1267 = false
-                    u1268 = 0
-                    u1269 = 0
-                    u1270 = false
-                    local EquippedItem = u67:GetEquippedItem()
-                    v4 = EquippedItem and u1958.Weapons[EquippedItem.Id]
-                    local DeployTime = v4 and v4.DeployTime or 0.65
-                    u1271 = os.clock() + DeployTime
-
-                    u1934.SendEquip(a1)
-                end
-            end
-        end
-
-        u17.TriggerReload = hW
-        u17.RequestReload = YR
-        u17.ToggleScope = hP
-        u17.ResetScope = Ya
-        u17.EquipSlot = Yh
-        da.ResetScope = Ya
-        da.EquipSlot = Yh
-        local u60 = u1619[7]
-        local u65 = CFrame.new(0, 1.5, 0)
-        local u70 = CFrame.new(1.5, 0, 0)
-        local u75 = CFrame.new(-1.5, 0, 0)
-        local u80 = CFrame.new(0.5, -2, 0)
-        local u85 = CFrame.new(-0.5, -2, 0)
-        local u88 = table.create(7)
-        local u89 = 0
-        local u90 = nil
-
-        u2061.InitSolver({
-            camYaw = function() -- Line: 4; upvalues: u1310 (upval)
+--- SOURCE BYTES 331966-333584 ---
+-- Line: 4; upvalues: u1310 (upval)
                 return u1310
             end,
             camPitch = function() -- Line: 4; upvalues: u1311 (upval)
@@ -1091,58 +1720,10 @@ else
             return u2061.GetTarget(a1, a2, a3, a4, a5, a6, a7, a8)
         end
 
-        u17.GetEffectiveMinDmg = GetEffectiveMinDmgValue
+        u17.GetEffectiveMinDmg
 
-        local function Ye(a1) -- Line: 4; upvalues: u17 (upval), u2316 (upval), u1793 (upval), u2224 (upval)
-            local v1 = u17
-            local v2 = v1 and v1.DoubleTap == true
-            local v3 = v1 and v1.DoubleTapActive == true
-            local v4, v5, v6 = u2316.GetDTStats()
-            local DoubleTapRechargeCooldownTicks = v1 and v1.DoubleTapRechargeCooldownTicks or 0
-
-            if u1793 then
-                return false
-            end
-
-            if v1
-                and v2
-                and v3
-                and v5 <= v4
-                and not v6
-                and DoubleTapRechargeCooldownTicks <= 0 then
-                u2316.QueueDTRelease()
-
-                v1.DoubleTapChargedTicks = 0
-                v1.DoubleTapIsCharging = false
-                v1.DoubleTapRechargeCooldownTicks = u2224.DT_COOLDOWN_TICKS
-
-                if a1 and a1.Id == "Deagle" and v1.ShiftWeaponTimersForDT then
-                    v1.ShiftWeaponTimersForDT(v5, true)
-                end
-
-                return true
-            end
-
-            return false
-        end
-
-        u17.TryReleaseDoubleTap = Ye
-        local u124 = 0
-        local u125 = 0
-
-        local function YI(a1, a2, a3, a4)
-            -- Line: 4
-            -- upvalues: u1773 (upval), u17 (upval), u67 (upval), u1271 (upval), u1267 (upval), u1268 (upval)
-            -- upvalues: u1958 (upval), u3070 (upval), u1430 (upval), u1645 (upval), u1275 (upval), LocalPlayer (upval)
-            -- upvalues: u1934 (upval), u1322 (upval), u1310 (upval), u1311 (upval), u68 (upval), u3211 (upval)
-            -- upvalues: SendWeaponAction (val), u1286 (upval), u1287 (upval), u1288 (upval), Ye (val), u1266 (upval)
-            -- upvalues: u69 (upval), u1887 (upval), eh (upval), PlayDeploy (val), u1273 (upval), u1274 (upval)
-            -- upvalues: hW (val), u124 (ref), u125 (ref), u1302 (upval), u2010 (upval), u3189 (upval), u3134 (upval)
-            -- upvalues: da (upval), u3176 (upval), u3179 (upval), u3184 (upval), u2061 (upval), u65 (val), u70 (val)
-            -- upvalues: u75 (val), u80 (val), u85 (val), u2486 (upval), StopDeploy (val), at (upval), u2109 (upval)
-            -- upvalues: ho (val), PlaySpatial (val), u2510 (upval), u1982 (upval), PlayLocalShoot (val), u1301 (upval)
-            -- upvalues: u1305 (upval), u2958 (upval), u1303 (upval), CurrentCamera (upval), u2610 (upval)
-            -- upvalues: u1272 (upval), u1296 (upval), u1297 (upval), u1298 (upval), u1428 (upval)
+--- SOURCE BYTES 336008-337626 ---
+           -- upvalues: u1272 (upval), u1296 (upval), u1297 (upval), u1298 (upval), u1428 (upval)
             -- upvalues: GetEffectiveMinDmgValue (val), u89 (ref), u2586 (upval), u2538 (upval), u1313 (upval)
             -- upvalues: u1314 (upval), u1315 (upval), u1316 (upval), u1317 (upval), u1318 (upval), u1647 (upval)
             -- upvalues: u2775 (upval), u2085 (upval), u2462 (upval), u10 (val), u1429 (upval), u1319 (upval)
@@ -1156,798 +1737,54 @@ else
                 Unit, Unit_2, Unit_3, Walk, damage, hitbox_id, hitchance, hitchance_2, maxReach, partIndex, partName,
                 resolvedYaw, slot, target, target_2, u4607, u4610, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12,
                 v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32,
-                v33, v34, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52,
-                v53, v54, v55, v56, v57, v58, v59, v60, walls
-            local dispatch = 0
+                v33, v34, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48
 
-            while true do
-                if dispatch < 300 then
-                    if dispatch < 114 then
-                        if dispatch < 53 then
-                            if dispatch < 26 then
-                                if dispatch < 13 then
-                                    if dispatch < 6 then
-                                        if dispatch < 3 then
-                                            if dispatch < 1 then
-                                                Attribute = u1773
-                                                dispatch = if not Attribute then 2 else 1
-                                            elseif dispatch < 2 then
-                                                Attribute = u1773:GetAttribute("State")
-                                                dispatch = 2
-                                            else
-                                                dispatch = if Attribute == "Preparation" then 4 else 3
-                                            end
-                                        elseif dispatch < 4 then
-                                            dispatch = if Attribute ~= "MatchEnded" then 5 else 4
-                                        elseif dispatch < 5 then
-                                            return false
-                                        else
-                                            dispatch = if not u17 then 8 else 6
-                                        end
-                                    elseif dispatch < 9 then
-                                        if dispatch < 7 then
-                                            dispatch = if not u17.DoubleTapIsCharging then 8 else 7
-                                        elseif dispatch < 8 then
-                                            return false
-                                        else
-                                            EquippedItem = u67:GetEquippedItem()
-                                            dispatch = if EquippedItem then 10 else 9
-                                        end
-                                    elseif dispatch < 11 then
-                                        if dispatch < 10 then
-                                            return false
-                                        else
-                                            Id = EquippedItem.Id
-                                            dispatch = if not u17.SyncActiveCombatConfig then 12 else 11
-                                        end
-                                    elseif dispatch < 12 then
-                                        u17.SyncActiveCombatConfig(Id)
-
-                                        dispatch = 12
-                                    else
-                                        v44 = os.clock()
-                                        dispatch = if not (v44 < u1271) then 14 else 13
-                                    end
-                                elseif dispatch < 19 then
-                                    if dispatch < 16 then
-                                        if dispatch < 14 then
-                                            return false
-                                        else
-                                            dispatch = if dispatch < 15 then
-                                                if not u1267 then 18 else 15
-                                            else
-                                                if not (v44 < u1268) then 17 else 16
-                                        end
-                                    elseif dispatch < 17 then
-                                        return false
-                                    elseif dispatch < 18 then
-                                        u1267 = false
-                                        dispatch = 18
-                                    else
-                                        v55 = u1958.Weapons[EquippedItem.Id]
-                                        dispatch = if not v55 then 20 else 19
-                                    end
-                                elseif dispatch < 22 then
-                                    if dispatch < 20 then
-                                        v58 = true
-                                        dispatch = if v55.Category == "Grenade" then 25 else 20
-                                    elseif dispatch < 21 then
-                                        v58 = true
-                                        dispatch = if EquippedItem.Category == "Grenade" then 25 else 21
-                                    else
-                                        v58 = true
-                                        dispatch = if EquippedItem.Id == "HE" then 25 else 22
-                                    end
-                                elseif dispatch < 24 then
-                                    if dispatch < 23 then
-                                        dispatch = if EquippedItem.Id == "Molotov" then 24 else 23
-                                    else
-                                        v58 = false
-                                        dispatch = 25
-                                    end
-                                elseif dispatch < 25 then
-                                    v58 = true
-                                    dispatch = 25
-                                else
-                                    dispatch = if not v58 then 27 else 26
+--- SOURCE BYTES 419631-422014 ---
+      v6 = 0
+                                    v7 = u1322 % 65536
+                                    dispatch = if v55.Type == "Melee" then 531 else 322
                                 end
-                            elseif dispatch < 39 then
-                                if dispatch < 32 then
-                                    if dispatch < 29 then
-                                        if dispatch < 27 then
-                                            FireRate = 0.25
-                                            dispatch = 30
-                                        elseif dispatch < 28 then
-                                            dispatch = if not v55 then 29 else 28
-                                        else
-                                            FireRate = v55.FireRate
-                                            dispatch = if FireRate then 30 else 29
-                                        end
-                                    elseif dispatch < 30 then
-                                        FireRate = 0.25
-                                        dispatch = 30
-                                    elseif dispatch < 31 then
-                                        dispatch = if not u3070.RapidFire then 32 else 31
-                                    else
-                                        FireRate = FireRate * 0.1
-                                        dispatch = 32
-                                    end
-                                elseif dispatch < 35 then
-                                    if dispatch < 33 then
-                                        dispatch = if not (v44 - u1430 < FireRate) then 34 else 33
-                                    elseif dispatch < 34 then
-                                        return false
-                                    else
-                                        dispatch = if not u1645(EquippedItem.Id) then 37 else 35
-                                    end
-                                elseif dispatch < 37 then
-                                    if not (dispatch < 36) then
-                                        return false
-                                    end
-
-                                    dispatch = if not (v44 < u1275) then 37 else 36
+                            elseif not (dispatch < 324) then
+                                dispatch = if dispatch < 325 then
+                                    if not u17.DoubleTapIsCharging then 327 else 325
                                 else
-                                    dispatch = if dispatch < 38 then
-                                        if EquippedItem.Id ~= "C4" then 43 else 38
-                                    else
-                                        if LocalPlayer:GetAttribute("CanPlant") == true then 40 else 39
-                                end
-                            elseif dispatch < 46 then
-                                if dispatch < 42 then
-                                    if dispatch < 40 then
-                                        dispatch = if LocalPlayer:GetAttribute("InPlantZone") ~= true then
-                                            42
-                                        else
-                                            40
-                                    elseif dispatch < 41 then
-                                        u1934.SendWeaponAction(5, "C4", u1322, u1310, u1311)
-
-                                        dispatch = if not u68 then 42 else 41
-                                    else
-                                        u68:PlayAnim("C4Plant", true)
-
-                                        dispatch = 42
-                                    end
-                                elseif not (dispatch < 44) then
-                                    dispatch = if dispatch < 45 then
-                                        if v55.Category == "Grenade" then 48 else 45
-                                    else
-                                        if EquippedItem.Category == "Grenade" then 48 else 46
-                                elseif dispatch < 43 then
-                                    return true
-                                else
-                                    dispatch = if not v55 then 45 else 44
-                                end
-                            elseif dispatch < 49 then
-                                if dispatch < 47 then
-                                    dispatch = if EquippedItem.Id == "HE" then 48 else 47
-                                elseif dispatch < 48 then
-                                    dispatch = if EquippedItem.Id ~= "Molotov" then 113 else 48
-                                else
-                                    u1430 = v44
-                                    v59 = u3211[EquippedItem.Id] or "GrenadeThrow"
-                                    v58 = u3070
-                                    dispatch = if not v58 then 52 else 49
-                                end
-                            elseif dispatch < 51 then
-                                if dispatch < 50 then
-                                    dispatch = if u3070.InfAmmo == true then 51 else 50
-                                else
-                                    v58 = false
-                                    dispatch = 52
-                                end
-                            elseif dispatch < 52 then
-                                v58 = true
-                                dispatch = 52
+                                    if not u17.GetEffectiveVelocity then 327 else 326
+                            elseif dispatch < 323 then
+                                dispatch = if EquippedItem.Id == "Zeus" then 531 else 323
                             else
-                                dispatch = if not u68 then 56 else 53
+                                v8 = u1296
+                                v9 = u1297
+                                v10 = u1298
+                                v11 = u1301
+                                dispatch = if not u17 then 327 else 324
                             end
-                        elseif dispatch < 84 then
-                            if dispatch < 66 then
-                                if dispatch < 59 then
-                                    if dispatch < 56 then
-                                        if dispatch < 54 then
-                                            dispatch = if v58 then 55 else 54
-                                        elseif dispatch < 55 then
-                                            u68:StopLayer(3)
-
-                                            dispatch = 55
-                                        else
-                                            u68:PlayAnim(v59, true)
-
-                                            dispatch = 56
-                                        end
-                                    elseif dispatch < 57 then
-                                        v59 = a2
-                                        dispatch = if v59 then 58 else 57
-                                    elseif dispatch < 58 then
-                                        v59 = u1310
-                                        dispatch = 58
+                        elseif dispatch < 339 then
+                            if dispatch < 332 then
+                                if dispatch < 329 then
+                                    if dispatch < 327 then
+                                        v13, v14, v15, v16 = u17.GetEffectiveVelocity()
+                                        v8 = v13
+                                        v9 = v14
+                                        v10 = v15
+                                        v11 = v16
+                                        dispatch = 327
+                                    elseif dispatch < 328 then
+                                        v13 = math.sqrt(v8 * v8 + v10 * v10)
+                                        dispatch = if not v55 then 331 else 328
                                     else
-                                        v60 = a1
-                                        dispatch = if v60 then 60 else 59
+                                        dispatch = if not v55.Speed then 331 else 329
                                     end
-                                elseif dispatch < 62 then
-                                    if dispatch < 60 then
-                                        v60 = u1311
-                                        dispatch = 60
-                                    elseif dispatch < 61 then
-                                        dispatch = if not u17.UnchokeFakeLag then 62 else 61
-                                    else
-                                        u17.UnchokeFakeLag()
-
-                                        dispatch = 62
-                                    end
-                                elseif dispatch < 64 then
-                                    if dispatch < 63 then
-                                        SendWeaponAction(1, EquippedItem.Id, u1322, v59, v60, 0, 0, nil, nil, u1286, u1287, u1288)
-                                        Ye(EquippedItem)
-
-                                        dispatch = if v58 then 108 else 63
-                                    else
-                                        EquippedSlot = u67:GetEquippedSlot()
-                                        dispatch = if not EquippedSlot then 66 else 64
-                                    end
-                                elseif dispatch < 65 then
-                                    dispatch = if not (EquippedSlot > 0) then 66 else 65
+                                elseif dispatch < 330 then
+                                    v14 = v55.Speed[v5]
+                                    dispatch = if v14 then 332 else 330
+                                elseif dispatch < 331 then
+                                    v14 = v55.Speed[1]
+                                    dispatch = if v14 then 332 else 331
                                 else
-                                    v59 = u67:GetItem(EquippedSlot)
-                                    dispatch = 67
-                                end
-                            elseif dispatch < 73 then
-                                if dispatch < 69 then
-                                    if dispatch < 67 then
-                                        v59 = nil
-                                        dispatch = 67
-                                    else
-                                        dispatch = if dispatch < 68 then
-                                            if not v59 then 70 else 68
-                                        else
-                                            if v59.Id ~= EquippedItem.Id then 70 else 69
-                                    end
-                                elseif dispatch < 71 then
-                                    v2 = if dispatch < 70 then EquippedSlot else 0
-                                    dispatch = 71
-                                elseif dispatch < 72 then
-                                    dispatch = if not (v2 > 0) then 73 else 72
-                                else
-                                    u67:SetItem(v2, nil)
+                                    v14 = 15.96
 
-                                    dispatch = 78
-                                end
-                            elseif dispatch < 80 then
-                                if dispatch < 78 then
-                                    v3 = {4, 6}
-                                    v4 = nil
-                                    v5 = nil
-                                    local dispatchExit = nil
-
-                                    for i8, i9 in v3, v4, v5 do
-                                        local dispatch2 = 74
-
-                                        while true do
-                                            if dispatch2 < 75 then
-                                                v60 = u67:GetItem(i9)
-
-                                                if not v60 then
-                                                    break
-                                                else
-                                                    dispatch2 = 75
-                                                end
-                                            else
-                                                if not (dispatch2 < 76) then
-                                                    u67:SetItem(i9, nil)
-
-                                                    v2 = i9
-                                                    dispatchExit = 78
-                                                    break
-                                                end
-
-                                                if v60.Id ~= EquippedItem.Id then
-                                                    break
-                                                else
-                                                    dispatch2 = 76
-                                                end
-                                            end
-                                        end
-
-                                        if dispatchExit then
-                                            break
-                                        end
-                                    end
-
-                                    if not dispatchExit then end
-
-                                    dispatch = 78
-                                elseif dispatch < 79 then
-                                    v59 = 0
-                                    v3 = false
-                                    Item = u67:GetItem(4)
-                                    Item_2 = u67:GetItem(6)
-                                    dispatch = if Item then 81 else 79
-                                else
-                                    dispatch = if not Item_2 then 81 else 80
-                                end
-                            elseif dispatch < 82 then
-                                if dispatch < 81 then
-                                    u67:SetItem(4, Item_2)
-                                    u67:SetItem(6, nil)
-
-                                    v59 = 4
-                                    v3 = true
-                                    dispatch = 83
-                                else
-                                    dispatch = if not Item then 83 else 82
-                                end
-                            elseif dispatch < 83 then
-                                v59 = 4
-                                v3 = true
-                                dispatch = 83
-                            else
-                                dispatch = if v59 ~= 0 then 92 else 84
-                            end
-                        elseif dispatch < 100 then
-                            if dispatch < 90 then
-                                if not (dispatch < 87) then
-                                    dispatch = if dispatch < 88 then
-                                        if v5 == 4 then 91 else 88
-                                    else
-                                        if dispatch < 89 then
-                                            if v5 == 6 then 91 else 89
-                                        else
-                                            if not u67:GetItem(v5) then 91 else 90
-                                elseif dispatch < 85 then
-                                    dispatch = if not (#u1266 > 0) then 92 else 85
-                                elseif dispatch < 86 then
-                                    v5 = table.remove(u1266)
-                                    dispatch = if not v5 then 91 else 86
-                                else
-                                    dispatch = if v5 == v2 then 91 else 87
-                                end
-                            elseif dispatch < 93 then
-                                if dispatch < 91 then
-                                    v59 = v5
-                                    dispatch = 92
-                                else
-                                    dispatch = if dispatch < 92 then 84 else if v59 ~= 0 then 97 else 93
-                                end
-                            elseif dispatch < 98 then
-                                if dispatch < 97 then
-                                    v6 = {1, 2, 3}
-                                    v7 = nil
-                                    v8 = nil
-                                    local dispatchExit2 = nil
-
-                                    for i10, i11 in v6, v7, v8 do
-                                        local dispatch3 = 94
-
-                                        while true do
-                                            if not (dispatch3 < 95) then
-                                                v59 = i11
-                                                dispatchExit2 = 97
-                                                break
-                                            end
-
-                                            if not u67:GetItem(i11) then
-                                                break
-                                            else
-                                                dispatch3 = 95
-                                            end
-                                        end
-
-                                        if dispatchExit2 then
-                                            break
-                                        end
-                                    end
-
-                                    if not dispatchExit2 then end
-
-                                    dispatch = 97
-                                else
-                                    dispatch = if v59 ~= 3 then 106 else 98
-                                end
-                            elseif dispatch < 99 then
-                                v4 = u67:GetItem(3)
-                                v2 = u67:GetItem(7)
-                                dispatch = if not v2 then 103 else 99
-                            else
-                                dispatch = if v2.Id ~= "Knife" then 103 else 100
-                            end
-                        elseif dispatch < 107 then
-                            if dispatch < 103 then
-                                if dispatch < 101 then
-                                    dispatch = if not v4 then 103 else 101
-                                elseif dispatch < 102 then
-                                    dispatch = if v4.Id ~= "Zeus" then 103 else 102
-                                else
-                                    u67:SetItem(3, v2)
-                                    u67:SetItem(7, v4)
-
-                                    dispatch = 106
-                                end
-                            elseif dispatch < 105 then
-                                dispatch = if dispatch < 104 then
-                                    if v4 then 106 else 104
-                                else
-                                    if not v2 then 106 else 105
-                            elseif dispatch < 106 then
-                                u67:SetItem(3, v2)
-                                u67:SetItem(7, nil)
-
-                                dispatch = 106
-                            else
-                                dispatch = if not (v59 > 0) then 112 else 107
-                            end
-                        elseif dispatch < 110 then
-                            if dispatch < 108 then
-                                u67:EquipSlot(v59, v3)
-
-                                dispatch = 112
-                            elseif dispatch < 109 then
-                                u4607 = EquippedItem.Id .. "Hold"
-                                u4610 = EquippedItem.Id .. "Equip"
-                                dispatch = if not v55 then 110 else 109
-                            else
-                                DeployTime = v55.DeployTime
-                                dispatch = if DeployTime then 111 else 110
-                            end
-                        elseif dispatch < 112 then
-                            if dispatch < 111 then
-                                DeployTime = 0.65
-                                dispatch = 111
-                            else
-                                u1271 = v44 + math.max(0.45, DeployTime)
-                            
-
-===== BYTES 447500-463500 | MATCHES: InfWallbang@452500 =====
-
-                                           break
-                                        else
-                                            dispatch6 = 435
-                                        end
-                                    else
-                                        if not (dispatch6 < 436) then
-                                            v17 = v42
-                                            break
-                                        end
-
-                                        if not (v42 < v17) then
-                                            break
-                                        else
-                                            dispatch6 = 436
-                                        end
-                                    end
-                                end
-
-                                if dispatchExit5 then
-                                    break
-                                end
-                            end
-
-                            dispatch = 438
-                        else
-                            dispatch = if not (v17 < 1) then 440 else 439
-                        end
-                    elseif dispatch < 441 then
-                        if dispatch < 440 then
-                            v17 = 1
-                            dispatch = 440
-                        else
-                            v17 = Position_2 + LookVector_3 * v17 - v13
-                            Magnitude_4 = v17.Magnitude
-                            dispatch = if not (Magnitude_4 > 0.001) then 442 else 441
-                        end
-                    elseif dispatch < 442 then
-                        v11 = v17 / Magnitude_4
-                        v44 = math.asin((math.clamp(v11.Y, -1, 1)))
-                        v60 = math.atan2(-v11.X, -v11.Z)
-                        dispatch = 442
-                    else
-                        v17 = u1958.SpreadSeed(v7, u2775, v60, v44)
-                        v18 = u1958.UniformRandomStream(v17)
-                        dispatch = if not u3070.NoSpread then 444 else 443
-                    end
-                elseif dispatch < 512 then
-                    if dispatch < 470 then
-                        if dispatch < 456 then
-                            if dispatch < 449 then
-                                if dispatch < 446 then
-                                    if dispatch < 444 then
-                                        v19 = 0
-                                        v20 = 0
-                                        dispatch = 445
-                                    elseif dispatch < 445 then
-                                        v21, v22 = u1958.CalculateSpreadOffset(v18, v15, v14)
-                                        v19 = v21
-                                        v20 = v22
-                                        dispatch = 445
-                                    else
-                                        v18 = math.cos(v44)
-                                        v17 = math.sin(v44)
-                                        v15 = math.cos(v60)
-                                        v14 = math.sin(v60)
-                                        v21 = Vector3.new(-v14 * v18, v17, -v15 * v18)
-                                        v22 = Vector3.new(v15, 0, -v14)
-                                        v24 = Vector3.new(-v14 * -v17, v18, -v15 * -v17)
-                                        Unit_3 = (v21 + v22 * v19 + v24 * v20).Unit
-                                        dispatch = if not v16 then 452 else 446
-                                    end
-                                elseif dispatch < 447 then
-                                    dispatch = if not u2061 then 452 else 447
-                                elseif dispatch < 448 then
-                                    dispatch = if not u2061.FireAimbotEvent then 452 else 448
-                                else
-                                    v16.origin = v13
-                                    v16.direction = Unit_3
-                                    v16.teleported = false
-                                    dispatch = if v16.hitbox_id == 1 then 450 else 449
-                                end
-                            elseif dispatch < 452 then
-                                if dispatch < 450 then
-                                    v25 = false
-                                    dispatch = 451
-                                elseif dispatch < 451 then
-                                    v25 = true
-                                    dispatch = 451
-                                else
-                                    v16.high_priority = v25
-                                    u2061.FireAimbotEvent("aim_fire", v16)
-
-                                    dispatch = 452
-                                end
-                            elseif dispatch < 454 then
-                                if dispatch < 453 then
-                                    dispatch = if u3070.InfWallbang == true then 454 else 453
-                                else
-                                    v20 = false
-                                    dispatch = 455
-                                end
-                            elseif dispatch < 455 then
-                                v20 = true
-                                dispatch = 455
-                            else
-                                v19 = u2085.TraceBulletPath(v13, Unit_3, v9, v55.Damage or 0, v55.RangeModifier or 1, v55.PenetrationPower or 0, u2462, v20)
-                                dispatch = if not v20 then 457 else 456
-                            end
-                        elseif dispatch < 463 then
-                            if dispatch < 459 then
-                                if dispatch < 457 then
-                                    maxReach = v9
-                                    dispatch = 458
-                                elseif dispatch < 458 then
-                                    maxReach = v19.maxReach
-                                    dispatch = 458
-                                else
-                                    EvaluateAndPredictGunShot = u2109.EvaluateAndPredictGunShot
-                                    Id_2 = EquippedItem.Id
-                                    v35 = u3134
-                                    v36 = u3189
-                                    v37 = u3176
-                                    v38 = u3179
-                                    v39 = u3184
-                                    v40 = at
-                                    v41 = ho
-                                    dispatch = if u3070.FriendlyFire == true then 460 else 459
-                                end
-                            elseif dispatch < 461 then
-                                v42 = not (dispatch < 460)
-                                dispatch = 461
-                            elseif dispatch < 462 then
-                                v25, v26, v27 = EvaluateAndPredictGunShot(v13, Unit_3, v9, maxReach, v20, v19, v55, Id_2, v7, v35, v36, v37, v38, v39, v40, v41, v42)
-                                v16 = v25
-                                v2 = v26
-                                v3 = v27
-                                dispatch = if not v16 then 463 else 462
-                            else
-                                v25 = v16
-                                dispatch = 468
-                            end
-                        elseif dispatch < 466 then
-                            if dispatch < 464 then
-                                dispatch = if not v20 then 465 else 464
-                            elseif dispatch < 465 then
-                                v25 = v13 + Unit_3 * v9
-                                dispatch = 468
-                            else
-                                dispatch = if not (v19.maxReach < v9 - 5) then 467 else 466
-                            end
-                        elseif dispatch < 468 then
-                            v25 = if dispatch < 467 then
-                                v13 + Unit_3 * v19.maxReach
-                            else
-                                v13 + Unit_3 * v9
-                            dispatch = 468
-                        else
-                            dispatch = if dispatch < 469 then
-                                if not v19.walls then 486 else 469
-                            else
-                                if not (#v19.walls > 0) then 486 else 470
-                        end
-                    elseif dispatch < 498 then
-                        if dispatch < 491 then
-                            if dispatch < 488 then
-                                if dispatch < 486 then
-                                    walls = v19.walls
-                                    v27 = nil
-                                    v28 = nil
-                                    local dispatchExit6 = nil
-
-                                    for i18, i19 in walls, v27, v28 do
-                                        local dispatch7 = 471
-
-                                        while true do
-                                            if dispatch7 < 478 then
-                                                if dispatch7 < 474 then
-                                                    if dispatch7 < 472 then
-                                                        v17 = u2486(i19.entryPos - Unit_3 * 0.1, Unit_3 * 0.3)
-                                                        dispatch7 = if not v17 then 478 else 472
-                                                    elseif dispatch7 < 473 then
-                                                        dispatch7 = if u2510(v17.Instance) then 478 else 473
-                                                    else
-                                                        CreateBulletHole = u1982.CreateBulletHole
-                                                        Position_3 = v17.Position
-                                                        Normal_2 = v17.Normal
-                                                        Material_2 = v17.Material
-                                                        dispatch7 = if not v17.Instance then 476 else 474
-                                                    end
-                                                elseif dispatch7 < 476 then
-                                                    if dispatch7 < 475 then
-                                                        dispatch7 = if not v17.Instance:IsA("BasePart") then
-                                                            476
-                                                        else
-                                                            475
-                                                    else
-                                                        Color_2 = v17.Instance.Color
-                                                        dispatch7 = if Color_2 then 477 else 476
-                                                    end
-                                                elseif dispatch7 < 477 then
-                                                    Color_2 = nil
-                                                    dispatch7 = 477
-                                                else
-                                                    CreateBulletHole(Position_3, Normal_2, Material_2, Color_2, v17.Instance)
-
-                                                    dispatch7 = 478
-                                                end
-                                            elseif dispatch7 < 481 then
-                                                if dispatch7 < 479 then
-                                                    v17 = u2486(i19.exitPos + Unit_3 * 0.1, -Unit_3 * 0.3)
-
-                                                    if not v17 then
-                                                        break
-                                                    else
-                                                        dispatch7 = 479
-                                                    end
-                                                elseif not (dispatch7 < 480) then
-                                                    CreateBulletHole_2 = u1982.CreateBulletHole
-                                                    Position_4 = v17.Position
-                                                    Normal_3 = v17.Normal
-                                                    Material_3 = v17.Material
-                                                    dispatch7 = if not v17.Instance then 483 else 481
-                                                elseif u2510(v17.Instance) then
-                                                    break
-                                                else
-                                                    dispatch7 = 480
-                                                end
-                                            elseif not (dispatch7 < 483) then
-                                                if not (dispatch7 < 484) then
-                                                    CreateBulletHole_2(Position_4, Normal_3, Material_3, Color_3, v17.Instance)
-                                                    break
-                                                end
-
-                                                Color_3 = nil
-                                                dispatch7 = 484
-                                            elseif dispatch7 < 482 then
-                                                dispatch7 = if not v17.Instance:IsA("BasePart") then
-                                                    483
-                                                else
-                                                    482
-                                            else
-                                                Color_3 = v17.Instance.Color
-                                                dispatch7 = if Color_3 then 484 else 483
-                                            end
-                                        end
-
-                                        if dispatchExit6 then
-                                            break
-                                        end
-                                    end
-
-                                    if not dispatchExit6 then end
-
-                                    dispatch = 486
-                                else
-                                    dispatch = if dispatch < 487 then
-                                        if v16 then 496 else 487
-                                    else
-                                        if v20 then 496 else 488
-                                end
-                            elseif dispatch < 489 then
-                                dispatch = if not (v19.maxReach < v9 - 5) then 496 else 489
-                            elseif dispatch < 490 then
-                                v15 = u2486(v25 - Unit_3 * 0.5, Unit_3 * 1.5)
-                                dispatch = if not v15 then 496 else 490
-                            else
-                                dispatch = if u2510(v15.Instance) then 496 else 491
-                            end
-                        elseif dispatch < 494 then
-                            if dispatch < 492 then
-                                CreateBulletHole_3 = u1982.CreateBulletHole
-                                Position_5 = v15.Position
-                                Normal_4 = v15.Normal
-                                Material_4 = v15.Material
-                                dispatch = if not v15.Instance then 494 else 492
-                            elseif dispatch < 493 then
-                                dispatch = if not v15.Instance:IsA("BasePart") then 494 else 493
-                            else
-                                Color_4 = v15.Instance.Color
-                                dispatch = if Color_4 then 495 else 494
-       
-
-===== BYTES 470255-486259 | MATCHES: SendWeaponAction@475255, WeaponAction@475259 =====
-
-                            dispatch = if u17.NoRecoil then 529 else 528
-                            end
-                        elseif dispatch < 530 then
-                            if dispatch < 529 then
-                                u1319 = v27
-                                u1320 = v28
-                                u1313 = v29
-                                u1314 = v30
-                            else
-                                u1319 = 0
-                                u1320 = 0
-                                u1313 = 0
-                                u1314 = 0
-                            end
-
-                            dispatch = 530
-                        elseif dispatch < 531 then
-                            u1429 = u1429 + 1
-                            dispatch = 531
-                        else
-                            u17.PendingShotYaw = v60
-                            u17.PendingShotPitch = v44
-                            u17.PendingShot = true
-                            dispatch = if not u17.UnchokeFakeLag then 533 else 532
-                        end
-                    elseif dispatch < 535 then
-                        if dispatch < 533 then
-                            u17.UnchokeFakeLag()
-
-                            dispatch = 533
-                        elseif dispatch < 534 then
-                            target_2 = v12
-                            dispatch = if target_2 then 537 else 534
-                        else
-                            dispatch = if not rageShotData then 536 else 535
-                        end
-                    elseif dispatch < 537 then
-                        if dispatch < 536 then
-                            target_2 = rageShotData.target
-                            dispatch = if target_2 then 537 else 536
-                        else
-                            target_2 = v2
-                            dispatch = 537
-                        end
-                    elseif dispatch < 538 then
-                        hitbox_id = v23
-                        dispatch = if hitbox_id then 541 else 538
-                    else
-                        dispatch = if not rageShotData then 540 else 539
-                    end
-                elseif dispatch < 552 then
-                    if dispatch < 545 then
-                        if dispatch < 542 then
-                            if dispatch < 540 then
-                                hitbox_id = rageShotData.hitbox_id
-                                dispatch = if hitbox_id then 541 else 540
-                            elseif dispatch < 541 then
-                                hitbox_id = v3
-                                dispatch = 541
-                            else
-                                dispatch = if u17.Backtrack == true then 543 else 542
-                            end
-                        elseif dispatch < 543 then
+--- SOURCE BYTES 473143-476067 ---
+ 543 then
                             v9 = false
                             dispatch = 544
                         elseif dispatch < 544 then
@@ -2004,444 +1841,10 @@ else
                             dispatch = if hitchance_2 then 558 else 557
                         end
                     elseif dispatch < 558 then
-                        hitchance_2 = nil
-                        dispatch = 558
-                    else
-                        v16.hitchance = hitchance_2
-                        v16.inacc = v6
-                        RecentShots[v15] = v16
-                        dispatch = 559
-                    end
-                elseif dispatch < 562 then
-                    if dispatch < 560 then
-                        Ye(EquippedItem)
+                        hitchance_2 = 
 
-                        dispatch = 560
-                    else
-                        dispatch = if dispatch < 561 then
-                            if not u17.AutoReload then 565 else 561
-                        else
-                            if u3070.InfAmmo then 565 else 562
-                    end
-                elseif not (dispatch < 564) then
-                    if not (dispatch < 565) then
-                        return true
-                    end
-
-                    task.defer(YR)
-
-                    dispatch = 565
-                else
-                    dispatch = if dispatch < 563 then
-                        if not ((EquippedItem.Ammo or 0) <= 0) then 565 else 563
-                    else
-                        if not (0 < (EquippedItem.Reserve or 0)) then 565 else 564
-                end
-            end
-        end
-
-        u17.ExecutePrimaryFire = YI
-
-        u60.InputBegan:Connect(function(a1, a2)
-            -- Line: 4
-            -- upvalues: u60 (val), u1400 (upval), da (upval), u1345 (upval), u1344 (upval), LocalPlayer (upval)
-            -- upvalues: u64 (upval), u3132 (upval), u2958 (upval), u63 (upval), u17 (upval), u1323 (upval)
-            -- upvalues: KeyToSlot (val), Yh (val), hP (val), YI (val), YR (val), u2414 (upval), u67 (upval)
-            -- upvalues: u1934 (upval), u1322 (upval), u1310 (upval), u1311 (upval), u68 (upval), u1773 (upval)
-            -- upvalues: u1286 (upval), u1287 (upval), u1288 (upval), ReplicatedStorage (upval), u28 (ref), u29 (ref)
-            local Attribute, Attribute_2, Attribute_3, EquippedItem, ToggleTeamSelect, WeaponDropSwap, v1, v2, v3, v4,
-                v5, v6, v7, v8
-            local dispatch = 0
-
-            while true do
-                if dispatch < 61 then
-                    if dispatch < 30 then
-                        if dispatch < 15 then
-                            if dispatch < 7 then
-                                if dispatch < 3 then
-                                    if dispatch < 1 then
-                                        dispatch = if u60:GetFocusedTextBox() ~= nil then 2 else 1
-                                    else
-                                        v1 = not (dispatch < 2)
-                                        dispatch = 3
-                                    end
-                                elseif dispatch < 5 then
-                                    dispatch = if dispatch < 4 then
-                                        if v1 then 12 else 4
-                                    else
-                                        if a1.KeyCode ~= Enum.KeyCode.F8 then 12 else 5
-                                elseif dispatch < 6 then
-                                    v2 = u60:IsKeyDown(Enum.KeyCode.LeftControl)
-                                    dispatch = if v2 then 7 else 6
-                                else
-                                    v2 = u60:IsKeyDown(Enum.KeyCode.RightControl)
-                                    dispatch = 7
-                                end
-                            elseif dispatch < 11 then
-                                if not (dispatch < 9) then
-                                    dispatch = if dispatch < 10 then
-                                        if not v2 then 12 else 10
-                                    else
-                                        if not v3 then 12 else 11
-                                elseif dispatch < 8 then
-                                    v3 = u60:IsKeyDown(Enum.KeyCode.LeftShift)
-                                    dispatch = if v3 then 9 else 8
-                                else
-                                    v3 = u60:IsKeyDown(Enum.KeyCode.RightShift)
-                                    dispatch = 9
-                                end
-                            elseif dispatch < 13 then
-                                if dispatch < 12 then
-                                    u1400()
-                                    return
-                                else
-                                    dispatch = if v1 then 17 else 13
-                                end
-                            elseif dispatch < 14 then
-                                dispatch = if a1.KeyCode ~= Enum.KeyCode.M then 17 else 14
-                            else
-                                ToggleTeamSelect = da.ToggleTeamSelect
-                                dispatch = if not ToggleTeamSelect then 16 else 15
-                            end
-                        elseif dispatch < 22 then
-                            if dispatch < 18 then
-                                if dispatch < 16 then
-                                    ToggleTeamSelect()
-                                    u1345()
-
-                                    dispatch = 16
-                                elseif dispatch < 17 then
-                                    return
-                                else
-                                    v2 = u1344()
-                                    Attribute = LocalPlayer:GetAttribute("Team")
-                                    dispatch = if Attribute then 21 else 18
-                                end
-                            elseif dispatch < 20 then
-                                if dispatch < 19 then
-                                    dispatch = if not LocalPlayer.Team then 20 else 19
-                                else
-                                    Attribute = LocalPlayer.Team.Name
-                                    dispatch = if Attribute then 21 else 20
-                                end
-                            elseif dispatch < 21 then
-                                Attribute = ""
-                                dispatch = 21
-                            else
-                                Attribute_2 = LocalPlayer:GetAttribute("Health")
-                                v5 = true
-                                dispatch = if LocalPlayer:GetAttribute("IsDead") == true then 26 else 22
-                            end
-                        elseif dispatch < 26 then
-                            if dispatch < 24 then
-                                if dispatch < 23 then
-                                    v5 = false
-                                    dispatch = if Attribute_2 == nil then 26 else 23
-                                else
-                                    dispatch = if Attribute_2 <= 0 then 25 else 24
-                                end
-                            else
-                                v5 = not (dispatch < 25)
-                                dispatch = 26
-                            end
-                        elseif dispatch < 28 then
-                            if dispatch < 27 then
-                                dispatch = if Attribute == "Spectator" then 28 else 27
-                            else
-                                v4 = false
-                                dispatch = 29
-                            end
-                        elseif dispatch < 29 then
-                            v4 = true
-                            dispatch = 29
-                        else
-                            v6 = u64
-                            dispatch = if v6 then 34 else 30
-                        end
-                    elseif dispatch < 45 then
-                        if dispatch < 37 then
-                            if dispatch < 33 then
-                                if dispatch < 31 then
-                                    dispatch = if not u3132 then 32 else 31
-                                elseif dispatch < 32 then
-                                    v6 = da.IsDead[u3132]
-                                    dispatch = if v6 then 34 else 32
-                                else
-                                    v6 = v5
-                                    dispatch = if v6 then 34 else 33
-                                end
-                            elseif not (dispatch < 35) then
-                                dispatch = if dispatch < 36 then
-                                    if a1.UserInputType ~= u2958.SecondaryAttack then 44 else 36
-                                else
-                                    if not u63 then 40 else 37
-                            elseif dispatch < 34 then
-                                v6 = v4
-                                dispatch = 34
-                            else
-                                dispatch = if a1.UserInputType == u2958.PrimaryAttack then 36 else 35
-                            end
-                        elseif dispatch < 41 then
-                            if dispatch < 39 then
-                                dispatch = if dispatch < 38 then
-                                    if v2 then 40 else 38
-                                else
-                                    if v6 then 40 else 39
-                            elseif dispatch < 40 then
-                                u60.MouseBehavior = Enum.MouseBehavior.LockCenter
-                                u60.MouseIconEnabled = false
-                                dispatch = 40
-                            else
-                                dispatch = if a2 then 43 else 41
-                            end
-                        elseif dispatch < 43 then
-                            dispatch = if dispatch < 42 then
-                                if not u63 then 43 else 42
-                            else
-                                if not v2 then 44 else 43
-                        elseif dispatch < 44 then
-                            return
-                        else
-                            dispatch = if v1 then 49 else 45
-                        end
-                    elseif dispatch < 53 then
-                        if dispatch < 49 then
-          
-
-===== BYTES 487298-520178 | MATCHES: SendWeaponAction@492298, WeaponAction@492302, SendWeaponAction@496898, WeaponAction@496902, SendWeaponAction@499317, WeaponAction@499321, SendWeaponAction@499684, WeaponAction@499688, SendWeaponAction@500105, WeaponAction@500109, SendWeaponAction@506612, WeaponAction@506616, SendWeaponAction@506982, WeaponAction@506986, SendWeaponAction@507362, WeaponAction@507366, SendWeaponAction@509174, WeaponAction@509178 =====
-
-    if dispatch < 54 then
-                                u1323 = true
-                                dispatch = 54
-                            else
-                                v6 = KeyToSlot[a1.KeyCode]
-                                dispatch = if not v6 then 56 else 55
-                            end
-                        elseif dispatch < 56 then
-                            Yh(v6)
-                            return
-                        else
-                            dispatch = if a1.UserInputType ~= u2958.SecondaryAttack then 58 else 57
-                        end
-                    elseif dispatch < 59 then
-                        if dispatch < 58 then
-                            hP()
-                            return
-                        else
-                            dispatch = if a1.UserInputType ~= u2958.PrimaryAttack then 60 else 59
-                        end
-                    elseif dispatch < 60 then
-                        YI()
-                        return
-                    else
-                        dispatch = if a1.KeyCode ~= u2958.Reload then 62 else 61
-                    end
-                elseif dispatch < 92 then
-                    if dispatch < 76 then
-                        if dispatch < 68 then
-                            if dispatch < 64 then
-                                if dispatch < 62 then
-                                    YR()
-                                    return
-                                else
-                                    dispatch = if dispatch < 63 then
-                                        if a1.KeyCode ~= u2958.Inspect then 66 else 63
-                                    else
-                                        if not u2414.TriggerInspect then 65 else 64
-                                end
-                            elseif dispatch < 66 then
-                                if not (dispatch < 65) then
-                                    return
-                                end
-
-                                u2414.TriggerInspect()
-
-                                dispatch = 65
-                            elseif dispatch < 67 then
-                                dispatch = if a1.KeyCode ~= Enum.KeyCode.E then 122 else 67
-                            else
-                                v6 = string.upper(Attribute)
-                                v5 = true
-                                dispatch = if string.find(v6, "CT") ~= nil then 71 else 68
-                            end
-                        elseif dispatch < 72 then
-                            if dispatch < 70 then
-                                if dispatch < 69 then
-                                    dispatch = if string.find(v6, "COUNTER") ~= nil then 70 else 69
-                                else
-                                    v5 = false
-                                    dispatch = 71
-                                end
-                            elseif dispatch < 71 then
-                                v5 = true
-                                dispatch = 71
-                            else
-                                v4 = true
-                                dispatch = if string.find(v6, "TERROR") ~= nil then 75 else 72
-                            end
-                        elseif dispatch < 74 then
-                            if dispatch < 73 then
-                                dispatch = if v6 == "T" then 74 else 73
-                            else
-                                v4 = false
-                                dispatch = 75
-                            end
-                        elseif dispatch < 75 then
-                            v4 = true
-                            dispatch = 75
-                        else
-                            dispatch = if not v4 then 84 else 76
-                        end
-                    elseif dispatch < 84 then
-                        if dispatch < 79 then
-                            if dispatch < 77 then
-                                EquippedItem = u67:GetEquippedItem()
-                                dispatch = if not EquippedItem then 110 else 77
-                            else
-                                dispatch = if dispatch < 78 then
-                                    if EquippedItem.Id ~= "C4" then 110 else 78
-                                else
-                                    if LocalPlayer:GetAttribute("CanPlant") == true then 80 else 79
-                            end
-                        elseif not (dispatch < 81) then
-                            if not (dispatch < 82) then
-                                return
-                            end
-
-                            u68:PlayAnim("C4Plant", true)
-
-                            dispatch = 82
-                        elseif dispatch < 80 then
-                            dispatch = if LocalPlayer:GetAttribute("InPlantZone") ~= true then 110 else 80
-                        else
-                            u1934.SendWeaponAction(5, "C4", u1322, u1310, u1311)
-
-                            dispatch = if not u68 then 82 else 81
-                        end
-                    elseif dispatch < 88 then
-                        if dispatch < 86 then
-                            if dispatch < 85 then
-                                dispatch = if not v5 then 110 else 85
-                            else
-                                v2 = workspace:FindFirstChild("Characters")
-                                dispatch = if not v2 then 87 else 86
-                            end
-                        elseif dispatch < 87 then
-                            v1 = v2:FindFirstChild("PlantedBomb")
-                            dispatch = if v1 then 88 else 87
-                        else
-                            v1 = workspace:FindFirstChild("PlantedBomb")
-                            dispatch = 88
-                        end
-                    elseif dispatch < 90 then
-                        if dispatch < 89 then
-                            dispatch = if not u1773 then 90 else 89
-                        else
-                            v2 = true
-                            dispatch = if u1773:GetAttribute("BombPlanted") == true then 94 else 90
-                        end
-                    elseif dispatch < 91 then
-                        v2 = false
-                        dispatch = if v1 == nil then 94 else 91
-                    else
-                        dispatch = if v1.Parent ~= nil then 93 else 92
-                    end
-                elseif dispatch < 107 then
-                    if dispatch < 99 then
-                        if dispatch < 95 then
-                            if dispatch < 93 then
-                                v2 = false
-                                dispatch = 94
-                            elseif dispatch < 94 then
-                                v2 = true
-                                dispatch = 94
-                            else
-                                Attribute_3 = u1773
-                                dispatch = if not Attribute_3 then 96 else 95
-                            end
-                        elseif not (dispatch < 97) then
-                            dispatch = if dispatch < 98 then
-                                if not v1 then 100 else 98
-                            else
-                                if not v1.PrimaryPart then 100 else 99
-                        elseif dispatch < 96 then
-                            Attribute_3 = u1773:GetAttribute("PlantedBombPos")
-                            dispatch = 96
-                        else
-                            dispatch = if Attribute_3 then 100 else 97
-                        end
-                    elseif dispatch < 103 then
-                        if dispatch < 101 then
-                            if dispatch < 100 then
-                                Attribute_3 = v1.PrimaryPart.Position
-                                dispatch = 100
-                            else
-                                v1 = Vector3.new(u1286, u1287, u1288)
-                                v8 = Attribute_3
-                                dispatch = if not v8 then 104 else 101
-                            end
-                        elseif dispatch < 102 then
-                            dispatch = if (v1 - Attribute_3).Magnitude <= 16 then 103 else 102
-                        else
-                            v8 = false
-                            dispatch = 104
-                        end
-                    elseif dispatch < 105 then
-                        if dispatch < 104 then
-                            v8 = true
-                            dispatch = 104
-                        else
-                            v7 = true
-                            dispatch = if LocalPlayer:GetAttribute("CanDefuse") == true then 106 else 105
-                        end
-                    elseif dispatch < 106 then
-                        v7 = v8
-                        dispatch = 106
-                    else
-                        dispatch = if not v2 then 110 else 107
-                    end
-                elseif dispatch < 115 then
-                    if dispatch < 111 then
-                        if dispatch < 109 then
-                            dispatch = if dispatch < 108 then
-                                if not v7 then 110 else 108
-                            else
-                                if LocalPlayer:GetAttribute("IsDefusing") == true then 110 else 109
-                        elseif dispatch < 110 then
-                            u1934.SendWeaponAction(8, "Defuse", u1322, u1310, u1311)
-                            return
-                        else
-                            v5 = LocalPlayer:GetAttribute("HoveredDropId")
-                            dispatch = if not v5 then 122 else 111
-                        end
-                    elseif dispatch < 113 then
-                        dispatch = if dispatch < 112 then
-                            if v5 == "" then 122 else 112
-                        else
-                            if LocalPlayer:GetAttribute("IsDead") == true then 122 else 113
-                    elseif dispatch < 114 then
-                        v4 = ReplicatedStorage:FindFirstChild("ex")
-                        WeaponDropSwap = v4
-                        dispatch = if not WeaponDropSwap then 115 else 114
-                    else
-                        WeaponDropSwap = v4:FindFirstChild("WeaponDropSwap")
-                        dispatch = 115
-                    end
-                elseif not (dispatch < 119) then
-                    if not (dispatch < 121) then
-                        if not (dispatch < 122) then
-                            return
-                        end
-
-                        return
-                    end
-
-                    if dispatch < 120 then
-                        dispatch = if not u29 then 121 else 120
-                    else
-                        u29(WeaponDropSwap, v5)
-
-                        dispatch = 121
+--- SOURCE BYTES 498336-499945 ---
+      dispatch = 121
                     end
                 elseif dispatch < 117 then
                     dispatch = if dispatch < 116 then
@@ -2482,219 +1885,10 @@ else
             end
 
             if a1.KeyCode == Enum.KeyCode.E then
-                if LocalPlayer:GetAttribute("IsDefusing") == true
-                    or LocalPlayer:GetAttribute("CanDefuse") == true then
-                    u1934.SendWeaponAction(9, "Defuse", u1322, u1310, u1311)
-                end
-            end
-        end)
+       
 
-        ;(LocalPlayer:GetAttributeChangedSignal("IsPlanting")):Connect(function()
-            -- Line: 4
-            -- upvalues: LocalPlayer (upval), u68 (upval), u67 (upval)
-            local v1 = LocalPlayer:GetAttribute("IsPlanting") == true
-
-            if u68 then
-                if not v1 then
-                    u68:StopAnim("C4Plant")
-
-                    local EquippedItem_2 = u67 and u67:GetEquippedItem()
-
-                    if EquippedItem_2 and EquippedItem_2.Id == "C4" then
-                        u68:PlayAnim("C4Hold", true)
-                    end
-                else
-                    local EquippedItem = u67 and u67:GetEquippedItem()
-
-                    if EquippedItem and EquippedItem.Id == "C4" then
-                        u68:PlayAnim("C4Plant", true)
-                    end
-                end
-            end
-        end)
-
-        task.spawn(function()
-            -- Line: 4
-            -- upvalues: u1773 (upval), LocalPlayer (upval), u1286 (upval), u1287 (upval), u1288 (upval), u1934 (upval)
-            -- upvalues: u1322 (upval), u1310 (upval), u1311 (upval), u60 (val)
-            local Attribute_2, Attribute_3, Characters, CurrentCamera, LookVector, Magnitude, Position, v1, v2, v3,
-                v4, v5, v6
-            local v7 = nil
-            local v8 = false
-            local v9 = RaycastParams.new()
-            v9.FilterType = Enum.RaycastFilterType.Exclude
-
-            while true do
-                task.wait(0.12)
-
-                if not v7 or not v7.Parent then
-                    Characters = workspace:FindFirstChild("Characters")
-                    v7 = Characters and Characters:FindFirstChild("PlantedBomb")
-                        or workspace:FindFirstChild("PlantedBomb")
-                end
-
-                if not u1773 then
-                    v1 = false
-
-                    if v7 ~= nil then
-                        v1 = v7.Parent ~= nil
-                    end
-                else
-                    v1 = true
-
-                    if u1773:GetAttribute("BombPlanted") ~= true then
-                        v1 = false
-
-                        if v7 ~= nil then
-                            v1 = v7.Parent ~= nil
-                        end
-                    end
-                end
-
-                if v1 then
-                    v2 = string.upper(LocalPlayer:GetAttribute("Team") or LocalPlayer.Team and LocalPlayer.Team.Name or "")
-                    v1 = true
-
-                    if string.find(v2, "CT") == nil then
-                        v1 = string.find(v2, "COUNTER") ~= nil
-                    end
-
-                    Attribute_2 = LocalPlayer:GetAttribute("Health")
-                    v3 = true
-
-                    if LocalPlayer:GetAttribute("IsDead") ~= true then
-                        v3 = false
-
-                        if Attribute_2 ~= nil then
-                            v3 = Attribute_2 <= 0
-                        end
-                    end
-
-                    if not v1 then
-                        if v8 then
-                            v8 = false
-                            LocalPlayer:SetAttribute("CanDefuse", false)
-                        end
-                    elseif not v3 then
-                        Attribute_3 = u1773 and u1773:GetAttribute("PlantedBombPos")
-
-                        if not Attribute_3 and v7 and v7.PrimaryPart then
-                            Attribute_3 = v7.PrimaryPart.Position
-                        end
-
-                        if Attribute_3 then
-                            v4 = u1286
-                            v5 = u1287
-                            v6 = u1288
-
-                            if not (16 < (Vector3.new(v4, v5, v6) - Attribute_3).Magnitude) then
-                                CurrentCamera = workspace.CurrentCamera
-                                v1 = false
-
-                                if CurrentCamera then
-                                    Position = CurrentCamera.CFrame.Position
-                                    LookVector = CurrentCamera.CFrame.LookVector
-                                    v5 = Attribute_3 + Vector3.new(0, 0.25, 0)
-
-                                    if 0.2 < (LookVector:Dot((v5 - Position).Unit)) then
-                                        v6 = {}
-
-                                        if LocalPlayer.Character then
-                                            table.insert(v6, LocalPlayer.Character)
-                                        end
-
-                                        v4 = workspace:FindFirstChild("Characters")
-
-                                        if v4 then
-                                            table.insert(v6, v4)
-                                        end
-
-                                        if CurrentCamera then
-                                            table.insert(v6, CurrentCamera)
-                                        end
-
-                                        v9.FilterDescendantsInstances = v6
-                                        v6 = (v5 - Position) * 0.95
-                                        v4 = workspace.Raycast(workspace, Position, v6, v9)
-
-                                        if not v4 then
-                                            v1 = true
-                                        else
-                                            Magnitude = (v4.Position - Attribute_3).Magnitude
-
-                                            if not v4.Instance.CanCollide then
-                                                v1 = true
-                                            elseif not v7 then
-                                                if Magnitude < 3 then
-                                                    v1 = true
-                                                end
-                                            elseif v4.Instance:IsDescendantOf(v7) or Magnitude < 3 then
-                                                v1 = true
-                                            end
-                                        end
-                                    end
-                                end
-
-                                if v1 ~= v8 then
-                                    v8 = v1
-                                    LocalPlayer:SetAttribute("CanDefuse", v1)
-
-                                    if not v1 and LocalPlayer:GetAttribute("IsDefusing") == true then
-                                        u1934.SendWeaponAction(9, "Defuse", u1322, u1310, u1311)
-                                    end
-                                end
-
-                                if v1
-                                    and LocalPlayer:GetAttribute("IsDefusing") ~= true
-                                    and u60:IsKeyDown(Enum.KeyCode.E) then
-                                    u1934.SendWeaponAction(8, "Defuse", u1322, u1310, u1311)
-                                end
-                            elseif v8 then
-                                v8 = false
-                                LocalPlayer:SetAttribute("CanDefuse", false)
-
-                                if LocalPlayer:GetAttribute("IsDefusing") == true then
-                                    u1934.SendWeaponAction(9, "Defuse", u1322, u1310, u1311)
-                                end
-                            end
-                        elseif v8 then
-                            v8 = false
-                            LocalPlayer:SetAttribute("CanDefuse", false)
-                        end
-                    elseif v8 then
-                        v8 = false
-                        LocalPlayer:SetAttribute("CanDefuse", false)
-                    end
-                else
-                    v7 = nil
-
-                    if v8 then
-                        v8 = false
-                        LocalPlayer:SetAttribute("CanDefuse", false)
-                    end
-                end
-            end
-        end)
-
-        local u152 = nil
-
-        function u17.InvalidateCombatConfig() -- Line: 4; upvalues: u152 (ref)
-            u152 = nil
-        end
-
-        local function YM(a1, a2, a3)
-            -- Line: 4
-            -- upvalues: u1272 (upval), u1275 (upval), u1273 (upval), u1274 (upval), u68 (upval), PlaySpatial (val)
-            -- upvalues: u3134 (upval), u1286 (upval), u1287 (upval), u1288 (upval), u1302 (upval), u1428 (upval)
-            -- upvalues: u1934 (upval), u1322 (upval), u1310 (upval), u1311 (upval)
-            if u1272 > 0 then
-                return
-            end
-
-            u1272 = 1
-            u1275 = a3 + 0.03
-            u1273 = false
-            u1274 = 0
+--- SOURCE BYTES 508749-510357 ---
+          u1274 = 0
 
             if u68 then
                 u68:StopLayer(4)
@@ -2724,580 +1918,338 @@ else
             -- upvalues: u1313 (upval), u1314 (upval), u1315 (upval), u1316 (upval), u1317 (upval), u1318 (upval)
             -- upvalues: YI (val), u152 (ref), u1958 (upval), u1267 (upval), eh (upval), u1272 (upval), u1296 (upval)
             -- upvalues: u1297 (upval), u1298 (upval), u1428 (upval), GetEffectiveMinDmgValue (val), u90 (ref), YM (val)
-            -- upvalues: u1275 (upval), CalculateHitchance (val), u89 (ref)
-            local Ammo, Attribute, AutoStop, AutoStopOptions, AutoStop_2, CFrame_2, CurrentRagebotTargetSlot,
-                CurrentRagebotTargetSlot_2, EquippedItem, Hitchance, Hitchance_2, Id, LookVector, Magnitude, Parent,
-                Unit, Unit_2, Unit_3, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18,
-                v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35, v36, v37, v38,
-                v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58,
-                v59, v60, v61
-            local dispatch = 0
+            -- up
 
-            while true do
-                if dispatch < 209 then
-                    if dispatch < 136 then
-                        if dispatch < 36 then
-                            if dispatch < 18 then
-                                if dispatch < 9 then
-                                    if dispatch < 4 then
-                                        if dispatch < 2 then
-                                            if dispatch < 1 then
-                                                Attribute = LocalPlayer:GetAttribute("Team")
-                                                v2 = true
-                                                dispatch = if LocalPlayer:GetAttribute("IsDead") == true then
-                                                    4
-                                                else
-                                                    1
-                                            else
-                                                dispatch = if (LocalPlayer:GetAttribute("Health") or 0) <= 0 then
-                                                    3
-                                                else
-                                                    2
-                                            end
-                                        else
-                                            v2 = not (dispatch < 3)
-                                            dispatch = 4
-                                        end
-                                    elseif dispatch < 6 then
-                                        if dispatch < 5 then
-                                            dispatch = if Attribute == "Spectator" then 6 else 5
-                                        else
-                                            v13 = false
-                                            dispatch = 7
-                                        end
-                                    elseif dispatch < 7 then
-                                        v13 = true
-                                        dispatch = 7
-                                    else
-                                        dispatch = if dispatch < 8 then
-                                            if u64 then 13 else 8
-                                        else
-                                            if not u3132 then 10 else 9
-                                    end
-                                elseif dispatch < 13 then
-                                    dispatch = if dispatch < 11 then
-                                        if dispatch < 10 then
-                                            if da.IsDead[u3132] then 13 else 10
-                                        else
-                                            if v2 then 13 else 11
-                                    else
-                                        if dispatch < 12 then
-                                            if v13 then 13 else 12
-                                        else
-                                            if not u17.DoubleTapIsCharging then 14 else 13
-                                elseif dispatch < 15 then
-                                    if dispatch < 14 then
-                                        u17.RagebotWantsAutoStop = false
-                                        u17.CurrentRagebotTargetSlot = nil
-
-                                        return
-                                    else
-                                        EquippedItem = u67:GetEquippedItem()
-                                        dispatch = if EquippedItem then 16 else 15
-                                    end
-                                elseif dispatch < 16 then
-                                    u17.RagebotWantsAutoStop = false
-                                    u17.CurrentRagebotTargetSlot = nil
-
-                                    return
+--- SOURCE BYTES 555640-557394 ---
+                           v61 = u1298
+                                    v3 = u1301
+                                    dispatch = if not u17 then 161 else 158
+                                end
+                            elseif dispatch < 160 then
+                                dispatch = if dispatch < 159 then
+                                    if not u17.DoubleTapIsCharging then 161 else 159
                                 else
-                                    dispatch = if dispatch < 17 then
-                                        if EquippedItem.Id == "Knife" then 18 else 17
-                                    else
-                                        if EquippedItem.Id ~= "Zeus" then 126 else 18
-                                end
-                            elseif dispatch < 27 then
-                                if dispatch < 22 then
-                                    if dispatch < 20 then
-                                        if not (dispatch < 19) then
-                                            u17.CurrentRagebotTargetSlot = nil
-                                            return
-                                        end
-
-                                        u17.RagebotWantsAutoStop = false
-                                        dispatch = if u17.Knifebot then 20 else 19
-                                    elseif dispatch < 21 then
-                                        dispatch = if EquippedItem.Id == "Zeus" then 22 else 21
-                                    else
-                                        v2 = false
-                                        dispatch = 23
-                                    end
-                                elseif dispatch < 24 then
-                                    if dispatch < 23 then
-                                        v2 = true
-                                        dispatch = 23
-                                    else
-                                        v1 = u3070
-                                        dispatch = if not v1 then 27 else 24
-                                    end
-                                elseif dispatch < 25 then
-                                    dispatch = if u3070.InfAmmo == true then 26 else 25
-                                else
-                                    v1 = not (dispatch < 26)
-                                    dispatch = 27
-                                end
-                            elseif dispatch < 31 then
-                                if dispatch < 29 then
-                                    dispatch = if dispatch < 28 then
-                                        if not v2 then 31 else 28
-                                    else
-                                        if v1 then 31 else 29
-                                else
-                                    if not (dispatch < 30) then
-                                        u17.CurrentRagebotTargetSlot = nil
-                                        return
-                                    end
-
-                                    dispatch = if not ((EquippedItem.Ammo or 0) <= 0) then 31 else 30
-                                end
-                            elseif dispatch < 33 then
-                                if not (dispatch < 32) then
-                                    return
-                                end
-
-                                v1 = os.clock()
-                                dispatch = if not (v1 < u1271) then 33 else 32
-                            elseif dispatch < 34 then
-                                dispatch = if not u3070.RapidFire then 35 else 34
-                            elseif dispatch < 35 then
-                                v24 = 0.04
-                                dispatch = 38
+                                    if not u17.GetEffectiveVelocity then 161 else 160
+                            elseif dispatch < 161 then
+                                v4, v5, v6, v7 = u17.GetEffectiveVelocity()
+                                v59 = v4
+                                v60 = v5
+                                v61 = v6
+                                v3 = v7
+                                dispatch = 161
                             else
-                                dispatch = if not v2 then 37 else 36
+                                if not (dispatch < 162) then
+                                    u17.RagebotWantsAutoStop = false
+                                    return
+                                end
+
+                                v4 = math.sqrt(v59 * v59 + v61 * v61)
+                                v61 = u2958.IsActionDown("Walk")
+                                v59 = os.clock()
+                                dispatch = if not (v59 < u1271) then 163 else 162
                             end
-                        elseif dispatch < 118 then
-                            if dispatch < 45 then
-                                if dispatch < 40 then
-                                    if not (dispatch < 38) then
-                                        if not (dispatch < 39) then
-                                            return
-                                        end
-
-                                        dispatch = if not (v1 - u1430 < v24) then 40 else 39
-                                    else
-                                        v24 = if dispatch < 37 then 1 else 0.4
-                                        dispatch = 38
-                                    end
-                                elseif dispatch < 42 then
-                                    if dispatch < 41 then
-                                        dispatch = if not v2 then 42 else 41
-                                    else
-                                        v24 = 13
-                                        dispatch = 43
-                                    end
-                                elseif dispatch < 43 then
-                                    v24 = 5.5
-                                    dispatch = 43
-                                elseif dispatch < 44 then
-                                    dispatch = if not u1302 then 45 else 44
+                        elseif dispatch < 167 then
+                            if dispatch < 165 then
+                                if dispatch < 164 then
+                                    v6 = v24.FireRate or 0.25
+                                    dispatch = if not u3070.RapidFire then 165 else 164
                                 else
-                                    v1 = u1287 + 3.3
-                                    dispatch = if v1 then 46 else 45
-                                end
-                            elseif dispatch < 113 then
-                                if not (dispatch < 111) then
-                                    dispatch = if dispatch < 112 then
-                              
+  
 
-===== BYTES 656466-672470 | MATCHES: SendWeaponAction@661466, WeaponAction@661470 =====
-
-                                    u1428 = 0
-                                    u1429 = 0
-                                else
-                                    v10 = u1958.Weapons[EquippedItem_3.Id]
-
-                                    if v10 then
-                                        if not u1645(EquippedItem_3.Id) or not (u1272 > 0) then
-                                            v5 = 1
-                                        else
-                                            v5 = 2
-                                        end
-
-                                        v6, v2 = u1958.UpdateAccuracyPenalty(u1428, u1429, v10, v5, u1305, u1301, u1302, FIXED_DT, u1430, os.clock())
-                                        u1428 = v6
-                                        u1429 = v2
-                                    end
-                                end
-
-                                if u1273 then
-                                    v9 = os.clock()
-                                    local EquippedItem_4 = u67:GetEquippedItem()
-
-                                    if not EquippedItem_4 or not u1645(EquippedItem_4.Id) or u1267 then
-                                        u1273 = false
-                                        u1274 = 0
-                                    else
-                                        v5 = EquippedItem_4.Ammo or 0
-
-                                        if not (v5 <= 0) then
-                                            local FireRate, v11
-                                            v5 = eh.Weapons[EquippedItem_4.Id]
-
-                                            if not v5 then
-                                                FireRate = 1.25
-                                            else
-                                                FireRate = v5.FireRate
-
-                                                if not FireRate then
-                                                    FireRate = 1.25
-                                                end
-                                            end
-
-                                            if not u3070.RapidFire then
-                                                v11 = 1
-                                            else
-                                                v11 = 0.1
-                                            end
-
-                                            if FireRate * v11 <= v9 - u1430 then
-                                                if u1271 <= v9 then
-                                                    if not (u1274 > 0) then
-                                                        v2 = 1
-                                                    else
-                                                        v2 = u1274
-
-                                                        if not v2 then
-                                                            v2 = 1
-                                                        end
-                                                    end
-
-                                                    u1272 = v2
-                                                    u1273 = false
-                                                    u1274 = 0
-
-                                                    if u68 then
-                                                        u68:StopLayer(4)
-                                                    end
-
-                                                    v2 = PlaySpatial
-                                                    local v12 = u3134
-
-                                                    if not v12 then
-                                                        v12 = Vector3.new(u1286, u1287, u1288)
-                                                    end
-
-                                                    v2("scope", v12, 0.9)
-
-                                                    if v5 then
-                                                        if v5.Inaccuracy then
-                                                            if not u1302 then
-                                                                v2 = v5.Inaccuracy.Stand[2]
-                                                            else
-                                                                v2 = v5.Inaccuracy.Duck[2]
-
-                                                                if not v2 then
-                                                                    v2 = v5.Inaccuracy.Stand[2]
-                                                                end
-                                                            end
-
-                                                            if v2 < u1428 then
-                                                                u1428 = v2
-                                                            end
-                                                        end
-                                                    end
-
-                                                    u1934.SendWeaponAction(4, EquippedItem_4.Id, u1322, u1310, u1311, u1272)
-                                                end
-                                            end
-                                        else
-                                            u1273 = false
-                                            u1274 = 0
-                                        end
-                                    end
-                                end
-
-                                if u17.AutoReload then
-                                    if not u1267 then
-                                        local EquippedItem_5 = u67:GetEquippedItem()
-
-                                        if EquippedItem_5 then
-                                            v5 = os.clock()
-
-                                            if u1271 <= v5 then
-                                                v5 = u1958.Weapons[EquippedItem_5.Id]
-
-                                                if v5 then
-                                                    if 0 < (v5.ClipSize or 0) then
-                                                        if (EquippedItem_5.Ammo or 0) <= 0 then
-                                                            if 0 < (EquippedItem_5.Reserve or 0) then
-                                                                if u17.RequestReload then
-                                                                    u17.RequestReload()
-                                                                end
-                                                            end
-                                                        end
-                                                    end
-                                                end
-                                            end
-                                        end
-                                    end
-                                end
-
-                                if not u2058.State.IsFakeLagChoking then
-                                    LaggedFeetYaw = u3165
-
-                                    if not LaggedFeetYaw then
-                                        LaggedFeetYaw = u2058.State.LaggedFeetYaw
-
-                                        if not LaggedFeetYaw then
-                                            LaggedFeetYaw = 0
-                                        end
-                                    end
-                                else
-                                    LaggedFeetYaw = u2058.State.LaggedFeetYaw
-
-                                    if not LaggedFeetYaw then
-                                        LaggedFeetYaw = u17.LaggedFeetYaw
-
-                                        if not LaggedFeetYaw then
-                                            LaggedFeetYaw = u3165
-
-                                            if not LaggedFeetYaw then
-                                                LaggedFeetYaw = 0
-                                            end
-                                        end
-                                    end
-                                end
-
-                                if not u2058.State.IsFakeLagChoking then
-                                    LaggedPitch = u2058.GetDisplayPitch(u1311)
-                                else
-                                    LaggedPitch = u2058.State.LaggedPitch
-
-                                    if not LaggedPitch then
-                                        LaggedPitch = u17.LaggedPitch
-
-                                        if not LaggedPitch then
-                                            LaggedPitch = 0
-                                        end
-                                    end
-                                end
-
-                                v6 = u2058.GetDisplayTargetYaw(u2058.GetTargetYaw(u1310))
-
-                                if not u2058.IsBodyYawActive() then
-                                    v2 = ((v6 - LaggedFeetYaw + 3.141592653589793) % 6.283185307179586
-                                        + 6.283185307179586)
-                                        % 6.283185307179586
-                                        - 3.141592653589793
-                                else
-                                    v2 = u3171
-                                end
-
-                                if not u2058.State.IsFakeLagChoking then
-                                    LaggedRealTwist = v2
-                                else
-                                    LaggedRealTwist = u2058.State.LaggedRealTwist
-
-                                    if not LaggedRealTwist then
-                                        LaggedRealTwist = u17.LaggedRealTwist
-
-                                        if not LaggedRealTwist then
-                                            LaggedRealTwist = 0
-                                        end
-                                    end
-                                end
-
-                                u1451.q(LaggedFeetYaw, LaggedPitch, LaggedRealTwist)
-                            end
-                        ) then
-                            u11 = Jump
-                            u1323 = false
-
-                            if u743 then
-                                u1451.n(u119)
-                            end
-                        end
-
-                        return
-                    end
-                end
-
-                u12 = true
-                u1296 = 0
-                u1297 = 0
-                u1298 = 0
-                u1323 = false
-                u1273 = false
-                u1272 = 0
-                u1274 = 0
-                u1267 = false
-
-                if u17 and u17.ResetPeekAssist then
-                    u17.ResetPeekAssist()
-                end
-
-                if u17 then
-                    u17.DoubleTapChargedTicks = 0
-                    u17.DoubleTapIsCharging = false
-                    u17.DoubleTapRechargeCooldownTicks = 0
-                end
-
-                u1451.a = 0
-                da.LocalVel = Vector3.new(0, 0, 0)
-                da.LocalState = "Standing"
-            end
-        end)
+--- SOURCE BYTES 607746-609353 ---
+d
     end)()
 
     ;(function()
         -- Line: 4
-        -- upvalues: u17 (ref), u2058 (val), u1286 (ref), u1287 (ref), u1288 (ref), u1302 (ref), u1310 (ref)
-        -- upvalues: u1311 (ref), u1305 (ref), u1451 (val), u2296 (val), u3171 (ref), u3174 (ref)
-        function u1451.o(a1, a2, a3, a4)
+        -- upvalues: u2316 (val), u17 (ref), u1305 (ref), u1286 (ref), u1288 (ref), u2958 (val), u1451 (val)
+        -- upvalues: u2272 (val), FIXED_DT (val), u67 (ref), u1958 (val), u1430 (ref), u1271 (ref), u1269 (ref)
+        -- upvalues: u1268 (ref), u1275 (ref), u3070 (val), u1267 (ref), u1428 (ref), u1302 (ref), u1303 (ref)
+        -- upvalues: u1287 (ref), u1311 (ref), u1310 (ref)
+        local u0 = false
+
+        function u17.GetEffectiveVelocity() -- Line: 4; upvalues: u2316 (upval)
+            local v1 = u2316.GetVel()
+            return v1.X, v1.Y, v1.Z, u2316.IsOnGround()
+        end
+
+        function u17.CancelDoubleTapCharge(a1) -- Line: 4; upvalues: u0 (ref), u17 (upval), u2316 (upval)
+            u0 = false
+            u17.DoubleTapIsCharging = false
+            u17.DoubleTapChargedTicks = 0
+
+            u2316.ResetDTState()
+        end
+
+        function u1451.s(a1)
             -- Line: 4
-            -- upvalues: u17 (upval), u2058 (upval), u1286 (upval), u1287 (upval), u1288 (upval), u1302 (upval)
-            -- upvalues: u1310 (upval), u1311 (upval), u1305 (upval), u1451 (upval), u2296 (upval), u3171 (upval)
-            -- upvalues: u3174 (upval)
-            local v1, v2
-            local v3 = nil
-            local v4 = nil
-            local v5 = true
-
-            if u17.BodyYawFreestanding ~= true then
-                v5 = if u17.BodyYaw == true then
-                    (u17.BodyYawFreestandingMode or "Off") ~= "Off"
-                else
-                    u2058.IsBodyYawActive() and (u17.BodyYawFreestandingMode or "Off") ~= "Off"
+            -- upvalues: u17 (upval), u1305 (upval), u1286 (upval), u1288 (upval), u2958 (upval)
+            if a1 then
+                return false
             end
 
-            if v5 and u17.CalculateFreestanding then
-                local err, success
-                v1 = u1310
-                success, err, v2 = pcall(u17.CalculateFreestanding, u1286, u1287, u1288, u1302, v1)
+            if u17.DoubleTap and u17.DoubleTapActive then
+                if u17.PeekAssist
+                    and u17.PeekAssistActive
+                    and u17.PeekAssistOrigin
+                    and not u1305 then
+                    local PeekAssistOrigin = u17.PeekAssistOrigin
+                    local v1 = PeekAssistOrigin.X - u1286
+                    local v2 = PeekAssistOrigin.Z - u1288
 
-                if success then
-                    v3 = err
-                    v4 = v2
-                end
-            end
+                    if 0.5625 < v1 * v1 + v2 * v2 then
+               
 
-            u17.FreestandingInverter = v4
-            u17.FreestandingYaw = v3
-            u2058.State.FreestandingInverter = v4
-            u2058.State.FreestandingYaw = v3
-            v5 = u2058.EvaluateYaw(u1310, u1286, u1288, u17.GetAtTargetsYaw)
-            u17.CurrentLocalAntiAimYaw = v5
-            v4 = u2058.EvaluatePitch(u1311)
-            u17.CurrentLocalAntiAimPitch = v4
-            v3 = false
-            local PendingShotYaw = u17.PendingShotYaw
-            local PendingShotPitch = u17.PendingShotPitch
+--- SOURCE BYTES 621129-622741 ---
+                              v6 = Z - Position.Z
 
-            if u17.PendingShot then
-                v3 = true
-                u17.PendingShot = false
-                u17.PendingShotYaw = nil
-                u17.PendingShotPitch = nil
-            end
-
-            local CurrentLocalAntiAimYaw = u2058
-                and u2058.IsYawActive and u2058.IsYawActive() and u17.CurrentLocalAntiAimYaw
-                or u1310
-            local v6 = v4
-
-            if v3 and PendingShotYaw and PendingShotPitch then
-                CurrentLocalAntiAimYaw = PendingShotYaw
-                v6 = PendingShotPitch
-            end
-
-            if u1305 then
-                CurrentLocalAntiAimYaw = a1
-                v6 = a2
-            end
-
-            local v7 = u2058.IsFakeLagActive() and not a4
-            local v8 = if not a4 then u2058.GetFakeLagLimit() else 0
-            local j = u1451.j
-            local e = (math.floor(CurrentLocalAntiAimYaw % 6.283185307179586 * 0.15915494309189535 * 65535))
-            local c = (math.clamp(math.round(v6 * 0.6366197723675814 * 127), -127, 127))
-            local v9 = false
-            v6 = true
-
-            if u17.RagebotWantsAutoStop ~= true then
-                v6 = a3
-            end
-
-            if not v3 and not j and v7 and v8 > 0 and not u1305 and not a4 and not v6 then
-                if u1451.b <= 0 then
-                    u1451.b = u1451.h()
-                end
-
-                v2 = u2296.ToEffectiveTicks(v8)
-                u1451.b = math.min(u1451.b, (math.max(1, v2)))
-
-                if u1451.a < u1451.b and 0 <= u1451.e then
-                    v9 = true
-                    e = u1451.e
-
-                    if -127 <= u1451.c and u1451.c <= 127 then
-                        c = u1451.c
+                                    if v5 * v5 + v6 * v6 <= 6.25
+                                        and (math.abs(Y - Position.Y)) <= 4.5 then
+                                        return true
+                                    end
+                                end
+                            end
+                        end
                     end
                 end
             end
 
-            v6 = math.clamp(math.round(u3171 * 0.3183098861837907 * 127), -127, 127)
-            local v10 = math.clamp(math.round(u3174 * 0.3183098861837907 * 127), -127, 127)
-            local d = v6
-            v6 = u2058.IsBodyYawActive()
-            local f = if not v6 then nil else v10
-            u1451.j = v3
-            v10 = Vector3.new(u1286, u1287, u1288)
+            return false
+        end
 
-            if v3 or j then
-                u1451.a = 0
-                u1451.b = u1451.h()
-                u2058.State.ChokedTicks = 0
-                u1451.e = e
-                u1451.c = c
-                u1451.d = d
-                u1451.f = f
+        u1703.RenderStepped:Connect(function(a1)
+            -- Line: 4
+            -- upvalues: u63 (upval), u2316 (upval), LocalPlayer (upval), u64 (upval), u3132 (upval), da (upval)
+            -- upvalues: u12 (ref), u1296 (upval), u1297 (upval), u1298 (upval), u1323 (upval), u1273 (upval)
+            -- upvalues: u1272 (upval), u1274 (upval), u1267 (upval), u17 (upval), u1451 (upval), u1675 (upval)
+            -- upvalues: u1793 (upval), u2958 (upval), u2980 (upval), u11 (ref), u1301 (upval), u1305 (upval), u13 (ref)
+            -- upvalues: u1310 (upval), u1311 (upval), u3068 (upval), u1306 (upval), u1308 (upval), u1286 (upval)
+            -- upvalues: u1288 (upval), u67 (upval), u1958 (upval), u1271 (upval), u3070 (upval), u1430 (upval)
+            -- upvalues: u3002 (upval), u3024 (upval), u3046 (upval), u1645 (upval), hg (val), u2157 (upval)
+            -- upvalues: u2729 (upval), CL_INPUT (val), u1289 (upval), u1290 (upval), u1291 (upval), u1287 (upval)
+            -- upvalues: u1303 (upval), u1292 (upval), u1304 (upval), u1302 (upval), u1307 (upval), u1309 (upval)
+            -- upvalues: u1322 (upv
 
-                u1451.g(e * 9.587526218325454e-05, c * 0.012368475014133044, d * 0.024736950028266088, (f or d) * 0.024736950028266088, v10, false, true)
-            elseif not v7 or not (v8 > 0) or u1305 or a4 then
-                u1451.a = 0
-                u2058.State.ChokedTicks = 0
-                u1451.e = e
-                u1451.c = c
-                u1451.d = d
-                u1451.f = f
+--- SOURCE BYTES 680333-682343 ---
+7 (val), u3205 (upval), u2204 (upval), u1452 (upval)
+                -- upvalues: dh (upval), u2061 (upval), u32 (val), u33 (val), u3184 (upval), u34 (val), u35 (val)
+                -- upvalues: u36 (val), u37 (val), u38 (val), u39 (val), u3195 (upval), u1647 (upval), DUCK_BOX (upval)
+                -- upvalues: STAND_BOX (upval), u3187 (upval), u42 (val), u45 (val), at (upval), u3198 (upval)
+                -- upvalues: u75 (val), u3207 (upval), u3182 (upval), u46 (ref)
+                local AdaptiveInterpDelay, AltFunction, ArmsTransparency, BaseC0, Collide, Collide_2, CurrentCamera_2,
+                    CurrentYawDelta_3, DeathStats, DeathStats_2, DeathStats_3, EquippedItem, FakePitch,
+                    HumanoidRootPart, KillerName, KillerName_2, KillerSlotId, KillerSlotId_2, LaggedFakeFeetYaw,
+                    LaggedFakeTwist, Parent, Parent_2, Position, PrimaryPart, ServerSimTimeOffset, UpdateSlot,
+                    VisualSkin, Walk, WeaponTransparency, X, X_3, X_4, Y, Y_2, Z, Z_4, Z_5, _crouch, _isSpectating,
+                    _isSpectating_2, a, a_2, a_3, b, b_2, c, c_2, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12,
+                    v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31,
+                    v32, v33, v34, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51
+                local dispatch = 0
 
-                u1451.g(e * 9.587526218325454e-05, c * 0.012368475014133044, d * 0.024736950028266088, (f or d) * 0.024736950028266088, v10, false, false)
-            elseif not v9 then
-                u1451.a = 0
-                u2058.State.ChokedTic
+                while true do
+                    if dispatch < 192 then
+                        if dispatch < 96 then
+                            if dispatch < 48 then
+                                if dispatch < 24 then
+                                    if dispatch < 12 then
+                                        if dispatch < 6 then
+                                            if dispatch < 3 then
+                                                if dispatch < 1 then
+                                                    CurrentCamera_2 = workspace.CurrentCamera
+             
 
-===== BYTES 866145-871616 | MATCHES: SendWeaponAction@871145, WeaponAction@871149, SendWeaponAction@871504, WeaponAction@871508 =====
+--- SOURCE BYTES 760797-762409 ---
+                            - 3.141592653589793
+                                        dispatch = 319
+                                    else
+                                        v10 = u2058.GetDisplayTwist(v12)
+                                        u68.ExtendedAngle = u2058.GetExtendedAngles()
+                                        u68.RollAngle = u2058.GetRollAngle()
 
-ef), u17 (ref), u2414 (val), LocalPlayer (val), u64 (ref)
-        -- upvalues: u3132 (ref), da (val), u63 (ref), u67 (ref), u1272 (ref), u1273 (ref), u1274 (ref), u2610 (ref)
-        -- upvalues: u2658 (ref), u1323 (ref), u1934 (val), u1322 (ref)
-        (require((u1748:WaitForChild("ew")))).Init({
-            GetCamAngles = function() -- Line: 4; upvalues: u1310 (upval), u1311 (upval)
-                return u1310, u1311
-            end,
-            SetCamAngles = function(a1, a2) -- Line: 4; upvalues: u1310 (upval), u1311 (upval)
-                u1310 = a1
-                u1311 = a2
-            end,
-            ExecutePrimaryFire = function(a1, a2) -- Line: 4; upvalues: u17 (upval)
-                if u17 and u17.ExecutePrimaryFire then
-                    u17.ExecutePrimaryFire(a1, a2)
+                                        u68:SetAimAngles(v7, v10, true)
+                                        u68:SetMoveDirection(u1296, u1298, v4)
+                                        u68:UpdateMovementState(u1297, v48, u1301, _crouch, v11)
+
+                                        v14, v15, v16, v17 = u2058.GetTurnStepState()
+                                        u68:SetTurnStepState(v14, v15, v16, v17)
+                                        u2058.StepAnimationFreeze(u68, v1, v9)
+
+                                        dispatch = 320
+                                    end
+                                elseif dispatch < 323 then
+                                    dispatch = if dispatch < 321 then
+                                        if not u2058 then 327 else 321
+                                    else
+                                        if dispatch < 322 then
+                                            if not u2058.Overrides then 327 else 322
+                                        else
+                                            if u2058.Overrides.ShowFake == nil then 327 else 323
+                                elseif dispatch < 324 then
+                                    dispatch = if u
+
+--- SOURCE BYTES 781078-783439 ---
+                if dispatchExit8 then
+                                        break
+                                    end
+                                end
+
+                                dispatch = 411
+                            end
+                        elseif dispatch < 414 then
+                            if dispatch < 412 then
+                                dispatch = if not da then 413 else 412
+                            elseif dispatch < 413 then
+                                ServerSimTimeOffset = da.ServerSimTimeOffset
+                                dispatch = if ServerSimTimeOffset then 414 else 413
+                            else
+                                ServerSimTimeOffset = 0
+                                dispatch = 414
+                            end
+                        elseif dispatch < 415 then
+                            v46 = os.clock() + ServerSimTimeOffset
+                            dispatch = if not da then 416 else 415
+                        elseif dispatch < 416 then
+                            AdaptiveInterpDelay = da.AdaptiveInterpDelay
+                            dispatch = if AdaptiveInterpDelay then 417 else 416
+                        else
+                            AdaptiveInterpDelay = FIXED_DT * 0.65
+                            dispatch = 417
+                        end
+                    elseif dispatch < 681 then
+                        if dispatch < 420 then
+                            dispatch = if dispatch < 418 then
+                                if not da then 419 else 418
+                            else
+                                if dispatch < 419 then if da.PredictiveLead then 420 else 419 else 420
+                        elseif dispatch < 679 then
+                            v24 = v46 - AdaptiveInterpDelay
+                            v50 = math.exp(-18 * v1)
+                            v46 = 0
+                            v9 = u3176
+                            v10 = nil
+                            v11 = nil
+                            local dispatchExit9 = nil
+
+                            for i9, i10 in v9, v10, v11 do
+                                local dispatch8 = 421
+
+                                while true do
+                                    if dispatch8 < 549 then
+                                        if dispatch8 < 485 then
+    
+
+--- SOURCE BYTES 798780-800482 ---
+      v19, _, v21, _, _, _, _, _, _, _, _, v31, v32 = dh.Sample(v16, v17, v1, nil)
+                                                        dispatch8 = if not v19 then 586 else 472
+                                                    else
+                                                        X_3 = v19.X
+                                                        Y_2 = v19.Y
+                                                        Z_4 = v19.Z
+                                                        da.RemoteRenderTick[v2] = v31
+                                                        da.RemoteRenderAlpha[v2] = v32
+                                                        dispatch8 = if not v15 then 565 else 473
+                                                    end
+                                                elseif dispatch8 < 475 then
+                                                    if dispatch8 < 474 then
+                                                        dispatch8 = if not v2 then 475 else 474
+                                                    else
+                                                        v30 = da.Crouching[v2]
+                                                        dispatch8 = if v30 then 476 else 475
+                                                    end
+                                                elseif dispatch8 < 476 then
+                                                    v30 = false
+                                                    dispatch8 = 476
+                                                else
+                                                    v37 = X_3
+                                                    v38 = Y_2
+                  
+
+--- SOURCE BYTES 825814-827426 ---
+                                       v15:SetFrozen(true)
+
+                                                            dispatch8 = 564
+                                                        else
+                                                            u3187[i9] = 0
+                                                            i9.Size = v45
+
+                                                            v15:SetAimAngles(v27, v28)
+                                                            v15:SetMoveDirection(v40, v39, ((v21 - v15.CurrentYawDelta + 3.141592653589793) % 6.283185307179586 + 6.283185307179586) % 6.283185307179586 - 3.141592653589793)
+
+                                                            v47 = v37
+                                                            dispatch8 = if v47 then 562 else 559
+                                                        end
+                                                    elseif dispatch8 < 560 then
+                                                        dispatch8 = if 0.0001
+                                                            < v41 * v41 + v26 * v26 then
+                                                            561
+                                                        else
+                                                            560
+                                                    else
+                                                        v47 = false
+                                                        dispatch8 = 562
+                                                    end
+                                         
+
+--- SOURCE BYTES 827983-829595 ---
+44, FIXED_DT, 0.35)))
+
+                                                        dispatch8 = 564
+                                                    end
+                                                elseif dispatch8 < 564 then
+                                                    u3187[i9] = nil
+                                                    i9.Size = v45
+
+                                                    v15:SetAimAngles(v27, v28)
+                                                    v15:SetMoveDirection(v40, v39, ((v21 - v15.CurrentYawDelta + 3.141592653589793) % 6.283185307179586 + 6.283185307179586) % 6.283185307179586 - 3.141592653589793)
+                                                    v15:UpdateFromAnimCode(v29, v30, v37)
+                                                    v15:SetFrozen(false)
+                                                    v15:Update(v1)
+
+                                                    dispatch8 = 564
+                                                else
+                                                    v42 = CFrame.Angles(0, ((v21 - v15.CurrentYawDelta + 3.141592653589793) % 6.283185307179586 + 6.283185307179586) % 6.283185307179586 - 3.141592653589793, 0)
+                                                    v45 = Y_2 + v43 * 3
+                                                    i10.CFrame = CFrame.new(X_3, v45, Z_4) * v42
+                                                    v46 = v46 + 1
+                                                    u42[v46] = i9
+                                                    u45[v46] = CFrame.new(X_3, Y_2 + i9.Size.Y *
+
+--- SOURCE BYTES 863716-865716 ---
+2682 (upval)
+                if u2682 then
+                    return (u2682())
                 end
+
+                return false
             end,
-            ToggleScope = function() -- Line: 4; upvalues: u17 (upval)
-                if u17 and u17.ToggleScope then
-                    u17.ToggleScope()
+            GetBaseFOV = function() -- Line: 4; upvalues: u2658 (upval)
+                if u2658 then
+                    return (u2658())
                 end
+
+                return 70
             end,
-            RequestReload = function() -- Line: 4; upvalues: u17 (upval)
-                if u17 and u17.RequestReload then
-                    u17.RequestReload()
-                end
+            GetAccuracyPenalty = function() -- Line: 4; upvalues: u1428 (upval)
+                return u1428
             end,
-            TriggerInspect = function() -- Line: 4; upvalues: u2414 (upval)
-                if u2414 and u2414.TriggerInspect then
-                    u2414.TriggerInspect()
+            GetEffectiveVelocity = function() -- Line: 4; upvalues: u1296 (upval), u1297 (upval), u1298 (upval), u1301 (upval), u17 (upval)
+                local v1 = u1296
+                local v2 = u1297
+                local v3 = u1298
+                local v4 = u1301
+
+                if u17 and u17.DoubleTapIsCharging and u17.GetEffectiveVelocity then
+                    local v5, v6, v7, v8 = u17.GetEffectiveVelocity()
+                    v1 = v5
+                    v2 = v6
+                    v3 = v7
+                    v4 = v8
                 end
+
+                return v1, v2, v3, v4
+            end,
+            IsCrouching = function() -- Line: 4; upvalues: u1302 (upval)
+                return u1302
             end,
             IsDead = function() -- Line: 4; upvalues: LocalPlayer (upval), u64 (upval), u3132 (upval), da (upval)
                 local Attribute = LocalPlayer:GetAttribute("Team")
@@ -3320,96 +2272,6103 @@ ef), u17 (ref), u2414 (val), LocalPlayer (val), u64 (ref)
                             v3 = v1 or v2
                         end
                     end
+           
+
+SOURCE: StarterScripts/StarterPlayer.StarterPlayerScripts.cf | matched terms: 21
+TERM: Interpolate
+TERM: CFrame
+TERM: HumanoidRootPart
+TERM: MoveDirection
+TERM: FireServer
+TERM: ServerSimTimeOffset
+TERM: Ping
+TERM: Network
+TERM: Tick
+TERM: Timestamp
+TERM: Character
+TERM: RemotePrevPositions
+TERM: AdaptiveInterpDelay
+TERM: RootPart
+TERM: Stepped
+TERM: Velocity
+TERM: Position
+TERM: RemoteRenderTick
+TERM: Heartbeat
+TERM: RenderStepped
+TERM: RemoteRenderAlpha
+
+--- SOURCE BYTES 5786-8873 ---
+h = 0
+        camYaw = 0
+        camRoll = 0
+        vpX = 0
+        vpY = 0
+        vpZ = 0
+        apX = 0
+        apY = 0
+        apZ = 0
+        u64 = false
+        u63 = true
+        u1817 = false
+        u1841 = false
+        ClientState.IsDeathCamActive = false
+
+        if mySlotId then
+            ClientState.IsDead[mySlotId] = false
+            ClientState.Health[mySlotId] = 100
+        end
+
+        if u17 then
+            u17.DoubleTapIsCharging = false
+            u17.DoubleTapChargedTicks = 0
+            u17.DoubleTapShifting = false
+        end
+
+        if localCollide then
+            local u48 = CFrame.new(a1 + Vector3.new(0, 2.5, 0))
+            localCollide.CFrame = u48
+
+            if localCollide.Parent then
+                pcall(function() -- Line: 4; upvalues: u48 (val)
+                    localCollide.Parent:PivotTo(u48)
+                end)
+            end
+        end
+
+        CurrentCamera = workspace.CurrentCamera or CurrentCamera
+
+        if CurrentCamera then
+            CurrentCamera.CameraType = Enum.CameraType.Scriptable
+            local v1 = u2538(a1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+            CurrentCamera.CFrame = v1
+            CurrentCamera.Focus = v1
+        end
+    end
+
+    if v14 then
+        v14(function() -- Line: 4; upvalues: LocalPlayer (val), Rk (val)
+            local Characters = workspace:FindFirstChild("Characters")
+            local Character = Characters and Characters:FindFirstChild(LocalPlayer.Name)
+                or LocalPlayer.Character
+            local _localCollide = Character and Character:FindFirstChild("Collide") or localCollide
+            local v1 = if LocalPlayer:GetAttribute("Team") ~= "T" then
+                Vector3.new(-224.47000122070312, 838, -542.9000244140625)
+            else
+                Vector3.new(-334.1199951171875, 845, -759.4299926757812)
+
+            Rk(if not _localCollide then v1 else if not ((math.abs(_localCollide.Position.Y)) < 5000) then v1 else _localCollide.Position)
+        end)
+    end
+end
+
+local u2180 = require(u1748:WaitForChild("ds"))
+u2180.Init()
+
+local u2729 = u1934.GetUnreliableEvent()
+local u2752 = u1934.GetReliableEvent()
+local u2775 = 0
+local u2818 = nil
+local u2841 = nil
+local u2864 = nil
+local u2887 = nil
+local da = require(u1748:WaitForChild("da"))
+
+function da.OnLocalJumped(a1) -- Line: 4; upvalues: u2180 (val)
+    if u2180 and u2180.OnLocalPlayerJump then
+        u2180.OnLocalPlayerJump(a1)
+    end
+end
+
+function da.OnLocalLanded(a1) -- Line: 4; upvalues: u2180 (val)
+    if u2180 and u2180.OnLocalPlayerLand then
+        u2180.OnLocalPlayerLand(a1)
+    end
+end
+
+local EnumToId = eh.EnumToId
+local IdToEnum = eh.IdToEnum
+local u2958 = require(u1748:WaitForChild("en"))
+local u2980 = true
+local u3002 = false
+local u3024 = true
+local u3046 = false
+local u3068 = false
+local u409 = false
+local u410 = 0
+
+u2316.SetMovementOptions(u2980, u3002, u3024, u3046, u3068)
+
+local u419 = false
+local u420 = nil
+
+local function RB(a1)
+    -- Line: 4
+    -- upvalues: u419 (ref), u2058 (val), u409 (ref), u410 (ref), u17 (ref), u3024 (ref), u3046 (ref), u
+
+--- SOURCE BYTES 16448-19737 ---
+          RightLeg = false,
+        },
+        Multipoints = {
+            Head = false,
+            UpperTorso = false,
+            LowerTorso = false,
+            LeftArm = false,
+            RightArm = false,
+            LeftLeg = false,
+            RightLeg = false,
+        },
+        MultipointScale = 0,
+        FakeLag = false,
+        FakeLagLimit = 14,
+        FakeLagVariability = 0,
+        ShowFake = false,
+        FakeLagVisualizer = false,
+        Backtrack = false,
+        BacktrackTicks = 4,
+        Manuals = false,
+        ActiveManual = nil,
+        ManualIndicators = false,
+        ManualIndicatorsOffset = 80,
+        ManualIndicatorsScale = 1,
+        LastSentPos = Vector3.new(0, 0, 0),
+        LastSentYaw = 0,
+        LastSentFeetYaw = 0,
+        LastSentFakeFeetYaw = nil,
+        LastSentFakeTwist = nil,
+        LastSentPitch = nil,
+        LaggedFeetYaw = 0,
+        LaggedFakeFeetYaw = nil,
+        LaggedFakeTwist = nil,
+        LaggedPitch = nil,
+        FakeLagChoking = false,
+        FakeLagUnchokeTriggered = false,
+        ChokedAnimDuration = 0,
+        FlushChokedPackets = nil,
+        UnchokeFakeLag = nil,
+        PendingShot = false,
+        PendingShotYaw = nil,
+        PendingShotPitch = nil,
+        NoViewmodelBob = false,
+        VMScale = 0.2,
+        NoRecoil = false,
+        BodyYaw = false,
+        BodyYawInverter = false,
+        BodyYawLeftLimit = 84,
+        BodyYawRightLimit = 84,
+        BodyYawFreestandingMode = "Off",
+        BodyYawFreestanding = false,
+        FreestandingDisableModifiers = false,
+        FreestandingInverter = nil,
+        FreestandingYaw = nil,
+        FreestandingDebugData = nil,
+        BodyYawOptions = {Jitter = false, RandomizeJitter = false, AntiBruteforce = false, AvoidOverlap = false},
+        BodyYawAntiBruteforceInvert = false,
+        BodyYawAntiBruteforceLastHitTime = 0,
+        BodyYawJitterState = false,
+        BodyYawJitterNextTime = 0,
+        TriggerAntiBruteforce = nil,
+        DoubleTap = false,
+        DoubleTapActive = false,
+        DoubleTapChargedTicks = 0,
+        DoubleTapIsCharging = false,
+        DoubleTapShifting = false,
+        DoubleTapRechargeCooldownTicks = 0,
+        DoubleTapKey = "NONE",
+        DoubleTapMode = "Toggle",
+        DoubleTapKeybind = nil,
+        ExecuteDoubleTapShift = nil,
+        ResetDoubleTap = nil,
+        SetDoubleTapActive = nil,
+        FakeDuck = false,
+        FakeDuckActive = false,
+        FakeDuckKey = "NONE",
+        FakeDuckMode = "Hold",
+        FakeDuckKeybind = nil,
+        SetFakeDuckActive = nil,
+        GetFakeDuckActive = nil,
+        SyncMoveConfig = nil,
+        Knifebot = false,
+        Karambit = false,
+        Butterfly = false,
+        SmoothCamFollow = false,
+        SmoothCamFollowAmount = 50,
+        CurrentRagebotTargetSlot = nil,
+    }
+    v1.LastRagebotSlotId = nil
+
+    return v1
+end)()
+u17.SyncMoveConfig = u2795
+u2514.HvHCombat = u17
+
+if da then
+    da.HvHCombat = u17
+end
+
+do
+    local function Ru()
+        -- Line: 4
+        -- upvalues: LocalPlayer (val), u17 (ref), u1934 (val), u67 (ref), u68 (ref), u69 (ref), u1887 (ref)
+        local v1 = LocalPlayer:GetAttribute("Karambit") == true
+        u17.Karambit = v1
+
+        if u1934 and u1934.SendSetKarambit then
+            u1934.S
+
+--- SOURCE BYTES 23589-27130 ---
+ = false,
+                LowerTorso = false,
+                LeftArm = false,
+                RightArm = false,
+                LeftLeg = false,
+                RightLeg = false,
+            },
+            MultipointScale = 50,
+            Autowall = true,
+            Awall = true,
+        }
+    end
+
+    u2514.HvHWeaponConfigs = {Global = v15(true), ["SSG 08"] = v15(false), ["Desert Eagle"] = v15(false)}
+end
+
+function u17.ResetDoubleTap() -- Line: 4; upvalues: u17 (ref)
+    u17.DoubleTapChargedTicks = 0
+    u17.DoubleTapIsCharging = false
+    u17.DoubleTapShifting = false
+    u17.DoubleTapRechargeCooldownTicks = 0
+    u17.DoubleTapActive = false
+
+    if u17.DoubleTapKeybind and u17.DoubleTapKeybind.SetActive then
+        u17.DoubleTapKeybind:SetActive(false, true)
+    end
+end
+
+do
+    local u522 = 0
+
+    function u17.SetDoubleTapActive(a1)
+        -- Line: 4
+        -- upvalues: u17 (ref), u2316 (val), u522 (ref), u2795 (ref), u1793 (ref), u2224 (val)
+        local v1 = a1 == true
+        local v2 = u17.DoubleTapActive == true
+        local v3, v4 = u2316.GetDTStats()
+
+        if v1 == v2 then
+            return
+        end
+
+        local v5 = os.clock()
+
+        if v5 - u522 < 0.22 then
+            if u17.DoubleTapKeybind and u17.DoubleTapKeybind.SetActive then
+                u17.DoubleTapKeybind:SetActive(v2, true)
+            end
+
+            return
+        end
+
+        u522 = v5
+        u17.DoubleTapActive = v1
+
+        if v1 then
+            u17.DoubleTapChargedTicks = 0
+            u17.DoubleTapIsCharging = false
+
+            if u17.FlushChokedPackets then
+                u17.FlushChokedPackets()
+            end
+
+            if not u2795 then
+                return
+            end
+
+            u2795(true)
+
+            return
+        end
+
+        if u17.FlushChokedPackets then
+            u17.FlushChokedPackets()
+        end
+
+        if not v2 or not (v4 <= v3) then
+            if not u17.CancelDoubleTapCharge then
+                u17.DoubleTapChargedTicks = 0
+                u17.DoubleTapIsCharging = false
+                u17.DoubleTapRechargeCooldownTicks = 0
+
+                u2316.ResetDTState()
+            else
+                u17.CancelDoubleTapCharge()
+            end
+        elseif not u1793 then
+            u2316.QueueDTRelease()
+
+            u17.DoubleTapChargedTicks = 0
+            u17.DoubleTapIsCharging = false
+            u17.DoubleTapRechargeCooldownTicks = u2224.DT_COOLDOWN_TICKS
+        elseif not u17.CancelDoubleTapCharge then
+            u17.DoubleTapChargedTicks = 0
+            u17.DoubleTapIsCharging = false
+            u17.DoubleTapRechargeCooldownTicks = 0
+
+            u2316.ResetDTState()
+        else
+            u17.CancelDoubleTapCharge()
+        end
+
+        if u2795 then
+            u2795(true)
+        end
+    end
+end
+
+u2514.SetDoubleTapActive = u17.SetDoubleTapActive
+
+do
+    local u538 = {"Head", "LeftArm", "RightArm", "LeftLeg", "RightLeg"}
+
+    function u17.SyncActiveCombatConfig(a1)
+        -- Line: 4
+        -- upvalues: u2514 (val), u2061 (val), u17 (ref), u538 (val), u2795 (ref)
+        local Awall, v1, v2, v3
+        local HvHWeaponConfigs = u2514.HvHWeaponConfigs or {}
+        local Global = HvHWeaponConfigs.Global or {}
+        local v4 = HvHWeaponConfigs["SSG 08"]
+        local v5 = HvHWeaponConfigs["Desert Eagle"]
+        local v6 = false
+        local v7 = Global
+
+        if a1 ~= "Scout" or not v4 then
+            if a1 == "Deagle" and v5 and v5.Enabled == true then
+                v7 = v5
+                v6 = true
+            end
+
+
+--- SOURCE BYTES 42801-44411 ---
+pvalues: u17 (ref), u2056 (val)
+    u17.BacktrackVisualize = a1 == true
+
+    if a1 ~= true and u2056 and u2056.SetAllVisible then
+        u2056.SetAllVisible(false)
+    end
+end
+
+function u17.GetBacktrackVisualize() -- Line: 4; upvalues: u17 (ref)
+    return u17.BacktrackVisualize == true
+end
+
+local u3090 = nil
+local u3110 = nil
+
+function u17.GetBacktrackSnapshot(a1) -- Line: 4; upvalues: u3090 (ref)
+    if u3090 then
+        return u3090(a1)
+    end
+
+    return nil
+end
+
+function u17.GetBacktrackInterpolated(a1, a2) -- Line: 4; upvalues: u3110 (ref)
+    if u3110 then
+        return u3110(a1, a2)
+    end
+
+    return false, 0, 0, 0, 0, 0, 0, 0, false, nil
+end
+
+function u17.SetManualsEnabled(a1) -- Line: 4; upvalues: u17 (ref), u2058 (val), u2795 (ref)
+    u17.Manuals = a1 == true
+    u2058.SetManualsEnabled(a1)
+
+    if not u17.Manuals then
+        u17.ActiveManual = nil
+        u2058.SetActiveManual(nil)
+    end
+
+    u2795()
+end
+
+function u17.GetManualsEnabled() -- Line: 4; upvalues: u2058 (val)
+    return u2058.GetManualsEnabled()
+end
+
+function u17.SetActiveManual(a1) -- Line: 4; upvalues: u17 (ref), u2058 (val), u2795 (ref)
+    u17.ActiveManual = a1
+    u2058.SetActiveManual(a1)
+    u2795()
+end
+
+function u17.GetActiveManual() -- Line: 4; upvalues: u2058 (val)
+    return u2058.GetActiveManual()
+end
+
+function u17.SetManualIndicators(a1) -- Line: 4; upvalues: u17 (ref)
+    u17.ManualIndicators = a1 == true
+end
+
+function u17.GetManualIndicators() -- Line: 4; upvalues: u17 (ref)
+    return u17.ManualIndicators == true
+end
+
+function u17.SetManualIndicatorsOffset(a1) -- Line: 4; upvalues: u17
+
+--- SOURCE BYTES 52027-54084 ---
+AfterMisses()
+    end
+
+    return u17.ResolverBaimAfterMisses or 2
+end
+
+u67 = da.LocalInventory or require(u1748:WaitForChild("ax")).New(9)
+da.LocalInventory = u67
+u2514.localInventory = u67
+
+if not u67:GetItem(3) then
+    u67:SetItem(
+        3,
+        {
+            Id = "Knife",
+            Name = "Knife",
+            Slot = 3,
+            Category = "Melee",
+            Ammo = 0,
+            Reserve = 0,
+        }
+    )
+end
+
+if u67:GetEquippedSlot() == 0 then
+    u67:EquipSlot(3)
+end
+
+local Characters = workspace:WaitForChild("Characters")
+u17.FsRaycastParams = RaycastParams.new()
+u17.FsRaycastParams.FilterType = Enum.RaycastFilterType.Exclude
+u17.FsRaycastParams.RespectCanCollide = false
+u17.FsRaycastParams.IgnoreWater = true
+
+do
+    local v16 = workspace:FindFirstChild("GhostFolder")
+
+    if not v16 then
+        v16 = Instance.new("Folder")
+        v16.Name = "GhostFolder"
+        v16.Parent = workspace
+    end
+
+    local v17 = {Characters, v16}
+    local v18 = workspace:FindFirstChild("fe")
+
+    if v18 then
+        table.insert(v17, v18)
+    end
+
+    v18 = workspace:FindFirstChild("BulletHoles")
+
+    if v18 then
+        table.insert(v17, v18)
+    end
+
+    v18 = workspace:FindFirstChild("PlayerChams")
+
+    if v18 then
+        table.insert(v17, v18)
+    end
+
+    v18 = CurrentCamera:FindFirstChild("VMTempStorage")
+
+    if v18 then
+        table.insert(v17, v18)
+    end
+
+    v18 = workspace:FindFirstChild("ServerBulletVisualizers")
+
+    if v18 then
+        table.insert(v17, v18)
+    end
+
+    v18 = workspace:FindFirstChild("HitboxVisualizers")
+
+    if v18 then
+        table.insert(v17, v18)
+    end
+
+    v18 = ReplicatedStorage:FindFirstChild("Weapons")
+
+    if v18 then
+        for i, j in v18:GetChildren() do
+            if j:IsA("Tool") then
+                for k, n in j:GetDescendants() do
+                    if n:IsA("BasePart") then
+                        n.CanCollide = false
+                        n.CanQuery = false
+                        n.CanTouch = false
+                    end
+                end
+            
+
+--- SOURCE BYTES 56179-57817 ---
+ot u17.Karambit then "KnifeHold" else "KarambitHold"
+    else
+        "ButterflyHold"
+    u68:PlayAnim(v19)
+end
+
+local u3165 = 0
+local u3168 = 0
+local u3171 = 0
+local u3174 = 0
+local u3176 = {}
+
+function da.GetVisualRig(a1) -- Line: 4; upvalues: u3176 (val)
+    return u3176[a1]
+end
+
+local u3179 = {}
+local u3182 = {}
+local u3184 = {}
+local u3187 = {}
+local u3189 = {}
+local u3192 = {}
+local u3195 = {}
+local u3198 = {}
+
+do
+    local u3200 = {}
+    local u3203 = {}
+
+    if u2061 and u2061.SetSlotMappings then
+        u2061.SetSlotMappings(u3189, u3192)
+    end
+
+    local u2512 = {}
+    local u3205 = nil
+    local u3207 = nil
+    local u2414 = {
+        ArmsEnabled = false,
+        ArmsMaterial = "Default",
+        ArmsTransparency = 0,
+        WeaponEnabled = false,
+        WeaponMaterial = "Default",
+        WeaponTransparency = 0,
+    }
+    u2414.ArmsColor = Color3.fromRGB(255, 255, 255)
+    u2414.WeaponColor = Color3.fromRGB(255, 255, 255)
+    u2514.CustomVM = u2414
+
+    local function at(a1) -- Line: 4; upvalues: u3070 (val), LocalPlayer (val), u3200 (val), u1647 (val)
+        if a1 and not u3070.FriendlyFire then
+            local Attribute = LocalPlayer:GetAttribute("Team")
+
+            if Attribute and Attribute ~= "None" and Attribute ~= "" then
+                local v1
+                local v2 = u3200[a1]
+
+                if v2 ~= nil then
+                    v1 = false
+
+                    if v2 ~= "" then
+                        v1 = false
+
+                        if v2 ~= "None" then
+                            v1 = v2 == Attribute
+                        end
+                    end
+
+                    
+
+--- SOURCE BYTES 74576-78175 ---
+Part.CanQuery = false
+                Part.CastShadow = false
+                Part.Anchored = true
+                Part.Parent = workspace.CurrentCamera
+                local ImageHandleAdornment = Instance.new("ImageHandleAdornment")
+                ImageHandleAdornment.Name = "Adornment"
+                ImageHandleAdornment.Adornee = Part
+                ImageHandleAdornment.AlwaysOnTop = true
+                ImageHandleAdornment.Size = Vector2.new(v1, v1)
+                ImageHandleAdornment.CFrame = CFrame.Angles(-1.5707963267948966, 0, 0)
+                ImageHandleAdornment.Image = "rbxassetid://80534883972788"
+                ImageHandleAdornment.Color3 = PeekAssistColorActive
+                ImageHandleAdornment.Transparency = v2
+                ImageHandleAdornment.ZIndex = 1
+                ImageHandleAdornment.Parent = Part
+                local SurfaceGui = Instance.new("SurfaceGui")
+                SurfaceGui.Name = "SurfaceGui"
+                SurfaceGui.Adornee = Part
+                SurfaceGui.Face = Enum.NormalId.Top
+                SurfaceGui.AlwaysOnTop = true
+                SurfaceGui.LightInfluence = 0
+                SurfaceGui.PixelsPerStud = 50
+                SurfaceGui.Parent = Part
+                local ImageLabel = Instance.new("ImageLabel")
+                ImageLabel.Name = "Glow"
+                ImageLabel.Size = UDim2.new(1, 0, 1, 0)
+                ImageLabel.BackgroundTransparency = 1
+                ImageLabel.Image = "rbxassetid://80534883972788"
+                ImageLabel.ImageColor3 = PeekAssistColorActive
+                ImageLabel.ImageTransparency = v2
+                ImageLabel.Parent = SurfaceGui
+                u17.PeekMarkerPart = Part
+                PeekMarkerPart = Part
+            end
+
+            local PeekAssistOrigin = u17.PeekAssistOrigin
+            local v3 = u17.PeekAssistNormal or Vector3.new(0, 1, 0)
+            PeekMarkerPart.Size = Vector3.new(v1, 0.05, v1)
+            local v4 = math.abs(v3.Y)
+
+            if not (v4 < 0.999) or not (0.5 < v3.Magnitude) then
+                PeekMarkerPart.CFrame = CFrame.new(PeekAssistOrigin.X, PeekAssistOrigin.Y + 0.04, PeekAssistOrigin.Z)
+            else
+                v4 = Vector3.new(0, 1, 0):Cross(v3)
+
+                if v4.Magnitude < 0.001 then
+                    v4 = Vector3.new(1, 0, 0):Cross(v3)
                 end
 
-                return v3
+                local Unit = v4.Unit
+                local Unit_2 = (v3:Cross(Unit)).Unit
+                PeekMarkerPart.CFrame = CFrame.fromMatrix(Vector3.new(PeekAssistOrigin.X, PeekAssistOrigin.Y + 0.04, PeekAssistOrigin.Z), Unit, v3, Unit_2)
+            end
+
+            local Adornment = PeekMarkerPart:FindFirstChild("Adornment")
+
+            if Adornment then
+                Adornment.Size = Vector2.new(v1, v1)
+                Adornment.Color3 = PeekAssistColorActive
+                Adornment.Transparency = v2
+            end
+
+            local SurfaceGui_2 = PeekMarkerPart:FindFirstChild("SurfaceGui")
+            local v5 = SurfaceGui_2 and SurfaceGui_2:FindFirstChild("Glow")
+
+            if not v5 then
+                return
+            end
+
+            v5.ImageColor3 = PeekAssistColorActive
+            v5.ImageTransparency = v2
+
+            return
+        end
+
+        if u17.PeekMarkerPart then
+            u17.PeekMarkerPart:Destroy()
+
+            u17.PeekMarkerPart = nil
+        end
+    end
+
+    function u17.ResetPeekAssist() -- Line: 4; upvalues: u17 (ref)
+        u17.PeekAssistActive = false
+        u17.PeekAssistOrigin = nil
+        u17.PeekAssistNormal = nil
+        u17.PeekAssistIsRetreating = false
+
+  
+
+--- SOURCE BYTES 79167-82808 ---
+            end
+        end
+
+        if u17.PeekAssist and u63 and not v3 then
+            if not a1 then
+                u17.PeekAssistActive = false
+                u17.PeekAssistOrigin = nil
+                u17.PeekAssistNormal = nil
+            else
+                u17.PeekAssistActive = true
+                local X = u1286
+                local Y_2 = u1287
+                local Z = u1288
+                local Y = Y_2
+
+                if u3134 and u3134.Parent then
+                    local Position = u3134.Position
+                    X = Position.X
+                    Y_2 = Position.Y - (if not u1302 then 5 else 3.6) * 0.5
+                    Z = Position.Z
+                    Y = Position.Y
+                end
+
+                local v4 = Vector3.new(X, Y + 1.2, Z)
+                local v5 = u2438 and u2438(v4, (Vector3.new(0, -35, 0)))
+                local Normal = Vector3.new(0, 1, 0)
+
+                if v5 then
+                    Y_2 = v5.Position.Y
+                    Normal = v5.Normal
+                end
+
+                u17.PeekAssistOrigin = Vector3.new(X, Y_2, Z)
+                u17.PeekAssistNormal = Normal
+            end
+
+            u17.PeekAssistIsRetreating = false
+            u17.UpdatePeekMarker()
+
+            return
+        end
+
+        u17.PeekAssistActive = false
+        u17.PeekAssistOrigin = nil
+        u17.PeekAssistNormal = nil
+        u17.PeekAssistIsRetreating = false
+
+        u17.UpdatePeekMarker()
+
+        if not a1 and u17.ResetPeekAssistUI then
+            u17.ResetPeekAssistUI()
+        end
+    end
+
+    function u17.SetPeekAssistEnabled(a1) -- Line: 4; upvalues: u17 (ref)
+        u17.PeekAssist = a1
+
+        if not a1 then
+            u17.SetPeekAssistActive(false)
+        end
+    end
+
+    function u17.SetPeekAssistRetreatMode(a1) -- Line: 4; upvalues: u17 (ref)
+        u17.PeekAssistRetreatMode = a1
+    end
+
+    function u17.SetPeekAssistColors(a1, a2) -- Line: 4; upvalues: u17 (ref)
+        if a1 then
+            u17.PeekAssistColorInactive = a1
+        end
+
+        if a2 then
+            u17.PeekAssistColorActive = a2
+        end
+
+        if u17.UpdatePeekMarker then
+            u17.UpdatePeekMarker()
+        end
+    end
+
+    function u17.SetPeekAssistVisuals(a1, a2) -- Line: 4; upvalues: u17 (ref)
+        if a1 then
+            u17.PeekAssistSize = a1
+        end
+
+        if a2 then
+            u17.PeekAssistTransparency = a2
+        end
+
+        if u17.UpdatePeekMarker then
+            u17.UpdatePeekMarker()
+        end
+    end
+
+    LocalPlayer.CharacterAdded:Connect(function() -- Line: 4; upvalues: u17 (ref)
+        if u17.ResetPeekAssist then
+            u17.ResetPeekAssist()
+        end
+    end)
+
+    local u1451 = {}
+    local u1452 = {}
+
+    ;(function()
+        -- Line: 4
+        -- upvalues: u1748 (val), ReplicatedStorage (val), ft (val), CurrentCamera (ref), u2414 (val), u2610 (ref)
+        -- upvalues: u3142 (val), u69 (ref), u3150 (val), u3154 (val), u3146 (ref), LocalPlayer (val), u64 (ref)
+        -- upvalues: u3132 (ref), da (val), u3192 (val), u3195 (val), u1647 (val), u67 (ref), u17 (ref), u3162 (ref)
+        -- upvalues: u3200 (val), u1887 (ref), u3134 (ref), u3138 (ref), u68 (ref), u3176 (val), u3179 (val)
+        -- upvalues: u3158 (ref), u3205 (ref), u3207 (ref), u3165 (ref), u1310 (ref), u3168 (ref), u1286 (ref)
+        -- upvalues: u1287 (ref), u1288 (ref), u1986 (val), u1311 (ref), u1267 (ref), u1268 (ref), u1272 (ref)
+        -- upvalues: u1273 (ref), u1274 (ref), u1429 (ref), u1428 (ref), u1269 (ref), u1270 (ref), u1958 (val)
+        -- upvalues: u1271 (ref), u1266 (val), IdToEnum (val), eh (val), u3203 (val),
+
+--- SOURCE BYTES 94266-96942 ---
+TempStorage)
+        end
+
+        function u2414.SetWeaponEffectOfHolding(a1) -- Line: 4; upvalues: u2414 (upval), bf (val), VMTempStorage (ref)
+            u2414.EffectOfHolding = a1 == true
+            u2414.ApplyWeapon()
+            bf.ApplyCustom(u2414.WeaponEnabled, u2414.EffectOfHolding, u2414.WeaponColor, u2414.WeaponMaterial, u2414.WeaponTransparency, VMTempStorage)
+        end
+
+        function u2414.GetWeaponCenter() -- Line: 4; upvalues: u3142 (upval), u3146 (upval)
+            local Position, v1
+            local b = u3142.b
+            local v2 = 0
+            local v3 = 0
+            local v4 = 0
+            local v5 = 0
+            local v6 = #b
+
+            for i = 1, v6 do
+                v1 = b[i]
+
+                if v1 and v1.Parent and v1.Transparency < 1 then
+                    Position = v1.Position
+                    v2 = v2 + Position.X
+                    v3 = v3 + Position.Y
+                    v4 = v4 + Position.Z
+                    v5 = v5 + 1
+                end
+            end
+
+            if v5 > 0 then
+                local v7 = 1 / v5
+                return (Vector3.new(v2 * v7, v3 * v7, v4 * v7))
+            end
+
+            if u3146 and u3146.Parent then
+                return u3146.Position
+            end
+
+            return nil
+        end
+
+        function u2414.GetWeaponMuzzle() -- Line: 4; upvalues: u3142 (upval), u2414 (upval)
+            local BulletStart, CFrame_3, Size, v1, v2, v3
+            local CurrentCamera = workspace.CurrentCamera
+            local CFrame_2 = CurrentCamera and CurrentCamera.CFrame
+            local LookVector = if not CFrame_2 then Vector3.new(0, 0, -1) else CFrame_2.LookVector
+            local Position = if not CFrame_2 then Vector3.new(0, 0, 0) else CFrame_2.Position
+            local b = u3142.b
+            local v4 = nil
+            local v5 = (-1 / 0)
+            local v6 = #b
+
+            for i = 1, v6 do
+                v3 = b[i]
+
+                if v3 and v3.Parent then
+                    BulletStart = v3:FindFirstChild("BulletStart") or v3:FindFirstChild("Muzzle")
+
+                    if BulletStart and BulletStart:IsA("Attachment") then
+                        return BulletStart.WorldPosition
+                    end
+
+                    if v3.Name ~= "BulletStart" and v3.Name ~= "Muzzle" then
+                        if v3.Transparency < 1 then
+                            CFrame_3 = v3.CFrame
+                            Size = v3.Size
+                            v1 = CFrame_3.Position
+                                + LookVector
+                                    * ((math.abs((CFrame_3.RightVector:Dot(LookVector))))
+                               
+
+--- SOURCE BYTES 131418-141509 ---
+ v6:IsA("BasePart") then
+                        if v6:IsA("Decal") then
+                            v8 = if not v11 then 1 else 0
+
+                            if v6.Transparency ~= v8 then
+                                v6.Transparency = v8
+                            end
+                        end
+                    elseif not v11 or not v7 then
+                        v8 = if not v11 then
+                            1
+                        else
+                            if v6.Name == "HumanoidRootPart" then
+                                1
+                            else
+                                if v6.Name ~= "Collide" then 0 else 1
+
+                        if v6.Transparency ~= v8 then
+                            v6.Transparency = v8
+                        end
+                    end
+
+                    Children_2 = v6:GetChildren()
+                    v1 = #Children_2
+
+                    for j = 1, v1 do
+                        v6 = Children_2[j]
+                        v2 = v9 and (v7 or v6.Name == "EquippedWeapon")
+
+                        if not v6:IsA("BasePart") then
+                            if v6:IsA("Decal") then
+                                v3 = if not v11 then 1 else 0
+
+                                if v6.Transparency ~= v3 then
+                                    v6.Transparency = v3
+                                end
+                            end
+                        elseif not v11 or not v2 then
+                            v3 = if not v11 then
+                                1
+                            else
+                                if v6.Name == "HumanoidRootPart" then
+                                    1
+                                else
+                                    if v6.Name ~= "Collide" then 0 else 1
+
+                            if v6.Transparency ~= v3 then
+                                v6.Transparency = v3
+                            end
+                        end
+
+                        Children_3 = v6:GetChildren()
+                        v4 = #Children_3
+
+                        for k = 1, v4 do
+                            v6 = Children_3[k]
+
+                            if not v6:IsA("BasePart") then
+                                if v6:IsA("Decal") then
+                                    v5 = if not v11 then 1 else 0
+
+                                    if v6.Transparency ~= v5 then
+                                        v6.Transparency = v5
+                                    end
+                                end
+                            elseif not v11 or not v2 then
+                                v5 = if not v11 then
+                                    1
+                                else
+                                    if v6.Name == "HumanoidRootPart" then
+                                        1
+                                    else
+                                        if v6.Name ~= "Collide" then 0 else 1
+
+                                if v6.Transparency ~= v5 then
+                                    v6.Transparency = v5
+                                end
+                            end
+                        end
+                    end
+                elseif v6 ~= u69 and v6.Name ~= "VisualSkin" then
+                    v7 = v9
+
+                    if v7 then
+                        v7 = true
+
+                        if v6.Name ~= "Right Arm" then
+                            v7 = true
+
+                            if v6.Name ~= "Left Arm" then
+                                v7 = v6.Name == "EquippedWeapon"
+                            end
+                        end
+                    end
+
+                    if not v6:IsA("BasePart") then
+                        if v6:IsA("Decal") then
+                            v8 = if not v11 then 1 else 0
+
+                            if v6.Transparency ~= v8 then
+                                v6.Transparency = v8
+                            end
+                        end
+                    elseif not v11 or not v7 then
+                        v8 = if not v11 then
+                            1
+                        else
+                            if v6.Name == "HumanoidRootPart" then
+                                1
+                            else
+                                if v6.Name ~= "Collide" then 0 else 1
+
+                        if v6.Transparency ~= v8 then
+                            v6.Transparency = v8
+                        end
+                    end
+
+                    Children_2 = v6:GetChildren()
+                    v1 = #Children_2
+
+                    for n = 1, v1 do
+                        v6 = Children_2[n]
+                        v2 = v9 and (v7 or v6.Name == "EquippedWeapon")
+
+                        if not v6:IsA("BasePart") then
+                            if v6:IsA("Decal") then
+                                v3 = if not v11 then 1 else 0
+
+                                if v6.Transparency ~= v3 then
+                                    v6.Transparency = v3
+                                end
+                            end
+                        elseif not v11 or not v2 then
+                            v3 = if not v11 then
+                                1
+                            else
+                                if v6.Name == "HumanoidRootPart" then
+                                    1
+                                else
+                                    if v6.Name ~= "Collide" then 0 else 1
+
+                            if v6.Transparency ~= v3 then
+                                v6.Transparency = v3
+                            end
+                        end
+
+                        Children_3 = v6:GetChildren()
+                        v4 = #Children_3
+
+                        for m = 1, v4 do
+                            v6 = Children_3[m]
+
+                            if not v6:IsA("BasePart") then
+                                if v6:IsA("Decal") then
+                                    v5 = if not v11 then 1 else 0
+
+                                    if v6.Transparency ~= v5 then
+                                        v6.Transparency = v5
+                                    end
+                                end
+                            elseif not v11 or not v2 then
+                                v5 = if not v11 then
+                                    1
+                                else
+                                    if v6.Name == "HumanoidRootPart" then
+                                        1
+                                    else
+                                        if v6.Name ~= "Collide" then 0 else 1
+
+                                if v6.Transparency ~= v5 then
+                                    v6.Transparency = v5
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+
+            if v9 and v11 then
+                u2414.ApplyArms()
+                u2414.ApplyWeapon()
+            end
+        end
+
+        function u3207(a1, a2) -- Line: 4; upvalues: u69 (upval)
+            local Children_2, Children_3, v1, v2, v3
+            local v4 = math.clamp(a2, 0, 1)
+            local Children = a1:GetChildren()
+            local v5 = #Children
+
+            for i = 1, v5 do
+                v2 = Children[i]
+
+                if v2 ~= u69 and v2.Name ~= "VisualSkin" then
+                    if not v2:IsA("BasePart") then
+                        if v2:IsA("Decal") and v2.Transparency ~= v4 then
+                            v2.Transparency = v4
+                        end
+                    elseif v2.Name ~= "HumanoidRootPart"
+                        and v2.Name ~= "Collide"
+                        and v2.Transparency ~= v4 then
+                        v2.Transparency = v4
+                    end
+
+                    Children_2 = v2:GetChildren()
+                    v3 = #Children_2
+
+                    for j = 1, v3 do
+                        v2 = Children_2[j]
+
+                        if not v2:IsA("BasePart") then
+                            if v2:IsA("Decal") and v2.Transparency ~= v4 then
+                                v2.Transparency = v4
+                            end
+                        elseif v2.Name ~= "HumanoidRootPart"
+                            and v2.Name ~= "Collide"
+                            and v2.Transparency ~= v4 then
+                            v2.Transparency = v4
+                        end
+
+                        Children_3 = v2:GetChildren()
+                        v1 = #Children_3
+
+                        for k = 1, v1 do
+                            v2 = Children_3[k]
+
+                            if not v2:IsA("BasePart") then
+                                if v2:IsA("Decal") and v2.Transparency ~= v4 then
+                                    v2.Transparency = v4
+                                end
+                            elseif v2.Name ~= "HumanoidRootPart"
+                                and v2.Name ~= "Collide"
+                                and v2.Transparency ~= v4 then
+                                v2.Transparency = v4
+                            end
+                        end
+                    end
+                end
+            end
+        end
+
+        local function hW(a1) -- Line: 4; upvalues: cx (val)
+            return (cx.BuildR6Rig(a1 or "FallbackRig"))
+        end
+
+        local u110 = nil
+
+        local function hP() -- Line: 4; upvalues: u110 (ref), cx (val)
+            if not u110 or not u110.Parent then
+                u110 = cx.BuildR6Rig("Default")
+            end
+
+            return u110
+        end
+
+        local function YR(a1) -- Line: 4; upvalues: AppearanceCache (val), u110 (ref), cx (val)
+            if a1 ~= "" then
+                local v1 = AppearanceCache:FindFirstChild(a1)
+
+                if v1 and v1:IsA("Model") then
+                    return v1
+                end
+            end
+
+            local Default = AppearanceCache:FindFirstChild("Default")
+
+            if Default and Default:IsA("Mo
+
+--- SOURCE BYTES 141941-143909 ---
+(upval), u3162 (upval), u3165 (upval), u1310 (upval), u3168 (upval)
+            -- upvalues: u1286 (upval), u1287 (upval), u1288 (upval), u68 (upval), u1986 (upval), u1311 (upval)
+            -- upvalues: u67 (upval), u17 (upval), u1887 (upval)
+            local Children_2, v1, v2, v3
+
+            if u69 then
+                u69:Destroy()
+
+                u69 = nil
+                u3138 = nil
+            end
+
+            local v4 = a1:Clone()
+            v4.Name = "VisualSkin"
+            local HumanoidRootPart = v4:FindFirstChild("HumanoidRootPart") or v4.PrimaryPart
+
+            for i, j in v4:GetDescendants() do
+                if j:IsA("BasePart") then
+                    j.CanCollide = false
+                    j.CanTouch = false
+                    j.CanQuery = false
+                    j.CastShadow = true
+
+                    if j ~= HumanoidRootPart then
+                        j.Anchored = false
+                        j.Massless = true
+                    else
+                        j.Anchored = true
+                    end
+                end
+            end
+
+            EnforceSlimRig(v4)
+
+            v4.Parent = a2
+            u69 = v4
+
+            table.clear(u3142.c)
+            table.clear(u3142.a)
+            table.clear(u3142.b)
+            table.clear(u3150)
+
+            u3146 = nil
+            local Children = v4:GetChildren()
+            local v5 = #Children
+
+            for k = 1, v5 do
+                v3 = Children[k]
+
+                if not v3:IsA("BasePart") then
+                    if v3:IsA("Accessory") then
+                        Children_2 = v3:GetChildren()
+                        v1 = #Children_2
+
+                        for n = 1, v1 do
+                            v2 = Children_2[n]
+
+                            if v2:IsA("BasePart") then
+                                table.insert(u3142.a, v2)
+                            end
+                        end
+                    end
+                elseif v3
+
+--- SOURCE BYTES 164040-165648 ---
+it") == true
+                            end
+
+                            v5:PlayAnim((if v9 ~= "Knife" then v9 else if not v8 then if not v10 then "Knife" else "Karambit" else "Butterfly") .. "Hold")
+                            u1887(v2, v9)
+                        end
+
+                        if Attribute and u2512[Attribute] then
+                            local v11 = u2512[Attribute]
+                            u2512[Attribute] = nil
+                            local v12 = os.clock() - v11.timestamp
+
+                            if v12 <= 1.5 then
+                                local v13 = true
+
+                                if Collide:GetAttribute("Butterfly") ~= true then
+                                    v13 = u3195
+                                        and u3195[Collide]
+                                            and u3195[Collide]:GetAttribute("Butterfly") == true
+                                end
+
+                                v12 = true
+
+                                if Collide:GetAttribute("Karambit") ~= true then
+                                    v12 = u3195
+                                        and u3195[Collide]
+                                            and u3195[Collide]:GetAttribute("Karambit") == true
+                                end
+
+                                local v14 = if not v13 then
+                                    if not v12 then "Knife" else "Karambit"
+                                else
+                                    "Butterfly"
+
+                                if v11.actionType == 1 then
+                               
+
+--- SOURCE BYTES 193801-195501 ---
+ Line: 4; upvalues: u18 (ref), u17_2 (ref)
+            if u18 == -1 then
+                u18 = a1
+                return a1
+            end
+
+            local v1 = (a1 - u18) % 65536
+
+            if v1 > 32768 then
+                v1 = v1 - 65536
+            end
+
+            u18 = a1
+            u17_2 = u17_2 + v1
+
+            return u17_2
+        end
+
+        function u1452.GetCurrentServerSimTime() -- Line: 4; upvalues: da (upval), u19 (ref)
+            local v1 = os.clock()
+            local ServerSimTimeOffset = da.ServerSimTimeOffset or u19 or 0
+
+            return v1 + ServerSimTimeOffset
+        end
+
+        function u1452.GetEstimatedServerTick() -- Line: 4; upvalues: u20 (ref), u18 (ref), u19 (ref), u2224 (upval)
+            if not u20 then
+                return u18 >= 0 and u18 or 0
+            end
+
+            return (os.clock() + u19) * u2224.TICK_RATE
+        end
+
+        function u1452.FindSlotCollide(a1) -- Line: 4; upvalues: u3189 (upval), Characters (upval), u3192 (upval)
+            local v1 = u3189[a1]
+
+            if v1 then
+                return v1
+            end
+
+            if Characters then
+                for i, j in Characters:GetChildren() do
+                    v1 = j:FindFirstChild("Collide")
+
+                    if v1 then
+                        if v1:GetAttribute("SlotId") ~= a1 and j:GetAttribute("SlotId") ~= a1 then
+                            continue
+                        end
+
+                        u3189[a1] = v1
+                        u3192[v1] = a1
+
+                        return v1
+                    end
+                end
+            end
+
+            return nil
+        end
+
+        function u1452.ResolveWeaponPrefix(a1, a2
+
+--- SOURCE BYTES 197309-198917 ---
+     if a2 == "Knife" then 0.2 else if a2 ~= "Zeus" then 0.07 else 0.2
+                        else
+                            0.2
+                    else
+                        0.5
+
+                if u9 - v2 < v3 then
+                    return
+                end
+
+                u11[a1] = u9
+                v3 = u3179[a3]
+
+                if not v3 then
+                    u2512[a1] = {
+                        actionType = 1,
+                        weaponId = a2,
+                        timestamp = u9,
+                        shotYaw = a4,
+                        shotPitch = a5,
+                        shotOrigin = a6,
+                    }
+                    return
+                end
+
+                u3187[a3] = 0
+                v3:SetFrozen(false)
+
+                v2 = if a2 ~= "Knife" then
+                    u3211[a2]
+                else
+                    (u1452.ResolveWeaponPrefix("Knife", a3)) .. "Attack"
+
+                if v2 then
+                    v3:PlayAnim(v2, true)
+                end
+
+                if a2 == "Knife" then
+                    task.delay(
+                        0.04,
+                        function()
+                            -- Line: 4
+                            -- upvalues: u12 (upval), a1 (val), u9 (val), a4 (val), u2204 (upval), dh (upval)
+                            -- upvalues: da (upval), a5 (val), a6 (val), a3 (val), u2486 (upval), u2510 (upval)
+                            -- upvalues: PlaySpatial (upval), u1982 (upval)
+                            if (u12[a1] or 0) < u9 then
+                                local v1, v2, v3
+  
+
+--- SOURCE BYTES 205430-207174 ---
+.15
+                end
+            end
+
+            u15 = v25
+            u16 = v18
+
+            if u20 then
+                v18 = v26 - u19
+                v20 = math.abs(v18)
+
+                if not (v20 > 1.5) then
+                    v20 = u19
+                    u19 = v20 + v18 * (if not (v18 > 0) then 0.025 else 0.12)
+                else
+                    u19 = v26
+                end
+            else
+                u19 = v26
+                u20 = true
+            end
+
+            da.AdaptiveInterpDelay = math.clamp(2 * FIXED_DT + u14 * 2, 0.015625, 0.046875)
+            da.PredictiveLead = 0
+            da.ServerSimTimeOffset = u19
+
+            if v23 == 0 then
+                u2316.OnAckOnly(v22, u14)
+                return
+            end
+
+            v26 = u2157.GetSharedParams()
+            v20 = false
+
+            for i = 1, v23 do
+                v1 = v24[i]
+                slotId = v1.slotId
+                stateFlags = v1.stateFlags
+                v3 = bit32.band(stateFlags, STATE_ON_GROUND) ~= 0
+                v4 = bit32.band(stateFlags, STATE_FORCE_SNAP) ~= 0
+                v5 = bit32.band(stateFlags, STATE_CROUCHING) ~= 0
+                v6 = bit32.band(stateFlags, STATE_FAKELAG) ~= 0
+                v7 = bit32.band(stateFlags, STATE_CLIMBING) ~= 0
+                v8 = bit32.band(stateFlags, STATE_OWNER_CORR) ~= 0
+                v2 = v1.duckByte / 255
+                v9 = v1.tagPenaltyByte / 255
+
+                if u3132 == nil or slotId ~= u3132 then
+                    v10 = u3189[slotId]
+
+                    if not v10 and Characters and 0.05 < v25 - u13 then
+                        u13 = v25
+                        v10 = u1452.FindSlotCollide(slotId)
+                    end
+
+          
+
+--- SOURCE BYTES 218193-219802 ---
+d
+
+                    u17.DoubleTapChargedTicks = 0
+                    u17.DoubleTapIsCharging = false
+                    u17.DoubleTapShifting = false
+                    u17.DoubleTapRechargeCooldownTicks = 14
+
+                    if u17.ResetPeekAssist then
+                        u17.ResetPeekAssist()
+                    end
+
+                    if u17.ResetFakeLagQueue then
+                        u17.ResetFakeLagQueue()
+                    end
+                end
+
+                u2752.FireServer(u2752, WriteWorldSync(u2980, u3002, u3024))
+                u2795(true, true)
+            end
+        )
+
+        u1452.RegisterHandler(
+            SV_BACKPACK_SYNC,
+            function(a1, a2) -- Line: 4; upvalues: u67 (upval), da (upval)
+                if a2 < 3 then
+                    return
+                end
+
+                u67:Deserialize(a1, 1)
+
+                if da.OnLocalInventorySynced then
+                    da.OnLocalInventorySynced()
+                end
+            end
+        )
+
+        u1452.RegisterHandler(
+            SV_WEAPON_ACTION,
+            function(a1, a2)
+                -- Line: 4
+                -- upvalues: ReadServerWeaponAction (val), EnumToId (upval), u3189 (upval), u3134 (upval), u3132 (upval)
+                -- upvalues: da (upval), u1272 (upval), u67 (upval), u1645 (upval), u1273 (upval), u1274 (upval)
+                -- upvalues: PlaySpatial (val), u3179 (upval), u2512 (upval), ft (upval), u1452 (upval), u3212 (upval)
+                -- upvalues: u1586 (upval), PlaySequence (val), u3176 (upval), u1887 (upval), u30 (val)
+                loca
+
+--- SOURCE BYTES 220957-222565 ---
+ 0
+                            u1273 = false
+                            u1274 = 0
+                            da.LocalScopeLevel = 0
+                        end
+                    end
+
+                    return
+                end
+
+                if u16 and not v9 then
+                    v9 = u3179[u16]
+
+                    if not v9 then
+                        u2512[u5] = {
+                            actionType = v2,
+                            weaponId = v8,
+                            timestamp = os.clock(),
+                            shotYaw = v5,
+                            shotPitch = v6,
+                            shotOrigin = v7,
+                        }
+                        return
+                    end
+
+                    if v2 == 1 then
+                        ft.StopSequence(u16)
+                        u1452.ExecuteRemoteAttack(u5, v8, u16, v5, v6, v7)
+
+                        return
+                    end
+
+                    if v2 == 2 then
+                        v4 = if v8 ~= "Knife" then
+                            u3212[v8]
+                        else
+                            (u1452.ResolveWeaponPrefix("Knife", u16)) .. "Inspect"
+
+                        if not v4 then
+                            return
+                        end
+
+                        v9:PlayAnim(v4, true)
+
+                        return
+                    end
+
+                    if v2 == 3 then
+                        v1 = u1586[v8]
+
+                        if v1 then
+                            v9:PlayAnim(v1, true)
+                        end
+
+                        f
+
+--- SOURCE BYTES 302332-304294 ---
+c: %d%%]", inacc, (math.round(hitchance)))
+                elseif v3 == 2 then
+                    v7 = "resolver"
+                elseif v3 == 3 then
+                    v7 = "occlusion"
+                elseif v3 ~= 4 then
+                    if v3 == 5 then
+                        v7 = "death (target)"
+                    elseif v3 == 7 then
+                        v7 = string.format("lagcomp [delta: %+dt | rewind: %dt | ~%dms rtt]", (v6 or 32768) - 32768, v5 or 0, (math.round((LocalPlayer:GetNetworkPing()) * 2000)))
+                    end
+                elseif v6 == nil then
+                    v7 = "death (local)"
+                else
+                    local NetworkPing = LocalPlayer:GetNetworkPing()
+                    v7 = string.format("death (local) [diff: %dt | ~%dt (~%dms) ping]", v6, math.round(NetworkPing * 64), (math.round(NetworkPing * 1000)))
+                end
+
+                local v8 = u2061.HitboxIndexToName(v2)
+                local v9 = u3189[v1]
+                local Name = "Unknown"
+                v3 = nil
+
+                if not v9 then
+                    for i, j in u1647:GetPlayers() do
+                        Character = j.Character
+                        Collide = Character and Character:FindFirstChild("Collide")
+
+                        if Collide and Collide:GetAttribute("SlotId") == v1 then
+                            Name = j.Name
+                            v3 = j
+                            break
+                        end
+                    end
+                elseif not v9.Parent then
+                    for k, n in u1647:GetPlayers() do
+                        Character = n.Character
+                        Collide = Character and Character:FindFirstChild("Collide")
+
+                        if Collide and Collide:GetAttribute("SlotId") == v1 then
+                            Name = n.Name
+                            v3 = n
+                            break
+                        end
+
+
+--- SOURCE BYTES 314523-317417 ---
+en
+                return
+            end
+
+            local v2 = u1452.ReliableHandlers[buffer.readu8(a1, 0)]
+
+            if v2 then
+                v2(a1, v1)
+            end
+        end)
+
+        function u2864(a1) -- Line: 4; upvalues: u1934 (upval), es (val)
+            u1934.SendSaveCrosshair(es.Serialize(a1))
+        end
+
+        function u2887() -- Line: 4; upvalues: u1934 (upval)
+            u1934.SendFetchCrosshair()
+        end
+
+        if bs then
+            function bs.OnSaveConfigNetwork(a1, a2) -- Line: 4; upvalues: u1934 (upval), hy (val)
+                u1934.SendSaveConfig(hy(a1), a2)
+            end
+
+            function bs.RequestCloudConfig(a1) -- Line: 4; upvalues: u1934 (upval)
+                u1934.SendLoadConfig(a1)
+            end
+
+            function bs.OnDeleteConfigNetwork(a1) -- Line: 4; upvalues: u1934 (upval), hy (val)
+                u1934.SendDeleteConfig(hy(a1))
+            end
+
+            function bs.FetchCloudConfigs() -- Line: 4; upvalues: u1934 (upval)
+                u1934.SendFetchConfigs()
+            end
+
+            task.defer(function() -- Line: 4; upvalues: bs (val)
+                if bs.FetchCloudConfigs then
+                    bs.FetchCloudConfigs()
+                end
+            end)
+        end
+
+        task.defer(function() -- Line: 4; upvalues: u2887 (upval)
+            u2887()
+        end)
+
+        u1934.SendWorldSync(u2980, u3002, u3024)
+
+        task.spawn(function() -- Line: 4; upvalues: LocalPlayer (upval), u1934 (upval)
+            local v1
+
+            while true do
+                v1 = math.clamp(math.floor((LocalPlayer:GetNetworkPing()) * 1000 + 0.5), 0, 999)
+                LocalPlayer:SetAttribute("Ping", v1)
+
+                if u1934 and u1934.SendPingReport then
+                    u1934.SendPingReport(v1)
+                end
+
+                task.wait(10)
+            end
+        end)
+    end)()
+
+    ;(function()
+        -- Line: 4
+        -- upvalues: ft (val), eh (val), u1958 (val), u1934 (val), u2414 (val), u17 (ref), u3198 (val), u1647 (val)
+        -- upvalues: u1345 (ref), u1675 (val), LocalPlayer (val), u63 (ref), u64 (ref), u3132 (ref), da (val)
+        -- upvalues: u1344 (ref), u2610 (ref), u1272 (ref), u2658 (ref), CurrentCamera (ref), u1310 (ref), u1311 (ref)
+        -- upvalues: u2586 (ref), u2958 (val), u1267 (ref), u1273 (ref), u1274 (ref), u1268 (ref), u1269 (ref)
+        -- upvalues: u1270 (ref), u1586 (val), u68 (ref), u3134 (ref), u1286 (ref), u1287 (ref), u1288 (ref)
+        -- upvalues: u1322 (ref), u1773 (ref), u1271 (ref), u67 (ref), u1645 (ref), u1430 (ref), u1275 (ref)
+        -- upvalues: u1302 (ref), u1428 (ref), u1429 (ref), u1619 (val), u2061 (val), u3189 (val), u3192 (val), at (val)
+        -- upvalues: u3176 (val), u3184 (val), u3179 (val), u2204 (val), dh (val), u2486 (ref), u2462 (ref), u3070 (val)
+        -- upvalues: u2316 (val), u1793 (ref)
+
+--- SOURCE BYTES 331970-333588 ---
+-- Line: 4; upvalues: u1310 (upval)
+                return u1310
             end,
-            IsSpawned = function() -- Line: 4; upvalues: u63 (upval)
-                return u63
+            camPitch = function() -- Line: 4; upvalues: u1311 (upval)
+                return u1311
             end,
-            GetEquippedItem = function() -- Line: 4; upvalues: u67 (upval)
+            slotToCollide = u3189,
+            collideToSlot = u3192,
+            getLocalCollide = function() -- Line: 4; upvalues: u3134 (upval)
+                return u3134
+            end,
+            isTeammate = at,
+            isProtected = ho,
+            remoteVisualRigs = u3176,
+            remotePrevPositions = u3184,
+            remoteAnimControllers = u3179,
+            getBacktrackInterp = function(a1) -- Line: 4; upvalues: u2204 (upval), dh (upval)
+                return u2204[a1], dh
+            end,
+            getEquippedItem = function() -- Line: 4; upvalues: u67 (upval)
                 if u67 then
                     return (u67:GetEquippedItem())
                 end
 
                 return nil
             end,
-            GetScopeLevel = function() -- Line: 4; upvalues: u1272 (upval)
-                return u1272
-            end,
-            SetScopeLevel = function(a1) -- Line: 4; upvalues: u1272 (upval), u1273 (upval), u1274 (upval), da (upval)
-                u1272 = a1
-                u1273 = false
-                u1274 = 0
-                da.LocalScopeLevel = a1
-            end,
-            GetThirdpersonDistance = function() -- Line: 4; upvalues: u2610 (upval)
-                if u2610 then
-                    return (u2610())
+            worldBulletRaycast = u2486,
+            worldBulletRayParams = u2462,
+            hvhCombat = u17,
+            adminModifiers = u3070,
+            clientState = da,
+        })
+
+        local PredictDamage = u2061.PredictDamage
+        local CalculateHitchance = u2061.CalculateHitchance
+        local GetEffectiveMinDmgValue = u2061.GetEffectiveMinDmgValue
+        u17.PredictDamage = PredictDamage
+        u17.CalculateHitchance = CalculateHitchance
+
+        function u17.GetRagebotTarget(a1, a2, a3, a4, a5, a6, a7, a8) -- Line: 4; upvalues: u2061 (upval)
+            return u2061.GetTarget(a1, a2, a3, a4, a5, a6, a7, a8)
+        end
+
+        u17.GetEffectiveMinDmg
+
+--- SOURCE BYTES 336012-337630 ---
+           -- upvalues: u1272 (upval), u1296 (upval), u1297 (upval), u1298 (upval), u1428 (upval)
+            -- upvalues: GetEffectiveMinDmgValue (val), u89 (ref), u2586 (upval), u2538 (upval), u1313 (upval)
+            -- upvalues: u1314 (upval), u1315 (upval), u1316 (upval), u1317 (upval), u1318 (upval), u1647 (upval)
+            -- upvalues: u2775 (upval), u2085 (upval), u2462 (upval), u10 (val), u1429 (upval), u1319 (upval)
+            -- upvalues: u1320 (upval), YR (val)
+            local AdaptiveInterpDelay, Angle, Attribute, ClipSize, Color, Color_2, Color_3, Color_4, CreateBulletHole,
+                CreateBulletHole_2, CreateBulletHole_3, CreateKnifeCut, DeployTime, EquippedItem, EquippedSlot,
+                EvaluateAndPredictGunShot, FireRate, HITBOX_UPPER_TORSO, HITBOX_UPPER_TORSO_2, Id, Id_2, Item, Item_2,
+                LastRageTarget, LookVector, LookVector_2, LookVector_3, Magnitude, Magnitude_2, Magnitude_3,
+                Magnitude_4, Magnitude_5, Material, Material_2, Material_3, Material_4, Normal, Normal_2, Normal_3,
+                Normal_4, Position, Position_2, Position_3, Position_4, Position_5, PredictMeleeHit_2, RecentShots,
+                Unit, Unit_2, Unit_3, Walk, damage, hitbox_id, hitchance, hitchance_2, maxReach, partIndex, partName,
+                resolvedYaw, slot, target, target_2, u4607, u4610, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12,
+                v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32,
+                v33, v34, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48
+
+--- SOURCE BYTES 419635-422018 ---
+      v6 = 0
+                                    v7 = u1322 % 65536
+                                    dispatch = if v55.Type == "Melee" then 531 else 322
+                                end
+                            elseif not (dispatch < 324) then
+                                dispatch = if dispatch < 325 then
+                                    if not u17.DoubleTapIsCharging then 327 else 325
+                                else
+                                    if not u17.GetEffectiveVelocity then 327 else 326
+                            elseif dispatch < 323 then
+                                dispatch = if EquippedItem.Id == "Zeus" then 531 else 323
+                            else
+                                v8 = u1296
+                                v9 = u1297
+                                v10 = u1298
+                                v11 = u1301
+                                dispatch = if not u17 then 327 else 324
+                            end
+                        elseif dispatch < 339 then
+                            if dispatch < 332 then
+                                if dispatch < 329 then
+                                    if dispatch < 327 then
+                                        v13, v14, v15, v16 = u17.GetEffectiveVelocity()
+                                        v8 = v13
+                                        v9 = v14
+                                        v10 = v15
+                                        v11 = v16
+                                        dispatch = 327
+                                    elseif dispatch < 328 then
+                                        v13 = math.sqrt(v8 * v8 + v10 * v10)
+                                        dispatch = if not v55 then 331 else 328
+                                    else
+                                        dispatch = if not v55.Speed then 331 else 329
+                                    end
+                                elseif dispatch < 330 then
+                                    v14 = v55.Speed[v5]
+                                    dispatch = if v14 then 332 else 330
+                                elseif dispatch < 331 then
+                                    v14 = v55.Speed[1]
+                                    dispatch = if v14 then 332 else 331
+                                else
+                                    v14 = 15.96
+
+--- SOURCE BYTES 473147-476071 ---
+ 543 then
+                            v9 = false
+                            dispatch = 544
+                        elseif dispatch < 544 then
+                            v9 = true
+                            dispatch = 544
+                        else
+                            dispatch = if target_2 == nil then 547 else 545
+                        end
+                    elseif dispatch < 548 then
+                        if dispatch < 546 then
+                            dispatch = if not da.RemoteRenderTick then 547 else 546
+                        else
+                            v13 = if dispatch < 547 then da.RemoteRenderTick[target_2] else nil
+                            dispatch = 548
+                        end
+                    elseif dispatch < 550 then
+                        dispatch = if dispatch < 549 then
+                            if not v13 then 551 else 549
+                        else
+                            if not (v13 > 0) then 551 else 550
+                    elseif dispatch < 551 then
+                        v10 = v13
+                        v11 = math.clamp(math.round((da.RemoteRenderAlpha[target_2] or 0) * 255), 0, 255)
+                        dispatch = 554
+                    else
+                        v15 = os.clock() + (da.ServerSimTimeOffset or 0)
+                        AdaptiveInterpDelay = da.AdaptiveInterpDelay
+                        dispatch = if AdaptiveInterpDelay then 553 else 552
+                    end
+                elseif dispatch < 559 then
+                    if dispatch < 555 then
+                        if dispatch < 553 then
+                            AdaptiveInterpDelay = 0.0234375
+                            dispatch = 553
+                        elseif dispatch < 554 then
+                            v15 = (v15 - AdaptiveInterpDelay) * 64
+                            v14 = math.floor(v15)
+                            v10 = v14 % 65536
+                            v11 = math.clamp(math.round((v15 - v14) * 255), 0, 255)
+                            dispatch = 554
+                        else
+                            SendWeaponAction(1, EquippedItem.Id, v7, v60, v44, v4, v6, target_2, hitbox_id, u1286, u1287, u1288, v9, v10, v11)
+
+                            dispatch = if not da.RecentShots then 559 else 555
+                        end
+                    elseif dispatch < 557 then
+                        if dispatch < 556 then
+                            RecentShots = da.RecentShots
+                            v15 = u1322 % 512
+                            v16 = {}
+                            dispatch = if not rageShotData then 557 else 556
+                        else
+                            hitchance_2 = rageShotData.hitchance
+                            dispatch = if hitchance_2 then 558 else 557
+                        end
+                    elseif dispatch < 558 then
+                        hitchance_2 = 
+
+--- SOURCE BYTES 498340-499949 ---
+      dispatch = 121
+                    end
+                elseif dispatch < 117 then
+                    dispatch = if dispatch < 116 then
+                        if not WeaponDropSwap then 122 else 116
+                    else
+                        if u28 ~= WeaponDropSwap then 118 else 117
+                elseif dispatch < 118 then
+                    dispatch = if u29 then 119 else 118
+                else
+                    u28 = WeaponDropSwap
+                    u29 = WeaponDropSwap.FireServer
+                    dispatch = 119
+                end
+            end
+        end)
+
+        u60.InputEnded:Connect(function(a1, a2)
+            -- Line: 4
+            -- upvalues: u2958 (upval), LocalPlayer (upval), u1934 (upval), u1322 (upval), u1310 (upval), u1311 (upval)
+            -- upvalues: u68 (upval)
+            if a1.UserInputType == u2958.PrimaryAttack then
+                if LocalPlayer:GetAttribute("IsPlanting") == true then
+                    u1934.SendWeaponAction(6, "C4", u1322, u1310, u1311)
+
+                    if u68 then
+                        u68:StopAnim("C4Plant")
+                        u68:PlayAnim("C4Hold", true)
+                    end
+                end
+            elseif a1.KeyCode == Enum.KeyCode.E
+                and LocalPlayer:GetAttribute("IsPlanting") == true then
+                u1934.SendWeaponAction(6, "C4", u1322, u1310, u1311)
+
+                if u68 then
+                    u68:StopAnim("C4Plant")
+                    u68:PlayAnim("C4Hold", true)
+                end
+            end
+
+            if a1.KeyCode == Enum.KeyCode.E then
+       
+
+--- SOURCE BYTES 508753-510361 ---
+          u1274 = 0
+
+            if u68 then
+                u68:StopLayer(4)
+            end
+
+            PlaySpatial("scope", u3134 or Vector3.new(u1286, u1287, u1288), 0.9)
+
+            if a2 and a2.Inaccuracy then
+                local v1 = u1302 and a2.Inaccuracy.Duck[2] or a2.Inaccuracy.Stand[2]
+
+                if v1 < u1428 then
+                    u1428 = v1
+                end
+            end
+
+            u1934.SendWeaponAction(4, a1, u1322, u1310, u1311, 1)
+        end
+
+        u1703.Heartbeat:Connect(function()
+            -- Line: 4
+            -- upvalues: LocalPlayer (upval), u64 (upval), u3132 (upval), da (upval), u17 (upval), u67 (upval)
+            -- upvalues: u3070 (upval), u1271 (upval), u1430 (upval), u1302 (upval), u1287 (upval), u1286 (upval)
+            -- upvalues: u1288 (upval), u3189 (upval), u3134 (upval), at (upval), ho (val), u3176 (upval), u3179 (upval)
+            -- upvalues: u3184 (upval), u2061 (upval), u65 (val), u70 (val), u75 (val), u80 (val), u85 (val), u88 (val)
+            -- upvalues: u2010 (upval), u2486 (upval), u1310 (upval), u1311 (upval), u2586 (upval), u1301 (upval)
+            -- upvalues: u1305 (upval), u2958 (upval), u1303 (upval), CurrentCamera (upval), u2538 (upval)
+            -- upvalues: u1313 (upval), u1314 (upval), u1315 (upval), u1316 (upval), u1317 (upval), u1318 (upval)
+            -- upvalues: YI (val), u152 (ref), u1958 (upval), u1267 (upval), eh (upval), u1272 (upval), u1296 (upval)
+            -- upvalues: u1297 (upval), u1298 (upval), u1428 (upval), GetEffectiveMinDmgValue (val), u90 (ref), YM (val)
+            -- up
+
+--- SOURCE BYTES 555644-557398 ---
+                           v61 = u1298
+                                    v3 = u1301
+                                    dispatch = if not u17 then 161 else 158
+                                end
+                            elseif dispatch < 160 then
+                                dispatch = if dispatch < 159 then
+                                    if not u17.DoubleTapIsCharging then 161 else 159
+                                else
+                                    if not u17.GetEffectiveVelocity then 161 else 160
+                            elseif dispatch < 161 then
+                                v4, v5, v6, v7 = u17.GetEffectiveVelocity()
+                                v59 = v4
+                                v60 = v5
+                                v61 = v6
+                                v3 = v7
+                                dispatch = 161
+                            else
+                                if not (dispatch < 162) then
+                                    u17.RagebotWantsAutoStop = false
+                                    return
+                                end
+
+                                v4 = math.sqrt(v59 * v59 + v61 * v61)
+                                v61 = u2958.IsActionDown("Walk")
+                                v59 = os.clock()
+                                dispatch = if not (v59 < u1271) then 163 else 162
+                            end
+                        elseif dispatch < 167 then
+                            if dispatch < 165 then
+                                if dispatch < 164 then
+                                    v6 = v24.FireRate or 0.25
+                                    dispatch = if not u3070.RapidFire then 165 else 164
+                                else
+  
+
+--- SOURCE BYTES 607750-609357 ---
+d
+    end)()
+
+    ;(function()
+        -- Line: 4
+        -- upvalues: u2316 (val), u17 (ref), u1305 (ref), u1286 (ref), u1288 (ref), u2958 (val), u1451 (val)
+        -- upvalues: u2272 (val), FIXED_DT (val), u67 (ref), u1958 (val), u1430 (ref), u1271 (ref), u1269 (ref)
+        -- upvalues: u1268 (ref), u1275 (ref), u3070 (val), u1267 (ref), u1428 (ref), u1302 (ref), u1303 (ref)
+        -- upvalues: u1287 (ref), u1311 (ref), u1310 (ref)
+        local u0 = false
+
+        function u17.GetEffectiveVelocity() -- Line: 4; upvalues: u2316 (upval)
+            local v1 = u2316.GetVel()
+            return v1.X, v1.Y, v1.Z, u2316.IsOnGround()
+        end
+
+        function u17.CancelDoubleTapCharge(a1) -- Line: 4; upvalues: u0 (ref), u17 (upval), u2316 (upval)
+            u0 = false
+            u17.DoubleTapIsCharging = false
+            u17.DoubleTapChargedTicks = 0
+
+            u2316.ResetDTState()
+        end
+
+        function u1451.s(a1)
+            -- Line: 4
+            -- upvalues: u17 (upval), u1305 (upval), u1286 (upval), u1288 (upval), u2958 (upval)
+            if a1 then
+                return false
+            end
+
+            if u17.DoubleTap and u17.DoubleTapActive then
+                if u17.PeekAssist
+                    and u17.PeekAssistActive
+                    and u17.PeekAssistOrigin
+                    and not u1305 then
+                    local PeekAssistOrigin = u17.PeekAssistOrigin
+                    local v1 = PeekAssistOrigin.X - u1286
+                    local v2 = PeekAssistOrigin.Z - u1288
+
+                    if 0.5625 < v1 * v1 + v2 * v2 then
+               
+
+--- SOURCE BYTES 621133-622745 ---
+                              v6 = Z - Position.Z
+
+                                    if v5 * v5 + v6 * v6 <= 6.25
+                                        and (math.abs(Y - Position.Y)) <= 4.5 then
+                                        return true
+                                    end
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+
+            return false
+        end
+
+        u1703.RenderStepped:Connect(function(a1)
+            -- Line: 4
+            -- upvalues: u63 (upval), u2316 (upval), LocalPlayer (upval), u64 (upval), u3132 (upval), da (upval)
+            -- upvalues: u12 (ref), u1296 (upval), u1297 (upval), u1298 (upval), u1323 (upval), u1273 (upval)
+            -- upvalues: u1272 (upval), u1274 (upval), u1267 (upval), u17 (upval), u1451 (upval), u1675 (upval)
+            -- upvalues: u1793 (upval), u2958 (upval), u2980 (upval), u11 (ref), u1301 (upval), u1305 (upval), u13 (ref)
+            -- upvalues: u1310 (upval), u1311 (upval), u3068 (upval), u1306 (upval), u1308 (upval), u1286 (upval)
+            -- upvalues: u1288 (upval), u67 (upval), u1958 (upval), u1271 (upval), u3070 (upval), u1430 (upval)
+            -- upvalues: u3002 (upval), u3024 (upval), u3046 (upval), u1645 (upval), hg (val), u2157 (upval)
+            -- upvalues: u2729 (upval), CL_INPUT (val), u1289 (upval), u1290 (upval), u1291 (upval), u1287 (upval)
+            -- upvalues: u1303 (upval), u1292 (upval), u1304 (upval), u1302 (upval), u1307 (upval), u1309 (upval)
+            -- upvalues: u1322 (upv
+
+--- SOURCE BYTES 680337-682347 ---
+7 (val), u3205 (upval), u2204 (upval), u1452 (upval)
+                -- upvalues: dh (upval), u2061 (upval), u32 (val), u33 (val), u3184 (upval), u34 (val), u35 (val)
+                -- upvalues: u36 (val), u37 (val), u38 (val), u39 (val), u3195 (upval), u1647 (upval), DUCK_BOX (upval)
+                -- upvalues: STAND_BOX (upval), u3187 (upval), u42 (val), u45 (val), at (upval), u3198 (upval)
+                -- upvalues: u75 (val), u3207 (upval), u3182 (upval), u46 (ref)
+                local AdaptiveInterpDelay, AltFunction, ArmsTransparency, BaseC0, Collide, Collide_2, CurrentCamera_2,
+                    CurrentYawDelta_3, DeathStats, DeathStats_2, DeathStats_3, EquippedItem, FakePitch,
+                    HumanoidRootPart, KillerName, KillerName_2, KillerSlotId, KillerSlotId_2, LaggedFakeFeetYaw,
+                    LaggedFakeTwist, Parent, Parent_2, Position, PrimaryPart, ServerSimTimeOffset, UpdateSlot,
+                    VisualSkin, Walk, WeaponTransparency, X, X_3, X_4, Y, Y_2, Z, Z_4, Z_5, _crouch, _isSpectating,
+                    _isSpectating_2, a, a_2, a_3, b, b_2, c, c_2, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12,
+                    v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31,
+                    v32, v33, v34, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51
+                local dispatch = 0
+
+                while true do
+                    if dispatch < 192 then
+                        if dispatch < 96 then
+                            if dispatch < 48 then
+                                if dispatch < 24 then
+                                    if dispatch < 12 then
+                                        if dispatch < 6 then
+                                            if dispatch < 3 then
+                                                if dispatch < 1 then
+                                                    CurrentCamera_2 = workspace.CurrentCamera
+             
+
+--- SOURCE BYTES 760801-762413 ---
+                            - 3.141592653589793
+                                        dispatch = 319
+                                    else
+                                        v10 = u2058.GetDisplayTwist(v12)
+                                        u68.ExtendedAngle = u2058.GetExtendedAngles()
+                                        u68.RollAngle = u2058.GetRollAngle()
+
+                                        u68:SetAimAngles(v7, v10, true)
+                                        u68:SetMoveDirection(u1296, u1298, v4)
+                                        u68:UpdateMovementState(u1297, v48, u1301, _crouch, v11)
+
+                                        v14, v15, v16, v17 = u2058.GetTurnStepState()
+                                        u68:SetTurnStepState(v14, v15, v16, v17)
+                                        u2058.StepAnimationFreeze(u68, v1, v9)
+
+                                        dispatch = 320
+                                    end
+                                elseif dispatch < 323 then
+                                    dispatch = if dispatch < 321 then
+                                        if not u2058 then 327 else 321
+                                    else
+                                        if dispatch < 322 then
+                                            if not u2058.Overrides then 327 else 322
+                                        else
+                                            if u2058.Overrides.ShowFake == nil then 327 else 323
+                                elseif dispatch < 324 then
+                                    dispatch = if u
+
+--- SOURCE BYTES 781082-783443 ---
+                if dispatchExit8 then
+                                        break
+                                    end
+                                end
+
+                                dispatch = 411
+                            end
+                        elseif dispatch < 414 then
+                            if dispatch < 412 then
+                                dispatch = if not da then 413 else 412
+                            elseif dispatch < 413 then
+                                ServerSimTimeOffset = da.ServerSimTimeOffset
+                                dispatch = if ServerSimTimeOffset then 414 else 413
+                            else
+                                ServerSimTimeOffset = 0
+                                dispatch = 414
+                            end
+                        elseif dispatch < 415 then
+                            v46 = os.clock() + ServerSimTimeOffset
+                            dispatch = if not da then 416 else 415
+                        elseif dispatch < 416 then
+                            AdaptiveInterpDelay = da.AdaptiveInterpDelay
+                            dispatch = if AdaptiveInterpDelay then 417 else 416
+                        else
+                            AdaptiveInterpDelay = FIXED_DT * 0.65
+                            dispatch = 417
+                        end
+                    elseif dispatch < 681 then
+                        if dispatch < 420 then
+                            dispatch = if dispatch < 418 then
+                                if not da then 419 else 418
+                            else
+                                if dispatch < 419 then if da.PredictiveLead then 420 else 419 else 420
+                        elseif dispatch < 679 then
+                            v24 = v46 - AdaptiveInterpDelay
+                            v50 = math.exp(-18 * v1)
+                            v46 = 0
+                            v9 = u3176
+                            v10 = nil
+                            v11 = nil
+                            local dispatchExit9 = nil
+
+                            for i9, i10 in v9, v10, v11 do
+                                local dispatch8 = 421
+
+                                while true do
+                                    if dispatch8 < 549 then
+                                        if dispatch8 < 485 then
+    
+
+--- SOURCE BYTES 798784-800486 ---
+      v19, _, v21, _, _, _, _, _, _, _, _, v31, v32 = dh.Sample(v16, v17, v1, nil)
+                                                        dispatch8 = if not v19 then 586 else 472
+                                                    else
+                                                        X_3 = v19.X
+                                                        Y_2 = v19.Y
+                                                        Z_4 = v19.Z
+                                                        da.RemoteRenderTick[v2] = v31
+                                                        da.RemoteRenderAlpha[v2] = v32
+                                                        dispatch8 = if not v15 then 565 else 473
+                                                    end
+                                                elseif dispatch8 < 475 then
+                                                    if dispatch8 < 474 then
+                                                        dispatch8 = if not v2 then 475 else 474
+                                                    else
+                                                        v30 = da.Crouching[v2]
+                                                        dispatch8 = if v30 then 476 else 475
+                                                    end
+                                                elseif dispatch8 < 476 then
+                                                    v30 = false
+                                                    dispatch8 = 476
+                                                else
+                                                    v37 = X_3
+                                                    v38 = Y_2
+                  
+
+--- SOURCE BYTES 825818-827430 ---
+                                       v15:SetFrozen(true)
+
+                                                            dispatch8 = 564
+                                                        else
+                                                            u3187[i9] = 0
+                                                            i9.Size = v45
+
+                                                            v15:SetAimAngles(v27, v28)
+                                                            v15:SetMoveDirection(v40, v39, ((v21 - v15.CurrentYawDelta + 3.141592653589793) % 6.283185307179586 + 6.283185307179586) % 6.283185307179586 - 3.141592653589793)
+
+                                                            v47 = v37
+                                                            dispatch8 = if v47 then 562 else 559
+                                                        end
+                                                    elseif dispatch8 < 560 then
+                                                        dispatch8 = if 0.0001
+                                                            < v41 * v41 + v26 * v26 then
+                                                            561
+                                                        else
+                                                            560
+                                                    else
+                                                        v47 = false
+                                                        dispatch8 = 562
+                                                    end
+                                         
+
+--- SOURCE BYTES 827987-829599 ---
+44, FIXED_DT, 0.35)))
+
+                                                        dispatch8 = 564
+                                                    end
+                                                elseif dispatch8 < 564 then
+                                                    u3187[i9] = nil
+                                                    i9.Size = v45
+
+                                                    v15:SetAimAngles(v27, v28)
+                                                    v15:SetMoveDirection(v40, v39, ((v21 - v15.CurrentYawDelta + 3.141592653589793) % 6.283185307179586 + 6.283185307179586) % 6.283185307179586 - 3.141592653589793)
+                                                    v15:UpdateFromAnimCode(v29, v30, v37)
+                                                    v15:SetFrozen(false)
+                                                    v15:Update(v1)
+
+                                                    dispatch8 = 564
+                                                else
+                                                    v42 = CFrame.Angles(0, ((v21 - v15.CurrentYawDelta + 3.141592653589793) % 6.283185307179586 + 6.283185307179586) % 6.283185307179586 - 3.141592653589793, 0)
+                                                    v45 = Y_2 + v43 * 3
+                                                    i10.CFrame = CFrame.new(X_3, v45, Z_4) * v42
+                                                    v46 = v46 + 1
+                                                    u42[v46] = i9
+                                                    u45[v46] = CFrame.new(X_3, Y_2 + i9.Size.Y *
+
+--- SOURCE BYTES 863720-865720 ---
+2682 (upval)
+                if u2682 then
+                    return (u2682())
                 end
 
-                return 0
+                return false
             end,
             GetBaseFOV = function() -- Line: 4; upvalues: u2658 (upval)
                 if u2658 then
                     return (u2658())
                 end
 
-                return 90
+                return 70
             end,
-            OnJump = function() -- Line: 4; upvalues: u1323 (upval)
-                u1323 = true
+            GetAccuracyPenalty = function() -- Line: 4; upvalues: u1428 (upval)
+                return u1428
             end,
-            ToggleScoreboard = function() -- Line: 4; upvalues: da (upval)
-                if ToggleScoreboard then
-                    ToggleScoreboard()
-                    return
+            GetEffectiveVelocity = function() -- Line: 4; upvalues: u1296 (upval), u1297 (upval), u1298 (upval), u1301 (upval), u17 (upval)
+                local v1 = u1296
+                local v2 = u1297
+                local v3 = u1298
+                local v4 = u1301
+
+                if u17 and u17.DoubleTapIsCharging and u17.GetEffectiveVelocity then
+                    local v5, v6, v7, v8 = u17.GetEffectiveVelocity()
+                    v1 = v5
+                    v2 = v6
+                    v3 = v7
+                    v4 = v8
                 end
 
-                if da.ToggleScoreboard then
-                    da.ToggleScoreboard()
-                end
+                return v1, v2, v3, v4
             end,
-            ToggleTeamSelect = function() -- Line: 4; upvalues: da (upval)
-                if da.ToggleTeamSelect then
-                    da.ToggleTeamSelect()
-                end
+            IsCrouching = function() -- Line: 4; upvalues: u1302 (upval)
+                return u1302
             end,
-            ToggleChat = function() -- Line: 4; upvalues: da (upval)
-                if ToggleChat then
-                    ToggleChat()
-                    return
+            IsDead = function() -- Line: 4; upvalues: LocalPlayer (upval), u64 (upval), u3132 (upval), da (upval)
+                local Attribute = LocalPlayer:GetAttribute("Team")
+                local v1 = true
+
+                if LocalPlayer:GetAttribute("IsDead") ~= true then
+                    v1 = (LocalPlayer:GetAttribute("Health") or 0) <= 0
                 end
 
-                if da.OpenChat then
-                    da.OpenChat("ALL")
-                end
-            end,
-            ToggleBuymenu = function() -- Line: 4; upvalues: da (upval)
-                if ToggleBuymenu then
-                    ToggleBuymenu()
-                    return
-                end
+                local v2 = Attribute == "Spectator"
+                local v3 = u64
 
-                if da.ToggleBuymenu then
-                    da.ToggleBuymenu()
-                end
-            end,
-            OnDefuseStart = function()
-                -- Line: 4
-                -- upvalues: LocalPlayer (upval), u1934 (upval), u1322 (upval), u1310 (upval), u1311 (upval)
-                if LocalPlayer:GetAttribute("CanDefuse") == true
-                    and LocalPlayer:GetAttribute("IsDefusing") ~= true then
-                    u1934.SendWeaponAction(8, "Defuse", u1322, u1310, u1311)
-                end
-            end,
-            OnDefuseStop = function()
-                -- Line: 4
-                -- upvalues: LocalPlayer (upval), u1934 (upval), u1322 (upval), u1310 (upval), u1311 (upval)
-                if LocalPlayer:GetAttribute("IsDefusing") == true then
-                    u1934.SendWeaponAction(9, "Defuse", u1322, u1310, u1311)
-                end
-            end,
-        })
-    end)()
+                if not v3 then
+                    if u3132 == nil then
+                        v3 = v1 or v2
+                    else
+                        v3 = true
+
+                        if da.IsDead[u3132] ~= true then
+                            v3 = v1 or v2
+                        end
+                    end
+           
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.p.ce.fw | matched terms: 12
+TERM: Ping
+TERM: CFrame
+TERM: HumanoidRootPart
+TERM: AssemblyLinearVelocity
+TERM: Tick
+TERM: Stepped
+TERM: Character
+TERM: Position
+TERM: RootPart
+TERM: Heartbeat
+TERM: Velocity
+TERM: RenderStepped
+
+--- SOURCE BYTES 3202-5333 ---
+ipt.Parent.Parent
+            or u37:FindFirstChild("SharedEngine") and u37.SharedEngine:FindFirstChild("p")
+        local cy = Parent and Parent:FindFirstChild("cy")
+
+        if cy and cy:IsA("ModuleScript") then
+            local success, err = pcall(require, cy)
+
+            if success then
+                u305 = err
+            end
+        end
+    end
+
+    return u305
 end
+
+local u338 = 0.016666666666666666
+
+if not pcall(function() -- Line: 4; upvalues: u31 (val), L (val), u338 (ref)
+    u31.RenderStepped:Connect(function(a1) -- Line: 4; upvalues: L (upval), u338 (upval)
+        local v1 = L()
+
+        if v1 then
+            if v1.HasActiveScripts then
+                if v1.HasActiveScripts() then
+                    if a1 then
+                        if a1 > 0 then
+                            u338 = a1
+                        end
+                    end
+                end
+            end
+        end
+    end)
+end) then
+    pcall(function() -- Line: 4; upvalues: u31 (val), L (val), u338 (ref)
+        u31.Heartbeat:Connect(function(a1) -- Line: 4; upvalues: L (upval), u338 (upval)
+            local v1 = L()
+
+            if v1 and v1.HasActiveScripts and v1.HasActiveScripts() then
+                if a1 and a1 > 0 then
+                    u338 = a1
+                end
+            end
+        end)
+    end)
+end
+
+function v3.SetEngine(a1) -- Line: 4; upvalues: u305 (ref)
+    u305 = a1
+end
+
+local u416 = {}
+local u417 = {}
+
+;(function() -- Line: 4; upvalues: u416 (val)
+    local v1, v2
+    u416.mb1 = Enum.UserInputType.MouseButton1
+    u416.mouse1 = Enum.UserInputType.MouseButton1
+    u416.m1 = Enum.UserInputType.MouseButton1
+    u416.leftclick = Enum.UserInputType.MouseButton1
+    u416.left = Enum.UserInputType.MouseButton1
+    u416.mb2 = Enum.UserInputType.MouseButton2
+    u416.mouse2 = Enum.UserInputType.MouseButton2
+    u416.m2 = Enum.UserInputType.MouseButton2
+    u416.rightclick = Enum.UserInputType.MouseButton2
+    u416.right = Enum.UserInputType.MouseButton2
+    u416.mb3 = Enum.UserInputType.MouseButton3
+    u416.mouse3 = Enum.UserInputType.MouseButton3
+    u416.m3 = Enum.UserInputType.MouseB
+
+--- SOURCE BYTES 7248-8973 ---
+utine))
+local v17 = table.freeze({clock = os.clock, time = os.time, difftime = os.difftime})
+local v18 = table.freeze({UI = 0, System = 1, Plex = 2, Monospace = 3})
+
+local function GW(a1) -- Line: 4; upvalues: u29 (val), u119 (val)
+    local Attribute_2, MySlotId, v1, v2
+
+    if a1 == nil then
+        return u29.LocalPlayer
+    end
+
+    if typeof(a1) == "Instance" then
+        if a1:IsA("Player") then
+            return a1
+        end
+
+        if a1:IsA("Model") then
+            local PlayerFromCharacter = u29:GetPlayerFromCharacter(a1)
+
+            if PlayerFromCharacter then
+                return PlayerFromCharacter
+            end
+
+            return u29:FindFirstChild(a1.Name)
+        end
+    end
+
+    if type(a1) == "string" then
+        v1 = u29:FindFirstChild(a1)
+
+        if v1 then
+            return v1
+        end
+
+        local v3 = string.lower(a1)
+        local Players = u29:GetPlayers()
+        local v4 = #Players
+
+        for i = 1, v4 do
+            v1 = Players[i]
+
+            if string.lower(v1.Name) ~= v3 and string.lower(v1.DisplayName) ~= v3 then
+                continue
+            end
+
+            return v1
+        end
+    end
+
+    if type(a1) ~= "number" then
+        return nil
+    end
+
+    v1 = math.floor(a1)
+
+    if not u119 or not u119.MySlotId then
+        local LocalPlayer = u29.LocalPlayer
+
+        if not LocalPlayer then
+            MySlotId = nil
+        else
+            local Attribute = LocalPlayer:GetAttribute("SlotId")
+            MySlotId = if Attribute == nil then nil else tonumber(Attribute)
+        end
+    else
+        MySlotId = u119.MySlotId
+    end
+
+    if v1 == (MySlotId or 0) then
+        return u29.LocalPlayer
+    end
+
+    local Players_2 = u29:GetPlaye
+
+--- SOURCE BYTES 9140-13240 ---
+mber(Attribute_2) == v1 then
+            return v2
+        end
+    end
+
+    return nil
+end
+
+local function Gm(a1) -- Line: 4; upvalues: u28 (val)
+    local v1
+
+    if not a1 then
+        return nil
+    end
+
+    if typeof(a1) == "Instance" and a1:IsA("Model") then
+        return a1
+    end
+
+    local Name = if typeof(a1) ~= "Instance" then
+        if type(a1) ~= "string" then nil else a1
+    else
+        if not a1:IsA("Player") then if type(a1) ~= "string" then nil else a1 else a1.Name
+    local Characters = u28:FindFirstChild("Characters")
+
+    if Name then
+        local v2
+
+        if Characters then
+            v2 = Characters:FindFirstChild(Name)
+
+            if v2 and v2:IsA("Model") then
+                return v2
+            end
+        end
+
+        v2 = u28:FindFirstChild(Name)
+
+        if v2 and v2:IsA("Model") then
+            return v2
+        end
+    end
+
+    if type(a1) ~= "number" then
+        v1 = a1
+    else
+        local v3 = math.floor(a1)
+
+        if not Characters then
+            v1 = a1
+        else
+            local Attribute, v4
+            local Children = Characters:GetChildren()
+            local v5 = #Children
+
+            for i = 1, v5 do
+                v4 = Children[i]
+
+                if v4:IsA("Model") then
+                    Attribute = v4:GetAttribute("SlotId")
+
+                    if Attribute ~= nil and tonumber(Attribute) == v3 then
+                        return v4
+                    end
+                end
+            end
+        end
+    end
+
+    if typeof(v1) == "Instance"
+        and v1:IsA("Player")
+        and v1.Character
+        and v1.Character:IsA("Model") then
+        return v1.Character
+    end
+
+    return nil
+end
+
+local function Gs(a1) -- Line: 4; upvalues: RageEngine (val), GW (val), Gm (val)
+    local v1
+
+    if type(a1) == "number" and a1 >= 0 and a1 <= 255 then
+        return a1
+    end
+
+    if RageEngine and RageEngine.ResolveSlotId then
+        v1 = RageEngine.ResolveSlotId(a1)
+
+        if v1 ~= nil then
+            return v1
+        end
+    end
+
+    v1 = GW(a1)
+
+    if v1 then
+        local Attribute = v1:GetAttribute("SlotId")
+
+        if type(Attribute) == "number" then
+            return Attribute
+        end
+    end
+
+    local v2 = Gm(v1 or a1)
+
+    if v2 then
+        v1 = v2:GetAttribute("SlotId")
+
+        if type(v1) == "number" then
+            return v1
+        end
+
+        v1 = v2:FindFirstChild("Collide")
+
+        if v1 then
+            local Attribute_2 = v1:GetAttribute("SlotId")
+
+            if type(Attribute_2) == "number" then
+                return Attribute_2
+            end
+        end
+    end
+
+    if typeof(a1) == "Instance" and a1:IsA("BasePart") then
+        local Attribute_3 = a1:GetAttribute("SlotId")
+
+        if type(Attribute_3) == "number" then
+            return Attribute_3
+        end
+    end
+
+    return nil
+end
+
+local function Gt(a1) -- Line: 4
+    if not a1 then
+        return nil
+    end
+
+    return a1.PrimaryPart
+        or a1:FindFirstChild("HumanoidRootPart")
+            or a1:FindFirstChild("Torso")
+                or a1:FindFirstChild("UpperTorso")
+                    or a1:FindFirstChild("Collide") or a1:FindFirstChild("Head")
+end
+
+local function Gl(a1, a2) -- Line: 4; upvalues: u119 (val), u29 (val)
+    local MySlotId
+
+    if not u119 or not u119.MySlotId then
+        local LocalPlayer = u29.LocalPlayer
+
+        if not LocalPlayer then
+            MySlotId = nil
+        else
+            local Attribute = LocalPlayer:GetAttribute("SlotId")
+            MySlotId = if Attribute == nil then nil else tonumber(Attribute)
+        end
+    else
+        MySlotId = u119.MySlotId
+    end
+
+    local v1 = MySlotId or 0
+
+    if a1 ~= nil and a1 ~= v1 then
+        if type(a1) == "number" then
+            return a1 == v1
+        end
+
+        local LocalPlayer_2 = u29.LocalPlayer
+
+        if LocalPlayer_2 == nil then
+            return false
+        end
+
+        if a1 ~= LocalPlayer_2 and a2 ~= LocalPlayer_2 then
+            if typeof(a1) == "Instance"
+                and LocalPlayer_2.Character
+                and a1 == LocalPlayer_2.Character then
+
+
+--- SOURCE BYTES 13643-17448 ---
+if not v5 then
+            return "Unknown"
+        end
+
+        local Attribute = v4 and v4:GetAttribute("SlotId") or v5:GetAttribute("SlotId")
+
+        if Attribute ~= nil and u119 and u119.State then
+            v4 = tonumber(Attribute)
+
+            if v4 and v4 >= 0 and v4 <= 255 then
+                v2 = u119.State[v4]
+
+                if v2 and v2 ~= "" then
+                    return v2
+                end
+            end
+        end
+
+        v2 = Gt(v5)
+        v3 = Gs(a1)
+        local AssemblyLinearVelocity = if v3 == nil then
+            nil
+        else
+            if not u119 then nil else if not u119.RemoteVel then nil else u119.RemoteVel[v3]
+
+        if not AssemblyLinearVelocity and v2 and v2:IsA("BasePart") then
+            AssemblyLinearVelocity = v2.AssemblyLinearVelocity
+        end
+
+        if AssemblyLinearVelocity then
+            local v6 = 1.44
+                < AssemblyLinearVelocity.X * AssemblyLinearVelocity.X
+                    + AssemblyLinearVelocity.Z * AssemblyLinearVelocity.Z
+            local Humanoid = v5:FindFirstChildOfClass("Humanoid")
+            local v7 = false
+
+            if Humanoid ~= nil then
+                v7 = Humanoid.FloorMaterial == Enum.Material.Air
+            end
+
+            local v8 = true
+
+            if v5:GetAttribute("Crouching") ~= true then
+                v8 = Humanoid and Humanoid:GetAttribute("Crouching") == true
+            end
+
+            if v3 ~= nil and u119 and u119.Crouching and u119.Crouching[v3] ~= nil then
+                v8 = u119.Crouching[v3] == true
+            end
+
+            if not v7 and not (2 < (math.abs(AssemblyLinearVelocity.Y))) then
+                if v8 then
+                    if v6 then
+                        return "CrouchWalk"
+                    end
+
+                    return "Duck"
+                end
+
+                if v6 then
+                    return "Run"
+                end
+
+                return "Stand"
+            end
+
+            if 2 < AssemblyLinearVelocity.Y then
+                return "Jumping"
+            end
+
+            return "Falling"
+        end
+
+        if v3 ~= nil and u119 and u119.Crouching and u119.Crouching[v3] == true then
+            return "Duck"
+        end
+
+        return "Stand"
+    end
+
+    if not u119 or not u119.LocalVel then
+        local LocalPlayer = u29.LocalPlayer
+        local Character = LocalPlayer and LocalPlayer.Character
+        v1 = Character
+            and (Character:FindFirstChild("HumanoidRootPart") or Character:FindFirstChild("Torso"))
+        LocalVel = if not v1 then
+            Vector3.new(0, 0, 0)
+        else
+            if not v1:IsA("BasePart") then Vector3.new(0, 0, 0) else v1.AssemblyLinearVelocity
+    else
+        LocalVel = u119.LocalVel
+    end
+
+    v1 = LocalVel.X * LocalVel.X + LocalVel.Z * LocalVel.Z
+    v2 = v1 > 1.44
+    local LocalPlayer_2 = u29.LocalPlayer
+    local Character_2 = LocalPlayer_2 and LocalPlayer_2.Character
+    v3 = Character_2 and Character_2:FindFirstChildOfClass("Humanoid")
+
+    if not u119 or u119.LocalOnGround == nil then
+        LocalOnGround = true
+
+        if v3 ~= nil then
+            LocalOnGround = v3.FloorMaterial ~= Enum.Material.Air
+        end
+    else
+        LocalOnGround = u119.LocalOnGround
+    end
+
+    if not u119 then
+        if not Character_2 then
+            LocalCrouching = v3 and v3:GetAttribute("Crouching") == true
+        else
+            LocalCrouching = true
+
+            if Character_2:GetAttribute("Crouching") ~= true then
+                LocalCrouching = v3 and v3:GetAttribute("Crouching") == true
+            end
+        end
+    elseif u119.LocalCrouching ~= nil then
+        LocalCrouching = u119.LocalCrouching
+    elseif not Character_2 then
+        LocalCrouching = v3 and v3:GetAttribute("Crouching") == true
+    else
+  
+
+--- SOURCE BYTES 17636-19239 ---
+  if LocalOnGround and not (2 < (math.abs(LocalVel.Y))) then
+        if LocalCrouching then
+            if v2 then
+                return "CrouchWalk"
+            end
+
+            return "Duck"
+        end
+
+        if not v2 then
+            return "Stand"
+        end
+
+        if v1 < 200 then
+            return "Walk"
+        end
+
+        if u119 and u119.LocalState == "Walk" then
+            return "Walk"
+        end
+
+        return "Run"
+    end
+
+    if 2 < LocalVel.Y then
+        return "Jumping"
+    end
+
+    return "Falling"
+end
+
+local function GZ(a1) -- Line: 4; upvalues: GW (val), Gm (val), u119 (val), Gs (val)
+    local v1 = GW(a1)
+
+    if v1 then
+        if v1.Team and v1.Team.Name ~= "" then
+            return v1.Team.Name
+        end
+
+        local Attribute = v1:GetAttribute("Team")
+
+        if Attribute and type(Attribute) == "string" and Attribute ~= "" then
+            return Attribute
+        end
+    end
+
+    v1 = Gm(a1)
+
+    if v1 then
+        local Attribute_2 = v1:GetAttribute("Team")
+
+        if Attribute_2 and type(Attribute_2) == "string" and Attribute_2 ~= "" then
+            return Attribute_2
+        end
+
+        local Attribute_3 = v1:GetAttribute("SlotId")
+
+        if Attribute_3 ~= nil and u119 and u119.Team then
+            local v2 = tonumber(Attribute_3)
+
+            if v2 and v2 >= 0 and v2 <= 255 then
+                local v3 = u119.Team[v2]
+
+                if v3 and v3 ~= "" then
+                    return v3
+                end
+            end
+        end
+    end
+
+    v1 = Gs(a1)
+
+    if v1 ~= nil and u119 and u119.Team then
+        local v4 
+
+--- SOURCE BYTES 25047-27000 ---
+ocalFeetYaw
+    end
+
+    if AntiAimEngine and AntiAimEngine.State and AntiAimEngine.State.RealFeetYaw ~= nil then
+        return AntiAimEngine.State.RealFeetYaw
+    end
+
+    if u119 and u119.LocalYaw ~= nil then
+        local LocalPitch = u119.LocalPitch
+        local v1 = u119.LocalYaw or 0
+        local LocalRoll = u119.LocalRoll
+
+        return v1
+    end
+
+    local CurrentCamera = u28.CurrentCamera
+
+    if not CurrentCamera then
+        return 0
+    end
+
+    local v2, v3, v4 = CurrentCamera.CFrame:ToOrientation()
+
+    return v3
+end
+
+v3.PERSISTENT_SCRIPT_DATABASES = __PENABLOX_DATABASES
+v3.sharedEngine = Parent_7
+v3.ClientState = u119
+v3.AntiAimEngine = AntiAimEngine
+v3.RageEngine = RageEngine
+v3.WeaponRegistry = u181
+v3.SoundEngine = v8
+v3.WeaponMath = v9
+v3.ChamsEngine = v10
+v3.ChamsMaterials = v11
+v3.ClantagEngine = v12
+v3.getEngineTick = u303
+v3.getEngineDelta = v14
+v3.RAD_TO_DEG = 57.29577951308232
+v3.DEG_TO_RAD = 0.017453292519943295
+
+function v3.getLastRenderDelta() -- Line: 4; upvalues: u338 (ref)
+    return u338
+end
+
+v3.getLuaEngine = L
+
+function v3.formatArgs(...) -- Line: 4
+    local v1
+    local v2 = select("#", ...)
+
+    if v2 == 0 then
+        return ""
+    end
+
+    if v2 == 1 then
+        return (tostring(...))
+    end
+
+    local v3 = table.create(v2)
+
+    for i = 1, v2 do
+        v1 = select(i, ...)
+        v3[i] = (tostring(v1))
+    end
+
+    return table.concat(v3, "\t")
+end
+
+function v3.resolveInputTarget(a1) -- Line: 4; upvalues: u417 (val), u416 (val)
+    if typeof(a1) == "EnumItem" then
+        return a1
+    end
+
+    if type(a1) == "number" then
+        if a1 == 1 then
+            return Enum.UserInputType.MouseButton1
+        end
+
+        if a1 == 2 then
+            return Enum.UserInputType.MouseButton2
+        end
+
+        if a1 == 3 then
+            return Enum.UserInputType.MouseButton3
+        end
+
+        return nil
+    end
+
+    if type(a1) ~= "string" then
+        return nil
+    end
+
+    l
+
+--- SOURCE BYTES 27369-30704 ---
+ction v3.NormalizeAngle(a1) -- Line: 4
+    return ((a1 + 3.141592653589793) % 6.283185307179586 + 6.283185307179586) % 6.283185307179586
+        - 3.141592653589793
+end
+
+function v3.toVector2(a1, a2, a3) -- Line: 4
+    if typeof(a1) == "Vector2" then
+        return a1
+    end
+
+    if type(a1) == "table" then
+        return Vector2.new(tonumber(a1[1] or a1.x or a1.X) or a2 or 0, tonumber(a1[2] or a1.y or a1.Y) or a3 or 0)
+    end
+
+    return Vector2.new(a2 or 0, a3 or 0)
+end
+
+function v3.getLocalTick() -- Line: 4; upvalues: u303 (ref), u119 (val)
+    if u303 then
+        local v1 = u303()
+
+        if v1 and v1 > 0 then
+            return v1
+        end
+    end
+
+    if u119 and u119.LocalTick and 0 < u119.LocalTick then
+        return u119.LocalTick
+    end
+
+    return (math.floor((os.clock()) * 64))
+end
+
+function v3.getLocalPos() -- Line: 4; upvalues: u119 (val), u29 (val)
+    if u119 and u119.LocalPos then
+        local LocalPos = u119.LocalPos
+
+        if LocalPos ~= Vector3.new(0, 0, 0) then
+            return LocalPos
+        end
+    end
+
+    local LocalPlayer = u29.LocalPlayer
+    local Character = LocalPlayer and LocalPlayer.Character
+    local v1 = Character
+        and (Character:FindFirstChild("HumanoidRootPart") or Character:FindFirstChild("Torso"))
+
+    if v1 and v1:IsA("BasePart") then
+        return v1.Position
+    end
+
+    return (Vector3.new(0, 0, 0))
+end
+
+function v3.getLocalVel() -- Line: 4; upvalues: u119 (val), u29 (val)
+    if u119 and u119.LocalVel then
+        return u119.LocalVel
+    end
+
+    local LocalPlayer = u29.LocalPlayer
+    local Character = LocalPlayer and LocalPlayer.Character
+    local v1 = Character
+        and (Character:FindFirstChild("HumanoidRootPart") or Character:FindFirstChild("Torso"))
+
+    if v1 and v1:IsA("BasePart") then
+        return v1.AssemblyLinearVelocity
+    end
+
+    return (Vector3.new(0, 0, 0))
+end
+
+function v3.getLocalAngles() -- Line: 4; upvalues: u119 (val), u28 (val)
+    if u119 and u119.LocalYaw ~= nil then
+        return u119.LocalPitch or 0, u119.LocalYaw or 0, u119.LocalRoll or 0
+    end
+
+    local CurrentCamera = u28.CurrentCamera
+
+    if not CurrentCamera then
+        return 0, 0, 0
+    end
+
+    local v1, v2, v3 = CurrentCamera.CFrame:ToOrientation()
+
+    return v1, v2, v3
+end
+
+function v3.getLocalSlotId() -- Line: 4; upvalues: u119 (val), u29 (val)
+    if u119 and u119.MySlotId then
+        return u119.MySlotId
+    end
+
+    local LocalPlayer = u29.LocalPlayer
+
+    if LocalPlayer then
+        local Attribute = LocalPlayer:GetAttribute("SlotId")
+
+        if Attribute ~= nil then
+            return (tonumber(Attribute))
+        end
+    end
+
+    return nil
+end
+
+v3.getLocalScopeLevel = GD
+v3.getLocalWeapon = Gc
+
+function v3.getLocalState() -- Line: 4; upvalues: GC (val)
+    return (GC(nil))
+end
+
+v3.getLocalLBY = Gi
+
+function v3.getLocalFakeLBY() -- Line: 4; upvalues: AntiAimEngine (val), Gi (val)
+    if AntiAimEngine
+        and AntiAimEngine.IsAntiAimActive
+        and AntiAimEngine.IsAntiAimActive()
+        and AntiAimEngine.State
+        and AntiAimEngine.State.FakeFeetYaw ~= nil then
+        return AntiAimEngine.State.FakeFeetYaw
+    end
+
+    return (Gi())
+end
+
+function v3.getLocalTwist() -- Line: 4; upvalues: AntiAimEngine (val)
+    if AntiAimEngine
+        and AntiAimEngine.IsAntiAimActive
+        and AntiAimEn
+
+--- SOURCE BYTES 30831-32973 ---
+tiAimEngine.State.RealTwist
+    end
+
+    return 0
+end
+
+v3.resolvePlayer = GW
+v3.resolveSlot = Gs
+v3.isLocalTarget = Gl
+v3.getPlayerCharacter = Gm
+v3.getCharacterRoot = Gt
+
+function v3.getCharacterHead(a1) -- Line: 4
+    if not a1 then
+        return nil
+    end
+
+    return a1:FindFirstChild("Head")
+end
+
+function v3.getCharacterTorso(a1) -- Line: 4
+    if not a1 then
+        return nil
+    end
+
+    return a1:FindFirstChild("Torso")
+        or a1:FindFirstChild("UpperTorso") or a1:FindFirstChild("HumanoidRootPart")
+end
+
+function v3.getPlayerParts(a1) -- Line: 4; upvalues: Gm (val)
+    local v1 = Gm(a1)
+
+    if not v1 then
+        return nil
+    end
+
+    local VisualSkin = v1:FindFirstChild("VisualSkin")
+    local v2 = VisualSkin and VisualSkin:IsA("Model") and VisualSkin or v1
+    local v3 = v2:FindFirstChild("Head") or v1:FindFirstChild("Head")
+    local v4 = v2:FindFirstChild("Torso")
+        or v2:FindFirstChild("HumanoidRootPart")
+            or v1:FindFirstChild("Torso")
+                or v1:FindFirstChild("HumanoidRootPart") or v2:FindFirstChild("UpperTorso")
+    local v5 = v1:FindFirstChild("Collide")
+    local v6 = v2:FindFirstChild("Left Arm")
+        or v2:FindFirstChild("LeftArm") or v2:FindFirstChild("LeftUpperArm")
+    local v7 = v2:FindFirstChild("Right Arm")
+        or v2:FindFirstChild("RightArm") or v2:FindFirstChild("RightUpperArm")
+    local v8 = v2:FindFirstChild("Left Leg")
+        or v2:FindFirstChild("LeftLeg") or v2:FindFirstChild("LeftUpperLeg")
+    local RightLeg = v2:FindFirstChild("Right Leg")
+        or v2:FindFirstChild("RightLeg") or v2:FindFirstChild("RightUpperLeg")
+
+    return {
+        Model = v1,
+        Head = v3,
+        Torso = v4,
+        Collide = v5,
+        LeftArm = v6,
+        RightArm = v7,
+        LeftLeg = v8,
+        RightLeg = RightLeg,
+        Root = v4 or v5 or v3,
+    }
+end
+
+v3.getPlayerTeam = GZ
+
+function v3.isPlayerEnemy(a1) -- Line: 4; upvalues: u29 (val), GW (val), Gl (val), GZ (val), u119 (val)
+    local LocalPlayer = u29.LocalPlayer
+    local v1 = GW(a1)
+
+    if Gl(a1, v1) then
+        return false
+    end
+
+    local v2 = if not LocalPlayer then "" 
+
+--- SOURCE BYTES 35987-37592 ---
+Id")
+
+    if Attribute ~= nil and u119 and u119.Yaw and u119.Twist then
+        v1 = tonumber(Attribute)
+
+        if v1 and v1 >= 0 and v1 <= 255 then
+            return (((u119.Yaw[v1] or 0) - (u119.Twist[v1] or 0) + 3.141592653589793)
+                % 6.283185307179586
+                + 6.283185307179586)
+                % 6.283185307179586
+                - 3.141592653589793
+        end
+    end
+
+    local v3 = Gt(v2)
+
+    if v3 and v3:IsA("BasePart") then
+        local v4
+        _, v4 = v3.CFrame:ToOrientation()
+
+        return v4
+    end
+
+    return 0
+end
+
+function v3.getPlayerTwist(a1) -- Line: 4; upvalues: u119 (val), Gl (val), AntiAimEngine (val), GW (val), Gm (val)
+    local v1
+
+    if type(a1) == "number" and a1 >= 0 and a1 <= 255 and u119 and u119.Twist then
+        v1 = math.floor(a1)
+
+        if not Gl(v1, nil) then
+            return u119.Twist[v1] or 0
+        end
+
+        if AntiAimEngine
+            and AntiAimEngine.IsAntiAimActive
+            and AntiAimEngine.IsAntiAimActive()
+            and AntiAimEngine.State
+            and AntiAimEngine.State.RealTwist ~= nil then
+            return AntiAimEngine.State.RealTwist
+        end
+
+        return 0
+    end
+
+    v1 = GW(a1)
+
+    if Gl(a1, v1) then
+        if AntiAimEngine
+            and AntiAimEngine.IsAntiAimActive
+            and AntiAimEngine.IsAntiAimActive()
+            and AntiAimEngine.State
+            and AntiAimEngine.State.RealTwist ~= nil then
+            return AntiAimEngine.State.RealTwist
+        end
+
+        return 0
+    end
+
+    local v2 = Gm(v1 or a1)
+    local Attribute = v1 and v1:GetAttribu
+
+SOURCE: StarterScripts/StarterPlayer.StarterPlayerScripts.dg | matched terms: 11
+TERM: Ping
+TERM: CFrame
+TERM: HumanoidRootPart
+TERM: Tick
+TERM: Stepped
+TERM: FireServer
+TERM: Position
+TERM: Character
+TERM: RootPart
+TERM: ServerTime
+TERM: RenderStepped
+
+--- SOURCE BYTES 1242-2869 ---
+rChild("fh"))
+local u69 = require(SharedEngine:WaitForChild("da"))
+local u76 = require(SharedEngine:WaitForChild("en"))
+local u83 = require(SharedEngine:WaitForChild("df"))
+local u90 = require(SharedEngine:WaitForChild("eh"))
+
+require((SharedEngine:WaitForChild("ft")))
+
+local u104 = require(SharedEngine:WaitForChild("fl"))
+local fv = require(SharedEngine:WaitForChild("fv"))
+local SV_BACKPACK_SYNC = u83.Opcodes.SV_BACKPACK_SYNC
+
+u83.GetUnreliableEvent()
+
+local u117 = u83.GetReliableEvent()
+local FireServer = u117.FireServer
+local u124 = Font.new("rbxassetid://12187375422", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
+local u130 = Font.new("rbxassetid://12187375422", Enum.FontWeight.SemiBold, Enum.FontStyle.Normal)
+local u136 = Font.new("rbxassetid://12187375422", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
+local u142 = Font.new("rbxasset://fonts/families/Oswald.json", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
+local u143 = {
+    Knife = "rbxassetid://70960871195271",
+    Karambit = "rbxassetid://120751722413293",
+    Butterfly = "rbxassetid://111124636691005",
+    Balisong = "rbxassetid://111124636691005",
+    Deagle = "rbxassetid://130484320728025",
+    ["Desert Eagle"] = "rbxassetid://130484320728025",
+    Scout = "rbxassetid://96142540919110",
+    ["SSG 08"] = "rbxassetid://96142540919110",
+    AK47 = "rbxassetid://128350364872474",
+    AWP = "rbxassetid://113148917969890",
+    G3SG1 = "rbxassetid://100763505178142",
+    Tec9 = "rbxassetid://131664116590709",
+    ["Tec-9"] = "rbxassetid://131664116590709",
+    ["TEC-9"] = "rbxassetid://131664116590709",
+    R8 = "rbxassetid://130484320728025"
+
+--- SOURCE BYTES 7077-18083 ---
+Enum.EasingDirection.Out)
+local u315 = TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local u319 = u48.create(
+    "ScreenGui",
+    {
+        Name = "KontraHUD",
+        ResetOnSpawn = false,
+        IgnoreGuiInset = true,
+        DisplayOrder = 105,
+        Parent = u37,
+    }
+)
+local u336 = u48.create(
+    "Frame",
+    {
+        Name = "Down",
+        Visible = false,
+        Active = false,
+        Selectable = false,
+        AnchorPoint = Vector2.new(0.5, 0.5),
+        Position = UDim2.fromScale(0.5, 0.965),
+        Size = UDim2.fromScale(0.65, 0.06),
+        Parent = u319,
+    }
+)
+
+u48.create(
+    "UIAspectRatioConstraint",
+    {Name = "DownRatio", AspectRatio = 15, Parent = u336}
+)
+
+local v1 = u48.create(
+    "Frame",
+    {
+        Name = "Circle",
+        ZIndex = 10,
+        AnchorPoint = Vector2.new(0.5, 0.5),
+        Position = UDim2.fromScale(0.5, 0.4),
+        Size = UDim2.fromScale(0.9, 0.9),
+        Corner = UDim.new(1, 0),
+        Parent = u336,
+    }
+)
+local u367 = u48.create(
+    "UIStroke",
+    {
+        Name = "CircleStroke",
+        Thickness = 0.04,
+        Color = u267,
+        StrokeSizingMode = Enum.StrokeSizingMode.ScaledSize,
+        Parent = v1,
+    }
+)
+
+u48.create(
+    "UIAspectRatioConstraint",
+    {Name = "CircleRatio", DominantAxis = Enum.DominantAxis.Height, Parent = v1}
+)
+
+u48.create(
+    "ImageLabel",
+    {
+        Name = "CircleBlur",
+        Image = "rbxassetid://108060254555731",
+        ImageTransparency = 0.74,
+        AnchorPoint = Vector2.new(0.5, 0.5),
+        Position = UDim2.fromScale(0.5, 0.5),
+        Size = UDim2.fromScale(1, 1),
+        Corner = UDim.new(1, 0),
+        Parent = v1,
+    }
+)
+
+local u416 = u48.create(
+    "ImageButton",
+    {
+        Name = "TeamIcon",
+        Active = false,
+        Image = "rbxassetid://80131603188765",
+        ZIndex = 12,
+        AnchorPoint = Vector2.new(0.5, 0.5),
+        Position = UDim2.fromScale(0.5, 0.5),
+        ScaleType = Enum.ScaleType.Fit,
+        Size = UDim2.fromScale(0.8, 0.8),
+        Corner = UDim.new(1, 0),
+        Parent = v1,
+    }
+)
+local v2 = u48.create(
+    "Frame",
+    {
+        Name = "LeftLine",
+        BackgroundTransparency = 0.5,
+        ZIndex = 8,
+        AnchorPoint = Vector2.new(1, 0.5),
+        BackgroundColor3 = u279,
+        Position = UDim2.new(0, -4, 0.5, 0),
+        Size = UDim2.new(3.5, 0, 0, 1),
+        Parent = v1,
+    }
+)
+
+u48.create(
+    "UIGradient",
+    {
+        Name = "LeftGradient",
+        Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 1), (NumberSequenceKeypoint.new(1, 0))}),
+        Parent = v2,
+    }
+)
+
+v2 = u48.create(
+    "Frame",
+    {
+        Name = "RightLine",
+        BackgroundTransparency = 0.5,
+        ZIndex = 8,
+        AnchorPoint = Vector2.new(0, 0.5),
+        BackgroundColor3 = u279,
+        Position = UDim2.new(1, 4, 0.5, 0),
+        Size = UDim2.new(3.5, 0, 0, 1),
+        Parent = v1,
+    }
+)
+u48.create(
+    "UIGradient",
+    {
+        Name = "RightGradient",
+        Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0), (NumberSequenceKeypoint.new(1, 1))}),
+        Parent = v2,
+    }
+)
+
+local u487 = nil
+local u488 = nil
+local u489 = false
+local u490 = nil
+local u491 = nil
+local u492 = nil
+local u493 = nil
+local u494 = 0
+local u495 = 0
+local u496 = 0
+local u497 = 0
+local u498 = nil
+local u499 = nil
+local u500 = nil
+local u501 = nil
+local u502 = nil
+local u503 = false
+local u504 = nil
+local u505 = nil
+local u506 = nil
+local u507 = nil
+local u508 = nil
+local u509 = nil
+
+;(function()
+    -- Line: 4
+    -- upvalues: u48 (val), u319 (val), u488 (ref), LocalPlayer (val), u124 (val), u279 (val), u291 (val), u501 (ref)
+    -- upvalues: u336 (val), u284 (val), u23 (val), u26 (val), u69 (val), u55 (val), u83 (val), u22 (val), u315 (val)
+    -- upvalues: u309 (val), u498 (ref), u499 (ref), u500 (ref), u143 (val), u196 (val), u90 (val), u62 (val)
+    -- upvalues: u491 (ref), u117 (val), SV_BACKPACK_SYNC (val), u493 (ref), u494 (ref), u495 (ref), u496 (ref)
+    -- upvalues: u497 (ref), u492 (ref), u37 (val), u487 (ref), u416 (val), u367 (val), u273 (val), u267 (val)
+    -- upvalues: u502 (ref), u142 (val)
+    local Button_2
+    local u17 = u48.create(
+        "Frame",
+        {
+            Name = "Money",
+            AutoLocalize = false,
+            ZIndex = 9,
+            Visible = false,
+            AnchorPoint = Vector2.new(0, 1),
+            Position = UDim2.fromScale(0.015, 0.98),
+            Size = UDim2.fromScale(0.8, 0.04),
+            Parent = u319,
+        }
+    )
+
+    u48.create(
+        "UIAspectRatioConstraint",
+        {
+            Name = "UIAspectRatioConstraint",
+            AspectRatio = 2.5,
+            AspectType = Enum.AspectType.ScaleWithParentSize,
+            DominantAxis = Enum.DominantAxis.Height,
+            Parent = u17,
+        }
+    )
+
+    u488 = u48.create(
+        "ImageLabel",
+        {
+            Name = "BuyZone",
+            AutoLocalize = false,
+            BackgroundTransparency = 0,
+            Image = "rbxassetid://76451012510004",
+            ZIndex = 18,
+            AnchorPoint = Vector2.new(1, 0.5),
+            BackgroundColor3 = Color3.fromRGB(124, 204, 129),
+            ImageColor3 = Color3.fromRGB(50, 50, 50),
+            Position = UDim2.fromScale(1.4, 0.5),
+            ScaleType = Enum.ScaleType.Fit,
+            Size = UDim2.fromScale(0.75, 0.75),
+            SizeConstraint = Enum.SizeConstraint.RelativeYY,
+            Visible = LocalPlayer:GetAttribute("InBuyZone") == true,
+            Corner = UDim.new(0.1, 0),
+            Parent = u17,
+        },
+        {
+            u48.create(
+                "UIAspectRatioConstraint",
+                {DominantAxis = Enum.DominantAxis.Height}
+            ),
+        }
+    )
+    local create_5 = u48.create
+    local v1 = {
+        Name = "PlantZone",
+        AutoLocalize = false,
+        BackgroundTransparency = 0,
+        Image = "rbxassetid://137019640976200",
+        ZIndex = 18,
+        AnchorPoint = Vector2.new(1, 0.5),
+        BackgroundColor3 = Color3.fromRGB(220, 80, 50),
+        ImageColor3 = Color3.fromRGB(255, 255, 255),
+        Position = UDim2.fromScale(1.8, 0.5),
+        ScaleType = Enum.ScaleType.Fit,
+        Size = UDim2.fromScale(0.75, 0.75),
+        SizeConstraint = Enum.SizeConstraint.RelativeYY,
+    }
+    local v2 = false
+
+    if LocalPlayer:GetAttribute("InPlantZone") == true then
+        v2 = LocalPlayer:GetAttribute("Team") == "T"
+    end
+
+    v1.Visible = v2
+    v1.Corner = UDim.new(0.1, 0)
+    v1.Parent = u17
+    local u135 = create_5(
+        "ImageLabel",
+        v1,
+        {
+            u48.create(
+                "UIAspectRatioConstraint",
+                {DominantAxis = Enum.DominantAxis.Height}
+            ),
+        }
+    )
+    local v3 = u48.create(
+        "Frame",
+        {
+            Name = "Frame",
+            Size = UDim2.fromScale(1, 1),
+            List = {
+                FillDirection = Enum.FillDirection.Horizontal,
+                HorizontalAlignment = Enum.HorizontalAlignment.Right,
+            },
+            Parent = u17,
+        }
+    )
+    local u148 = {}
+
+    local function Jj(a1, a2) -- Line: 4; upvalues: u124 (upval), u279 (upval)
+        local TextLabel
+        local Frame = Instance.new("Frame")
+        Frame.Name = tostring(a2)
+        Frame.AnchorPoint = Vector2.new(1, 0)
+        Frame.AutoLocalize = false
+        Frame.BackgroundTransparency = 1
+        Frame.ClipsDescendants = true
+        Frame.Position = UDim2.fromScale(1, 0)
+        Frame.Size = UDim2.fromScale(0.167, 1)
+        Frame.ZIndex = 9
+        local UIPageLayout = Instance.new("UIPageLayout")
+        UIPageLayout.Name = "UIPageLayout"
+        UIPageLayout.Circular = true
+        UIPageLayout.FillDirection = Enum.FillDirection.Vertical
+        UIPageLayout.HorizontalAlignment = Enum.HorizontalAlignment.Right
+        UIPageLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+        UIPageLayout.TouchInputEnabled = false
+        UIPageLayout.ScrollWheelInputEnabled = false
+        UIPageLayout.GamepadInputEnabled = false
+        UIPageLayout.Parent = Frame
+        local v1 = {}
+
+        for i, j in {"1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "$", " "} do
+            TextLabel = Instance.new("TextLabel")
+            TextLabel.Name = j
+            TextLabel.AnchorPoint = Vector2.new(1, 0)
+            TextLabel.AutoLocalize = false
+            TextLabel.BackgroundTransparency = 1
+            TextLabel.FontFace = u124
+            TextLabel.Position = UDim2.fromScale(1, 0)
+            TextLabel.Size = UDim2.fromScale(6, 1)
+            TextLabel.Text = j
+            TextLabel.TextColor3 = u279
+            TextLabel.TextScaled = true
+            TextLabel.TextXAlignment = Enum.TextXAlignment.Right
+            TextLabel.ZIndex = 9
+            TextLabel.Parent = Frame
+            v1[j] = TextLabel
+        end
+
+        Frame.Parent = a1
+
+        return {Frame = Frame, Layout = UIPageLayout, Labels = v1}
+    end
+
+    for i = 1, 6 do
+        u148[i] = (Jj(v3, i))
+    end
+
+    function u501(a1) -- Line: 4; upvalues: u148 (val), u291 (upval)
+        local v1, v2
+        local v3 = "$" .. tostring(a1)
+        local v4 = #v3
+
+        if v4 < 6 then
+            v3 = (string.rep(" ", 6 - v4)) .. v3
+        end
+
+        for i = 1, 6 do
+            v4 = u148[i]
+
+            if v4 then
+                v1 = string.sub(v3, i, i)
+
+                if v1 == "" then
+                    v1 = " "
+                end
+
+                v2 = v4.Labels[v1]
+
+                if v2 then
+                    v4.Layout:JumpTo(v2)
+                end
+
+                v2 = u291[v1] or 0.166667
+                v4.Frame.Size = UDim2.new(v2, 0, 1, 0)
+            end
+        end
+    end
+
+    local Frame_7 = Instance.new("Frame")
+    Frame_7.Name = "Health"
+    Frame_7.AnchorPoint = Vector2.new(0, 0.5)
+    Frame_7.BackgroundTransparency = 1
+    Frame_7.Position = UDim2.fromScale(0.125, 0.5)
+    Frame_7.Size = UDim2.fromScale(0.065, 0.9)
+    Frame_7.Parent = u336
+    local u190 = Instance.new("ImageLabel")
+    u190.Name = "HPBlur"
+    u190.AnchorPoint = Vector2.new(0, 0.5)
+    u190.BackgroundTransparency = 1
+    u190.Image = "rbxassetid://6430908053"
+    u190.ImageColor3 = Color3.fromRGB(255, 75, 75)
+    u190.ImageTransparency = 1
+    u190.Position = UDim2.fromScale(-0.2, 0.5)
+    u190.Size = UDim2.fromScale(1.4, 1.4)
+    u190.ScaleType = Enum.ScaleType.Fit
+    u190.ZIndex = 1
+    u190.Parent = Frame_7
+    local TextLabel = Instance.new("TextLabel")
+    TextLabel.Name = "DropHP"
+    TextLabel.AnchorPoint = Vector2.new(0.5, 0.5)
+    TextLabel.BackgroundTransparency = 1
+    TextLabel.FontFace = u124
+    TextLabel.Position = UDim2.fromScale(0.5, 0.45)
+    TextLabel.Size = UDim2.fromScale(1, 0.8)
+    TextLabel.Text = "100"
+    TextLabel.TextColor3 = u284
+    TextLabel.TextScaled = true
+    TextLabel.TextTransparency = 1
+    TextLabel.ZIndex = 8
+    TextLabel.Parent = Frame_7
+    local TextLabel_2 = Instance.new("TextLabel")
+    TextLabel_2.Name
+
+--- SOURCE BYTES 59214-60822 ---
+       end
+
+        if u499 then
+            u499(0, false, false)
+        end
+    end
+
+    function u69.OnDeathCamEnded() -- Line: 4; upvalues: u493 (upval)
+        if u493 then
+            u493()
+        end
+    end
+
+    function u69.OnMoneyChanged(a1) -- Line: 4; upvalues: u501 (upval)
+        if u501 then
+            u501(a1)
+        end
+    end
+
+    function u69.OnBuyZoneChanged(a1) -- Line: 4; upvalues: u488 (upval)
+        u488.Visible = a1
+    end
+
+    local v5 = workspace:WaitForChild("Characters")
+
+    local function XQ() -- Line: 4; upvalues: LocalPlayer (upval), u37 (upval)
+        if LocalPlayer:GetAttribute("IsMainMenuOpen") == true then
+            return true
+        end
+
+        local PenabloxMainMenu = u37:FindFirstChild("PenabloxMainMenu")
+
+        if PenabloxMainMenu and PenabloxMainMenu.Enabled then
+            local CursorModal
+            local MainCanvas = PenabloxMainMenu:FindFirstChild("MainCanvas")
+                or PenabloxMainMenu:FindFirstChild("Canvas")
+
+            if MainCanvas and MainCanvas.Visible then
+                if MainCanvas:IsA("CanvasGroup") and not (MainCanvas.GroupTransparency < 0.95) then
+                    CursorModal = PenabloxMainMenu:FindFirstChild("CursorModal")
+
+                    if CursorModal and CursorModal.Visible then
+                        return true
+                    end
+
+                    return false
+                end
+
+                return true
+            end
+
+            CursorModal = PenabloxMainMenu:FindFirstChild("CursorModal")
+
+            if CursorModal and CursorModal.Visible then
+                re
+
+--- SOURCE BYTES 182928-184531 ---
+       FontFace = u142,
+                Text = a1,
+                TextColor3 = Color3.fromRGB(170, 175, 185),
+                TextXAlignment = a4 or Enum.TextXAlignment.Center,
+                Parent = u238,
+            }
+        )
+    end
+
+    JH("PLAYER", 0.01, 0.27, Enum.TextXAlignment.Left)
+    JH("MONEY", 0.29, 0.09)
+    JH("KILLS", 0.39, 0.07)
+    JH("TOTAL", 0.47, 0.09)
+    JH("ASSISTS", 0.57, 0.07)
+    JH("DEATHS", 0.65, 0.07)
+    JH("HS%", 0.73, 0.07)
+    JH("DMG", 0.81, 0.09)
+    JH("PING", 0.91, 0.08)
+
+    local Frame = Instance.new("Frame")
+    Frame.Name = "CT_Container"
+    Frame.Position = UDim2.new(0, 0, 0, 22)
+    Frame.Size = UDim2.new(1, 0, 0.435, 0)
+    Frame.BackgroundTransparency = 1
+    Frame.ZIndex = 143
+    Frame.Parent = v2
+    local Frame_2 = Instance.new("Frame")
+    Frame_2.Name = "Banner"
+    Frame_2.Size = UDim2.new(1, 0, 0, 20)
+    Frame_2.BackgroundColor3 = Color3.fromRGB(24, 38, 54)
+    Frame_2.BorderSizePixel = 0
+    Frame_2.ZIndex = 144
+    Frame_2.Parent = Frame
+    local UICorner = Instance.new("UICorner")
+    UICorner.CornerRadius = UDim.new(0, 4)
+    UICorner.Parent = Frame_2
+    local TextLabel = Instance.new("TextLabel")
+    TextLabel.Name = "bv"
+    TextLabel.Position = UDim2.new(0, 8, 0, 0)
+    TextLabel.Size = UDim2.new(0.5, 0, 1, 0)
+    TextLabel.BackgroundTransparency = 1
+    TextLabel.FontFace = u124
+    TextLabel.Text = "COUNTER-TERRORISTS"
+    TextLabel.TextColor3 = u267
+    TextLabel.TextSize = 11
+    TextLabel.TextXAlignment = Enum.TextXAlignment.Left
+    TextLabel.ZIndex = 145
+    TextLabel.Parent = Frame_2
+    local Scrolli
+
+--- SOURCE BYTES 192144-196833 ---
+              }
+            )
+        end
+
+        local v6 = {
+            Row = u63,
+            Pin = v2,
+            NameLabel = v3,
+            CashLabel = Xa(0.29, 0.09, Color3.fromRGB(130, 215, 130)),
+            KillsLabel = Xa(0.39, 0.07),
+            TotalKillsLabel = Xa(0.47, 0.09, Color3.fromRGB(255, 210, 110)),
+            AssistsLabel = Xa(0.57, 0.07),
+            DeathsLabel = Xa(0.65, 0.07),
+            HsLabel = Xa(0.73, 0.07),
+            DmgLabel = Xa(0.81, 0.09),
+            PingLabel = Xa(0.91, 0.08),
+            BadgeFX = v4,
+            IsLocal = u11,
+        }
+        u593[a1.UserId] = v6
+
+        return v6
+    end
+
+    local function XU(a1, a2, a3)
+        -- Line: 4
+        -- upvalues: u21 (upval), LocalPlayer (upval), fv (upval), u279 (upval), u104 (upval)
+        a1.Row.LayoutOrder = a3
+        local Leaderboards = u21:FindFirstChild("Leaderboards")
+        local v1 = if not Leaderboards then
+            nil
+        else
+            Leaderboards:FindFirstChild((tostring(a2.UserId)))
+        local v2 = v1 and v1:GetAttribute("Cash") or a2:GetAttribute("Cash") or 16000
+        local v3 = v1 and v1:GetAttribute("Kills") or a2:GetAttribute("Kills") or 0
+        local v4 = v1 and v1:GetAttribute("TotalKills") or a2:GetAttribute("TotalKills") or 0
+        local v5 = v1 and v1:GetAttribute("Assists") or a2:GetAttribute("Assists") or 0
+        local v6 = v1 and v1:GetAttribute("Deaths") or a2:GetAttribute("Deaths") or 0
+        local v7 = v1 and v1:GetAttribute("HeadshotPct") or a2:GetAttribute("HeadshotPct") or 0
+        local v8 = v1 and v1:GetAttribute("Damage") or a2:GetAttribute("Damage") or 0
+        local v9 = a2:GetAttribute("Ping") or 0
+        local v10 = LocalPlayer:GetAttribute("Team")
+        local Attribute = v1 and v1:GetAttribute("Team") or a2:GetAttribute("Team")
+        local v11 = true
+
+        if v10 ~= "Spectator" then
+            v11 = v10 == Attribute
+        end
+
+        local v12 = fv.GetPlayerMedal(a2)
+        fv.ApplyToVisual(a1.Pin, v12)
+        a1.BadgeFX:SetMedal(v12)
+
+        local v13 = fv.Get(v12)
+
+        if not v13 then
+            a1.NameLabel.TextColor3 = if not a1.IsLocal then
+                Color3.fromRGB(220, 225, 235)
+            else
+                u279
+        else
+            local v14 = u279
+            a1.NameLabel.TextColor3 = v13.RarityColor:Lerp(v14, 0.45)
+        end
+
+        if not a1.Pin.Visible then
+            a1.NameLabel.Position = UDim2.new(0, 32, 0.5, 0)
+            a1.NameLabel.Size = UDim2.new(0.27, -32, 0.8, 0)
+        else
+            a1.NameLabel.Position = UDim2.new(0, 50, 0.5, 0)
+            a1.NameLabel.Size = UDim2.new(0.27, -50, 0.8, 0)
+        end
+
+        local NameLabel_3 = a1.NameLabel
+        local DisplayName_2 = if not u104 then
+            a2.DisplayName or a2.Name
+        else
+            u104.FormatName(a2, a2.DisplayName or a2.Name)
+        NameLabel_3.Text = DisplayName_2
+        a1.CashLabel.Text = if not v11 then "--" else string.format("$%d", v2)
+        a1.KillsLabel.Text = tostring(v3)
+        a1.TotalKillsLabel.Text = tostring(v4)
+        a1.AssistsLabel.Text = tostring(v5)
+        a1.DeathsLabel.Text = tostring(v6)
+        a1.HsLabel.Text = string.format("%d%%", v7)
+        a1.DmgLabel.Text = tostring(v8)
+        a1.PingLabel.Text = string.format("%d", v9)
+
+        if v9 < 60 then
+            a1.PingLabel.TextColor3 = Color3.fromRGB(130, 215, 130)
+            return
+        end
+
+        if v9 < 120 then
+            a1.PingLabel.TextColor3 = Color3.fromRGB(255, 210, 110)
+            return
+        end
+
+        a1.PingLabel.TextColor3 = Color3.fromRGB(240, 120, 120)
+    end
+
+    u15.PlayerRemoving:Connect(function(a1) -- Line: 4; upvalues: u593 (val)
+        local v1 = u593[a1.UserId]
+
+        if v1 then
+            v1.Row:Destroy()
+
+            u593[a1.UserId] = nil
+        end
+    end)
+
+    local u607 = u21:FindFirstChild("Leaderboards")
+    local GameStats = u21:FindFirstChild("GameStats")
+
+    local function Xg()
+        -- Line: 4
+        -- upvalues: u607 (ref), u21 (upval), GameStats (ref), u192 (val), u205 (val), u15 (upval), Xv (val)
+        -- upvalues: ScrollingFrame (val), XU (val), ScrollingFrame_2 (val), u593 (val), u193 (val), u206 (val)
+        -- upvalues: u104 (upval), u485 (val)
+        local DisplayName, DisplayName_2, FormatName, v1, v2, v3
+
+        if not u607 then
+            u607 = u21:FindFirstChild("Leaderboards")
+        end
+
+        if not GameStats then
+            GameStats = u21:FindFirstChild("GameStats")
+        end
+
+        if GameStats then
+            u192.Text = tostring(GameStats:GetAttribute("CTWins") or 0)
+            u205.Text = tostring(GameStats:GetAttrib
+
+--- SOURCE BYTES 198817-200420 ---
+etAttribute("Team")
+
+            if v6 == "Spectator" or not v6 or v6 == "None" or v6 == "" then
+                if not u104 then
+                    DisplayName_2 = i5.DisplayName or i5.Name
+                else
+                    FormatName = u104.FormatName
+                    DisplayName = i5.DisplayName or i5.Name
+                    DisplayName_2 = FormatName(i5, DisplayName)
+                end
+
+                table.insert(v8, (string.format("%s (%dms)", DisplayName_2, i5:GetAttribute("Ping") or 0)))
+            end
+        end
+
+        if #v8 > 0 then
+            u485.Text = table.concat(v8, ", ")
+            u485.TextColor3 = Color3.fromRGB(215, 220, 230)
+
+            return
+        end
+
+        u485.Text = "None"
+        u485.TextColor3 = Color3.fromRGB(130, 135, 145)
+    end
+
+    task.spawn(function() -- Line: 4; upvalues: u607 (ref), u21 (upval), u28 (val), Xg (val), u15 (upval)
+        if not u607 then
+            u607 = u21:WaitForChild("Leaderboards", 10)
+        end
+
+        if u607 then
+            local function XK_2(a1) -- Line: 4; upvalues: u28 (upval), Xg (upval)
+                a1.AttributeChanged:Connect(function() -- Line: 4; upvalues: u28 (upval), Xg (upval)
+                    if u28.Visible then
+                        Xg()
+                    end
+                end)
+            end
+
+            u607.ChildAdded:Connect(function(a1) -- Line: 4; upvalues: u28 (upval), Xg (upval)
+                a1.AttributeChanged:Connect(function() -- Line: 4; upvalues: u28 (upval), Xg (upval)
+                    if u28.Visible then
+                        Xg()
+    
+
+--- SOURCE BYTES 261104-264189 ---
+r3 = u33}
+            )
+        end
+
+        if u170.Text ~= tostring(v2) then
+            u170.Text = tostring(v2)
+            u170.TextColor3 = u45
+
+            u48.tween(
+                u170,
+                u82,
+                {TextColor3 = u39}
+            )
+        end
+    end
+
+    local function XO() -- Line: 4; upvalues: u27 (val), u565 (ref)
+        if not u27 then
+            return
+        end
+
+        u565 = u27:GetAttribute("State") or "Warmup"
+    end
+
+    local u576 = 0
+
+    v5.RenderStepped:Connect(function()
+        -- Line: 4
+        -- upvalues: u27 (val), u576 (ref), u566 (ref), u247 (val), u51 (val), u45 (val)
+        local v1
+
+        if not u27 then
+            return
+        end
+
+        local v2 = os.clock()
+
+        if not (u27:GetAttribute("BombPlanted") == true) and v2 - u576 < 0.08 then
+            return
+        end
+
+        u576 = v2
+        local v3 = u27:GetAttribute("State") or "Warmup"
+        v2 = u27:GetAttribute("WaitingForPlayers") == true
+        local v4 = false
+
+        if v3 == "Warmup" then
+            v4 = true
+
+            if u27:GetAttribute("InfWarmup") ~= true then
+                v4 = workspace:GetAttribute("InfWarmup") == true
+            end
+        end
+
+        local ServerTimeNow = workspace:GetServerTimeNow()
+        local v5 = u27:GetAttribute("PhaseEndTime") or 0
+        local v6 = u27:GetAttribute("BombPlanted") == true
+        local v7 = u27:GetAttribute("BombDetonationTime") or 0
+        v7 = math.floor((if not v6 then if v6 then math.max(0, (math.ceil((u27:GetAttribute("BombTimer")) or 40))) else if not (v5 > 0) then math.max(0, (math.ceil((u27:GetAttribute("Time")) or 0))) else math.max(0, (math.ceil(v5 - ServerTimeNow))) else if v7 > 0 then math.max(0, (math.ceil(v7 - ServerTimeNow))) else if v6 then math.max(0, (math.ceil((u27:GetAttribute("BombTimer")) or 40))) else if not (v5 > 0) then math.max(0, (math.ceil((u27:GetAttribute("Time")) or 0))) else math.max(0, (math.ceil(v5 - ServerTimeNow)))) / 60)
+        v5 = v1 % 60
+        local v8 = if v2 then
+            "--:--"
+        else
+            if not v4 then
+                if not v6 then
+                    string.format("%02d:%02d", v7, v5)
+                else
+                    string.format("%ds", v1)
+            else
+                "--:--"
+
+        if v8 ~= u566 then
+            u566 = v8
+            u247.Text = v8
+        end
+
+        if v6 then
+            v7 = (math.sin((os.clock()) * 8) + 1) * 0.5
+            u247.TextColor3 = Color3.fromRGB(255, math.floor(v7 * 60 + 40), (math.floor(v7 * 60 + 40)))
+            u247.TextTransparency = 0
+
+            return
+        end
+
+        if v1 <= 10 and v3 == "RoundTime" and not v2 then
+            u247.TextColor3 = u51
+            return
+        end
+
+        u247.TextColor3 = u45
+        u247.TextTransparency = 0
+    end)
+
+    if u27 then
+        (u27:GetAttributeChangedSignal("CTWins")):Connect(XD)
+        ;(u27:GetAttributeChangedSignal("TWins")):Connect(XD)
+        ;(u27:GetAttributeChangedSignal("State")):Connect(XO)
+        ;(u27:GetAttributeChangedSignal("I
+
+--- SOURCE BYTES 280187-281796 ---
+ v1 ~= "Warmup" then
+            Xx()
+            return
+        end
+
+        if not v2 and (Attribute or "") ~= "Waiting for players..." then
+            if v3 then
+                XP("Warmup (Infinite)")
+                return
+            end
+
+            local v4 = u18:GetAttribute("PhaseEndTime") or 0
+            local v5 = if not (v4 > 0) then
+                math.max(0, (math.ceil((u18:GetAttribute("Time")) or 0)))
+            else
+                math.max(0, (math.ceil(v4 - (workspace:GetServerTimeNow()))))
+
+            XP(string.format("Warmup (%d:%02d)", math.floor(v5 / 60), v5 % 60))
+
+            return
+        end
+
+        XP("Waiting for players...")
+    end
+
+    if u18 then
+        (u18:GetAttributeChangedSignal("State")):Connect(XK)
+        ;(u18:GetAttributeChangedSignal("WaitingForPlayers")):Connect(XK)
+        ;(u18:GetAttributeChangedSignal("StatusText")):Connect(XK)
+        ;(u18:GetAttributeChangedSignal("Time")):Connect(XK)
+        ;(u18:GetAttributeChangedSignal("PhaseEndTime")):Connect(XK)
+        ;(u18:GetAttributeChangedSignal("InfWarmup")):Connect(XK)
+        ;(workspace:GetAttributeChangedSignal("InfWarmup")):Connect(XK)
+
+        ;(u18:GetAttributeChangedSignal("BombPlanted")):Connect(function()
+            -- Line: 4
+            -- upvalues: u18 (val), XF (val), u400 (ref), u188 (val), u236 (val), u214 (val)
+            if u18:GetAttribute("BombPlanted") == true then
+                XF()
+                return
+            end
+
+            if u400 then
+                task.cancel(u400)
+
+                u400 = nil
+            end
+
+            u188.Visible = 
+
+--- SOURCE BYTES 296185-297793 ---
+    if u16:GetAttribute("State") == "RoundEnded" then
+            Xe()
+        end
+    end
+end)()
+
+;(function() -- Line: 4; upvalues: ga (val), u48 (val), u319 (val), fv (val), u104 (val)
+    local u1 = ga[22]
+    local v1 = game:GetService("ReplicatedStorage")
+    local v2 = ga[17]
+    local u11 = ga[7]
+    local v3 = ga[20]
+    local LocalPlayer = u1.LocalPlayer
+    local u19 = LocalPlayer:WaitForChild("PlayerGui")
+
+    v1:WaitForChild("GameStats", 15)
+
+    local u32 = workspace:WaitForChild("Characters", 10)
+    local CurrentCamera = workspace.CurrentCamera
+    local SharedEngine = v1:WaitForChild("SharedEngine")
+    local u45 = require(SharedEngine:WaitForChild("df"))
+    local u52 = require(SharedEngine:WaitForChild("da"))
+    local u58 = Color3.fromRGB(184, 214, 239)
+    local u64 = Color3.fromRGB(234, 210, 139)
+    local u70 = Color3.new(1, 1, 1)
+    local v4 = Color3.new(0, 0, 0)
+
+    Color3.fromRGB(80, 220, 100)
+
+    local u88 = Color3.fromRGB(235, 60, 60)
+    local v5 = Font.new("rbxassetid://12187375422", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
+    local TouchEnabled = u11.TouchEnabled
+
+    if TouchEnabled then
+        TouchEnabled = not u11.KeyboardEnabled
+
+        if not TouchEnabled then
+            TouchEnabled = not u11.MouseEnabled
+        end
+    end
+
+    local u101 = RaycastParams.new()
+    u101.FilterType = Enum.RaycastFilterType.Exclude
+    u101.RespectCanCollide = true
+    u101.IgnoreWater = true
+    local u108 = table.create(4)
+    local u127 = u48.create(
+        "Frame",
+        {
+            Name = "SpectateBar",
+            AutoLocalize = false,
+     
+
+--- SOURCE BYTES 306219-308533 ---
+Button_3.BorderSizePixel = 0
+    TextButton_3.Position = UDim2.new(0.5, 0, 1, -95)
+    TextButton_3.Size = UDim2.fromOffset(130, 32)
+    TextButton_3.FontFace = v5
+    TextButton_3.Text = "Switch Mode"
+    TextButton_3.TextColor3 = u70
+    TextButton_3.TextScaled = true
+    TextButton_3.ZIndex = 85
+    v5 = Instance.new("UICorner")
+    v5.CornerRadius = UDim.new(0, 3)
+    v5.Parent = TextButton_3
+    TextButton_3.Parent = u444
+    local u554 = Instance.new("Frame")
+    u554.Name = "SpectatorJoystickBase"
+    u554.Size = UDim2.new(0, 126, 0, 126)
+    u554.AnchorPoint = Vector2.new(0, 1)
+    u554.Position = UDim2.new(0, 36, 1, -36)
+    u554.BackgroundColor3 = Color3.fromRGB(18, 12, 13)
+    u554.BackgroundTransparency = 0.35
+    u554.BorderSizePixel = 0
+    u554.Active = true
+    u554.ZIndex = 86
+    u554.Visible = false
+    u554.Parent = u444
+    v4 = Instance.new("UICorner")
+    v4.CornerRadius = UDim.new(1, 0)
+    v4.Parent = u554
+    v4 = Instance.new("UIStroke")
+    v4.Color = Color3.fromRGB(48, 20, 24)
+    v4.Thickness = 1
+    v4.Transparency = 0.2
+    v4.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+    v4.Parent = u554
+    local u605 = Instance.new("Frame")
+    u605.Name = "SpectatorJoystickKnob"
+    u605.Size = UDim2.new(0, 48, 0, 48)
+    u605.AnchorPoint = Vector2.new(0.5, 0.5)
+    u605.Position = UDim2.new(0.5, 0, 0.5, 0)
+    u605.BackgroundColor3 = Color3.fromRGB(26, 16, 18)
+    u605.BackgroundTransparency = 0.2
+    u605.BorderSizePixel = 0
+    u605.ZIndex = 87
+    u605.Parent = u554
+    local UICorner_3 = Instance.new("UICorner")
+    UICorner_3.CornerRadius = UDim.new(1, 0)
+    UICorner_3.Parent = u605
+    local UIStroke = Instance.new("UIStroke")
+    UIStroke.Color = Color3.fromRGB(85, 24, 28)
+    UIStroke.Thickness = 1.2
+    UIStroke.Transparency = 0.1
+    UIStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+    UIStroke.Parent = u605
+    local u649 = nil
+    local u650 = 0
+    local u651 = 0
+
+    local function XD(a1) -- Line: 4; upvalues: u554 (val), u605 (val), u650 (ref), u651 (ref)
+        local v1 = u554.AbsolutePosition + u554.AbsoluteSize * 0.5
+        local v2 = a1.X - v1.X
+        local v3 = a1.Y - v1.Y
+        v1 = math.sqrt(v2 * v2 + v3 * v3)
+        local v4 = math.min(v1, 46)
+        local v5 = math.atan2(v3, v2)
+        local v6 = math.cos(v5) * 
+
+--- SOURCE BYTES 316093-320746 ---
+stChild("fn")
+
+        if v1 then
+            success_2, err_2 = pcall(require, v1)
+
+            if success_2 and err_2 and err_2.IsCursorUnlocked and err_2.IsCursorUnlocked() then
+                return true
+            end
+        end
+
+        return false
+    end
+
+    local function yU()
+        -- Line: 4
+        -- upvalues: u821 (ref), CurrentCamera (val), u823 (ref), u825 (ref), u824 (ref), u827 (ref)
+        u821 = "Freecam"
+
+        if not CurrentCamera
+            or not CurrentCamera.CFrame
+            or not (0.1 < CurrentCamera.CFrame.Position.Magnitude) then
+            u823 = Vector3.new(-176.97900390625, 919.27197265625, -556.0170288085938)
+            u824 = 0.816290491157748
+            u825 = -0.7374714221376839
+        else
+            u823 = CurrentCamera.CFrame.Position
+            local v1, v2 = CurrentCamera.CFrame:ToEulerAnglesYXZ()
+            u825 = math.clamp(v1, -1.45, 1.45)
+            u824 = v2
+        end
+
+        u827 = true
+    end
+
+    local function yP()
+        -- Line: 4
+        -- upvalues: u821 (ref), CurrentCamera (val), u823 (ref), u825 (ref), u824 (ref), u827 (ref)
+        u821 = "Freecam"
+
+        if not CurrentCamera
+            or not CurrentCamera.CFrame
+            or not (0.1 < CurrentCamera.CFrame.Position.Magnitude) then
+            u823 = Vector3.new(-176.97900390625, 919.27197265625, -556.0170288085938)
+            u824 = 0.816290491157748
+            u825 = -0.7374714221376839
+        else
+            u823 = CurrentCamera.CFrame.Position
+            local v1, v2 = CurrentCamera.CFrame:ToEulerAnglesYXZ()
+            u825 = math.clamp(v1, -1.45, 1.45)
+            u824 = v2
+        end
+
+        u827 = true
+    end
+
+    local function yx() -- Line: 4; upvalues: u1 (val), LocalPlayer (val)
+        local v1, v2, v3
+        local v4 = {}
+
+        for i, j in u1:GetPlayers() do
+            if j ~= LocalPlayer then
+                v1 = j:GetAttribute("Team")
+                v2 = j:GetAttribute("Health") or 100
+                v3 = true
+
+                if j:GetAttribute("IsDead") ~= true then
+                    v3 = v2 <= 0
+                end
+
+                if v1 == "CT" then
+                    if not v3 then
+                        table.insert(v4, j)
+                    end
+                elseif v1 == "T" and not v3 then
+                    table.insert(v4, j)
+                end
+            end
+        end
+
+        return v4
+    end
+
+    TextButton.MouseButton1Click:Connect(function()
+        -- Line: 4
+        -- upvalues: yx (val), u821 (ref), CurrentCamera (val), u823 (ref), u825 (ref), u824 (ref), u827 (ref)
+        -- upvalues: u819 (ref), u820 (ref), u815 (ref), u816 (ref), u817 (ref), u818 (ref)
+        local v1 = yx()
+
+        if #v1 ~= 0 then
+            u821 = "ThirdPerson"
+            u820 = u820 - 1
+
+            if u820 < 1 then
+                u820 = #v1
+            end
+
+            u819 = v1[u820]
+            u815 = nil
+            u816 = nil
+            u817 = nil
+            u818 = nil
+
+            return
+        end
+
+        if u821 ~= "Freecam" then
+            u821 = "Freecam"
+
+            if not CurrentCamera
+                or not CurrentCamera.CFrame
+                or not (0.1 < CurrentCamera.CFrame.Position.Magnitude) then
+                u823 = Vector3.new(-176.97900390625, 919.27197265625, -556.0170288085938)
+                u824 = 0.816290491157748
+                u825 = -0.7374714221376839
+            else
+                u823 = CurrentCamera.CFrame.Position
+                local v2, v3 = CurrentCamera.CFrame:ToEulerAnglesYXZ()
+                u825 = math.clamp(v2, -1.45, 1.45)
+                u824 = v3
+            end
+
+            u827 = true
+        end
+
+        u819 = nil
+    end)
+
+    TextButton_2.MouseButton1Click:Connect(function()
+        -- Line: 4
+        -- upvalues: yx (val), u821 (ref), CurrentCamera (val), u823 (ref), u825 (ref), u824 (ref), u827 (ref)
+        -- upvalues: u819 (ref), u820 (ref), u815 (ref), u816 (ref), u817 (ref), u818 (ref)
+        local v1 = yx()
+
+        if #v1 ~= 0 then
+            u821 = "ThirdPerson"
+            u820 = u820 % #v1 + 1
+            u819 = v1[u820]
+            u815 = nil
+            u816 = nil
+            u817 = nil
+            u818 = nil
+
+            return
+        end
+
+        if u821 ~= "Freecam" then
+            u821 = "Freecam"
+
+            if not CurrentCamera
+                or not CurrentCamera.CFrame
+                or not (0.1 < CurrentCamera.CFrame.Position.Magnitude) then
+                u823 = Vector3.new(-176.97900390625, 919.27197265625, -556.0170288085938)
+                u824 = 0.816290491157748
+                u825 = -0.
+
+--- SOURCE BYTES 351186-353204 ---
+= false
+                    u249.Visible = false
+                    u275.Visible = false
+                    u222.BackgroundColor3 = u70
+
+                    if #v5 ~= 0 then
+                        u305.Text = "FREECAM MODE"
+                        u305.TextColor3 = u70
+                        u411.Text = if not TouchEnabled then
+                            "[Space] Spectate Players  |  [WASD] Fly  |  [E/Ctrl] Up/Down  |  [M] Menu"
+                        else
+                            "Joystick to fly, ▲/▼ for altitude, tap 'View: 3P' to spectate"
+                    else
+                        u305.Text = "FREECAM (Waiting for next round...)"
+                        u305.TextColor3 = u70
+                        u411.Text = if not TouchEnabled then
+                            "[WASD] Fly  [E/Ctrl] Up/Down  [Shift] Boost  [M] Menu"
+                        else
+                            "Joystick to fly, ▲/▼ for altitude, swipe to look"
+                    end
+
+                    v7 = CFrame.fromEulerAnglesYXZ(u825, u824, 0)
+                    v8 = Vector3.new(0, 0, 0)
+
+                    if not (u11:GetFocusedTextBox() ~= nil) and not v6 then
+                        if u11:IsKeyDown(Enum.KeyCode.W) or u831.g then
+                            v8 = v8 + v7.LookVector
+                        end
+
+                        if u11:IsKeyDown(Enum.KeyCode.S) or u831.e then
+                            v8 = v8 - v7.LookVector
+                        end
+
+                        if u11:IsKeyDown(Enum.KeyCode.A) or u831.c then
+                            v8 = v8 - v7.RightVector
+                        end
+
+                        if u11:IsKeyDown(Enum.KeyCode.D) or u831.d then
+                            v8 = v8 + v7.RightVector
+                        end
+
+                        if u11:IsKeyDown(Enum.KeyCode.E) or u831.b then
+                            v8 = v8 + Vector3.new(0, 1, 0)
+                        end
+
+                        if u11:IsKeyDown(Enum.KeyCode.LeftControl)
+
+--- SOURCE BYTES 358170-361569 ---
+= "Freecam" then
+                            local v1 = fv.GetPlayerMedal(u506)
+                            fv.ApplyToVisual(u275, v1)
+                            u282:SetMedal(v1)
+                        end
+                    end)
+                end
+
+                u411.Text = if not TouchEnabled then
+                    "[< / >] Prev / Next Player  |  [Space] Freecam  |  [M] Menu"
+                else
+                    "Tap [< / >] to cycle, 'View: Freecam' to fly"
+                local Character = u32 and u32:FindFirstChild(u506.Name) or u506.Character
+
+                if Character then
+                    local v12, v13, v14
+                    v9 = Character:FindFirstChild("Collide")
+                    v8 = if not v9 then
+                        nil
+                    else
+                        if not u52.GetVisualRig then nil else u52.GetVisualRig(v9)
+                    local Parent = v8 and v8.Parent
+                    local PrimaryPart = v8
+                        or Character:FindFirstChild("HumanoidRootPart") or v9 or Character.PrimaryPart
+                    local v15 = true
+
+                    if u506:GetAttribute("IsDead") ~= true then
+                        v15 = (u506:GetAttribute("Health") or 0) <= 0
+                    end
+
+                    if PrimaryPart and not v15 then
+                        local Position = PrimaryPart.Position
+                        v12 = Position + Vector3.new(0, 1.399999976158142, 0)
+
+                        if PrimaryPart == v8 then
+                            v12 = Position + Vector3.new(0, 0.8999999761581421, 0)
+                        end
+
+                        if not u815 or u506 ~= u817 or 20 < (u815 - v12).Magnitude then
+                            u815 = v12
+                            u817 = u506
+                        elseif PrimaryPart ~= v8 then
+                            v9 = 1 - math.exp(-35 * a1)
+                            u815 = u815:Lerp(v12, v9)
+                        else
+                            u815 = v12
+                        end
+
+                        v13 = u815
+                        v14 = CFrame.fromEulerAnglesYXZ(u829, u828, 0)
+                        local v16 = u830
+                        v12 = -v14.LookVector * v16
+                        u108[1] = Character
+                        u108[2] = CurrentCamera
+
+                        if not Parent then
+                            u108[3] = nil
+                        else
+                            u108[3] = Parent
+                            u108[4] = nil
+                        end
+
+                        u101.FilterDescendantsInstances = u108
+                        local v17 = workspace.Raycast(workspace, v13, v12, u101)
+                        local v18 = v16
+
+                        if v17 then
+                            v18 = math.clamp(v17.Distance - 0.25, 0.5, v16)
+                        end
+
+                        if not u816 then
+                            u816 = v18
+                            u818 = u506
+                        elseif u506 == u818 then
+                            v17 = if not (v18 < u816) then
+                                1 - math.exp(-15 * a1)
+                            else
+                                1 - math.exp(-30 * a1)
+                            u816 = u816 + (v18 - u816) * v17
+                        else
+                            u816 
+
+--- SOURCE BYTES 398785-400397 ---
+u642 (val)
+        -- upvalues: Xj (val), u1 (val), XB (val), u566 (val), XO (val)
+        local Attribute, v1, v2, v3
+
+        if u640 then
+            return
+        end
+
+        u640 = true
+        Xn(false)
+
+        local v4 = not u11.TouchEnabled
+        u182.Visible = v4
+        u182.Modal = v4
+
+        LocalPlayer:SetAttribute("IsMatchEndOpen", true)
+
+        u11.MouseBehavior = Enum.MouseBehavior.Default
+        u11.MouseIconEnabled = true
+
+        if v4 then
+            local u25 = u17.RenderStepped:Connect(function() -- Line: 4; upvalues: u640 (upval), u11 (upval)
+                if not u640 then
+                    return
+                end
+
+                u11.MouseBehavior = Enum.MouseBehavior.Default
+                u11.MouseIconEnabled = true
+            end)
+            table.insert(
+                u641,
+                function() -- Line: 4; upvalues: u25 (val)
+                    u25:Disconnect()
+                end
+            )
+        end
+
+        u168.Visible = true
+        u334.GroupTransparency = 1
+        u334.Size = UDim2.fromScale(0.75, 0.15)
+        local v5 = u24 and u24:GetAttribute("WinningTeam") or "CT"
+        local v6 = LocalPlayer:GetAttribute("Team") or ""
+        local v7 = u24 and u24:GetAttribute("CTWins") or 0
+        local v8 = u24 and u24:GetAttribute("TWins") or 0
+        local v9 = u24 and u24:GetAttribute("Round") or 1
+        v4 = string.upper(u24 and u24:GetAttribute("Map") or "Mirage")
+        u278.Text = "MAP: "
+            .. (if v4 == "DUSTII" then
+                "DUST II"
+            else
+                if v4 == "DUST2" then "DUST 
+
+--- SOURCE BYTES 421753-423365 ---
+      u9:Create(
+            u101,
+            TweenInfo.new(u685),
+            {GroupColor3 = u53}
+        ):Play()
+
+        u9:Create(
+            u431,
+            TweenInfo.new(u685),
+            {GroupColor3 = u53}
+        ):Play()
+
+        u9:Create(
+            UIGradient_2,
+            TweenInfo.new(u685),
+            {Rotation = 0}
+        ):Play()
+
+        u9:Create(
+            UIGradient,
+            TweenInfo.new(u685),
+            {Rotation = -180}
+        ):Play()
+    end
+
+    v3.RenderStepped:Connect(function()
+        -- Line: 4
+        -- upvalues: u684 (ref), LocalPlayer (val), u23 (val), u35 (val), CanvasGroup (val), Position (val), u9 (val)
+        -- upvalues: UIGradient_2 (val), UIGradient (val), u101 (val), u47 (val), u431 (val), u686 (ref), u685 (ref)
+        -- upvalues: u662 (val), u48 (upval), u69 (val)
+        local v1
+
+        if not u684 then
+            return
+        end
+
+        local v2 = LocalPlayer:GetAttribute("IsDefusing") == true
+
+        if v2 then
+            v2 = os.clock() - u686
+            v1 = math.max(0, u685 - v2)
+            u662.Text = string.format("00:%02d:%03d", math.floor(v1), (math.floor(v1 % 1 * 1000)))
+
+            if v1 <= 0 then
+                u684 = false
+                u48.tween(
+                    CanvasGroup,
+                    u69,
+                    {GroupTransparency = 1}
+                )
+
+                task.delay(
+                    0.25,
+                    function()
+                        -- Line: 4
+                        -- upvalues: CanvasGroup (upval), UIGradient_2 (upval), UIGradient (upval), u101 (upv
+
+SOURCE: PlayerScripts/Players.ink_lov2.PlayerScripts.dg | matched terms: 11
+TERM: Ping
+TERM: CFrame
+TERM: HumanoidRootPart
+TERM: Tick
+TERM: Stepped
+TERM: FireServer
+TERM: Position
+TERM: Character
+TERM: RootPart
+TERM: ServerTime
+TERM: RenderStepped
+
+--- SOURCE BYTES 1238-2865 ---
+rChild("fh"))
+local u69 = require(SharedEngine:WaitForChild("da"))
+local u76 = require(SharedEngine:WaitForChild("en"))
+local u83 = require(SharedEngine:WaitForChild("df"))
+local u90 = require(SharedEngine:WaitForChild("eh"))
+
+require((SharedEngine:WaitForChild("ft")))
+
+local u104 = require(SharedEngine:WaitForChild("fl"))
+local fv = require(SharedEngine:WaitForChild("fv"))
+local SV_BACKPACK_SYNC = u83.Opcodes.SV_BACKPACK_SYNC
+
+u83.GetUnreliableEvent()
+
+local u117 = u83.GetReliableEvent()
+local FireServer = u117.FireServer
+local u124 = Font.new("rbxassetid://12187375422", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
+local u130 = Font.new("rbxassetid://12187375422", Enum.FontWeight.SemiBold, Enum.FontStyle.Normal)
+local u136 = Font.new("rbxassetid://12187375422", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
+local u142 = Font.new("rbxasset://fonts/families/Oswald.json", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
+local u143 = {
+    Knife = "rbxassetid://70960871195271",
+    Karambit = "rbxassetid://120751722413293",
+    Butterfly = "rbxassetid://111124636691005",
+    Balisong = "rbxassetid://111124636691005",
+    Deagle = "rbxassetid://130484320728025",
+    ["Desert Eagle"] = "rbxassetid://130484320728025",
+    Scout = "rbxassetid://96142540919110",
+    ["SSG 08"] = "rbxassetid://96142540919110",
+    AK47 = "rbxassetid://128350364872474",
+    AWP = "rbxassetid://113148917969890",
+    G3SG1 = "rbxassetid://100763505178142",
+    Tec9 = "rbxassetid://131664116590709",
+    ["Tec-9"] = "rbxassetid://131664116590709",
+    ["TEC-9"] = "rbxassetid://131664116590709",
+    R8 = "rbxassetid://130484320728025"
+
+--- SOURCE BYTES 7073-18079 ---
+Enum.EasingDirection.Out)
+local u315 = TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local u319 = u48.create(
+    "ScreenGui",
+    {
+        Name = "KontraHUD",
+        ResetOnSpawn = false,
+        IgnoreGuiInset = true,
+        DisplayOrder = 105,
+        Parent = u37,
+    }
+)
+local u336 = u48.create(
+    "Frame",
+    {
+        Name = "Down",
+        Visible = false,
+        Active = false,
+        Selectable = false,
+        AnchorPoint = Vector2.new(0.5, 0.5),
+        Position = UDim2.fromScale(0.5, 0.965),
+        Size = UDim2.fromScale(0.65, 0.06),
+        Parent = u319,
+    }
+)
+
+u48.create(
+    "UIAspectRatioConstraint",
+    {Name = "DownRatio", AspectRatio = 15, Parent = u336}
+)
+
+local v1 = u48.create(
+    "Frame",
+    {
+        Name = "Circle",
+        ZIndex = 10,
+        AnchorPoint = Vector2.new(0.5, 0.5),
+        Position = UDim2.fromScale(0.5, 0.4),
+        Size = UDim2.fromScale(0.9, 0.9),
+        Corner = UDim.new(1, 0),
+        Parent = u336,
+    }
+)
+local u367 = u48.create(
+    "UIStroke",
+    {
+        Name = "CircleStroke",
+        Thickness = 0.04,
+        Color = u267,
+        StrokeSizingMode = Enum.StrokeSizingMode.ScaledSize,
+        Parent = v1,
+    }
+)
+
+u48.create(
+    "UIAspectRatioConstraint",
+    {Name = "CircleRatio", DominantAxis = Enum.DominantAxis.Height, Parent = v1}
+)
+
+u48.create(
+    "ImageLabel",
+    {
+        Name = "CircleBlur",
+        Image = "rbxassetid://108060254555731",
+        ImageTransparency = 0.74,
+        AnchorPoint = Vector2.new(0.5, 0.5),
+        Position = UDim2.fromScale(0.5, 0.5),
+        Size = UDim2.fromScale(1, 1),
+        Corner = UDim.new(1, 0),
+        Parent = v1,
+    }
+)
+
+local u416 = u48.create(
+    "ImageButton",
+    {
+        Name = "TeamIcon",
+        Active = false,
+        Image = "rbxassetid://80131603188765",
+        ZIndex = 12,
+        AnchorPoint = Vector2.new(0.5, 0.5),
+        Position = UDim2.fromScale(0.5, 0.5),
+        ScaleType = Enum.ScaleType.Fit,
+        Size = UDim2.fromScale(0.8, 0.8),
+        Corner = UDim.new(1, 0),
+        Parent = v1,
+    }
+)
+local v2 = u48.create(
+    "Frame",
+    {
+        Name = "LeftLine",
+        BackgroundTransparency = 0.5,
+        ZIndex = 8,
+        AnchorPoint = Vector2.new(1, 0.5),
+        BackgroundColor3 = u279,
+        Position = UDim2.new(0, -4, 0.5, 0),
+        Size = UDim2.new(3.5, 0, 0, 1),
+        Parent = v1,
+    }
+)
+
+u48.create(
+    "UIGradient",
+    {
+        Name = "LeftGradient",
+        Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 1), (NumberSequenceKeypoint.new(1, 0))}),
+        Parent = v2,
+    }
+)
+
+v2 = u48.create(
+    "Frame",
+    {
+        Name = "RightLine",
+        BackgroundTransparency = 0.5,
+        ZIndex = 8,
+        AnchorPoint = Vector2.new(0, 0.5),
+        BackgroundColor3 = u279,
+        Position = UDim2.new(1, 4, 0.5, 0),
+        Size = UDim2.new(3.5, 0, 0, 1),
+        Parent = v1,
+    }
+)
+u48.create(
+    "UIGradient",
+    {
+        Name = "RightGradient",
+        Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0), (NumberSequenceKeypoint.new(1, 1))}),
+        Parent = v2,
+    }
+)
+
+local u487 = nil
+local u488 = nil
+local u489 = false
+local u490 = nil
+local u491 = nil
+local u492 = nil
+local u493 = nil
+local u494 = 0
+local u495 = 0
+local u496 = 0
+local u497 = 0
+local u498 = nil
+local u499 = nil
+local u500 = nil
+local u501 = nil
+local u502 = nil
+local u503 = false
+local u504 = nil
+local u505 = nil
+local u506 = nil
+local u507 = nil
+local u508 = nil
+local u509 = nil
+
+;(function()
+    -- Line: 4
+    -- upvalues: u48 (val), u319 (val), u488 (ref), LocalPlayer (val), u124 (val), u279 (val), u291 (val), u501 (ref)
+    -- upvalues: u336 (val), u284 (val), u23 (val), u26 (val), u69 (val), u55 (val), u83 (val), u22 (val), u315 (val)
+    -- upvalues: u309 (val), u498 (ref), u499 (ref), u500 (ref), u143 (val), u196 (val), u90 (val), u62 (val)
+    -- upvalues: u491 (ref), u117 (val), SV_BACKPACK_SYNC (val), u493 (ref), u494 (ref), u495 (ref), u496 (ref)
+    -- upvalues: u497 (ref), u492 (ref), u37 (val), u487 (ref), u416 (val), u367 (val), u273 (val), u267 (val)
+    -- upvalues: u502 (ref), u142 (val)
+    local Button_2
+    local u17 = u48.create(
+        "Frame",
+        {
+            Name = "Money",
+            AutoLocalize = false,
+            ZIndex = 9,
+            Visible = false,
+            AnchorPoint = Vector2.new(0, 1),
+            Position = UDim2.fromScale(0.015, 0.98),
+            Size = UDim2.fromScale(0.8, 0.04),
+            Parent = u319,
+        }
+    )
+
+    u48.create(
+        "UIAspectRatioConstraint",
+        {
+            Name = "UIAspectRatioConstraint",
+            AspectRatio = 2.5,
+            AspectType = Enum.AspectType.ScaleWithParentSize,
+            DominantAxis = Enum.DominantAxis.Height,
+            Parent = u17,
+        }
+    )
+
+    u488 = u48.create(
+        "ImageLabel",
+        {
+            Name = "BuyZone",
+            AutoLocalize = false,
+            BackgroundTransparency = 0,
+            Image = "rbxassetid://76451012510004",
+            ZIndex = 18,
+            AnchorPoint = Vector2.new(1, 0.5),
+            BackgroundColor3 = Color3.fromRGB(124, 204, 129),
+            ImageColor3 = Color3.fromRGB(50, 50, 50),
+            Position = UDim2.fromScale(1.4, 0.5),
+            ScaleType = Enum.ScaleType.Fit,
+            Size = UDim2.fromScale(0.75, 0.75),
+            SizeConstraint = Enum.SizeConstraint.RelativeYY,
+            Visible = LocalPlayer:GetAttribute("InBuyZone") == true,
+            Corner = UDim.new(0.1, 0),
+            Parent = u17,
+        },
+        {
+            u48.create(
+                "UIAspectRatioConstraint",
+                {DominantAxis = Enum.DominantAxis.Height}
+            ),
+        }
+    )
+    local create_5 = u48.create
+    local v1 = {
+        Name = "PlantZone",
+        AutoLocalize = false,
+        BackgroundTransparency = 0,
+        Image = "rbxassetid://137019640976200",
+        ZIndex = 18,
+        AnchorPoint = Vector2.new(1, 0.5),
+        BackgroundColor3 = Color3.fromRGB(220, 80, 50),
+        ImageColor3 = Color3.fromRGB(255, 255, 255),
+        Position = UDim2.fromScale(1.8, 0.5),
+        ScaleType = Enum.ScaleType.Fit,
+        Size = UDim2.fromScale(0.75, 0.75),
+        SizeConstraint = Enum.SizeConstraint.RelativeYY,
+    }
+    local v2 = false
+
+    if LocalPlayer:GetAttribute("InPlantZone") == true then
+        v2 = LocalPlayer:GetAttribute("Team") == "T"
+    end
+
+    v1.Visible = v2
+    v1.Corner = UDim.new(0.1, 0)
+    v1.Parent = u17
+    local u135 = create_5(
+        "ImageLabel",
+        v1,
+        {
+            u48.create(
+                "UIAspectRatioConstraint",
+                {DominantAxis = Enum.DominantAxis.Height}
+            ),
+        }
+    )
+    local v3 = u48.create(
+        "Frame",
+        {
+            Name = "Frame",
+            Size = UDim2.fromScale(1, 1),
+            List = {
+                FillDirection = Enum.FillDirection.Horizontal,
+                HorizontalAlignment = Enum.HorizontalAlignment.Right,
+            },
+            Parent = u17,
+        }
+    )
+    local u148 = {}
+
+    local function Jj(a1, a2) -- Line: 4; upvalues: u124 (upval), u279 (upval)
+        local TextLabel
+        local Frame = Instance.new("Frame")
+        Frame.Name = tostring(a2)
+        Frame.AnchorPoint = Vector2.new(1, 0)
+        Frame.AutoLocalize = false
+        Frame.BackgroundTransparency = 1
+        Frame.ClipsDescendants = true
+        Frame.Position = UDim2.fromScale(1, 0)
+        Frame.Size = UDim2.fromScale(0.167, 1)
+        Frame.ZIndex = 9
+        local UIPageLayout = Instance.new("UIPageLayout")
+        UIPageLayout.Name = "UIPageLayout"
+        UIPageLayout.Circular = true
+        UIPageLayout.FillDirection = Enum.FillDirection.Vertical
+        UIPageLayout.HorizontalAlignment = Enum.HorizontalAlignment.Right
+        UIPageLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+        UIPageLayout.TouchInputEnabled = false
+        UIPageLayout.ScrollWheelInputEnabled = false
+        UIPageLayout.GamepadInputEnabled = false
+        UIPageLayout.Parent = Frame
+        local v1 = {}
+
+        for i, j in {"1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "$", " "} do
+            TextLabel = Instance.new("TextLabel")
+            TextLabel.Name = j
+            TextLabel.AnchorPoint = Vector2.new(1, 0)
+            TextLabel.AutoLocalize = false
+            TextLabel.BackgroundTransparency = 1
+            TextLabel.FontFace = u124
+            TextLabel.Position = UDim2.fromScale(1, 0)
+            TextLabel.Size = UDim2.fromScale(6, 1)
+            TextLabel.Text = j
+            TextLabel.TextColor3 = u279
+            TextLabel.TextScaled = true
+            TextLabel.TextXAlignment = Enum.TextXAlignment.Right
+            TextLabel.ZIndex = 9
+            TextLabel.Parent = Frame
+            v1[j] = TextLabel
+        end
+
+        Frame.Parent = a1
+
+        return {Frame = Frame, Layout = UIPageLayout, Labels = v1}
+    end
+
+    for i = 1, 6 do
+        u148[i] = (Jj(v3, i))
+    end
+
+    function u501(a1) -- Line: 4; upvalues: u148 (val), u291 (upval)
+        local v1, v2
+        local v3 = "$" .. tostring(a1)
+        local v4 = #v3
+
+        if v4 < 6 then
+            v3 = (string.rep(" ", 6 - v4)) .. v3
+        end
+
+        for i = 1, 6 do
+            v4 = u148[i]
+
+            if v4 then
+                v1 = string.sub(v3, i, i)
+
+                if v1 == "" then
+                    v1 = " "
+                end
+
+                v2 = v4.Labels[v1]
+
+                if v2 then
+                    v4.Layout:JumpTo(v2)
+                end
+
+                v2 = u291[v1] or 0.166667
+                v4.Frame.Size = UDim2.new(v2, 0, 1, 0)
+            end
+        end
+    end
+
+    local Frame_7 = Instance.new("Frame")
+    Frame_7.Name = "Health"
+    Frame_7.AnchorPoint = Vector2.new(0, 0.5)
+    Frame_7.BackgroundTransparency = 1
+    Frame_7.Position = UDim2.fromScale(0.125, 0.5)
+    Frame_7.Size = UDim2.fromScale(0.065, 0.9)
+    Frame_7.Parent = u336
+    local u190 = Instance.new("ImageLabel")
+    u190.Name = "HPBlur"
+    u190.AnchorPoint = Vector2.new(0, 0.5)
+    u190.BackgroundTransparency = 1
+    u190.Image = "rbxassetid://6430908053"
+    u190.ImageColor3 = Color3.fromRGB(255, 75, 75)
+    u190.ImageTransparency = 1
+    u190.Position = UDim2.fromScale(-0.2, 0.5)
+    u190.Size = UDim2.fromScale(1.4, 1.4)
+    u190.ScaleType = Enum.ScaleType.Fit
+    u190.ZIndex = 1
+    u190.Parent = Frame_7
+    local TextLabel = Instance.new("TextLabel")
+    TextLabel.Name = "DropHP"
+    TextLabel.AnchorPoint = Vector2.new(0.5, 0.5)
+    TextLabel.BackgroundTransparency = 1
+    TextLabel.FontFace = u124
+    TextLabel.Position = UDim2.fromScale(0.5, 0.45)
+    TextLabel.Size = UDim2.fromScale(1, 0.8)
+    TextLabel.Text = "100"
+    TextLabel.TextColor3 = u284
+    TextLabel.TextScaled = true
+    TextLabel.TextTransparency = 1
+    TextLabel.ZIndex = 8
+    TextLabel.Parent = Frame_7
+    local TextLabel_2 = Instance.new("TextLabel")
+    TextLabel_2.Name
+
+--- SOURCE BYTES 59210-60818 ---
+       end
+
+        if u499 then
+            u499(0, false, false)
+        end
+    end
+
+    function u69.OnDeathCamEnded() -- Line: 4; upvalues: u493 (upval)
+        if u493 then
+            u493()
+        end
+    end
+
+    function u69.OnMoneyChanged(a1) -- Line: 4; upvalues: u501 (upval)
+        if u501 then
+            u501(a1)
+        end
+    end
+
+    function u69.OnBuyZoneChanged(a1) -- Line: 4; upvalues: u488 (upval)
+        u488.Visible = a1
+    end
+
+    local v5 = workspace:WaitForChild("Characters")
+
+    local function XQ() -- Line: 4; upvalues: LocalPlayer (upval), u37 (upval)
+        if LocalPlayer:GetAttribute("IsMainMenuOpen") == true then
+            return true
+        end
+
+        local PenabloxMainMenu = u37:FindFirstChild("PenabloxMainMenu")
+
+        if PenabloxMainMenu and PenabloxMainMenu.Enabled then
+            local CursorModal
+            local MainCanvas = PenabloxMainMenu:FindFirstChild("MainCanvas")
+                or PenabloxMainMenu:FindFirstChild("Canvas")
+
+            if MainCanvas and MainCanvas.Visible then
+                if MainCanvas:IsA("CanvasGroup") and not (MainCanvas.GroupTransparency < 0.95) then
+                    CursorModal = PenabloxMainMenu:FindFirstChild("CursorModal")
+
+                    if CursorModal and CursorModal.Visible then
+                        return true
+                    end
+
+                    return false
+                end
+
+                return true
+            end
+
+            CursorModal = PenabloxMainMenu:FindFirstChild("CursorModal")
+
+            if CursorModal and CursorModal.Visible then
+                re
+
+--- SOURCE BYTES 182924-184527 ---
+       FontFace = u142,
+                Text = a1,
+                TextColor3 = Color3.fromRGB(170, 175, 185),
+                TextXAlignment = a4 or Enum.TextXAlignment.Center,
+                Parent = u238,
+            }
+        )
+    end
+
+    JH("PLAYER", 0.01, 0.27, Enum.TextXAlignment.Left)
+    JH("MONEY", 0.29, 0.09)
+    JH("KILLS", 0.39, 0.07)
+    JH("TOTAL", 0.47, 0.09)
+    JH("ASSISTS", 0.57, 0.07)
+    JH("DEATHS", 0.65, 0.07)
+    JH("HS%", 0.73, 0.07)
+    JH("DMG", 0.81, 0.09)
+    JH("PING", 0.91, 0.08)
+
+    local Frame = Instance.new("Frame")
+    Frame.Name = "CT_Container"
+    Frame.Position = UDim2.new(0, 0, 0, 22)
+    Frame.Size = UDim2.new(1, 0, 0.435, 0)
+    Frame.BackgroundTransparency = 1
+    Frame.ZIndex = 143
+    Frame.Parent = v2
+    local Frame_2 = Instance.new("Frame")
+    Frame_2.Name = "Banner"
+    Frame_2.Size = UDim2.new(1, 0, 0, 20)
+    Frame_2.BackgroundColor3 = Color3.fromRGB(24, 38, 54)
+    Frame_2.BorderSizePixel = 0
+    Frame_2.ZIndex = 144
+    Frame_2.Parent = Frame
+    local UICorner = Instance.new("UICorner")
+    UICorner.CornerRadius = UDim.new(0, 4)
+    UICorner.Parent = Frame_2
+    local TextLabel = Instance.new("TextLabel")
+    TextLabel.Name = "bv"
+    TextLabel.Position = UDim2.new(0, 8, 0, 0)
+    TextLabel.Size = UDim2.new(0.5, 0, 1, 0)
+    TextLabel.BackgroundTransparency = 1
+    TextLabel.FontFace = u124
+    TextLabel.Text = "COUNTER-TERRORISTS"
+    TextLabel.TextColor3 = u267
+    TextLabel.TextSize = 11
+    TextLabel.TextXAlignment = Enum.TextXAlignment.Left
+    TextLabel.ZIndex = 145
+    TextLabel.Parent = Frame_2
+    local Scrolli
+[OUTPUT LIMIT REACHED]
+
+SOURCE: LoadedModules/StarterPlayer.PlayerModule.ControlModule.ClickToMoveController | matched terms: 10
+TERM: Ping
+TERM: CFrame
+TERM: RootPart
+TERM: MoveDirection
+TERM: Tick
+TERM: Position
+TERM: Character
+TERM: Stepped
+TERM: Velocity
+TERM: RenderStepped
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.p.ce.w | matched terms: 9
+TERM: Ping
+TERM: Interpolate
+TERM: Network
+TERM: CFrame
+TERM: Character
+TERM: Position
+TERM: Timestamp
+TERM: Tick
+TERM: Velocity
+[OUTPUT LIMIT REACHED]
+
+SOURCE: StarterScripts/StarterPlayer.StarterPlayerScripts.RbxCharacterSounds | matched terms: 9
+TERM: Ping
+TERM: Velocity
+TERM: HumanoidRootPart
+TERM: AssemblyLinearVelocity
+TERM: MoveDirection
+TERM: Position
+TERM: Character
+TERM: Stepped
+TERM: RootPart
+[OUTPUT LIMIT REACHED]
+
+SOURCE: PlayerScripts/Players.ink_lov2.PlayerScripts.RbxCharacterSounds | matched terms: 9
+TERM: Ping
+TERM: Velocity
+TERM: HumanoidRootPart
+TERM: AssemblyLinearVelocity
+TERM: MoveDirection
+TERM: Position
+TERM: Character
+TERM: Stepped
+TERM: RootPart
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.p.ce.bt | matched terms: 8
+TERM: Ping
+TERM: Character
+TERM: Tick
+TERM: Position
+TERM: Velocity
+TERM: CFrame
+TERM: ServerTime
+TERM: AssemblyLinearVelocity
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bs.dj.bq | matched terms: 8
+TERM: Ping
+TERM: Stepped
+TERM: Character
+TERM: Position
+TERM: RootPart
+TERM: CFrame
+TERM: HumanoidRootPart
+TERM: RenderStepped
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.av.cv | matched terms: 7
+TERM: AssemblyAngularVelocity
+TERM: RootPart
+TERM: Position
+TERM: Velocity
+TERM: CFrame
+TERM: HumanoidRootPart
+TERM: AssemblyLinearVelocity
+[OUTPUT LIMIT REACHED]
+
+SOURCE: LoadedModules/StarterPlayer.PlayerModule.CameraModule.BaseCamera | matched terms: 7
+TERM: Character
+TERM: Tick
+TERM: Position
+TERM: RootPart
+TERM: CFrame
+TERM: HumanoidRootPart
+TERM: Velocity
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ds.dt | matched terms: 7
+TERM: Stepped
+TERM: Character
+TERM: Position
+TERM: RootPart
+TERM: CFrame
+TERM: HumanoidRootPart
+TERM: RenderStepped
+[OUTPUT LIMIT REACHED]
+
+SOURCE: LoadedModules/StarterPlayer.PlayerModule.ControlModule | matched terms: 7
+TERM: Ping
+TERM: Character
+TERM: Position
+TERM: Tick
+TERM: CFrame
+TERM: RootPart
+TERM: Replication
+[OUTPUT LIMIT REACHED]
+
+SOURCE: StarterScripts/StarterPlayer.StarterPlayerScripts.cz | matched terms: 6
+TERM: Stepped
+TERM: Position
+TERM: Tick
+TERM: CFrame
+TERM: Character
+TERM: RenderStepped
+[OUTPUT LIMIT REACHED]
+
+SOURCE: LoadedModules/StarterPlayer.PlayerModule.CameraModule.VRCamera | matched terms: 6
+TERM: Character
+TERM: Position
+TERM: Tick
+TERM: CFrame
+TERM: HumanoidRootPart
+TERM: RootPart
+[OUTPUT LIMIT REACHED]
+
+SOURCE: PlayerScripts/Players.ink_lov2.PlayerScripts.cz | matched terms: 6
+TERM: Stepped
+TERM: Position
+TERM: Tick
+TERM: CFrame
+TERM: Character
+TERM: RenderStepped
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ed | matched terms: 6
+TERM: Ping
+TERM: MoveDirection
+TERM: Position
+TERM: CFrame
+TERM: HumanoidRootPart
+TERM: RootPart
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.az | matched terms: 6
+TERM: Ping
+TERM: Network
+TERM: Position
+TERM: Heartbeat
+TERM: Tick
+TERM: CFrame
+[OUTPUT LIMIT REACHED]
+
+SOURCE: LoadedModules/StarterPlayer.PlayerModule.CameraModule.Invisicam | matched terms: 6
+TERM: Character
+TERM: Position
+TERM: RootPart
+TERM: CFrame
+TERM: HumanoidRootPart
+TERM: Velocity
+[OUTPUT LIMIT REACHED]
+
+SOURCE: LoadedModules/StarterPlayer.PlayerModule.CameraModule.VehicleCamera | matched terms: 6
+TERM: Stepped
+TERM: Position
+TERM: Tick
+TERM: CFrame
+TERM: Character
+TERM: Velocity
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ds.d | matched terms: 5
+TERM: Stepped
+TERM: Position
+TERM: CFrame
+TERM: Velocity
+TERM: RenderStepped
+[OUTPUT LIMIT REACHED]
+
+SOURCE: LoadedModules/StarterPlayer.PlayerModule.CameraModule.VRVehicleCamera | matched terms: 5
+TERM: Stepped
+TERM: Position
+TERM: CFrame
+TERM: Character
+TERM: Velocity
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.b | matched terms: 5
+TERM: Character
+TERM: Position
+TERM: CFrame
+TERM: HumanoidRootPart
+TERM: RootPart
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.av.fe | matched terms: 5
+TERM: Stepped
+TERM: Position
+TERM: CFrame
+TERM: Tick
+TERM: RenderStepped
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ap | matched terms: 5
+TERM: Ping
+TERM: Interpolate
+TERM: Network
+TERM: Position
+TERM: Tick
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.p.bi | matched terms: 5
+TERM: Ping
+TERM: Stepped
+TERM: Velocity
+TERM: Interpolate
+TERM: RenderStepped
+[OUTPUT LIMIT REACHED]
+
+SOURCE: LoadedModules/StarterPlayer.PlayerModule.ControlModule.DynamicThumbstick | matched terms: 5
+TERM: Ping
+TERM: Stepped
+TERM: Position
+TERM: Tick
+TERM: RenderStepped
+[OUTPUT LIMIT REACHED]
+
+SOURCE: LoadedModules/StarterPlayer.PlayerModule.CameraModule.ClassicCamera | matched terms: 5
+TERM: Position
+TERM: Tick
+TERM: CFrame
+TERM: HumanoidRootPart
+TERM: RootPart
+[OUTPUT LIMIT REACHED]
+
+SOURCE: LoadedModules/StarterPlayer.PlayerModule.CameraModule.VRBaseCamera | matched terms: 4
+TERM: CFrame
+TERM: Stepped
+TERM: Position
+TERM: RenderStepped
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ea.y | matched terms: 4
+TERM: Ping
+TERM: CFrame
+TERM: Character
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: LoadedModules/StarterPlayer.PlayerModule.CameraModule.Poppercam | matched terms: 4
+TERM: Character
+TERM: CFrame
+TERM: Velocity
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bs.m | matched terms: 4
+TERM: Ping
+TERM: Heartbeat
+TERM: Network
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bs.dj.co | matched terms: 4
+TERM: UpdatePosition
+TERM: Stepped
+TERM: Position
+TERM: RenderStepped
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ew | matched terms: 4
+TERM: Tick
+TERM: Stepped
+TERM: Position
+TERM: RenderStepped
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ea | matched terms: 4
+TERM: Ping
+TERM: CFrame
+TERM: Character
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.p.ce.cu | matched terms: 4
+TERM: UnreliableRemoteEvent
+TERM: RemoteEvent
+TERM: Character
+TERM: Tick
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.p.ce.cd | matched terms: 4
+TERM: Tick
+TERM: CFrame
+TERM: Character
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ff | matched terms: 4
+TERM: Velocity
+TERM: Stepped
+TERM: Position
+TERM: RenderStepped
+[OUTPUT LIMIT REACHED]
+
+SOURCE: LoadedModules/StarterPlayer.PlayerModule.CameraModule.ZoomController.Popper | matched terms: 4
+TERM: Character
+TERM: Velocity
+TERM: RootPart
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.f | matched terms: 4
+TERM: Velocity
+TERM: Heartbeat
+TERM: CFrame
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: LoadedModules/StarterPlayer.PlayerModule.PlayerModuleInternal | matched terms: 4
+TERM: Ping
+TERM: Stepped
+TERM: Character
+TERM: RenderStepped
+[OUTPUT LIMIT REACHED]
+
+SOURCE: LoadedModules/StarterPlayer.PlayerModule.CameraModule.LegacyCamera | matched terms: 4
+TERM: Tick
+TERM: CFrame
+TERM: RootPart
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bb.er | matched terms: 4
+TERM: Tick
+TERM: CFrame
+TERM: RemotePrevPositions
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.p.fn.cb | matched terms: 4
+TERM: Position
+TERM: Heartbeat
+TERM: Stepped
+TERM: RenderStepped
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.p.cy | matched terms: 4
+TERM: Tick
+TERM: Heartbeat
+TERM: Stepped
+TERM: RenderStepped
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.p.bp | matched terms: 4
+TERM: Tick
+TERM: Character
+TERM: Interpolate
+TERM: Interpolation
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ez.an | matched terms: 4
+TERM: Character
+TERM: Velocity
+TERM: ServerTime
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.da | matched terms: 3
+TERM: Tick
+TERM: RemoteRenderAlpha
+TERM: RemoteRenderTick
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ev.s.aj | matched terms: 3
+TERM: Ping
+TERM: CFrame
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.cs | matched terms: 3
+TERM: CFrame
+TERM: Character
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.em.cm | matched terms: 3
+TERM: Ping
+TERM: Network
+TERM: FireServer
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bs.ck | matched terms: 3
+TERM: Stepped
+TERM: Position
+TERM: RenderStepped
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ez | matched terms: 3
+TERM: CFrame
+TERM: Character
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.e | matched terms: 3
+TERM: CFrame
+TERM: Character
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ev.dd.u | matched terms: 3
+TERM: Ping
+TERM: Tick
+TERM: FireServer
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ev.s.dq | matched terms: 3
+TERM: Ping
+TERM: Velocity
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.cx | matched terms: 3
+TERM: CFrame
+TERM: HumanoidRootPart
+TERM: RootPart
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.et.ci | matched terms: 3
+TERM: RemoteEvent
+TERM: Position
+TERM: FireServer
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.q | matched terms: 3
+TERM: CFrame
+TERM: Velocity
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: LoadedModules/StarterPlayer.PlayerModule.CameraModule | matched terms: 3
+TERM: Ping
+TERM: CFrame
+TERM: Character
+[OUTPUT LIMIT REACHED]
+
+SOURCE: LoadedModules/StarterPlayer.PlayerModule.ControlModule.ClassicThumbstick | matched terms: 3
+TERM: Ping
+TERM: Tick
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.df | matched terms: 3
+TERM: Ping
+TERM: Network
+TERM: FireServer
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ad | matched terms: 3
+TERM: CFrame
+TERM: RootPart
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bs.dj.cp | matched terms: 3
+TERM: UpdatePosition
+TERM: Tick
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: PlayerScripts/Players.ink_lov2.PlayerScripts.bx | matched terms: 3
+TERM: Stepped
+TERM: CFrame
+TERM: RenderStepped
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bs.fj | matched terms: 3
+TERM: Ping
+TERM: Tick
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: LoadedModules/StarterPlayer.PlayerModule.ServerAuthority | matched terms: 3
+TERM: Character
+TERM: RootPart
+TERM: HumanoidRootPart
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bl.n | matched terms: 3
+TERM: Character
+TERM: RootPart
+TERM: HumanoidRootPart
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bl.bh | matched terms: 3
+TERM: CFrame
+TERM: Character
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: LoadedModules/StarterPlayer.PlayerModule.InputSampler | matched terms: 3
+TERM: Ping
+TERM: CFrame
+TERM: Character
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.db | matched terms: 3
+TERM: Ping
+TERM: Network
+TERM: FireServer
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.et.dv | matched terms: 3
+TERM: Ping
+TERM: Network
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: LoadedModules/StarterPlayer.PlayerModule.ControlModule.ClickToMoveDisplay | matched terms: 3
+TERM: CFrame
+TERM: Character
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: StarterScripts/StarterPlayer.StarterPlayerScripts.bx | matched terms: 3
+TERM: Stepped
+TERM: CFrame
+TERM: RenderStepped
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bs.fi | matched terms: 3
+TERM: Stepped
+TERM: Position
+TERM: RenderStepped
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ed.eq | matched terms: 3
+TERM: Ping
+TERM: CFrame
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: LoadedModules/StarterPlayer.PlayerModule.CameraModule.OrbitalCamera | matched terms: 3
+TERM: CFrame
+TERM: Tick
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: LoadedModules/StarterPlayer.PlayerModule.ControlModule.TouchJump | matched terms: 3
+TERM: Ping
+TERM: Character
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bb.bu | matched terms: 2
+TERM: Tick
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.fs | matched terms: 2
+TERM: CFrame
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bb.c | matched terms: 2
+TERM: Tick
+TERM: Character
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.be | matched terms: 2
+TERM: CFrame
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.p.ae | matched terms: 2
+TERM: CFrame
+TERM: FireServer
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ds.aw | matched terms: 2
+TERM: Stepped
+TERM: RenderStepped
+[OUTPUT LIMIT REACHED]
+
+SOURCE: LoadedModules/StarterPlayer.PlayerModule.ControlModule.VehicleController | matched terms: 2
+TERM: RootPart
+TERM: CFrame
+[OUTPUT LIMIT REACHED]
+
+SOURCE: LoadedModules/StarterPlayer.PlayerModule.CameraModule.VehicleCamera.VehicleCameraCore | matched terms: 2
+TERM: Ping
+TERM: CFrame
+[OUTPUT LIMIT REACHED]
+
+SOURCE: LoadedModules/StarterPlayer.PlayerModule.ControlModule.ActionController | matched terms: 2
+TERM: Ping
+TERM: Character
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ez.fm | matched terms: 2
+TERM: ServerTime
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: LoadedModules/StarterPlayer.PlayerModule.CameraModule.CameraInput | matched terms: 2
+TERM: Tick
+TERM: CFrame
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bs.bc | matched terms: 2
+TERM: Network
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: LoadedModules/StarterPlayer.PlayerModule.CameraModule.CameraToggleStateController | matched terms: 2
+TERM: Tick
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ev.s.fx | matched terms: 2
+TERM: CFrame
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ev.s.fa | matched terms: 2
+TERM: CFrame
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.fv | matched terms: 2
+TERM: Position
+TERM: Heartbeat
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.et.ec | matched terms: 2
+TERM: CFrame
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.et.by | matched terms: 2
+TERM: Position
+TERM: FireServer
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bj | matched terms: 2
+TERM: CFrame
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ep.ek | matched terms: 2
+TERM: Ping
+TERM: Tick
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ay | matched terms: 2
+TERM: CFrame
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ab | matched terms: 2
+TERM: Tick
+TERM: Heartbeat
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ea.au | matched terms: 2
+TERM: Character
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ea.ba | matched terms: 2
+TERM: Character
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.dw | matched terms: 2
+TERM: Tick
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bo | matched terms: 2
+TERM: CFrame
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bs.dj.ca | matched terms: 2
+TERM: UpdatePosition
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bs.dn | matched terms: 2
+TERM: Ping
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ft | matched terms: 2
+TERM: CFrame
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bs.dj.o | matched terms: 2
+TERM: UpdatePosition
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bs.dj.fk | matched terms: 2
+TERM: UpdatePosition
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bs.dj.g | matched terms: 2
+TERM: Position
+TERM: Heartbeat
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.p.ce | matched terms: 2
+TERM: Tick
+TERM: CFrame
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ep.c | matched terms: 2
+TERM: Ping
+TERM: Tick
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.p.ce.ag | matched terms: 2
+TERM: Tick
+TERM: Character
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.p.af | matched terms: 2
+TERM: UnreliableRemoteEvent
+TERM: RemoteEvent
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.et | matched terms: 2
+TERM: Network
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bs.dj.cq | matched terms: 1
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: LoadedModules/StarterPlayer.PlayerModule.CameraModule.ZoomController | matched terms: 1
+TERM: CFrame
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bs.dj.ak | matched terms: 1
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bs.x | matched terms: 1
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: LoadedModules/StarterPlayer.PlayerModule.CameraModule.TransparencyController | matched terms: 1
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bs.fc | matched terms: 1
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: LoadedModules/StarterPlayer.PlayerModule.EngineInterface | matched terms: 1
+TERM: Character
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.et.am | matched terms: 1
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.et.fp | matched terms: 1
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.av.fy | matched terms: 1
+TERM: CFrame
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.et.eb | matched terms: 1
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bs.i | matched terms: 1
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: LoadedModules/StarterPlayer.PlayerModule.CameraModule.VehicleCamera.VehicleCameraConfig | matched terms: 1
+TERM: Ping
+
+--- SOURCE BYTES 61-717 ---
+e.CameraModule.VehicleCamera.VehicleCameraConfig
+-- Decompile time: 0.14 ms
+
+return {
+    pitchStiffness = 0.5,
+    yawStiffness = 2.5,
+    autocorrectDelay = 1,
+    autocorrectMinCarSpeed = 16,
+    autocorrectMaxCarSpeed = 32,
+    autocorrectResponse = 0.5,
+    cutoffMinAngularVelYaw = 60,
+    cutoffMaxAngularVelYaw = 180,
+    cutoffMinAngularVelPitch = 15,
+    cutoffMaxAngularVelPitch = 60,
+    pitchBaseAngle = 18,
+    pitchDeadzoneAngle = 12,
+    firstPersonResponseMul = 10,
+    yawReponseDampingRising = 1,
+    yawResponseDampingFalling = 3,
+    pitchReponseDampingRising = 1,
+    pitchResponseDampingFalling = 3,
+    verticalCenterOffset = 0.33,
+}
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bb.fr | matched terms: 1
+TERM: Ping
+[OUTPUT LIMIT REACHED]
+
+SOURCE: LoadedModules/StarterPlayer.PlayerModule.CameraModule.CameraUtils | matched terms: 1
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bs.ao | matched terms: 1
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: LoadedModules/StarterPlayer.PlayerModule.CameraModule.BaseOcclusion | matched terms: 1
+TERM: Character
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bs.dm | matched terms: 1
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.dy | matched terms: 1
+TERM: Ping
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bs.dj.fz | matched terms: 1
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bs.dj.j | matched terms: 1
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bs.dj.ej | matched terms: 1
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bs.dj.ei | matched terms: 1
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bb | matched terms: 1
+TERM: Ping
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bs.dj.bv | matched terms: 1
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bs.dj.dl | matched terms: 1
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ed.eg | matched terms: 1
+TERM: CFrame
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ed.ai | matched terms: 1
+TERM: CFrame
+[OUTPUT LIMIT REACHED]
+
+SOURCE: LoadedModules/StarterPlayer.PlayerModule.ControlModule.AvatarAbilitiesInterface | matched terms: 1
+TERM: Character
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ev.s.dr | matched terms: 1
+TERM: Velocity
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ev.s.ah | matched terms: 1
+TERM: Velocity
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.eh | matched terms: 1
+TERM: CFrame
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ev.dp.bm | matched terms: 1
+TERM: Tick
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ev.dp.cl | matched terms: 1
+TERM: Tick
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ev.dd.dh | matched terms: 1
+TERM: Tick
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ev.s.al | matched terms: 1
+TERM: Velocity
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bs.cr | matched terms: 1
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.p.fn.ch | matched terms: 1
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bf | matched terms: 1
+TERM: CFrame
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.p.fn | matched terms: 1
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ev.ef | matched terms: 1
+TERM: Tick
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ez.au | matched terms: 1
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.fh | matched terms: 1
+TERM: Character
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.em.bn | matched terms: 1
+TERM: Tick
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ep | matched terms: 1
+TERM: Tick
+[OUTPUT LIMIT REACHED]
+
+SOURCE: StarterScripts/StarterPlayer.StarterPlayerScripts.RbxCharacterSounds.AtomicBinding | matched terms: 1
+TERM: Character
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.di | matched terms: 1
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ed.k | matched terms: 1
+TERM: CFrame
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.em.fq | matched terms: 1
+TERM: Tick
+[OUTPUT LIMIT REACHED]
+
+SOURCE: PlayerScripts/Players.ink_lov2.PlayerScripts.RbxCharacterSounds.AtomicBinding | matched terms: 1
+TERM: Character
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.ep.z | matched terms: 1
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.fl | matched terms: 1
+TERM: Heartbeat
+[OUTPUT LIMIT REACHED]
+
+SOURCE: LoadedModules/StarterPlayer.PlayerModule.CommonUtils.CharacterUtil | matched terms: 1
+TERM: Character
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.em.bd | matched terms: 1
+TERM: Ping
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.et.eo | matched terms: 1
+TERM: Position
+[OUTPUT LIMIT REACHED]
+
+SOURCE: SharedEngine/ReplicatedStorage.SharedEngine.bs.ey | matched terms: 1
+TERM: Position
+[OUTPUT LIMIT REACHED]
