@@ -1,198 +1,4391 @@
-AQUELIS REPLICATION PATH TRACE
+AQUELIS MOVEMENT PACKET TRACE V5
 PlaceId=122764594952227
 Player=ink_lov2
 
 
-SOURCE: Players.ink_lov2.PlayerScripts.cf | bytes=871616
-MATCH: LocalVel
-MATCH: LocalTick
-MATCH: LocalPos
-MATCH: u1451.g(
-MATCH: FireServer
-MATCH: u1451.o(
-MATCH: RemotePrevPositions
-MATCH: RemoteRenderTick
+========== MODULE ev.dd.u ==========
+PATH=ReplicatedStorage.SharedEngine.ev.dd.u
+BYTES=22329
+-- Script path: game:GetService("ReplicatedStorage").SharedEngine.ev.dd.u
+-- Decompile time: 19.46 ms
 
---- BYTES 60472-65280 ---
-i6, i7 in eh.Weapons, v20, v21 do
-        v1 = i7.Animations
+local Parent = script.Parent.Parent
+local v1 = require(Parent:WaitForChild("ef"))
+local u16 = require(Parent:WaitForChild("el"))
+local u27 = require((Parent:WaitForChild("dp")):WaitForChild("bm"))
+local u38 = require((Parent:WaitForChild("dp")):WaitForChild("cl"))
+local u49 = require((Parent:WaitForChild("s")):WaitForChild("fa"))
+local v2 = {}
+local TICK_RATE = v1.TICK_RATE
+local FIXED_DT = v1.FIXED_DT
+local HISTORY_SIZE = v1.HISTORY_SIZE
+local HARD_SNAP_THRESHOLD = v1.HARD_SNAP_THRESHOLD
+local MAX_CMD_PACKET = v1.MAX_CMD_PACKET
+local FAKELAG_UI_MAX = v1.FAKELAG_UI_MAX
+local FLAG_MOVING = v1.FLAG_MOVING
+local FLAG_JUMP = v1.FLAG_JUMP
+local FLAG_CROUCH = v1.FLAG_CROUCH
+local FLAG_DT_CHARGE = v1.FLAG_DT_CHARGE
+local FLAG_DT_RELEASE = v1.FLAG_DT_RELEASE
+local FLAG_HAS_PITCH = v1.FLAG_HAS_PITCH
+local FLAG_SHIFT = v1.FLAG_SHIFT
+local FLAG_AUTOSTOP_AIR = v1.FLAG_AUTOSTOP_AIR
+local TAG_RECOVERY_RATE = v1.TAG_RECOVERY_RATE
+local MOLOTOV_TAG_CAP = v1.MOLOTOV_TAG_CAP
+local u69 = v1.MOLOTOV_MAX_SPEED * v1.MOLOTOV_MAX_SPEED
+local u70 = false
+local u71 = 0
+local u72 = 0
+local u73 = 0
+local u74 = 1
+local u75 = 0
+local u76 = 1
+local u77 = 0.05
+local u78 = 0.05
+local u79 = false
+local SPAWN_POS = v1.SPAWN_POS
+local SPAWN_POS_2 = v1.SPAWN_POS
+local u82 = Vector3.new(0, 0, 0)
+local u83 = false
+local u84 = false
+local u85 = false
+local u86 = Vector3.new(0, 0, 0)
+local u87 = 0
+local u88 = 0
+local u89 = 0
+local u90 = Vector3.new(0, 0, 0)
+local u91 = 0
+local u92 = 1
+local AUTO_BHOP = v1.AUTO_BHOP
+local WIDE_STRAFING = v1.WIDE_STRAFING
+local FAST_STOP = v1.FAST_STOP
+local FAST_STOP_IN_AIR = v1.FAST_STOP_IN_AIR
+local FAST_LADDER = v1.FAST_LADDER
+local u98 = 0
+local u99 = 0
+local u100 = false
+local u103 = u38.CreateState()
+local u107 = table.create(HISTORY_SIZE)
+local u112 = table.create(MAX_CMD_PACKET, 0)
+local u117 = table.create(MAX_CMD_PACKET, 0)
+local u122 = table.create(MAX_CMD_PACKET, 0)
+local u123 = {
+    tick = 0,
+    vel = Vector3.new(0, 0, 0),
+    onGround = false,
+    crouching = false,
+    duckAmount = 0,
+    climbing = false,
+    ladderNormal = Vector3.new(0, 0, 0),
+    didTeleport = false,
+    didJump = false,
+    didLand = false,
+    dtCharged = 0,
+    dtIsCharging = false,
+    tagPenalty = 1,
+    animCode = 0,
+}
+u123.pos = v1.SPAWN_POS
+u123.dtTarget = u38.GetEffectiveTicks()
 
-        if v1 then
-            if not u3211[i6] and v1.Shoot then
-                u3211[i6] = v1.Shoot
-            end
+local function xU(a1, a2) -- Line: 4
+    return (a1 - a2 + 32768) % 65536 - 32768
+end
 
-            if not u3212[i6] and v1.Inspect then
-                u3212[i6] = v1.Inspect
-            end
+local function xK(a1) -- Line: 4; upvalues: HISTORY_SIZE (val)
+    return a1 % HISTORY_SIZE + 1
+end
 
-            if not u1586[i6] and v1.Reload then
-                u1586[i6] = v1.Reload
-            end
+local function xy(a1, a2, a3, a4) -- Line: 4
+    if a3 then
+        return 3
+    end
+
+    if not a1 then
+        return 2
+    end
+
+    if a2 then
+        return 1
+    end
+
+    if 0.25 < a4.X * a4.X + a4.Z * a4.Z then
+        return 4
+    end
+
+    return 0
+end
+
+function v2.IsInitialized() -- Line: 4; upvalues: u70 (ref)
+    return u70
+end
+
+function v2.GetSlotId() -- Line: 4; upvalues: u71 (ref)
+    return u71
+end
+
+function v2.SetSlotId(a1) -- Line: 4; upvalues: u71 (ref)
+    u71 = a1
+end
+
+function v2.GetLastDirAngle() -- Line: 4; upvalues: u91 (ref)
+    return u91
+end
+
+function v2.GetPos() -- Line: 4; upvalues: SPAWN_POS_2 (ref)
+    return SPAWN_POS_2
+end
+
+function v2.GetVel() -- Line: 4; upvalues: u82 (ref)
+    return u82
+end
+
+function v2.IsOnGround() -- Line: 4; upvalues: u83 (ref)
+    return u83
+end
+
+function v2.IsCrouching() -- Line: 4; upvalues: u84 (ref)
+    return u84
+end
+
+function v2.GetDuckAmount() -- Line: 4; upvalues: u89 (ref)
+    return u89
+end
+
+function v2.IsClimbing() -- Line: 4; upvalues: u85 (ref)
+    return u85
+end
+
+function v2.GetLadderNormal() -- Line: 4; upvalues: u86 (ref)
+    return u86
+end
+
+function v2.GetClientTick() -- Line: 4; upvalues: u72 (ref)
+    return u72
+end
+
+function v2.GetLastAckTick() -- Line: 4; upvalues: u73 (ref)
+    return u73
+end
+
+function v2.GetTargetLead() -- Line: 4; upvalues: u74 (ref)
+    return u74
+end
+
+function v2.GetTagPenalty() -- Line: 4; upvalues: u92 (ref)
+    return u92
+end
+
+function v2.ApplyDamageTag(a1) -- Line: 4; upvalues: u92 (ref)
+    u92 = math.min(u92, (math.clamp(a1, 0.1, 1)))
+end
+
+function v2.GetStats() -- Line: 4; upvalues: u82 (ref), u72 (ref), u73 (ref), u74 (ref), SPAWN_POS_2 (ref)
+    local v1 = math.sqrt(u82.X * u82.X + u82.Z * u82.Z)
+    return u72, u73, u74, v1, SPAWN_POS_2
+end
+
+function v2.GetMeasuredPingMs() -- Line: 4; upvalues: u77 (ref)
+    return u77 * 1000
+end
+
+function v2.SetMovementOptions(a1, a2, a3, a4, a5)
+    -- Line: 4
+    -- upvalues: AUTO_BHOP (ref), WIDE_STRAFING (ref), FAST_STOP (ref), FAST_STOP_IN_AIR (ref), FAST_LADDER (ref)
+    AUTO_BHOP = a1
+    WIDE_STRAFING = a2
+    FAST_STOP = a3
+    FAST_STOP_IN_AIR = a4
+    FAST_LADDER = a5
+end
+
+function v2.SetFakeLagUi(a1) -- Line: 4; upvalues: u98 (ref), FAKELAG_UI_MAX (val), u99 (ref), u27 (val)
+    u98 = math.clamp(math.round(a1), 0, FAKELAG_UI_MAX)
+    u99 = u27.ToEffectiveTicks(u98)
+end
+
+function v2.GetFakeLag() -- Line: 4; upvalues: u98 (ref), u99 (ref)
+    return u98, u99
+end
+
+function v2.GetDTStats() -- Line: 4; upvalues: u103 (val), u38 (val)
+    return u103.chargedTicks, u38.GetEffectiveTicks(), u103.isCharging
+end
+
+function v2.ResetDTState() -- Line: 4; upvalues: u103 (val), SPAWN_POS_2 (ref), u100 (ref)
+    u103.isCharging = false
+    u103.chargedTicks = 0
+    u103.cooldownTicks = 0
+    u103.savedVel = Vector3.new(0, 0, 0)
+    u103.savedOnGround = false
+    u103.chargeOrigin = SPAWN_POS_2
+    u100 = false
+end
+
+function v2.QueueDTRelease() -- Line: 4; upvalues: u103 (val), u38 (val), u100 (ref)
+    local chargedTicks = u103.chargedTicks
+
+    if u38.GetEffectiveTicks() <= chargedTicks and not u103.isCharging then
+        u100 = true
+    end
+end
+
+function v2.Init(a1, a2, a3)
+    -- Line: 4
+    -- upvalues: u71 (ref), u77 (ref), u78 (ref), u79 (ref), u74 (ref), u72 (ref), u75 (ref), u76 (ref), SPAWN_POS (ref)
+    -- upvalues: SPAWN_POS_2 (ref), u82 (ref), u83 (ref), u84 (ref), u85 (ref), u86 (ref), u87 (ref), u88 (ref)
+    -- upvalues: u89 (ref), u90 (ref), u92 (ref), u100 (ref), u103 (val), HISTORY_SIZE (val), u107 (val), u70 (ref)
+    local v1, v2
+    u71 = a3
+    u77 = 0.05
+    u78 = 0.05
+    u79 = false
+    u74 = 5
+    u72 = (math.floor(a2) + 3) % 65536
+    u75 = 0
+    u76 = 1
+    SPAWN_POS = a1
+    SPAWN_POS_2 = a1
+    u82 = Vector3.new(0, 0, 0)
+    u83 = false
+    u84 = false
+    u85 = false
+    u86 = Vector3.new(0, 0, 0)
+    u87 = 0
+    u88 = 0
+    u89 = 0
+    u90 = Vector3.new(0, 0, 0)
+    u92 = 1
+    u100 = false
+    u103.isCharging = false
+    u103.chargedTicks = 0
+    u103.cooldownTicks = 0
+    u103.savedVel = Vector3.new(0, 0, 0)
+    u103.savedOnGround = false
+    u103.chargeOrigin = a1
+    local v3 = a1
+
+    for i = 1, HISTORY_SIZE do
+        v1 = u107[i]
+
+        if not v1 then
+            v2 = {
+                tick = -1,
+                sentTime = 0,
+                moving = false,
+                jump = false,
+                wantsCrouch = false,
+                isShift = false,
+                wantCharge = false,
+                wantRelease = false,
+                hasPitch = false,
+                autoStopAir = false,
+                dirByte = 0,
+                pitchByte = 0,
+                speedMult = 1,
+                bhopMult = 1,
+                inMolotov = false,
+                isNoclip = false,
+                isFrozen = false,
+                vel = Vector3.new(0, 0, 0),
+                onGround = false,
+                crouching = false,
+                duckAmount = 0,
+                climbing = false,
+                ladderNormal = Vector3.new(0, 0, 0),
+                ladderIgnoreJump = 0,
+                tagPenalty = 1,
+                dtIsCharging = false,
+                dtChargedTicks = 0,
+                dtCooldownTicks = 0,
+                dtSavedVel = Vector3.new(0, 0, 0),
+                dtSavedOnGround = false,
+                pos = v3,
+                dtChargeOrigin = v3,
+            }
+            u107[i] = v2
+        else
+            v1.tick = -1
+            v1.sentTime = 0
+            v1.moving = false
+            v1.jump = false
+            v1.wantsCrouch = false
+            v1.isShift = false
+            v1.wantCharge = false
+            v1.wantRelease = false
+            v1.hasPitch = false
+            v1.autoStopAir = false
+            v1.dirByte = 0
+            v1.pitchByte = 0
+            v1.speedMult = 1
+            v1.bhopMult = 1
+            v1.inMolotov = false
+            v1.isNoclip = false
+            v1.isFrozen = false
+            v1.pos = v3
+            v1.vel = Vector3.new(0, 0, 0)
+            v1.onGround = false
+            v1.crouching = false
+            v1.duckAmount = 0
+            v1.climbing = false
+            v1.ladderNormal = Vector3.new(0, 0, 0)
+            v1.ladderIgnoreJump = 0
+            v1.tagPenalty = 1
+            v1.dtIsCharging = false
+            v1.dtChargedTicks = 0
+            v1.dtCooldownTicks = 0
+            v1.dtSavedVel = Vector3.new(0, 0, 0)
+            v1.dtSavedOnGround = false
+            v1.dtChargeOrigin = v3
         end
     end
 
-    local u1266 = {}
-    local u1267 = false
-    local u1268 = 0
-    local u1269 = 0
-    local u1270 = false
-    local u1271 = 0
-    local u1272 = 0
-    local u1273 = false
-    local u1274 = 0
-    local u1275 = 0
+    local v4 = u107[u72 % HISTORY_SIZE + 1]
+    v4.tick = u72
+    u70 = true
+end
 
-    function da.GetEquippedItem() -- Line: 4; upvalues: u67 (ref)
-        if u67 then
-            return (u67:GetEquippedItem())
-        end
+function v2.Step(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18, a19, a20, a21)
+    -- Line: 4
+    -- upvalues: u70 (ref), u75 (ref), u76 (ref), FIXED_DT (val), u72 (ref), u16 (val), u91 (ref), u85 (ref), u49 (val)
+    -- upvalues: SPAWN_POS_2 (ref), SPAWN_POS (ref), u88 (ref), u89 (ref), u83 (ref), u82 (ref), u92 (ref)
+    -- upvalues: TAG_RECOVERY_RATE (val), MOLOTOV_TAG_CAP (val), u100 (ref), u38 (val), u103 (val), u84 (ref), u86 (ref)
+    -- upvalues: u87 (ref), AUTO_BHOP (ref), WIDE_STRAFING (ref), FAST_STOP (ref), FAST_STOP_IN_AIR (ref)
+    -- upvalues: FAST_LADDER (ref), u69 (val), u90 (ref), u107 (val), HISTORY_SIZE (val), u123 (val), u73 (ref)
+    -- upvalues: MAX_CMD_PACKET (val), FLAG_MOVING (val), FLAG_JUMP (val), FLAG_CROUCH (val), FLAG_SHIFT (val)
+    -- upvalues: FLAG_DT_CHARGE (val), FLAG_DT_RELEASE (val), FLAG_HAS_PITCH (val), FLAG_AUTOSTOP_AIR (val), u112 (val)
+    -- upvalues: u117 (val), u122 (val)
+    local v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23,
+        v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34
 
-        return nil
-    end
-
-    function da.GetScopeLevel() -- Line: 4; upvalues: u1272 (ref)
-        return u1272
-    end
-
-    function da.GetLocalFeetYaw() -- Line: 4; upvalues: u3165 (ref)
-        return u3165
-    end
-
-    function da.GetIsReloading() -- Line: 4; upvalues: u1267 (ref)
-        return u1267
-    end
-
-    function da.GetSpreadSalt() -- Line: 4; upvalues: u2775 (ref)
-        return u2775
-    end
-
-    function da.GetLocalTick() -- Line: 4
-        return clientTick
-    end
-
-    local u1286 = 0
-    local u1287 = 10
-    local u1288 = 0
-    local u1289 = 0
-    local u1290 = 10
-    local u1291 = 0
-    local u1292 = 0
-    local u1293 = 0
-    local u1294 = 0
-    local u1295 = 0
-    local u1296 = 0
-    local u1297 = 0
-    local u1298 = 0
-
-    local function ao(a1) -- Line: 4; upvalues: u2316 (val), u1296 (ref), u1298 (ref)
-        u2316.ApplyDamageTag(a1)
-
-        u1296 = u1296 * a1
-        u1298 = u1298 * a1
-    end
-
-    local u1301 = false
-    local u1302 = false
-    local u1303 = 0
-    local u1304 = 0
-    local u1305 = false
-    local u1306 = 0
-    local u1307 = 0
-    local u1308 = 0
-    local u1309 = 0
-    local u1310 = 0
-    local u1311 = 0
-    local u1313 = 0
-    local u1314 = 0
-    local u1315 = 0
-    local u1316 = 0
-    local u1317 = 0
-    local u1318 = 0
-    local u1319 = 0
-    local u1320 = 0
-    local u1321 = 0
-    local u1322 = 0
-    local u1323 = false
-    u63 = false
-    u64 = false
-    local u1326 = false
-    local u1327 = false
-    local bs = require((u1748:WaitForChild("bs")))
-
-    local function u1342() -- Line: 4; upvalues: LocalPlayer (val)
-        local Attribute = LocalPlayer:GetAttribute("IsMainMenuOpen")
-
-        if Attribute ~= nil then
-            return Attribute == true
-        end
-
-        local PlayerGui = LocalPlayer:FindFirstChild("PlayerGui")
-
-        if PlayerGui then
-            local PenabloxMainMenu = PlayerGui:FindFirstChild("PenabloxMainMenu")
-
-            if PenabloxMainMenu and PenabloxMainMenu.Enabled then
-                local CursorModal
-                local MainCanvas = PenabloxMainMenu:FindFirstChild("MainCanvas")
-                    or PenabloxMainMenu:FindFirstChild("Canvas")
-
-                if MainCanvas and MainCanvas.Visible then
-                    if MainCanvas:IsA("CanvasGroup") and not (MainCanvas.GroupTransparency < 0.95) then
-                        CursorModal = PenabloxMainMenu:FindFirstChild("CursorModal")
-
-                        if CursorModal and CursorModal.Visible then
-                            return true
-                        end
-
-                        return false
-                    end
-
-                    return true
-                end
-
-                CursorModal = PenabloxMainMenu:FindFirstChild("CursorModal")
-
-                if CursorModal and CursorModal.Visible then
-                    return true
-                end
-            end
-        end
-
+    if not u70 then
         return false
     end
 
-    local function u1344() -- Line: 4; upvalues: LocalPlayer (val), u1342 (ref), bs (val), u1748 (val)
-        local err, fn, p, success
+    u75 = u75 + (math.min(a1, 0.1)) * u76
+    local v35 = false
+    local v36, v37, v38, v39, v40, fakeTwistRad, v41, v42 = a2, a3, a14, a15, a16, a17, a20, a19
 
-        if LocalPlayer:GetAttribute("IsSynUIOpen") == true
-            or LocalPlayer:GetAttribute("IsAdminPanelOpen") == true
-            or LocalPlayer:GetAttribute("IsMatchEndOpen") == true
-            or LocalPlayer:GetAttribute("IsRoundVoteOpen") == true
-            or u1342() then
-            return true
+    while FIXED_DT <= u75 do
+        u75 = u75 - FIXED_DT
+        u72 = (u72 + 1) % 65536
+        v35 = true
+        v6 = if not v36 then 0 else u16.QuantizeDir(v37)
+        v7 = if not v36 then 0 else u16.DequantizeDir(v6)
+
+        if v36 then
+            u91 = v7
         end
 
-        local PlayerGui = LocalPlayer:FindFirstChild("PlayerGui")
+        v8 = u85 or u49.IsNearAnyLadder(SPAWN_POS_2)
+        v9 = if not v8 then 0 else u16.QuantizePitch(v14)
+        v10 = if not v8 then 0 else u16.DequantizePitch(v9)
+        SPAWN_POS = SPAWN_POS_2
+        u88 = u89
+        v11 = u83
+        v12 = u82
+        v13 = u92
 
-        if PlayerGui then
-            local AdminPanelCore = PlayerGui:FindFirstChild("AdminPanelCore")
-            local MainModal = AdminPanelCore and AdminPanelCore:FindFirstChild("MainModal")
+        if v13 < 1 then
+            v13 = math.min(1, v13 + FIXED_DT * TAG_RECOVERY_RATE)
+        end
 
-            if MainModal and MainModal.Visible then
-                return true
+        if v3 then
+            v13 = math.min(v13, MOLOTOV_TAG_CAP)
+        end
+
+        v15 = v33 * v13
+        v16 = u100
+        u100 = false
+        v17, v18, v19, v20, v21, v22, v23, v24, v26 = u38.StepTick(u103, SPAWN_POS_2, u82, u83, u84, u89, u85, u86, u87, v36, v7, v10, v25, v30, v32, v16, v4, v31, v15, v34, AUTO_BHOP, WIDE_STRAFING, FAST_STOP, FAST_STOP_IN_AIR, FAST_LADDER, v1, v2)
+
+        if v3 then
+            v15 = v18.X * v18.X + v18.Z * v18.Z
+
+            if u69 < v15 then
+                v10 = math.sqrt(u69 / v15)
+                v18 = Vector3.new(v18.X * v10, v18.Y, v18.Z * v10)
+            end
+        end
+
+        SPAWN_POS_2 = v17
+        u82 = v18
+        u83 = v19
+        u84 = v20
+        u89 = v21
+        u85 = v22
+        u86 = v23
+        u87 = v24
+        u92 = v13
+
+        if v26 then
+            SPAWN_POS = SPAWN_POS_2
+            u90 = Vector3.new(0, 0, 0)
+        end
+
+        v24 = u107[u72 % HISTORY_SIZE + 1]
+        v24.tick = u72
+        v24.sentTime = os.clock()
+        v24.moving = v36
+        v24.jump = v25
+        v24.wantsCrouch = v30
+        v24.isShift = v31
+        v24.wantCharge = v32
+        v24.wantRelease = v16
+        v24.hasPitch = v8
+        v24.autoStopAir = FAST_STOP_IN_AIR
+        v24.dirByte = v6
+        v24.pitchByte = v9
+        v24.speedMult = v33
+        v24.bhopMult = v34
+        v24.inMolotov = v3
+        v24.isNoclip = v2
+        v24.isFrozen = v1
+        v24.pos = SPAWN_POS_2
+        v24.vel = u82
+        v24.onGround = u83
+        v24.crouching = u84
+        v24.duckAmount = u89
+        v24.climbing = u85
+        v24.ladderNormal = u86
+        v24.ladderIgnoreJump = u87
+        v24.tagPenalty = u92
+        v24.dtIsCharging = u103.isCharging
+        v24.dtChargedTicks = u103.chargedTicks
+        v24.dtCooldownTicks = u103.cooldownTicks
+        v24.dtSavedVel = u103.savedVel
+        v24.dtSavedOnGround = u103.savedOnGround
+        v24.dtChargeOrigin = u103.chargeOrigin
+
+        if v5 then
+            u123.tick = u72
+            u123.pos = SPAWN_POS_2
+            u123.vel = u82
+            u123.onGround = u83
+            u123.crouching = u84
+            u123.duckAmount = u89
+            u123.climbing = u85
+            u123.ladderNormal = u86
+            u123.didTeleport = v26
+            v27 = v11 and not u83 and 0.5 < u82.Y
+            v28 = not v11
+                and not u83
+                    and not u85
+                        and not v2 and not v26 and v25 and 12 < u82.Y - v12.Y
+            u123.didJump = v27 or v28
+            u123.didLand = not v11 and u83 or v28
+            u123.dtCharged = u103.chargedTicks
+            u123.dtTarget = u38.GetEffectiveTicks()
+            u123.dtIsCharging = u103.isCharging
+            u123.tagPenalty = u92
+            v29 = u82
+            u123.animCode = if u85 then
+                3
+            else
+                if not u83 then
+                    2
+                else
+                    if not u84 then
+                        if not (0.25 < v29.X * v29.X + v29.Z * v29.Z) then 0 else 4
+                    else
+                        1
+            u123.lookYawRad = v38
+            u123.lookPitchRad = v39
+            u123.twistRad = v40
+            u123.fakeTwistRad = fakeTwistRad
+
+            v5(u123)
+
+            v38 = u123.lookYawRad or v38
+            v39 = u123.lookPitchRad or v39
+            v40 = u123.twistRad or v40
+            fakeTwistRad = u123.fakeTwistRad
+        end
+    end
+
+    if v35 then
+        v9 = (u72 - u73 + 32768) % 65536 - 32768
+        v7 = 0
+
+        for i = -(math.clamp(v9, 1, MAX_CMD_PACKET) - 1), 0 do
+            v11 = (u72 + i) % 65536
+            v12 = u107[v11 % HISTORY_SIZE + 1]
+
+            if v12 and v12.tick == v11 then
+                v7 = v7 + 1
+                v13 = 0
+
+                if v12.moving then
+                    v13 = bit32.bor(v13, FLAG_MOVING)
+                end
+
+                if v12.jump then
+                    v13 = bit32.bor(v13, FLAG_JUMP)
+                end
+
+                if v12.wantsCrouch then
+                    v13 = bit32.bor(v13, FLAG_CROUCH)
+                end
+
+                if v12.isShift then
+                    v13 = bit32.bor(v13, FLAG_SHIFT)
+                end
+
+                if v12.wantCharge then
+                    v13 = bit32.bor(v13, FLAG_DT_CHARGE)
+                end
+
+                if v12.wantRelease then
+                    v13 = bit32.bor(v13, FLAG_DT_RELEASE)
+                end
+
+                if v12.hasPitch then
+                    v13 = bit32.bor(v13, FLAG_HAS_PITCH)
+                end
+
+                if v12.autoStopAir then
+                    v13 = bit32.bor(v13, FLAG_AUTOSTOP_AIR)
+                end
+
+                u112[v7] = v13
+                u117[v7] = v12.dirByte
+                u122[v7] = v12.pitchByte
+            end
+        end
+
+        if v7 > 0 then
+            v42.FireServer(v42, (u16.PackInputCmd(v41, v7, u72, u112, u117, u122, SPAWN_POS_2, v38, v39, v40, fakeTwistRad)))
+        end
+    end
+
+    return v35
+end
+
+local function xI(a1, a2)
+    -- Line: 4
+    -- upvalues: u73 (ref), u107 (val), HISTORY_SIZE (val), u79 (ref), u77 (ref), u78 (ref), u74 (ref), TICK_RATE (val)
+    -- upvalues: u72 (ref), u76 (ref)
+    local v1
+    u73 = a1
+    local v2 = u107[a1 % HISTORY_SIZE + 1]
+
+    if v2 and v2.tick == a1 and 0 < v2.sentTime then
+        v1 = math.clamp(os.clock() - v2.sentTime, 0.001, 1)
+
+        if not u79 then
+            u77 = v1
+            u78 = v1
+            u79 = true
+        else
+            u77 = u77 * 0.9 + v1 * 0.1
+            u78 = u78 * 0.97 + v1 * 0.03
+        end
+    end
+
+    u74 = math.clamp(math.round((u78 + math.min(a2, 0.03)) * TICK_RATE) + 2, 2, 16)
+    v2 = (u72 - a1 + 32768) % 65536 - 32768
+    v1 = u74 - v2
+
+    if (math.abs(v1)) <= 2 then
+        u76 = 1
+        return
+    end
+
+    u76 = math.clamp(1 + v1 * 0.008, 0.985, 1.015)
+end
+
+function v2.OnAckOnly(a1, a2) -- Line: 4; upvalues: u70 (ref), u73 (ref), xI (val)
+    if u70 and a1 ~= u73 then
+        xI(a1, a2)
+    end
+end
+
+function v2.OnSnapshot(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13)
+    -- Line: 4
+    -- upvalues: u70 (ref), u73 (ref), xI (val), u107 (val), HISTORY_SIZE (val), SPAWN_POS (ref), SPAWN_POS_2 (ref)
+    -- upvalues: u82 (ref), u83 (ref), u84 (ref), u85 (ref), u86 (ref), u87 (ref), u88 (ref), u89 (ref), u92 (ref)
+    -- upvalues: u90 (ref), u72 (ref), u74 (ref), u103 (val), FIXED_DT (val), TAG_RECOVERY_RATE (val)
+    -- upvalues: MOLOTOV_TAG_CAP (val), u16 (val), u38 (val), AUTO_BHOP (ref), WIDE_STRAFING (ref), FAST_STOP (ref)
+    -- upvalues: FAST_LADDER (ref), u69 (val), HARD_SNAP_THRESHOLD (val)
+    local v1
+
+    if not u70 then
+        return
+    end
+
+    if not a10 and not a11 and a2 == u73 then
+        return
+    end
+
+    xI(a2, a12)
+
+    local v2 = u107[a2 % HISTORY_SIZE + 1]
+
+    if v2 and v2.tick == a2 then
+        local v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14
+
+        if not a11 and not a10 then
+            return
+        end
+
+        v1 = SPAWN_POS_2
+        v2.pos = a3
+        v2.vel = a4
+        v2.onGround = a5
+        v2.crouching = a6
+        v2.duckAmount = a7
+        v2.climbing = a8
+        v2.tagPenalty = a9
+        local v15 = a3
+        local v16 = a4
+        local v17 = a5
+        local v18 = a6
+        local v19 = a7
+        local v20 = a8
+        local ladderNormal = v2.ladderNormal
+        local ladderIgnoreJump = v2.ladderIgnoreJump
+        local v21 = a9
+        u103.isCharging = v2.dtIsCharging
+        u103.chargedTicks = v2.dtChargedTicks
+        u103.cooldownTicks = v2.dtCooldownTicks
+        u103.savedVel = v2.dtSavedVel
+        u103.savedOnGround = v2.dtSavedOnGround
+        u103.chargeOrigin = v2.dtChargeOrigin
+        local v22 = (u72 - a2 + 32768) % 65536 - 32768
+
+        if v22 < 0 then
+            u72 = (a2 + u74) % 65536
+            v22 = 0
+        end
+
+        local v23 = v15
+        local v24 = v19
+        local v25, v26, v27 = a2, a13, a10
+
+        for i = 1, (math.clamp(v22, 0, HISTORY_SIZE - 1)) do
+            v3 = (v25 + i) % 65536
+            v4 = u107[v3 % HISTORY_SIZE + 1]
+
+            if v4 and v4.tick == v3 then
+                v23 = v15
+                v24 = v19
+
+                if v21 < 1 then
+                    v21 = math.min(1, v21 + FIXED_DT * TAG_RECOVERY_RATE)
+                end
+
+                if v4.inMolotov then
+                    v21 = math.min(v21, MOLOTOV_TAG_CAP)
+                end
+
+                v7, v8, v9, v10, v11, v12, v13, v14 = u38.StepTick(u103, v15, v16, v17, v18, v19, v20, ladderNormal, ladderIgnoreJump, v4.moving, if not v4.moving then 0 else u16.DequantizeDir(v4.dirByte), if not v4.hasPitch then 0 else u16.DequantizePitch(v4.pitchByte), v4.jump, v4.wantsCrouch, v4.wantCharge, v4.wantRelease, v26, v4.isShift, v4.speedMult * v21, v4.bhopMult, AUTO_BHOP, WIDE_STRAFING, FAST_STOP, v4.autoStopAir, FAST_LADDER, v4.isFrozen, v4.isNoclip)
+                v16 = v8
+
+                if v4.inMolotov then
+                    v6 = v16.X * v16.X + v16.Z * v16.Z
+
+                    if u69 < v6 then
+                        v5 = math.sqrt(u69 / v6)
+                        v16 = Vector3.new(v16.X * v5, v16.Y, v16.Z * v5)
+                    end
+                end
+
+                v4.pos = v7
+                v4.vel = v16
+                v4.onGround = v9
+                v4.crouching = v10
+                v4.duckAmount = v11
+                v4.climbing = v12
+                v4.ladderNormal = v13
+                v4.ladderIgnoreJump = v14
+                v4.tagPenalty = v21
+                v4.dtIsCharging = u103.isCharging
+                v4.dtChargedTicks = u103.chargedTicks
+                v4.dtCooldownTicks = u103.cooldownTicks
+                v4.dtSavedVel = u103.savedVel
+                v4.dtSavedOnGround = u103.savedOnGround
+                v4.dtChargeOrigin = u103.chargeOrigin
+            end
+        end
+
+        SPAWN_POS = if not v27 then v23 else v15
+        u82 = v16
+        u83 = v17
+        u84 = v18
+        u85 = v20
+        u86 = ladderNormal
+        u87 = ladderIgnoreJump
+        u88 = if not v27 then v24 else v19
+        u89 = v19
+        u92 = v21
+        v24 = v1 - v15
+
+        if not v27 and not (HARD_SNAP_THRESHOLD <= v24.Magnitude) then
+            u90 = u90 + v24
+            return
+        end
+
+        u90 = Vector3.new(0, 0, 0)
+
+        return
+    end
+
+    SPAWN_POS = a3
+    SPAWN_POS_2 = a3
+    u82 = a4
+    u83 = a5
+    u84 = a6
+    u85 = a8
+    u86 = Vector3.new(0, 0, 0)
+    u87 = 0
+    u88 = a7
+    u89 = a7
+    u92 = a9
+    u90 = Vector3.new(0, 0, 0)
+    u72 = (a2 + u74) % 65536
+    v1 = u107[u72 % HISTORY_SIZE + 1]
+    v1.tick = u72
+end
+
+function v2.GetRenderState(a1)
+    -- Line: 4
+    -- upvalues: u90 (ref), u75 (ref), FIXED_DT (val), u88 (ref), u89 (ref), SPAWN_POS (ref), SPAWN_POS_2 (ref)
+    local v1
+
+    if not (0.0001 < u90.Magnitude) then
+        u90 = Vector3.new(0, 0, 0)
+    else
+        v1 = 1 - math.exp(-a1 * 45)
+        u90 = u90 * (1 - v1)
+    end
+
+    v1 = math.clamp(u75 / FIXED_DT, 0, 1)
+    local v2 = u88 + (u89 - u88) * v1
+
+    return (SPAWN_POS:Lerp(SPAWN_POS_2, v1)) + u90, v2
+end
+
+return v2
+
+========== MODULE ev.el ==========
+PATH=ReplicatedStorage.SharedEngine.ev.el
+BYTES=11257
+-- Script path: game:GetService("ReplicatedStorage").SharedEngine.ev.el
+-- Decompile time: 9.61 ms
+
+local readu8 = buffer.readu8
+local writef32 = buffer.writef32
+local readi8 = buffer.readi8
+local writei8 = buffer.writei8
+local writeu8 = buffer.writeu8
+local clamp = math.clamp
+local band = bit32.band
+local readf32 = buffer.readf32
+local v1 = require(script.Parent:WaitForChild("ef"))
+local u18 = {}
+local DIR_STEP = v1.DIR_STEP
+local FLAG_MOVING = v1.FLAG_MOVING
+local FLAG_HAS_PITCH = v1.FLAG_HAS_PITCH
+local MAX_CMD_PACKET = v1.MAX_CMD_PACKET
+local CMD_META_HAS_POS = v1.CMD_META_HAS_POS
+local CMD_META_HAS_FAKETWIST = v1.CMD_META_HAS_FAKETWIST
+u18.ENTITY_STRIDE = 36
+u18.SNAPSHOT_HEADER_BYTES = 6
+local u31 = table.create(MAX_CMD_PACKET, 0)
+local u36 = table.create(MAX_CMD_PACKET, 0)
+local u41 = table.create(MAX_CMD_PACKET, 0)
+local u42 = {}
+
+function u18.QuantizeDir(a1) -- Line: 4; upvalues: DIR_STEP (val), band (val)
+    return (band(math.round(a1 % 6.283185307179586 / DIR_STEP), 255))
+end
+
+function u18.DequantizeDir(a1) -- Line: 4; upvalues: band (val), DIR_STEP (val)
+    return (band(a1, 255)) * DIR_STEP
+end
+
+function u18.QuantizePitch(a1) -- Line: 4; upvalues: clamp (val)
+    return (clamp(math.round(a1 * 80.85071109068284), -127, 127))
+end
+
+function u18.DequantizePitch(a1) -- Line: 4; upvalues: clamp (val)
+    return clamp(a1, -127, 127) / 127 * 1.5707963267948966
+end
+
+function u18.QuantizeYaw16(a1) -- Line: 4; upvalues: band (val)
+    return (band(math.round(a1 % 6.283185307179586 * 10430.219195527361), 65535))
+end
+
+function u18.DequantizeYaw16(a1) -- Line: 4; upvalues: band (val)
+    return band(a1, 65535) / 65535 * 6.283185307179586
+end
+
+function u18.QuantizeSignedPi8(a1) -- Line: 4; upvalues: clamp (val)
+    return (clamp(math.round(((a1 + 3.141592653589793) % 6.283185307179586 - 3.141592653589793) / 3.141592653589793 * 127), -127, 127))
+end
+
+function u18.DequantizeSignedPi8(a1) -- Line: 4; upvalues: clamp (val)
+    return clamp(a1, -127, 127) / 127 * 3.141592653589793
+end
+
+function u18.PackInputCmd(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11)
+    -- Line: 4
+    -- upvalues: MAX_CMD_PACKET (val), clamp (val), CMD_META_HAS_POS (val), CMD_META_HAS_FAKETWIST (val)
+    -- upvalues: FLAG_MOVING (val), band (val), FLAG_HAS_PITCH (val), writeu8 (val), u18 (val), writei8 (val)
+    -- upvalues: writef32 (val)
+    local v1, v2, v3, v4, v5, v6, v7, v8, v9, v10
+    local v11 = clamp(a2, 1, MAX_CMD_PACKET)
+    local v12 = a11 ~= nil
+    local v13 = (if not (a7 ~= nil) then 0 else CMD_META_HAS_POS)
+        + (if not v12 then 0 else CMD_META_HAS_FAKETWIST)
+    local v14 = (if not v12 then 0 else 1) + 9
+    local v15 = v14 + (if not v3 then 0 else 12)
+    local v16 = a4
+
+    for i = 1, v11 do
+        v3 = v16[i]
+        v15 = v15 + 1
+
+        if band(v3, FLAG_MOVING) ~= 0 then
+            v15 = v15 + 1
+        end
+
+        if band(v3, FLAG_HAS_PITCH) ~= 0 then
+            v15 = v15 + 1
+        end
+    end
+
+    v14 = buffer.create(v15)
+    writeu8(v14, 0, v1)
+    writeu8(v14, 1, v11)
+
+    local v17 = band(v4, 65535)
+    buffer.writeu16(v14, 2, v17)
+
+    v17 = u18.QuantizeYaw16(v8 or 0)
+    buffer.writeu16(v14, 4, v17)
+    writei8(v14, 6, (u18.QuantizePitch(v9 or 0)))
+    writei8(v14, 7, (u18.QuantizeSignedPi8(v10 or 0)))
+    writeu8(v14, 8, v13)
+
+    v15 = 9
+
+    if v12 and v2 then
+        writei8(v14, v15, (u18.QuantizeSignedPi8(v2)))
+
+        v15 = v15 + 1
+    end
+
+    for j = 1, v11 do
+        v13 = v16[j]
+        writeu8(v14, v15, v13)
+
+        v15 = v15 + 1
+
+        if band(v13, FLAG_MOVING) ~= 0 then
+            writeu8(v14, v15, (band(v5[j], 255)))
+
+            v15 = v15 + 1
+        end
+
+        if band(v13, FLAG_HAS_PITCH) ~= 0 then
+            writei8(v14, v15, (clamp(if not v6 then 0 else v6[j], -127, 127)))
+
+            v15 = v15 + 1
+        end
+    end
+
+    if v7 then
+        writef32(v14, v15, v7.X)
+        writef32(v14, v15 + 4, v7.Y)
+        writef32(v14, v15 + 8, v7.Z)
+    end
+
+    return v14
+end
+
+local function M(a1) -- Line: 4
+    local v1 = false
+
+    if a1 == a1 then
+        v1 = (math.abs(a1)) <= 100000
+    end
+
+    return v1
+end
+
+function u18.UnpackInputCmd(a1)
+    -- Line: 4
+    -- upvalues: u31 (val), u36 (val), u41 (val), readu8 (val), MAX_CMD_PACKET (val), u18 (val), readi8 (val)
+    -- upvalues: CMD_META_HAS_POS (val), band (val), CMD_META_HAS_FAKETWIST (val), FLAG_MOVING (val)
+    -- upvalues: FLAG_HAS_PITCH (val), readf32 (val)
+    local v1 = buffer.len(a1)
+
+    if v1 < 10 then
+        return 0, 0, u31, u36, u41, Vector3.new(0, 0, 0), false, 0, 0, 0, nil
+    end
+
+    local v2 = readu8(a1, 1)
+
+    if not (v2 < 1) and not (MAX_CMD_PACKET < v2) then
+        local v3 = buffer.readu16(a1, 2)
+        local v4 = u18.DequantizeYaw16((buffer.readu16(a1, 4)))
+        local v5 = u18.DequantizePitch((readi8(a1, 6)))
+        local v6 = u18.DequantizeSignedPi8((readi8(a1, 7)))
+        local v7 = readu8(a1, 8)
+        local v8 = band(v7, CMD_META_HAS_POS) ~= 0
+        local v9 = band(v7, CMD_META_HAS_FAKETWIST) ~= 0
+        local v10 = 9
+        local v11 = nil
+
+        if v9 then
+            if v1 <= v10 then
+                return 0, 0, u31, u36, u41, Vector3.new(0, 0, 0), false, 0, 0, 0, nil
             end
 
-            local SynUI_CursorUnlock = PlayerGui:FindFirstChild("SynUI_CursorUnlock")
-            local v1 = SynUI_CursorUnlock and SynUI_CursorUnlock:FindFirstChild("CursorModal")
+            v11 = u18.DequantizeSignedPi8((readi8(a1, v10)))
+            v10 = v10 + 1
+        end
 
-            if v1 and v1.Visible then
-                return true
+        local v12 = a1
+
+        for i = 1, v2 do
+            if v1 <= v10 then
+                return 0, 0, u31, u36, u41, Vector3.new(0, 0, 0), false, 0, 0, 0, nil
             end
 
-            local KontraHUD = Player
+            v9 = readu8(v12, v10)
+            v10 = v10 + 1
+            u31[i] = v9
 
---- BYTES 217489-222298 ---
+            if band(v9, FLAG_MOVING) == 0 then
+                u36[i] = 0
+            else
+                if v1 <= v10 then
+                    return 0, 0, u31, u36, u41, Vector3.new(0, 0, 0), false, 0, 0, 0, nil
+                end
+
+                u36[i] = (readu8(v12, v10))
+                v10 = v10 + 1
+            end
+
+            if band(v9, FLAG_HAS_PITCH) == 0 then
+                u41[i] = 0
+            else
+                if v1 <= v10 then
+                    return 0, 0, u31, u36, u41, Vector3.new(0, 0, 0), false, 0, 0, 0, nil
+                end
+
+                u41[i] = (readi8(v12, v10))
+                v10 = v10 + 1
+            end
+        end
+
+        local v13 = Vector3.new(0, 0, 0)
+        local v14 = false
+
+        if v8 and v10 + 12 <= v1 then
+            local v15 = readf32(v12, v10)
+            local v16 = readf32(v12, v10 + 4)
+            local v17 = readf32(v12, v10 + 8)
+            local v18 = false
+
+            if v15 == v15 then
+                v18 = (math.abs(v15)) <= 100000
+            end
+
+            if v18 then
+                v18 = false
+
+                if v16 == v16 then
+                    v18 = (math.abs(v16)) <= 100000
+                end
+
+                if v18 then
+                    v18 = false
+
+                    if v17 == v17 then
+                        v18 = (math.abs(v17)) <= 100000
+                    end
+
+                    if v18 then
+                        v13 = Vector3.new(v15, v16, v17)
+                        v14 = true
+                    end
+                end
+            end
+        end
+
+        return v2, v3, u31, u36, u41, v13, v14, v4, v5, v6, v11
+    end
+
+    return 0, 0, u31, u36, u41, Vector3.new(0, 0, 0), false, 0, 0, 0, nil
+end
+
+function u18.PackSnapshot(a1, a2, a3, a4, a5)
+    -- Line: 4
+    -- upvalues: clamp (val), writeu8 (val), band (val), writef32 (val), writei8 (val)
+    local v1, v2, v3, v4
+    local v5 = clamp(a4, 0, 255)
+    local v6 = buffer.create(v5 * 36 + 6)
+
+    writeu8(v6, 0, a1)
+
+    local v7 = band(a2, 65535)
+    buffer.writeu16(v6, 1, v7)
+
+    v7 = band(a3, 65535)
+    buffer.writeu16(v6, 3, v7)
+    writeu8(v6, 5, v5)
+
+    local v8 = 6
+
+    for i = 1, v5 do
+        v1 = a5[i]
+        writeu8(v6, v8, v1.slotId)
+        writeu8(v6, v8 + 1, v1.stateFlags)
+        writeu8(v6, v8 + 2, v1.duckByte)
+        writeu8(v6, v8 + 3, v1.tagPenaltyByte)
+        writef32(v6, v8 + 4, v1.pos.X)
+        writef32(v6, v8 + 8, v1.pos.Y)
+        writef32(v6, v8 + 12, v1.pos.Z)
+        writef32(v6, v8 + 16, v1.vel.X)
+        writef32(v6, v8 + 20, v1.vel.Y)
+        writef32(v6, v8 + 24, v1.vel.Z)
+
+        v3 = v8 + 28
+        v4 = band(v1.lookYawU16, 65535)
+
+        buffer.writeu16(v6, v3, v4)
+        writei8(v6, v8 + 30, (clamp(v1.pitchI8, -127, 127)))
+        writei8(v6, v8 + 31, (clamp(v1.twistI8, -127, 127)))
+
+        v2 = bit32.bor(band(v1.animCode, 15), bit32.lshift(band(v1.scopeLevel, 3), 4), if not v1.hasFired then 0 else 64)
+        writeu8(v6, v8 + 32, v2)
+        writei8(v6, v8 + 33, (clamp(v1.extLeanI8, -127, 127)))
+        writei8(v6, v8 + 34, (clamp(v1.rollI8, -127, 127)))
+        writeu8(v6, v8 + 35, (band(v1.firedWeaponEnum, 255)))
+
+        v8 = v8 + 36
+    end
+
+    return v6
+end
+
+function u18.PackSnapshotTemplate(a1, a2, a3, a4) -- Line: 4; upvalues: u18 (val)
+    return u18.PackSnapshot(a1, a2, 0, a3, a4)
+end
+
+function u18.UnpackSnapshot(a1) -- Line: 4; upvalues: u42 (val), readu8 (val), readf32 (val), readi8 (val), band (val)
+    local v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16
+    local v17 = buffer.len(a1)
+
+    if v17 < 6 then
+        return 0, 0, 0, u42
+    end
+
+    local v18 = buffer.readu16(a1, 1)
+    local v19 = buffer.readu16(a1, 3)
+    local v20 = readu8(a1, 5)
+
+    if v17 < v20 * 36 + 6 then
+        return 0, 0, 0, u42
+    end
+
+    v17 = 6
+    local v21 = a1
+
+    for i = 1, v20 do
+        v15 = readu8(v21, v17)
+        v16 = readu8(v21, v17 + 1)
+        v1 = readu8(v21, v17 + 2)
+        v2 = readu8(v21, v17 + 3)
+        v3 = Vector3.new(readf32(v21, v17 + 4), readf32(v21, v17 + 8), (readf32(v21, v17 + 12)))
+        v4 = Vector3.new(readf32(v21, v17 + 16), readf32(v21, v17 + 20), (readf32(v21, v17 + 24)))
+        v11 = v17 + 28
+        v5 = buffer.readu16(v21, v11)
+        v6 = readi8(v21, v17 + 30)
+        v7 = readi8(v21, v17 + 31)
+        v8 = readu8(v21, v17 + 32)
+        v9 = band(v8, 15)
+        v10 = band(bit32.rshift(v8, 4), 3)
+        v11 = band(v8, 64) ~= 0
+        v12 = readi8(v21, v17 + 33)
+        v13 = readi8(v21, v17 + 34)
+        v14 = readu8(v21, v17 + 35)
+        v17 = v17 + 36
+        v8 = u42[i]
+
+        if not v8 then
+            u42[i] = {
+                slotId = v15,
+                stateFlags = v16,
+                duckByte = v1,
+                tagPenaltyByte = v2,
+                pos = v3,
+                vel = v4,
+                lookYawU16 = v5,
+                pitchI8 = v6,
+                twistI8 = v7,
+                animCode = v9,
+                scopeLevel = v10,
+                hasFired = v11,
+                firedWeaponEnum = v14,
+                extLeanI8 = v12,
+                rollI8 = v13,
+            }
+        else
+            v8.slotId = v15
+            v8.stateFlags = v16
+            v8.duckByte = v1
+            v8.tagPenaltyByte = v2
+            v8.pos = v3
+            v8.vel = v4
+            v8.lookYawU16 = v5
+            v8.pitchI8 = v6
+            v8.twistI8 = v7
+            v8.animCode = v9
+            v8.scopeLevel = v10
+            v8.hasFired = v11
+            v8.firedWeaponEnum = v14
+            v8.extLeanI8 = v12
+            v8.rollI8 = v13
+        end
+    end
+
+    return v18, v19, v20, u42
+end
+
+return u18
+
+========== MODULE ev.dd.dh ==========
+PATH=ReplicatedStorage.SharedEngine.ev.dd.dh
+BYTES=13693
+-- Script path: game:GetService("ReplicatedStorage").SharedEngine.ev.dd.dh
+-- Decompile time: 9.71 ms
+
+local Parent_2 = script.Parent.Parent
+local v1 = require(Parent_2:WaitForChild("ef"))
+local v2 = {}
+local TICK_RATE = v1.TICK_RATE
+local FIXED_DT = v1.FIXED_DT
+local GRAVITY = v1.GRAVITY
+local INTERP_MIN = v1.INTERP_MIN
+local INTERP_MAX = v1.INTERP_MAX
+local MAX_EXTRAP = v1.MAX_EXTRAP
+local TELEPORT_SNAP_DIST = v1.TELEPORT_SNAP_DIST
+local SNAPSHOT_BUFFER_SIZE = v1.SNAPSHOT_BUFFER_SIZE
+
+local function v(a1, a2) -- Line: 4
+    return (a1 - a2 + 32768) % 65536 - 32768
+end
+
+local function r(a1, a2, a3) -- Line: 4
+    return a1 + ((a2 - a1 + 3.141592653589793) % 6.283185307179586 - 3.141592653589793) * a3
+end
+
+local function Q(a1, a2) -- Line: 4; upvalues: SNAPSHOT_BUFFER_SIZE (val)
+    return a1.snapshots[(a1.head + a2 - 2) % SNAPSHOT_BUFFER_SIZE + 1]
+end
+
+function v2.CreateState() -- Line: 4; upvalues: SNAPSHOT_BUFFER_SIZE (val)
+    local v1
+    local v2 = table.create(SNAPSHOT_BUFFER_SIZE)
+
+    for i = 1, SNAPSHOT_BUFFER_SIZE do
+        v1 = {
+            serverTick = 0,
+            pos = Vector3.new(0, 0, 0),
+            vel = Vector3.new(0, 0, 0),
+            onGround = false,
+            crouching = false,
+            duckAmount = 0,
+            yaw = 0,
+            pitch = 0,
+            twist = 0,
+            animCode = 0,
+            scopeLevel = 0,
+            extLean = 0,
+            roll = 0,
+        }
+        v2[i] = v1
+    end
+
+    return {
+        head = 1,
+        count = 0,
+        jitterEMA = 0,
+        lastArrivalTime = 0,
+        lastServerTick = 0,
+        hasData = false,
+        isFakeLag = false,
+        forceSnapPending = false,
+        wasExtrapolating = false,
+        extrapOffset = Vector3.new(0, 0, 0),
+        lastRenderedPos = Vector3.new(0, 0, 0),
+        snapshots = v2,
+    }
+end
+
+function v2.ResetState(a1) -- Line: 4
+    a1.head = 1
+    a1.count = 0
+    a1.jitterEMA = 0
+    a1.lastArrivalTime = 0
+    a1.lastServerTick = 0
+    a1.hasData = false
+    a1.isFakeLag = false
+    a1.forceSnapPending = false
+    a1.wasExtrapolating = false
+    a1.extrapOffset = Vector3.new(0, 0, 0)
+    a1.lastRenderedPos = Vector3.new(0, 0, 0)
+end
+
+function v2.PushSnapshot(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17)
+    -- Line: 4
+    -- upvalues: FIXED_DT (val), SNAPSHOT_BUFFER_SIZE (val)
+    local head, v1
+    a1.isFakeLag = a15
+
+    if a16 then
+        a1.forceSnapPending = true
+        a1.wasExtrapolating = false
+        a1.extrapOffset = Vector3.new(0, 0, 0)
+        a1.lastRenderedPos = a3
+    end
+
+    if not a1.hasData then
+        a1.hasData = true
+        a1.lastRenderedPos = a3
+        a1.lastArrivalTime = a17
+        a1.lastServerTick = a2
+
+        if not (a1.count < SNAPSHOT_BUFFER_SIZE) then
+            head = a1.head
+            a1.head = a1.head % SNAPSHOT_BUFFER_SIZE + 1
+        else
+            a1.count = a1.count + 1
+            head = (a1.head + a1.count - 2) % SNAPSHOT_BUFFER_SIZE + 1
+        end
+
+        v1 = a1.snapshots[head]
+        v1.serverTick = a2
+        v1.pos = a3
+        v1.vel = a4
+        v1.onGround = a5
+        v1.crouching = a6
+        v1.duckAmount = a7
+        v1.yaw = a8
+        v1.pitch = a9
+        v1.twist = a10
+        v1.animCode = a11
+        v1.scopeLevel = a12
+        v1.extLean = a13
+        v1.roll = a14
+
+        return
+    end
+
+    local v2 = (a2 - a1.lastServerTick + 32768) % 65536 - 32768
+
+    if v2 <= 0 then
+        return
+    end
+
+    v1 = v2 * FIXED_DT
+    local v3 = math.max(0, (math.abs(a17 - a1.lastArrivalTime - v1)) - 0.016666666666666666)
+    a1.jitterEMA = a1.jitterEMA * 0.85 + v3 * 0.15
+    a1.lastArrivalTime = a17
+    a1.lastServerTick = a2
+
+    if not (a1.count < SNAPSHOT_BUFFER_SIZE) then
+        head = a1.head
+        a1.head = a1.head % SNAPSHOT_BUFFER_SIZE + 1
+    else
+        a1.count = a1.count + 1
+        head = (a1.head + a1.count - 2) % SNAPSHOT_BUFFER_SIZE + 1
+    end
+
+    v1 = a1.snapshots[head]
+    v1.serverTick = a2
+    v1.pos = a3
+    v1.vel = a4
+    v1.onGround = a5
+    v1.crouching = a6
+    v1.duckAmount = a7
+    v1.yaw = a8
+    v1.pitch = a9
+    v1.twist = a10
+    v1.animCode = a11
+    v1.scopeLevel = a12
+    v1.extLean = a13
+    v1.roll = a14
+end
+
+function v2.GetLerpMs(a1) -- Line: 4; upvalues: FIXED_DT (val), INTERP_MIN (val), INTERP_MAX (val)
+    return math.clamp(2 * FIXED_DT + a1.jitterEMA * 2, INTERP_MIN, INTERP_MAX) * 1000
+end
+
+function v2.GetLatest(a1) -- Line: 4; upvalues: SNAPSHOT_BUFFER_SIZE (val)
+    if a1.count == 0 then
+        return nil
+    end
+
+    return a1.snapshots[(a1.head + a1.count - 2) % SNAPSHOT_BUFFER_SIZE + 1]
+end
+
+function v2.GetEntryFromLatest(a1, a2) -- Line: 4; upvalues: SNAPSHOT_BUFFER_SIZE (val)
+    if not (a2 < 0) and not (a1.count <= a2) then
+        return a1.snapshots[(a1.head + (a1.count - a2) - 2) % SNAPSHOT_BUFFER_SIZE + 1]
+    end
+
+    return nil
+end
+
+function v2.SampleAtTimeAgo(a1, a2, a3)
+    -- Line: 4
+    -- upvalues: SNAPSHOT_BUFFER_SIZE (val), FIXED_DT (val), INTERP_MIN (val), INTERP_MAX (val), TICK_RATE (val)
+    -- upvalues: TELEPORT_SNAP_DIST (val)
+    local v1, v2
+    local count = a1.count
+
+    if count == 0 then
+        return nil, 0, 0, 0, false, 0
+    end
+
+    local v3 = a1.snapshots[(a1.head + count - 2) % SNAPSHOT_BUFFER_SIZE + 1]
+    local v4 = a2
+        - math.clamp(2 * FIXED_DT + a1.jitterEMA * 2, INTERP_MIN, INTERP_MAX)
+            * TICK_RATE
+        - a3
+    local v5 = ((math.floor(v4)) - v3.serverTick + 32768) % 65536 - 32768
+        + (v4 - math.floor(v4))
+
+    if v5 >= 0 then
+        return v3.pos, v3.yaw, v3.pitch, v3.twist, v3.crouching, v3.animCode
+    end
+
+    v4 = a1.snapshots[(a1.head + 1 - 2) % SNAPSHOT_BUFFER_SIZE + 1]
+    local v6 = v4
+    local v7 = (v4.serverTick - v3.serverTick + 32768) % 65536 - 32768
+    local v8 = v7
+
+    if v5 <= v7 then
+        return v4.pos, v4.yaw, v4.pitch, v4.twist, v4.crouching, v4.animCode
+    end
+
+    for i = count - 1, 1, -1 do
+        v1 = a1.snapshots[(a1.head + i - 2) % SNAPSHOT_BUFFER_SIZE + 1]
+        v2 = (v1.serverTick - v3.serverTick + 32768) % 65536 - 32768
+
+        if v2 <= v5 then
+            v4 = v1
+            v6 = a1.snapshots[(a1.head + (i + 1) - 2) % SNAPSHOT_BUFFER_SIZE + 1]
+            v7 = v2
+            v8 = (v6.serverTick - v3.serverTick + 32768) % 65536 - 32768
+            break
+        end
+    end
+
+    v3 = v8 - v7
+
+    if not (v3 <= 0) and not (TELEPORT_SNAP_DIST < (v6.pos - v4.pos).Magnitude) then
+        v8 = math.clamp((v5 - v7) / v3, 0, 1)
+        local v9 = v4.pos:Lerp(v6.pos, v8)
+        local yaw = v4.yaw
+        local v10 = yaw
+            + ((v6.yaw - yaw + 3.141592653589793) % 6.283185307179586 - 3.141592653589793) * v8
+        local v11 = v4.pitch + (v6.pitch - v4.pitch) * v8
+        local twist = v4.twist
+        v1 = twist
+            + ((v6.twist - twist + 3.141592653589793) % 6.283185307179586 - 3.141592653589793) * v8
+        v2 = v9
+        local v12 = v10
+        local v13 = v11
+        local v14 = v1
+        local crouching = if not (v8 >= 0.5) then v4.crouching else v6.crouching
+
+        if v8 >= 0.5 then
+            return v2, v12, v13, v14, crouching, v6.animCode
+        end
+
+        return v2, v12, v13, v14, crouching, v4.animCode
+    end
+
+    return v6.pos, v6.yaw, v6.pitch, v6.twist, v6.crouching, v6.animCode
+end
+
+function v2.Sample(a1, a2, a3, a4)
+    -- Line: 4
+    -- upvalues: SNAPSHOT_BUFFER_SIZE (val), FIXED_DT (val), INTERP_MIN (val), INTERP_MAX (val), TICK_RATE (val)
+    -- upvalues: MAX_EXTRAP (val), GRAVITY (val), TELEPORT_SNAP_DIST (val)
+    local count = a1.count
+
+    if count == 0 then
+        return nil, 0, 0, 0, 0, 0, 0, 0, 0, false, false, 0, 0
+    end
+
+    local v1 = a1.snapshots[(a1.head + count - 2) % SNAPSHOT_BUFFER_SIZE + 1]
+
+    if not a1.isFakeLag and not a1.forceSnapPending then
+        local animCode, crouching, duckAmount, extLean, onGround, pitch, pos_3, roll, scopeLevel, serverTick, twist_2,
+            v2, v3, v4, v5, v6, v7, v8, v9, yaw_2
+
+        if count == 1 then
+            a1.lastRenderedPos = v1.pos
+            return v1.pos, v1.duckAmount, v1.yaw, v1.pitch, v1.twist, v1.animCode, v1.scopeLevel, v1.extLean,
+                v1.roll, v1.crouching, v1.onGround, v1.serverTick, 0
+        end
+
+        if a4 == 0 then
+            v7 = a1.lastRenderedPos:Lerp(v1.pos, 1 - math.exp(-a3 * 35))
+            a1.lastRenderedPos = v7
+
+            return v7, v1.duckAmount, v1.yaw, v1.pitch, v1.twist, v1.animCode, v1.scopeLevel, v1.extLean,
+                v1.roll, v1.crouching, v1.onGround, v1.serverTick, 0
+        end
+
+        v7 = a2
+            - (if not a4 then
+                math.clamp(2 * FIXED_DT + a1.jitterEMA * 2, INTERP_MIN, INTERP_MAX)
+            else
+                a4)
+                * TICK_RATE
+        local v10 = ((math.floor(v7)) - v1.serverTick + 32768) % 65536 - 32768
+            + (v7 - math.floor(v7))
+
+        if v10 > 0 then
+            v7 = math.min(v10 * FIXED_DT, MAX_EXTRAP)
+            v8 = math.exp(-v7 * 6)
+            v9 = Vector3.new(v1.vel.X, 0, v1.vel.Z) * v8
+            v3 = v1.vel.Y * v7
+            v2 = v3 - (if not v1.onGround then 0.5 * GRAVITY * v7 * v7 else 0)
+            v8 = v1.pos + Vector3.new(v9.X * v7, v2, v9.Z * v7)
+            a1.wasExtrapolating = true
+            a1.lastRenderedPos = v8
+
+            return v8, v1.duckAmount, v1.yaw, v1.pitch, v1.twist, v1.animCode, v1.scopeLevel, v1.extLean,
+                v1.roll, v1.crouching, v1.onGround, v1.serverTick, 0
+        end
+
+        v8 = a1.snapshots[(a1.head + 1 - 2) % SNAPSHOT_BUFFER_SIZE + 1]
+        v9 = v1
+        v2 = (v8.serverTick - v1.serverTick + 32768) % 65536 - 32768
+        v3 = 0
+
+        if v10 <= v2 then
+            a1.lastRenderedPos = v8.pos
+            return v8.pos, v8.duckAmount, v8.yaw, v8.pitch, v8.twist, v8.animCode, v8.scopeLevel, v8.extLean,
+                v8.roll, v8.crouching, v8.onGround, v8.serverTick, 0
+        end
+
+        for i = count - 1, 1, -1 do
+            v4 = a1.snapshots[(a1.head + i - 2) % SNAPSHOT_BUFFER_SIZE + 1]
+            v5 = (v4.serverTick - v1.serverTick + 32768) % 65536 - 32768
+
+            if v5 <= v10 then
+                v8 = v4
+                v9 = a1.snapshots[(a1.head + (i + 1) - 2) % SNAPSHOT_BUFFER_SIZE + 1]
+                v2 = v5
+                v3 = (v9.serverTick - v1.serverTick + 32768) % 65536 - 32768
+                break
+            end
+        end
+
+        v1 = v3 - v2
+
+        if v1 <= 0 then
+            pos_3 = v9.pos
+            duckAmount = v9.duckAmount
+            yaw_2 = v9.yaw
+            pitch = v9.pitch
+            twist_2 = v9.twist
+            animCode = v9.animCode
+            scopeLevel = v9.scopeLevel
+            extLean = v9.extLean
+            roll = v9.roll
+            crouching = v9.crouching
+            onGround = v9.onGround
+            serverTick = v9.serverTick
+            v6 = 0
+        elseif not (TELEPORT_SNAP_DIST < (v9.pos - v8.pos).Magnitude) then
+            local v11 = v1 * FIXED_DT
+            local v12 = math.clamp((v10 - v2) / v1, 0, 1)
+            v3 = v12 * v12
+            local v13 = v3 * v12
+            local v14 = v13 * 2 - v3 * 3 + 1
+            local v15 = v13 - v3 * 2 + v12
+            local v16 = v13 * -2 + v3 * 3
+            local v17 = v13 - v3
+            pos_3 = v8.pos * v14 + v8.vel * v11 * v15 + v9.pos * v16
+                + v9.vel * v11 * v17
+            duckAmount = v8.duckAmount + (v9.duckAmount - v8.duckAmount) * v12
+            local yaw = v8.yaw
+            yaw_2 = yaw
+                + ((v9.yaw - yaw + 3.141592653589793) % 6.283185307179586 - 3.141592653589793) * v12
+            pitch = v8.pitch + (v9.pitch - v8.pitch) * v12
+            local twist = v8.twist
+            twist_2 = twist
+                + ((v9.twist - twist + 3.141592653589793) % 6.283185307179586 - 3.141592653589793)
+                    * v12
+            animCode = if not (v12 >= 0.5) then v8.animCode else v9.animCode
+            scopeLevel = if not (v12 >= 0.5) then v8.scopeLevel else v9.scopeLevel
+            extLean = v8.extLean + (v9.extLean - v8.extLean) * v12
+            roll = v8.roll + (v9.roll - v8.roll) * v12
+            crouching = if not (v12 >= 0.5) then v8.crouching else v9.crouching
+            onGround = if not (v12 >= 0.5) then v8.onGround else v9.onGround
+            serverTick = v8.serverTick
+            v6 = v12
+        else
+            pos_3 = v9.pos
+            duckAmount = v9.duckAmount
+            yaw_2 = v9.yaw
+            pitch = v9.pitch
+            twist_2 = v9.twist
+            animCode = v9.animCode
+            scopeLevel = v9.scopeLevel
+            extLean = v9.extLean
+            roll = v9.roll
+            crouching = v9.crouching
+            onGround = v9.onGround
+            serverTick = v9.serverTick
+            v6 = 0
+        end
+
+        if a1.wasExtrapolating then
+            a1.extrapOffset = a1.lastRenderedPos - pos_3
+            a1.wasExtrapolating = false
+        end
+
+        if not (0.0001 < a1.extrapOffset.Magnitude) then
+            a1.extrapOffset = Vector3.new(0, 0, 0)
+        else
+            a1.extrapOffset = a1.extrapOffset * (1 - (1 - math.exp(-a3 * 20)))
+            pos_3 = pos_3 + a1.extrapOffset
+        end
+
+        a1.lastRenderedPos = pos_3
+
+        return pos_3, duckAmount, yaw_2, pitch, twist_2, animCode, scopeLevel, extLean, roll, crouching, onGround,
+            serverTick, v6
+    end
+
+    a1.forceSnapPending = false
+    a1.wasExtrapolating = false
+    a1.extrapOffset = Vector3.new(0, 0, 0)
+    a1.lastRenderedPos = v1.pos
+
+    return v1.pos, v1.duckAmount, v1.yaw, v1.pitch, v1.twist, v1.animCode, v1.scopeLevel, v1.extLean, v1.roll,
+        v1.crouching, v1.onGround, v1.serverTick, 0
+end
+
+return v2
+
+========== MODULE ev.ef ==========
+PATH=ReplicatedStorage.SharedEngine.ev.ef
+BYTES=2997
+-- Script path: game:GetService("ReplicatedStorage").SharedEngine.ev.ef
+-- Decompile time: 0.66 ms
+
+local new = Vector3.new
+local v1 = {
+    TICK_RATE = 64,
+    FIXED_DT = 0.015625,
+    STAND_HEIGHT = 5,
+    DUCK_HEIGHT = 3.6,
+    DUCK_DELTA_H = 1.4,
+    STAND_BOX = Vector3.new(2.5, 5, 2.5),
+    DUCK_BOX = Vector3.new(2.5, 3.5999999046325684, 2.5),
+    SKIN_THICKNESS = 0.02,
+    SKIN_VEC = Vector3.new(0.03999999910593033, 0, 0.03999999910593033),
+    CAPSULE_RADIUS = 1.23,
+    SPHERE_OFFSET_1 = Vector3.new(0, 1.2300000190734863, 0),
+    SPHERE_OFFSET_2_DUCK = Vector3.new(0, 2.369999885559082, 0),
+    SPHERE_OFFSET_2_STAND = Vector3.new(0, 2.5, 0),
+    SPHERE_OFFSET_3_STAND = Vector3.new(0, 3.7699999809265137, 0),
+    MAX_GROUND_SLOPE = 0.65,
+    STEP_SIZE_Y = 1.25,
+    WALK_SPEED = 20.044,
+    CROUCH_SPEED_MULT = 0.34,
+    SHIFT_SPEED_MULT = 0.52,
+    GRAVITY = 58.7,
+    JUMP_VEL = 20.95834,
+    GROUND_ACCEL = 5.72,
+    ACCEL_BASE_MIN = 17.35,
+    GROUND_FRICTION = 5.5,
+    STOP_SPEED = 5.552,
+    FAST_STOP_FRICTION = 26,
+    FAST_STOP_SPEED = 8,
+    AIR_ACCEL = 12,
+    AIR_SPEED_CAP = 3.2,
+    MAX_BHOP_SPEED = 29,
+    BHOP_HOP_BOOST = 2,
+    MAX_VEL_COMPONENT = 224.616,
+    DUCK_LERP_SPEED = 14,
+    NOCLIP_SPEED = 65,
+    TAG_RECOVERY_RATE = 1.35,
+    MOLOTOV_MAX_SPEED = 13.774999999999999,
+    MOLOTOV_TAG_CAP = 0.95,
+    AUTO_BHOP = true,
+    WIDE_STRAFING = false,
+    FAST_LADDER = false,
+    FAST_STOP = true,
+    FAST_STOP_IN_AIR = false,
+    NULLSTRAFE_TURN_STAND = 0.35,
+    NULLSTRAFE_TURN_CROUCH = 0.595,
+    INTERP_MIN = 0.015625,
+    INTERP_MAX = 0.046875,
+    MAX_EXTRAP = 0.05,
+    SKIN_WIDTH = 0.02,
+    DIR_STEP = 0.02454369260617026,
+    HISTORY_SIZE = 128,
+    SNAPSHOT_BUFFER_SIZE = 32,
+    MAX_CMD_QUEUE = 32,
+    JITTER_GRACE_TICKS = 4,
+    MAX_CREDITS = 2,
+    FAKELAG_UI_MAX = 14,
+    FAKELAG_SCALE = 0.4,
+    MAX_FAKELAG_EFFECTIVE = 6,
+    MAX_CMD_PACKET = 16,
+    DT_UI_TICKS = 14,
+    DT_SCALE = 1,
+    DT_COOLDOWN_TICKS = 12,
+    LADDER_SPEED = 13.88,
+    LADDER_CROUCH_MULT = 0.34,
+    LADDER_SPEED_SCALE = 0.78,
+    LADDER_JUMP_OFF_SPEED = 18.738,
+    LADDER_REGRAB_COOLDOWN = 14,
+    LADDER_ANGLE = -0.707,
+    LADDER_DAMPEN = 0.2,
+    LADDER_RANGE_GRAB = 0.25,
+    LADDER_RANGE_CLIMBING = 0.7,
+    LADDER_EDGE_GRAB_DIST = 1.6656,
+    LADDER_EDGE_GRAB_HEIGHT = 0.4164,
+    RECONCILE_THRESHOLD = 0.05,
+    HARD_SNAP_THRESHOLD = 3.5,
+    TELEPORT_SNAP_DIST = 20,
+    SERVER_CORR_TOLERANCE = 1,
+    SERVER_CORR_SEVERE = 4,
+    SERVER_CORR_STRIKES = 4,
+    SERVER_CORR_COOLDOWN = 0.25,
+    FLAG_MOVING = 1,
+    FLAG_JUMP = 2,
+    FLAG_CROUCH = 4,
+    FLAG_DT_CHARGE = 8,
+    FLAG_DT_RELEASE = 16,
+    FLAG_HAS_PITCH = 32,
+    FLAG_SHIFT = 64,
+    FLAG_AUTOSTOP_AIR = 128,
+    STATE_ON_GROUND = 1,
+    STATE_FORCE_SNAP = 2,
+    STATE_CROUCHING = 4,
+    STATE_FAKELAG = 8,
+    STATE_CLIMBING = 16,
+    STATE_OWNER_CORR = 32,
+    CMD_META_HAS_POS = 1,
+    CMD_META_HAS_FAKETWIST = 2,
+    SPAWN_POS = Vector3.new(0, 4, 0),
+}
+
+table.freeze(v1)
+
+return v1
+
+========== MODULE df ==========
+PATH=ReplicatedStorage.SharedEngine.df
+BYTES=12255
+-- Script path: game:GetService("ReplicatedStorage").SharedEngine.df
+-- Decompile time: 7.91 ms
+
+local dx, u503, v1, v2, v3
+local writeu8 = buffer.writeu8
+local create = buffer.create
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Parent = script.Parent or ReplicatedStorage:WaitForChild("SharedEngine")
+local u554 = require(Parent:WaitForChild("t"))
+local u301 = require(Parent:WaitForChild("dy"))
+local u344 = require(Parent:WaitForChild("eh"))
+local db = require(Parent:WaitForChild("db"))
+local OP = u301.OP
+local OP_CL_EQUIP = OP.OP_CL_EQUIP
+local OP_CL_SELECT_TEAM = OP.OP_CL_SELECT_TEAM
+local OP_CL_BUY = OP.OP_CL_BUY
+local OP_CL_LOAD_CONFIG = OP.OP_CL_LOAD_CONFIG
+local OP_CL_FETCH_CONFIGS = OP.OP_CL_FETCH_CONFIGS
+local OP_CL_DELETE_CONFIG = OP.OP_CL_DELETE_CONFIG
+local OP_CL_FETCH_CROSSHAIR = OP.OP_CL_FETCH_CROSSHAIR
+local OP_CL_ADMIN_HANDSHAKE = OP.OP_CL_ADMIN_HANDSHAKE
+local OP_CL_ADMIN_COMMAND = OP.OP_CL_ADMIN_COMMAND
+local OP_CL_PING_REPORT = OP.OP_CL_PING_REPORT
+local OP_CL_SPECTATE_TARGET = OP.OP_CL_SPECTATE_TARGET
+local OP_CL_MAP_VOTE = OP.OP_CL_MAP_VOTE
+local OP_CL_SET_KARAMBIT = OP.OP_CL_SET_KARAMBIT
+local OP_CL_SET_CLANTAG = OP.OP_CL_SET_CLANTAG
+local ex = ReplicatedStorage:FindFirstChild("ex")
+
+if not ex then
+    ex = ReplicatedStorage:WaitForChild("ex", 5)
+end
+
+if not ex then
+    u503 = ex
+
+    if u503 then
+        u503 = ex:WaitForChild("aq", 5)
+    end
+else
+    u503 = ex:FindFirstChild("aq")
+
+    if not u503 then
+        u503 = ex
+
+        if u503 then
+            u503 = ex:WaitForChild("aq", 5)
+        end
+    end
+end
+
+if not ex then
+    dx = ex
+
+    if dx then
+        dx = ex:WaitForChild("dx", 5)
+    end
+else
+    dx = ex:FindFirstChild("dx")
+
+    if not dx then
+        dx = ex
+
+        if dx then
+            dx = ex:WaitForChild("dx", 5)
+        end
+    end
+end
+
+local FireServer = u503.FireServer
+local FireServer_2 = dx.FireServer
+
+local function O(a1) -- Line: 4; upvalues: FireServer (val), u503 (val)
+    FireServer(u503, a1)
+end
+
+local function L(a1) -- Line: 4; upvalues: FireServer_2 (val), dx (val)
+    FireServer_2(dx, a1)
+end
+
+local u100 = {}
+local u154 = 0
+
+for i = 2, 32 do
+    v1 = table.create(32)
+
+    for j = 1, 32 do
+        v1[j] = (create(i))
+    end
+
+    u100[i] = v1
+end
+
+local function V(a1) -- Line: 4; upvalues: u100 (val), u154 (ref), create (val)
+    local v1 = u100[a1]
+
+    if not v1 then
+        return create(a1)
+    end
+
+    u154 = u154 % 32 + 1
+
+    return v1[u154]
+end
+
+local u156 = {}
+
+for k = 0, 9 do
+    v2 = create(2)
+    writeu8(v2, 0, OP_CL_EQUIP)
+    writeu8(v2, 1, k)
+
+    u156[k] = v2
+end
+
+local u203 = {}
+
+for n = 1, 4 do
+    v3 = create(2)
+    writeu8(v3, 0, OP_CL_SELECT_TEAM)
+    writeu8(v3, 1, n)
+
+    u203[n] = v3
+end
+
+local u247 = create(1)
+writeu8(u247, 0, OP_CL_FETCH_CONFIGS)
+
+local u270 = create(1)
+writeu8(u270, 0, OP_CL_FETCH_CROSSHAIR)
+
+local u289 = {}
+
+function u289.SendWorldSync(a1, a2, a3, a4, a5)
+    -- Line: 4
+    -- upvalues: u301 (val), V (val), FireServer_2 (val), dx (val)
+    FireServer_2(dx, (u301.WriteWorldSyncRequest(V, a1, a2, a3, a4, a5)))
+end
+
+function u289.SendReady(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11)
+    -- Line: 4
+    -- upvalues: u301 (val), V (val), FireServer_2 (val), dx (val)
+    FireServer_2(dx, (u301.WriteClientReadyPacket(V, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11)))
+end
+
+function u289.SendMoveConfig(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16)
+    -- Line: 4
+    -- upvalues: u301 (val), V (val), FireServer_2 (val), dx (val)
+    FireServer_2(dx, (u301.WriteClientMoveConfig(V, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16)))
+end
+
+function u289.SendEquip(a1)
+    -- Line: 4
+    -- upvalues: u156 (val), create (val), OP_CL_EQUIP (val), writeu8 (val), FireServer_2 (val), dx (val)
+    local v1 = math.clamp(a1, 0, 9)
+    local v2 = u156[v1]
+
+    if not v2 then
+        v2 = create(2)
+        writeu8(v2, 0, OP_CL_EQUIP)
+        writeu8(v2, 1, v1)
+    end
+
+    FireServer_2(dx, v2)
+end
+
+function u289.SendWeaponAction(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15)
+    -- Line: 4
+    -- upvalues: u344 (val), u301 (val), V (val), FireServer_2 (val), dx (val)
+    local v1 = 0
+
+    if typeof(a2) == "number" then
+        v1 = a2
+    elseif typeof(a2) == "string" then
+        v1 = u344.GetEnumById(a2)
+    end
+
+    FireServer_2(dx, (u301.WriteClientWeaponAction(V, a1, v1, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15)))
+end
+
+function u289.SendBuy(a1)
+    -- Line: 4
+    -- upvalues: create (val), OP_CL_BUY (val), writeu8 (val), FireServer_2 (val), dx (val)
+    local v1 = #a1
+    local v2 = create(v1 + 2)
+
+    writeu8(v2, 0, OP_CL_BUY)
+    writeu8(v2, 1, v1)
+    buffer.writestring(v2, 2, a1, v1)
+    FireServer_2(dx, v2)
+end
+
+local u361 = 0
+
+function u289.SendSelectTeam(a1)
+    -- Line: 4
+    -- upvalues: u361 (ref), u203 (val), FireServer_2 (val), dx (val), create (val), OP_CL_SELECT_TEAM (val)
+    -- upvalues: writeu8 (val)
+    local v1 = os.clock()
+
+    if u361 > 0 and v1 - u361 < 1 then
+        return
+    end
+
+    u361 = v1
+    v1 = u203[a1]
+
+    if v1 then
+        FireServer_2(dx, v1)
+        return
+    end
+
+    v1 = create(2)
+    writeu8(v1, 0, OP_CL_SELECT_TEAM)
+    writeu8(v1, 1, a1)
+    FireServer_2(dx, v1)
+end
+
+local u365 = {
+    de_mirage = 1,
+    mirage = 1,
+    de_dust2 = 2,
+    dust2 = 2,
+    dustii = 2,
+}
+
+function u289.SendMapVote(a1) -- Line: 4; upvalues: u365 (val), u301 (val), FireServer_2 (val), dx (val)
+    FireServer_2(dx, (u301.WriteMapVote(u365[string.lower(a1)] or 1)))
+end
+
+function u289.SendNoSpreadVote(a1) -- Line: 4; upvalues: u301 (val), FireServer_2 (val), dx (val)
+    FireServer_2(dx, (u301.WriteMapVote(if not a1 then 10 else 11)))
+end
+
+function u289.SendSetKarambit(a1)
+    -- Line: 4
+    -- upvalues: create (val), OP_CL_SET_KARAMBIT (val), writeu8 (val), FireServer_2 (val), dx (val)
+    local v1 = create(2)
+    writeu8(v1, 0, OP_CL_SET_KARAMBIT)
+    writeu8(v1, 1, if not a1 then 0 else 1)
+    FireServer_2(dx, v1)
+end
+
+function u289.SendSaveConfig(a1, a2) -- Line: 4; upvalues: u301 (val), FireServer_2 (val), dx (val)
+    FireServer_2(dx, (u301.WriteClientSaveConfig(a1, a2)))
+end
+
+function u289.SendLoadConfig(a1)
+    -- Line: 4
+    -- upvalues: create (val), OP_CL_LOAD_CONFIG (val), writeu8 (val), FireServer_2 (val), dx (val)
+    local v1 = math.clamp(#a1, 1, 32)
+    local v2 = create(v1 + 2)
+
+    writeu8(v2, 0, OP_CL_LOAD_CONFIG)
+    writeu8(v2, 1, v1)
+    buffer.writestring(v2, 2, a1, v1)
+    FireServer_2(dx, v2)
+end
+
+function u289.SendDeleteConfig(a1)
+    -- Line: 4
+    -- upvalues: create (val), OP_CL_DELETE_CONFIG (val), writeu8 (val), FireServer_2 (val), dx (val)
+    local v1 = math.clamp(#a1, 1, 24)
+    local v2 = create(v1 + 2)
+
+    writeu8(v2, 0, OP_CL_DELETE_CONFIG)
+    writeu8(v2, 1, v1)
+    buffer.writestring(v2, 2, a1, v1)
+    FireServer_2(dx, v2)
+end
+
+function u289.SendFetchConfigs() -- Line: 4; upvalues: u247 (val), FireServer_2 (val), dx (val)
+    FireServer_2(dx, u247)
+end
+
+function u289.SendSaveCrosshair(a1) -- Line: 4; upvalues: u301 (val), FireServer_2 (val), dx (val)
+    FireServer_2(dx, (u301.WriteClientSaveCrosshair(a1)))
+end
+
+function u289.SendFetchCrosshair() -- Line: 4; upvalues: u270 (val), FireServer_2 (val), dx (val)
+    FireServer_2(dx, u270)
+end
+
+function u289.SendAdminHandshake()
+    -- Line: 4
+    -- upvalues: create (val), OP_CL_ADMIN_HANDSHAKE (val), writeu8 (val), FireServer_2 (val), dx (val)
+    local v1 = create(1)
+    writeu8(v1, 0, OP_CL_ADMIN_HANDSHAKE)
+    FireServer_2(dx, v1)
+end
+
+function u289.SendAdminCommand(a1, a2, a3)
+    -- Line: 4
+    -- upvalues: create (val), OP_CL_ADMIN_COMMAND (val), writeu8 (val), FireServer_2 (val), dx (val)
+    local v1 = a3 or 0
+    local v2 = create(12)
+
+    writeu8(v2, 0, OP_CL_ADMIN_COMMAND)
+    writeu8(v2, 1, a1)
+    writeu8(v2, 2, a2)
+    writeu8(v2, 3, if v1 ~= 0 then 1 else 0)
+    buffer.writef64(v2, 4, v1)
+    FireServer_2(dx, v2)
+end
+
+function u289.SendAdminAnnounce(a1, a2, a3, a4) -- Line: 4; upvalues: u301 (val), FireServer_2 (val), dx (val)
+    FireServer_2(dx, (u301.WriteAdminAnnounce(a1, a2, a3, a4)))
+end
+
+function u289.SendPingReport(a1)
+    -- Line: 4
+    -- upvalues: create (val), OP_CL_PING_REPORT (val), writeu8 (val), FireServer_2 (val), dx (val)
+    local v1 = create(3)
+    writeu8(v1, 0, OP_CL_PING_REPORT)
+
+    local v2 = math.clamp(math.floor((tonumber(a1)) or 0), 0, 999)
+    buffer.writeu16(v1, 1, v2)
+    FireServer_2(dx, v1)
+end
+
+function u289.SendSpectateTarget(a1)
+    -- Line: 4
+    -- upvalues: create (val), OP_CL_SPECTATE_TARGET (val), writeu8 (val), FireServer_2 (val), dx (val)
+    local v1 = create(9)
+    writeu8(v1, 0, OP_CL_SPECTATE_TARGET)
+
+    local v2 = tonumber(a1)
+    buffer.writef64(v1, 1, v2 or 0)
+    FireServer_2(dx, v1)
+end
+
+local function M(a1, a2) -- Line: 4
+    if a1 == "" then
+        return ""
+    end
+
+    local v1 = utf8.offset(a1, a2 + 1)
+
+    if v1 then
+        return (string.sub(a1, 1, v1 - 1))
+    end
+
+    return a1
+end
+
+function u289.SendClantag(a1)
+    -- Line: 4
+    -- upvalues: create (val), OP_CL_SET_CLANTAG (val), writeu8 (val), FireServer_2 (val), dx (val)
+    local v1, v2
+    local v3 = if not a1 then "" else tostring(a1)
+
+    if v3 ~= "" then
+        v2 = utf8.offset(v3, 33)
+        v1 = if not v2 then v3 else string.sub(v3, 1, v2 - 1)
+    else
+        v1 = ""
+    end
+
+    v3 = #v1
+    v2 = math.clamp(v3, 0, 96)
+
+    if v2 < v3 then
+        local v4 = v1
+
+        if v4 ~= "" then
+            local v5 = utf8.offset(v4, 25)
+            v1 = if not v5 then v4 else string.sub(v4, 1, v5 - 1)
+        else
+            v1 = ""
+        end
+
+        v2 = #v1
+    end
+
+    v3 = create(v2 + 2)
+    writeu8(v3, 0, OP_CL_SET_CLANTAG)
+    writeu8(v3, 1, v2)
+
+    if v2 > 0 then
+        buffer.writestring(v3, 2, v1, v2)
+    end
+
+    FireServer_2(dx, v3)
+end
+
+function u289.InvokeAdminModeration(a1) -- Line: 4; upvalues: ex (val)
+    local AdminModeration = ex
+
+    if AdminModeration then
+        AdminModeration = ex:FindFirstChild("AdminModeration")
+
+        if not AdminModeration then
+            AdminModeration = ex:WaitForChild("AdminModeration", 3)
+        end
+    end
+
+    if not AdminModeration then
+        return false, "Network remote AdminModeration not found"
+    end
+
+    local success, err = pcall(function() -- Line: 4; upvalues: AdminModeration (val), a1 (val)
+        return AdminModeration:InvokeServer(a1)
+    end)
+
+    if not success then
+        return false, (tostring(err))
+    end
+
+    if typeof(err) == "table" then
+        return err.success == true, (tostring(err.message or ""))
+    end
+
+    return false, "Unexpected server response"
+end
+
+function u289.GetReliableEvent() -- Line: 4; upvalues: dx (val)
+    return dx
+end
+
+function u289.GetUnreliableEvent() -- Line: 4; upvalues: u503 (val)
+    return u503
+end
+
+u289.OP_CL_INPUT = OP_CL_INPUT
+u289.OP_CL_EQUIP = OP_CL_EQUIP
+u289.OP_CL_WEAPON_ACTION = OP_CL_WEAPON_ACTION
+u289.OP_CL_WORLD_SYNC = OP_CL_WORLD_SYNC
+u289.OP_CL_READY = OP_CL_READY
+u289.OP_CL_MOVE_CONFIG = OP_CL_MOVE_CONFIG
+u289.OP_CL_SELECT_TEAM = OP_CL_SELECT_TEAM
+u289.OP_CL_BUY = OP_CL_BUY
+u289.OP_CL_ADMIN_HANDSHAKE = OP_CL_ADMIN_HANDSHAKE
+u289.OP_CL_ADMIN_COMMAND = OP_CL_ADMIN_COMMAND
+u289.OP_CL_ADMIN_ANNOUNCE = OP_CL_ADMIN_ANNOUNCE
+u289.OP_CL_PING_REPORT = OP_CL_PING_REPORT
+u289.OP_CL_SPECTATE_TARGET = OP_CL_SPECTATE_TARGET
+u289.OP_SV_ANNOUNCE = OP_SV_ANNOUNCE
+u289.Net = db
+u289.Opcodes = db.Opcodes
+u289.Packets = db.Packets
+u289.Pool = db.Pool
+u289.SendReliable = db.Client.SendReliable
+u289.SendUnreliable = db.Client.SendUnreliable
+
+table.freeze(u289)
+
+local u540 = debug.info(1, "s")
+local v4 = {}
+local v5 = {
+    __metatable = "The metatable is locked",
+    __index = function(a1, a2) -- Line: 4; upvalues: u554 (val), u540 (val), u289 (val)
+        if not u554.IsTrusted(u540, true) then
+            error("[SEC_VIOLATION] Access to NetworkClient." .. (tostring(a2)) .. " rejected: unauthorized caller context")
+        end
+
+        return u289[a2]
+    end,
+    __newindex = function(a1, a2, a3) -- Line: 4
+        error("[SEC_VIOLATION] NetworkClient is immutable")
+    end,
+    __tostring = function() -- Line: 4
+        return "NetworkClient"
+    end,
+}
+
+setmetatable(v4, v5)
+
+return v4
+
+========== MODULE db ==========
+PATH=ReplicatedStorage.SharedEngine.db
+BYTES=34373
+-- Script path: game:GetService("ReplicatedStorage").SharedEngine.db
+-- Decompile time: 23.68 ms
+
+local Yk, v1
+local ga = require(((game:GetService("ReplicatedStorage")):WaitForChild("SharedEngine")):WaitForChild("ga"))
+local v2 = ga[20]
+local u21 = game:GetService("ReplicatedStorage")
+local u22 = ga[22]
+local Parent = script.Parent or u21:WaitForChild("SharedEngine")
+local v3 = require(Parent:WaitForChild("t"))
+local dy = require(Parent:WaitForChild("dy"))
+
+local function y(a1) -- Line: 4
+    local v1 = false
+
+    if a1 == a1 then
+        v1 = false
+
+        if a1 ~= (1 / 0) then
+            v1 = a1 ~= (-1 / 0)
+        end
+    end
+
+    return v1
+end
+
+local v4 = debug.info(1, "s")
+local u50 = {}
+local u51 = 0
+
+local function d(a1) -- Line: 4; upvalues: u51 (ref), u50 (val)
+    u51 = u51 % 32 + 1
+    local v1 = u50[a1]
+
+    if not v1 then
+        if not (a1 <= 512) then
+            return buffer.create(a1)
+        else
+            v1 = table.create(32)
+
+            for i = 1, 32 do
+                v1[i] = (buffer.create(a1))
+            end
+
+            u50[a1] = v1
+        end
+    end
+
+    return v1[u51]
+end
+
+local function r(a1, a2, a3) -- Line: 4; upvalues: dy (val), d (val)
+    return dy.WriteStr8(d, a1, a2, a3)
+end
+
+local function O(a1, a2) -- Line: 4; upvalues: dy (val)
+    return dy.ReadStr8(a1, a2)
+end
+
+local OP = dy.OP
+local Enums = dy.Enums
+local WEAPON_NONE = Enums.WEAPON_NONE
+local WEAPON_KNIFE = Enums.WEAPON_KNIFE
+local WEAPON_DEAGLE = Enums.WEAPON_DEAGLE
+local WEAPON_SCOUT = Enums.WEAPON_SCOUT
+local WEAPON_HE = Enums.WEAPON_HE
+local WEAPON_MOLOTOV = Enums.WEAPON_MOLOTOV
+local WEAPON_ZEUS = Enums.WEAPON_ZEUS
+local WEAPON_C4 = Enums.WEAPON_C4
+local ID_TO_WEAPON = Enums.ID_TO_WEAPON
+local WEAPON_TO_ID = Enums.WEAPON_TO_ID
+local MAP_ID_TO_ENUM = Enums.MAP_ID_TO_ENUM
+local MAP_ENUM_TO_ID = Enums.MAP_ENUM_TO_ID
+local OP_CL_INPUT = OP.OP_CL_INPUT
+local OP_CL_EQUIP = OP.OP_CL_EQUIP
+local OP_CL_WEAPON_ACTION = OP.OP_CL_WEAPON_ACTION
+local OP_CL_WORLD_SYNC = OP.OP_CL_WORLD_SYNC
+local OP_CL_READY = OP.OP_CL_READY
+local OP_CL_MOVE_CONFIG = OP.OP_CL_MOVE_CONFIG
+local OP_CL_SELECT_TEAM = OP.OP_CL_SELECT_TEAM
+local OP_CL_BUY = OP.OP_CL_BUY
+local OP_CL_SAVE_CONFIG = OP.OP_CL_SAVE_CONFIG
+local OP_CL_LOAD_CONFIG = OP.OP_CL_LOAD_CONFIG
+local OP_CL_FETCH_CONFIGS = OP.OP_CL_FETCH_CONFIGS
+local OP_CL_DELETE_CONFIG = OP.OP_CL_DELETE_CONFIG
+local OP_CL_SAVE_CROSSHAIR = OP.OP_CL_SAVE_CROSSHAIR
+local OP_CL_FETCH_CROSSHAIR = OP.OP_CL_FETCH_CROSSHAIR
+local OP_CL_ADMIN_HANDSHAKE = OP.OP_CL_ADMIN_HANDSHAKE
+local OP_CL_ADMIN_COMMAND = OP.OP_CL_ADMIN_COMMAND
+local OP_SV_ADMIN_SYNC = OP.OP_SV_ADMIN_SYNC
+local OP_CL_ADMIN_ANNOUNCE = OP.OP_CL_ADMIN_ANNOUNCE
+local OP_CL_PING_REPORT = OP.OP_CL_PING_REPORT
+local OP_CL_SPECTATE_TARGET = OP.OP_CL_SPECTATE_TARGET
+local OP_CL_MAP_VOTE = OP.OP_CL_MAP_VOTE
+local OP_CL_SET_KARAMBIT = OP.OP_CL_SET_KARAMBIT
+local OP_CL_SET_CLANTAG = OP.OP_CL_SET_CLANTAG
+local OP_SV_SNAPSHOT = OP.OP_SV_SNAPSHOT
+local OP_SV_SPAWN = OP.OP_SV_SPAWN
+local OP_SV_BACKPACK_SYNC = OP.OP_SV_BACKPACK_SYNC
+local OP_SV_WEAPON_ACTION = OP.OP_SV_WEAPON_ACTION
+local OP_SV_HIT_NOTIFY = OP.OP_SV_HIT_NOTIFY
+local OP_SV_FULL_PLAYER_STATE = OP.OP_SV_FULL_PLAYER_STATE
+local OP_SV_PLAYER_RESPAWN = OP.OP_SV_PLAYER_RESPAWN
+local OP_SV_CONFIG_RESPONSE = OP.OP_SV_CONFIG_RESPONSE
+local OP_SV_USER_CONFIGS = OP.OP_SV_USER_CONFIGS
+local OP_SV_MISS_NOTIFY = OP.OP_SV_MISS_NOTIFY
+local OP_SV_BULLET_IMPACT = OP.OP_SV_BULLET_IMPACT
+local OP_SV_ANNOUNCE = OP.OP_SV_ANNOUNCE
+local OP_SV_VISUALIZER_HITBOXES = OP.OP_SV_VISUALIZER_HITBOXES
+local OP_SV_VISUALIZER_BULLET = OP.OP_SV_VISUALIZER_BULLET
+local OP_SV_SYNC_CROSSHAIR = OP.OP_SV_SYNC_CROSSHAIR
+local OP_SV_VISUALIZER_LAGCOMP = OP.OP_SV_VISUALIZER_LAGCOMP
+
+local function ce(a1, a2, a3, a4, a5) -- Line: 4; upvalues: dy (val), d (val)
+    return dy.WriteWorldSyncRequest(d, a1, a2, a3, a4, a5)
+end
+
+local function cN(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11) -- Line: 4; upvalues: dy (val), d (val)
+    return dy.WriteClientReadyPacket(d, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11)
+end
+
+local function cl(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16)
+    -- Line: 4
+    -- upvalues: dy (val), d (val)
+    return dy.WriteClientMoveConfig(d, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16)
+end
+
+local function cq(a1) -- Line: 4
+    local v1 = buffer.readu8(a1, 1)
+    local v2 = bit32.band(v1, 1) ~= 0
+    local v3 = bit32.band(v1, 2) ~= 0
+    local v4 = bit32.band(v1, 4) ~= 0
+    local v5 = bit32.band(v1, 8) ~= 0
+    local v6 = 4 <= (buffer.len(a1)) and buffer.readi16(a1, 2) or 0
+    local v7 = bit32.band(v1, 16) ~= 0
+    local v8 = bit32.band(v1, 32) ~= 0
+    local v9 = bit32.band(v1, 64) ~= 0
+    local v10 = bit32.band(v1, 128) ~= 0
+
+    return v2, v3, v4, v5, v6, v7, v8, 5 <= (buffer.len(a1)) and buffer.readu8(a1, 4) or 0,
+        7 <= (buffer.len(a1)) and buffer.readi16(a1, 5) or 0,
+        8 <= (buffer.len(a1)) and buffer.readu8(a1, 7) or 0, v9, v10,
+        9 <= (buffer.len(a1)) and buffer.readi8(a1, 8) or 0,
+        10 <= (buffer.len(a1)) and buffer.readi8(a1, 9) or 0,
+        11 <= (buffer.len(a1)) and buffer.readi8(a1, 10) or 0,
+        bit32.band(12 <= (buffer.len(a1)) and buffer.readu8(a1, 11) or 0, 1) ~= 0
+end
+
+local function co(a1) -- Line: 4; upvalues: OP_CL_EQUIP (val)
+    local v1 = math.clamp(a1, 0, 9)
+    local v2 = equipBufPool[v1]
+
+    if not v2 then
+        v2 = buffer.create(2)
+        buffer.writeu8(v2, 0, OP_CL_EQUIP)
+        buffer.writeu8(v2, 1, v1)
+
+        equipBufPool[v1] = v2
+    end
+
+    return v2
+end
+
+local function cS(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15)
+    -- Line: 4
+    -- upvalues: ID_TO_WEAPON (val), dy (val), d (val)
+    local v1 = 0
+
+    if typeof(a2) == "number" then
+        v1 = a2
+    elseif typeof(a2) == "string" then
+        v1 = ID_TO_WEAPON[a2] or 0
+    end
+
+    return dy.WriteClientWeaponAction(d, a1, v1, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15)
+end
+
+local function cM(a1) -- Line: 4
+    local v1, v2, v3
+    local v4 = buffer.len(a1)
+
+    if v4 < 9 then
+        return 0, 0, 0, 0, 0, 0, nil, nil, nil, nil, false, nil, 0
+    end
+
+    local v5 = buffer.readu16(a1, 1)
+    local v6 = buffer.readu16(a1, 3)
+    local v7 = buffer.readi16(a1, 5)
+    local v8 = buffer.readu8(a1, 7)
+    local v9 = bit32.band(v8, 127)
+    local v10 = bit32.band(v8, 128) ~= 0
+    local v11 = buffer.readu8(a1, 8)
+    local v12 = v4 >= 10 and buffer.readu8(a1, 9) or 0
+    local v13 = v4 >= 14 and buffer.readf32(a1, 10) or nil
+
+    if v13 ~= nil then
+        v1 = false
+
+        if v13 == v13 then
+            v1 = false
+
+            if v13 ~= (1 / 0) then
+                v1 = v13 ~= (-1 / 0)
+            end
+        end
+
+        if not v1 then
+            v13 = 0
+        end
+    end
+
+    v8 = v4 >= 15 and buffer.readu8(a1, 14) or 255
+    v1 = if v8 ~= 255 then v8 else nil
+    local v14 = v4 >= 16 and buffer.readu8(a1, 15) or 0
+    local v15 = if v14 ~= 0 then v14 else nil
+    local v16 = v6 * 9.587526218325454e-05
+    local v17 = v7 * 4.7938362584151635e-05
+    local v18 = nil
+
+    if v4 >= 28 then
+        v2 = buffer.readf32(a1, 16)
+        v3 = buffer.readf32(a1, 20)
+        local v19 = buffer.readf32(a1, 24)
+
+        if v2 == v2
+            and v3 == v3
+            and v19 == v19
+            and (math.abs(v2)) < 100000
+            and (math.abs(v3)) < 100000
+            and (math.abs(v19)) < 100000 then
+            v18 = Vector3.new(v2, v3, v19)
+        end
+    end
+
+    v2 = nil
+    v3 = 0
+
+    if v4 >= 31 then
+        v2 = buffer.readu16(a1, 28)
+        v3 = buffer.readu8(a1, 30) / 255
+    end
+
+    return v5, v16, v17, v9, v11, v12, v13, v1, v15, v18, v10, v2, v3
+end
+
+local function cg(a1, a2, a3, a4, a5) -- Line: 4; upvalues: d (val), OP_SV_SPAWN (val)
+    local v1 = d(19)
+    buffer.writeu8(v1, 0, OP_SV_SPAWN)
+    buffer.writef32(v1, 1, a1)
+    buffer.writef32(v1, 5, a2)
+    buffer.writef32(v1, 9, a3)
+
+    local v2 = a4 % 65536
+    buffer.writeu16(v1, 13, v2)
+    buffer.writeu32(v1, 15, a5 or 0)
+
+    return v1
+end
+
+local function ca(a1) -- Line: 4
+    local v1 = buffer.readf32(a1, 1)
+    local v2 = buffer.readf32(a1, 5)
+    local v3 = buffer.readf32(a1, 9)
+    local v4 = buffer.readu16(a1, 13)
+
+    if 19 <= (buffer.len(a1)) then
+        return v1, v2, v3, v4, (buffer.readu32(a1, 15))
+    end
+
+    return v1, v2, v3, v4, 0
+end
+
+local function cm(a1, a2, a3, a4, a5, a6, a7, a8, a9)
+    -- Line: 4
+    -- upvalues: ID_TO_WEAPON (val), d (val), OP_SV_WEAPON_ACTION (val)
+    local v1 = 0
+
+    if typeof(a3) == "number" then
+        v1 = a3
+    elseif typeof(a3) == "string" then
+        v1 = ID_TO_WEAPON[a3] or tonumber(a3) or 0
+    end
+
+    local v2 = false
+
+    if a2 == 1 then
+        v2 = a5 ~= nil
+    end
+
+    local v3 = d(if not v2 then 5 else 25)
+    buffer.writeu8(v3, 0, OP_SV_WEAPON_ACTION)
+    buffer.writeu8(v3, 1, a1)
+    buffer.writeu8(v3, 2, a2)
+    buffer.writeu8(v3, 3, v1)
+
+    local v4 = math.clamp(a4 or not (a2 ~= 4) and tonumber(a3) or 0, 0, 3)
+    buffer.writeu8(v3, 4, v4)
+
+    if v2 then
+        local X, Y, Z
+
+        if typeof(a7) ~= "Vector3" then
+            X = not (typeof(a7) ~= "number") and a7 or 0
+            Y = not (typeof(a8) ~= "number") and a8 or 0
+            Z = not (typeof(a9) ~= "number") and a9 or 0
+        else
+            X = a7.X
+            Y = a7.Y
+            Z = a7.Z
+        end
+
+        buffer.writef32(v3, 5, a5 or 0)
+        buffer.writef32(v3, 9, a6 or 0)
+        buffer.writef32(v3, 13, X)
+        buffer.writef32(v3, 17, Y)
+        buffer.writef32(v3, 21, Z)
+    end
+
+    return v3
+end
+
+local function ck(a1) -- Line: 4
+    local v1 = buffer.readu8(a1, 1)
+    local v2 = buffer.readu8(a1, 2)
+    local v3 = buffer.readu8(a1, 3)
+    local v4 = 5 <= (buffer.len(a1)) and buffer.readu8(a1, 4) or 0
+    local v5 = nil
+    local v6 = nil
+    local v7 = nil
+
+    if 25 <= (buffer.len(a1)) then
+        v5 = buffer.readf32(a1, 5)
+        v6 = buffer.readf32(a1, 9)
+        v7 = Vector3.new(buffer.readf32(a1, 13), buffer.readf32(a1, 17), (buffer.readf32(a1, 21)))
+    end
+
+    return v1, v2, v3, v4, v5, v6, v7
+end
+
+local function cp(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18, a19)
+    -- Line: 4
+    -- upvalues: d (val), OP_SV_HIT_NOTIFY (val)
+    local v1
+    local v2 = d(if not (a11 == true) then 21 else 28)
+
+    buffer.writeu8(v2, 0, OP_SV_HIT_NOTIFY)
+    buffer.writeu8(v2, 1, a1)
+    buffer.writeu8(v2, 2, a2)
+
+    local v3 = math.clamp(a3, 0, 255)
+    buffer.writeu8(v2, 3, v3)
+    buffer.writeu8(v2, 4, a4)
+
+    local v4 = (if not a5 then 0 else 1) + (if not a19 then 0 else 2)
+    buffer.writeu8(v2, 5, v4)
+
+    v3 = math.clamp(a6 or 0, 0, 255)
+    buffer.writeu8(v2, 6, v3)
+
+    v3 = math.clamp(a7 or 0, 0, 255)
+    buffer.writeu8(v2, 7, v3)
+
+    local v5 = (if not v1 then 0 else 1) + (if a12 == false then 0 else 2)
+    v4 = v5 + (if a13 == false then 0 else 4)
+
+    buffer.writeu8(v2, 8, v4)
+    buffer.writef32(v2, 9, a8 or 0)
+    buffer.writef32(v2, 13, a9 or 0)
+    buffer.writef32(v2, 17, a10 or 0)
+
+    if v1 then
+        buffer.writeu8(v2, 21, a14 or 0)
+        buffer.writeu16(v2, 22, a15 or 0)
+        buffer.writeu8(v2, 24, a16 or 0)
+        buffer.writeu16(v2, 25, a17 or 0)
+        buffer.writeu8(v2, 27, a18 or 0)
+    end
+
+    return v2
+end
+
+local function cQ(a1) -- Line: 4
+    local v1 = buffer.readu8(a1, 1)
+    local v2 = buffer.readu8(a1, 2)
+    local v3 = buffer.readu8(a1, 3)
+    local v4 = buffer.readu8(a1, 4)
+    local v5 = buffer.readu8(a1, 5)
+    local v6 = bit32.band(v5, 1) ~= 0
+    local v7 = bit32.band(v5, 2) ~= 0
+    local v8 = buffer.len(a1)
+    local v9 = v8 >= 7 and buffer.readu8(a1, 6) or 0
+    local v10 = v8 >= 8 and buffer.readu8(a1, 7) or 0
+    local v11 = v8 >= 9 and buffer.readu8(a1, 8) or 0
+    local v12 = bit32.band(v11, 1) ~= 0
+    local v13 = bit32.band(v11, 2) ~= 0
+    local v14 = bit32.band(v11, 4) ~= 0
+    local v15 = Vector3.new(0, 0, 0)
+
+    if v8 >= 21 then
+        v15 = Vector3.new(buffer.readf32(a1, 9), buffer.readf32(a1, 13), (buffer.readf32(a1, 17)))
+    end
+
+    local v16 = 0
+    local v17 = 0
+    local v18 = 0
+    local v19 = 0
+    local v20 = 0
+
+    if v12 and v8 >= 28 then
+        v16 = buffer.readu8(a1, 21)
+        v17 = buffer.readu16(a1, 22)
+        v18 = buffer.readu8(a1, 24)
+        v19 = buffer.readu16(a1, 25)
+        v20 = buffer.readu8(a1, 27)
+    end
+
+    return v1, v2, v3, v4, v6, v9, v10, v15, v12, v13, v14, v16, v17, v18, v19, v20, v7
+end
+
+local function ci(a1, a2, a3, a4, a5, a6) -- Line: 4; upvalues: d (val), OP_SV_MISS_NOTIFY (val)
+    local v1 = false
+
+    if a6 ~= nil then
+        v1 = a6 > 0
+    end
+
+    local v2 = d(if not v1 then 7 else 9)
+    buffer.writeu8(v2, 0, OP_SV_MISS_NOTIFY)
+
+    local v3 = math.clamp(a1 or 255, 0, 255)
+    buffer.writeu8(v2, 1, v3)
+
+    v3 = math.clamp(a2 or 0, 0, 255)
+    buffer.writeu8(v2, 2, v3)
+
+    v3 = math.clamp(a3 or 2, 0, 255)
+    buffer.writeu8(v2, 3, v3)
+
+    v3 = (a4 or 0) % 65536
+    buffer.writeu16(v2, 4, v3)
+
+    v3 = math.clamp(math.round(a5 or 0), 0, 100)
+    buffer.writeu8(v2, 6, v3)
+
+    if v1 then
+        v3 = (a6 or 0) % 65536
+        buffer.writeu16(v2, 7, v3)
+    end
+
+    return v2
+end
+
+local function cG(a1) -- Line: 4
+    return (buffer.readu8(a1, 1)), (buffer.readu8(a1, 2)), (buffer.readu8(a1, 3)),
+        6 <= (buffer.len(a1)) and buffer.readu16(a1, 4) or 0,
+        7 <= (buffer.len(a1)) and buffer.readu8(a1, 6) or 0,
+        9 <= (buffer.len(a1)) and buffer.readu16(a1, 7) or 0
+end
+
+local function cI(a1, a2, a3, a4, a5, a6, a7) -- Line: 4; upvalues: d (val), OP_SV_BULLET_IMPACT (val)
+    local v1 = d(18)
+    buffer.writeu8(v1, 0, OP_SV_BULLET_IMPACT)
+
+    local v2 = (a1 or 0) % 65536
+    buffer.writeu16(v1, 1, v2)
+    buffer.writef32(v1, 3, a2)
+    buffer.writef32(v1, 7, a3)
+    buffer.writef32(v1, 11, a4)
+    buffer.writeu8(v1, 15, a5 or 0)
+    buffer.writeu8(v1, 16, a6 or 255)
+    buffer.writeu8(v1, 17, a7 or 0)
+
+    return v1
+end
+
+local function cu(a1) -- Line: 4
+    local v1 = buffer.readu16(a1, 1)
+    local v2 = buffer.readf32(a1, 3)
+    local v3 = buffer.readf32(a1, 7)
+    local v4 = buffer.readf32(a1, 11)
+    local v5 = 16 <= (buffer.len(a1)) and buffer.readu8(a1, 15) or 0
+    local v6 = 17 <= (buffer.len(a1)) and buffer.readu8(a1, 16) or 255
+    local v7 = 18 <= (buffer.len(a1)) and buffer.readu8(a1, 17) or 0
+
+    return v1, (Vector3.new(v2, v3, v4)), v5, v6, v7
+end
+
+local function cL(a1, a2, a3, a4, a5, a6) -- Line: 4; upvalues: d (val), OP_SV_PLAYER_RESPAWN (val)
+    local v1 = d(11)
+    buffer.writeu8(v1, 0, OP_SV_PLAYER_RESPAWN)
+    buffer.writeu8(v1, 1, a1)
+    buffer.writeu8(v1, 2, a2 or 1)
+
+    local v2 = math.clamp(math.round((a3 or 0) * 8), -32768, 32767)
+    buffer.writei16(v1, 3, v2)
+
+    v2 = math.clamp(math.round((a4 or 0) * 8), -32768, 32767)
+    buffer.writei16(v1, 5, v2)
+
+    v2 = math.clamp(math.round((a5 or 0) * 8), -32768, 32767)
+    buffer.writei16(v1, 7, v2)
+
+    v2 = math.floor((a6 or 0) % 6.283185307179586 * 10430.219195527361)
+    buffer.writeu16(v1, 9, v2)
+
+    return v1
+end
+
+local function cw(a1) -- Line: 4
+    local v1 = buffer.readu8(a1, 1)
+    local v2 = buffer.readu8(a1, 2)
+
+    if 11 <= (buffer.len(a1)) then
+        return v1, v2, buffer.readi16(a1, 3) * 0.125, buffer.readi16(a1, 5) * 0.125,
+            buffer.readi16(a1, 7) * 0.125, buffer.readu16(a1, 9) * 9.587526218325454e-05
+    end
+
+    return v1, v2, nil, nil, nil, nil
+end
+
+local function cA(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13)
+    -- Line: 4
+    -- upvalues: d (val), OP_SV_FULL_PLAYER_STATE (val)
+    local v1, v2
+    local v3 = d(2 + a1 * 16)
+
+    buffer.writeu8(v3, 0, OP_SV_FULL_PLAYER_STATE)
+    buffer.writeu8(v3, 1, a1)
+
+    local v4 = 2
+
+    for i = 1, a1 do
+        v2 = a2[i]
+        buffer.writeu8(v3, v4, v2)
+
+        v1 = v4 + 1
+        v2 = a3[i]
+
+        buffer.writeu8(v3, v1, v2)
+
+        v1 = v4 + 2
+        v2 = a4[i]
+
+        buffer.writeu8(v3, v1, v2)
+
+        v1 = v4 + 3
+        v2 = a5[i]
+
+        buffer.writeu8(v3, v1, v2)
+
+        v1 = v4 + 4
+        v2 = a6[i]
+
+        buffer.writeu8(v3, v1, v2)
+
+        v1 = v4 + 5
+        v2 = a7[i]
+
+        buffer.writeu8(v3, v1, v2)
+
+        v1 = v4 + 6
+        v2 = a8[i]
+
+        buffer.writei16(v3, v1, v2)
+
+        v1 = v4 + 8
+        v2 = a9[i]
+
+        buffer.writei16(v3, v1, v2)
+
+        v1 = v4 + 10
+        v2 = a10[i]
+
+        buffer.writei16(v3, v1, v2)
+
+        v1 = v4 + 12
+        v2 = a11[i]
+
+        buffer.writeu16(v3, v1, v2)
+
+        v1 = v4 + 14
+        v2 = a12[i]
+
+        buffer.writei8(v3, v1, v2)
+
+        v1 = v4 + 15
+        v2 = a13[i]
+
+        buffer.writei8(v3, v1, v2)
+
+        v4 = v4 + 16
+    end
+
+    return v3
+end
+
+local u128 = {}
+
+for i = 1, 4 do
+    v1 = buffer.create(2)
+    buffer.writeu8(v1, 0, OP_CL_SELECT_TEAM)
+    buffer.writeu8(v1, 1, i)
+
+    u128[i] = v1
+end
+
+local function cB(a1) -- Line: 4; upvalues: r (val), OP_CL_BUY (val)
+    return r(OP_CL_BUY, a1, 64)
+end
+
+local function cP(a1) -- Line: 4; upvalues: O (val)
+    return O(a1, 64)
+end
+
+local function Yn(a1, a2, a3, a4, a5) -- Line: 4; upvalues: OP_SV_ANNOUNCE (val)
+    local v1 = math.clamp(#a4, 0, 32)
+    local v2 = math.clamp(#a5, 1, 255)
+    local v3 = buffer.create(v1 + 6 + v2)
+
+    buffer.writeu8(v3, 0, OP_SV_ANNOUNCE)
+
+    local v4 = math.clamp(a1, 0, 1)
+    buffer.writeu8(v3, 1, v4)
+
+    v4 = math.clamp(a2, 3, 60)
+    buffer.writeu8(v3, 2, v4)
+
+    v4 = math.clamp(a3, 0, 2)
+    buffer.writeu8(v3, 3, v4)
+    buffer.writeu8(v3, 4, v1)
+
+    if v1 > 0 then
+        buffer.writestring(v3, 5, a4, v1)
+    end
+
+    local v5 = v1 + 5
+    buffer.writeu8(v3, v5, v2)
+    buffer.writestring(v3, v1 + 6, a5, v2)
+
+    return v3
+end
+
+local function YJ(a1) -- Line: 4
+    local v1 = buffer.len(a1)
+
+    if v1 < 6 then
+        return 0, 10, 0, "", ""
+    end
+
+    local v2 = buffer.readu8(a1, 1)
+    local v3 = buffer.readu8(a1, 2)
+    local v4 = buffer.readu8(a1, 3)
+    local v5 = buffer.readu8(a1, 4)
+    local v6 = ""
+
+    if v5 > 0 and v5 + 5 <= v1 then
+        v6 = buffer.readstring(a1, 5, v5)
+    end
+
+    local v7 = v5 + 5
+
+    if v1 < v7 + 1 then
+        return v2, v3, v4, v6, ""
+    end
+
+    v5 = buffer.readu8(a1, v7)
+
+    if not (v5 < 1) and not (v1 < v7 + 1 + v5) then
+        return v2, v3, v4, v6, (buffer.readstring(a1, v7 + 1, v5))
+    end
+
+    return v2, v3, v4, v6, ""
+end
+
+v2:IsServer()
+
+local u227 = nil
+local u228 = nil
+local u229 = nil
+local u230 = nil
+local u231 = nil
+local u232 = nil
+local u233 = nil
+
+local function Ya()
+    -- Line: 4
+    -- upvalues: u232 (ref), u233 (ref), u21 (val), u227 (ref), u229 (ref), u230 (ref), u228 (ref), u231 (ref)
+    if u232 and u233 then
+        return
+    end
+
+    local v1 = nil
+
+    for i, j in u21:GetChildren() do
+        if j.Name ~= "Network" and j.Name ~= "Net" and not j.Name:match("^Net_") then
+            continue
+        end
+
+        v1 = j
+        break
+    end
+
+    if not v1 then
+        v1 = u21:WaitForChild("ex", 5)
+    end
+
+    if v1 then
+        u232 = v1:FindFirstChild("Reliable") or v1:WaitForChild("Reliable", 5)
+        u233 = v1:FindFirstChild("Unreliable") or v1:WaitForChild("Unreliable", 5)
+
+        if u232 then
+            u227 = u232.FireServer
+            u229 = u232.FireClient
+            u230 = u232.FireAllClients
+        end
+
+        if u233 then
+            u228 = u233.FireServer
+            u231 = u233.FireClient
+        end
+    end
+end
+
+v2 = {
+    Opcodes = dy.Opcodes,
+    Enums = dy.Enums,
+    Pool = {Alloc = d, Acquire = d},
+    Packets = {
+        Combat = {
+            WriteClientWeaponAction = cS,
+            ReadClientWeaponAction = cM,
+            WriteServerWeaponAction = cm,
+            ReadServerWeaponAction = ck,
+            WriteWeaponAction = cS,
+            ReadWeaponAction = ck,
+            WriteHitNotify = cp,
+            ReadHitNotify = cQ,
+            WriteMissNotify = ci,
+            ReadMissNotify = cG,
+            WriteBulletImpact = cI,
+            ReadBulletImpact = cu,
+            WriteEquip = co,
+        },
+        Movement = {WriteMoveConfig = cl, ReadMoveConfig = cq, WriteWorldSync = ce, WriteClientReady = cN},
+        Player = {
+            WriteSpawn = cg,
+            ReadSpawn = ca,
+            WritePlayerRespawn = cL,
+            ReadPlayerRespawn = cw,
+            WriteFullPlayerState = cA,
+        },
+        Shop = {
+            WriteBuy = cB,
+            ReadBuy = cP,
+            WriteSelectTeam = function(a1) -- Line: 4; upvalues: u128 (val), OP_CL_SELECT_TEAM (val)
+                local v1 = u128[a1]
+
+                if v1 then
+                    return v1
+                end
+
+                v1 = buffer.create(2)
+                buffer.writeu8(v1, 0, OP_CL_SELECT_TEAM)
+                buffer.writeu8(v1, 1, a1)
+
+                return v1
+            end,
+            ReadSelectTeam = function(a1) -- Line: 4
+                if (buffer.len(a1)) < 2 then
+                    return 0
+                end
+
+                return (buffer.readu8(a1, 1))
+            end,
+        },
+        Config = {
+            WriteSaveConfig = function(a1, a2) -- Line: 4; upvalues: dy (val)
+                return dy.WriteClientSaveConfig(a1, a2)
+            end,
+            ReadSaveConfig = function(a1) -- Line: 4
+                local v1 = buffer.len(a1)
+
+                if v1 < 4 then
+                    return "", ""
+                end
+
+                local v2 = buffer.readu8(a1, 1)
+
+                if not (v2 < 1) and not (v2 > 24) then
+                    if v1 < v2 + 2 + 2 then
+                        return "", ""
+                    end
+
+                    local v3 = buffer.readstring(a1, 2, v2)
+                    local v4 = v2 + 2
+                    local v5 = buffer.readu16(a1, v4)
+
+                    if not (v5 < 1) and not (v5 > 2048) then
+                        if v1 < v2 + 4 + v5 then
+                            return "", ""
+                        end
+
+                        return v3, (buffer.readstring(a1, v2 + 4, v5))
+                    end
+
+                    return "", ""
+                end
+
+                return "", ""
+            end,
+            WriteLoadConfig = function(a1) -- Line: 4; upvalues: r (val), OP_CL_LOAD_CONFIG (val)
+                return r(OP_CL_LOAD_CONFIG, a1, 32)
+            end,
+            ReadLoadConfig = function(a1) -- Line: 4; upvalues: O (val)
+                return O(a1, 32)
+            end,
+            WriteConfigResponse = function(a1, a2, a3) -- Line: 4; upvalues: OP_SV_CONFIG_RESPONSE (val)
+                local v1 = math.clamp(#a2, 0, 24)
+                local v2 = math.clamp(#a3, 0, 2048)
+                local v3 = buffer.create(v1 + 3 + 2 + v2)
+
+                buffer.writeu8(v3, 0, OP_SV_CONFIG_RESPONSE)
+
+                local v4 = if not a1 then 0 else 1
+                buffer.writeu8(v3, 1, v4)
+                buffer.writeu8(v3, 2, v1)
+
+                if v1 > 0 then
+                    buffer.writestring(v3, 3, a2, v1)
+                end
+
+                local v5 = v1 + 3
+                buffer.writeu16(v3, v5, v2)
+
+                if v2 > 0 then
+                    buffer.writestring(v3, v1 + 5, a3, v2)
+                end
+
+                return v3
+            end,
+            ReadConfigResponse = function(a1) -- Line: 4
+                local v1 = buffer.readu8(a1, 1) == 1
+                local v2 = buffer.readu8(a1, 2)
+                local v3 = v2 > 0 and buffer.readstring(a1, 3, v2) or ""
+                local v4 = v2 + 3
+                local v5 = buffer.readu16(a1, v4)
+
+                return v1, v3, v5 > 0 and buffer.readstring(a1, v2 + 5, v5) or ""
+            end,
+            WriteDeleteConfig = function(a1) -- Line: 4; upvalues: r (val), OP_CL_DELETE_CONFIG (val)
+                return r(OP_CL_DELETE_CONFIG, a1, 24)
+            end,
+            ReadDeleteConfig = function(a1) -- Line: 4; upvalues: O (val)
+                return O(a1, 24)
+            end,
+            WriteUserConfigs = function(a1) -- Line: 4; upvalues: d (val), OP_SV_USER_CONFIGS (val)
+                local v1, v2, v3, v4
+                local v5 = math.clamp(#a1, 0, 32)
+                local v6 = 2
+
+                for i = 1, v5 do
+                    v1 = math.clamp(#a1[i].name, 1, 24)
+                    v2 = math.clamp(#a1[i].data, 1, 2048)
+                    v6 = v6 + (v1 + 5 + 2 + v2)
+                end
+
+                local v7 = d(v6)
+                buffer.writeu8(v7, 0, OP_SV_USER_CONFIGS)
+                buffer.writeu8(v7, 1, v5)
+
+                v6 = 2
+
+                for j = 1, v5 do
+                    v2 = a1[j].id or 0
+                    v3 = math.clamp(#a1[j].name, 1, 24)
+                    v4 = math.clamp(#a1[j].data, 1, 2048)
+
+                    buffer.writeu32(v7, v6, v2)
+
+                    v6 = v6 + 4
+                    buffer.writeu8(v7, v6, v3)
+                    buffer.writestring(v7, v6 + 1, a1[j].name, v3)
+
+                    v6 = v6 + (v3 + 1)
+                    buffer.writeu16(v7, v6, v4)
+                    buffer.writestring(v7, v6 + 2, a1[j].data, v4)
+
+                    v6 = v6 + (v4 + 2)
+                end
+
+                return v7
+            end,
+            ReadUserConfigs = function(a1) -- Line: 4
+                local v1, v2, v3, v4
+                local v5 = {}
+                local v6 = {}
+                local v7 = 2
+
+                for i = 1, (buffer.readu8(a1, 1)) do
+                    v3 = buffer.readu32(a1, v7)
+                    v7 = v7 + 4
+                    v4 = buffer.readu8(a1, v7)
+                    v1 = buffer.readstring(a1, v7 + 1, v4)
+                    v7 = v7 + (v4 + 1)
+                    v4 = buffer.readu16(a1, v7)
+                    v2 = buffer.readstring(a1, v7 + 2, v4)
+                    v7 = v7 + (v4 + 2)
+                    v5[v1] = v2
+                    v6[v1] = v3
+                end
+
+                return v5, v6
+            end,
+            WriteSaveCrosshair = function(a1) -- Line: 4; upvalues: dy (val)
+                return dy.WriteClientSaveCrosshair(a1)
+            end,
+            ReadSaveCrosshair = function(a1) -- Line: 4
+                local v1 = buffer.len(a1)
+
+                if v1 < 3 then
+                    return ""
+                end
+
+                local v2 = buffer.readu16(a1, 1)
+
+                if not (v2 < 1) and not (v2 > 4096) then
+                    if v1 < v2 + 3 then
+                        return ""
+                    end
+
+                    return buffer.readstring(a1, 3, v2)
+                end
+
+                return ""
+            end,
+            WriteFetchCrosshair = function() -- Line: 4; upvalues: OP_CL_FETCH_CROSSHAIR (val)
+                local v1 = buffer.create(1)
+                buffer.writeu8(v1, 0, OP_CL_FETCH_CROSSHAIR)
+
+                return v1
+            end,
+            WriteSyncCrosshair = function(a1) -- Line: 4; upvalues: OP_SV_SYNC_CROSSHAIR (val)
+                local v1 = math.clamp(#a1, 0, 4096)
+                local v2 = buffer.create(v1 + 3)
+
+                buffer.writeu8(v2, 0, OP_SV_SYNC_CROSSHAIR)
+                buffer.writeu16(v2, 1, v1)
+
+                if v1 > 0 then
+                    buffer.writestring(v2, 3, a1, v1)
+                end
+
+                return v2
+            end,
+            ReadSyncCrosshair = function(a1) -- Line: 4
+                local v1 = buffer.readu16(a1, 1)
+
+                if v1 == 0 then
+                    return ""
+                end
+
+                return buffer.readstring(a1, 3, v1)
+            end,
+        },
+        Admin = {
+            WriteAdminHandshake = function() -- Line: 4; upvalues: OP_CL_ADMIN_HANDSHAKE (val)
+                local v1 = buffer.create(1)
+                buffer.writeu8(v1, 0, OP_CL_ADMIN_HANDSHAKE)
+
+                return v1
+            end,
+            WriteAdminCommand = function(a1, a2) -- Line: 4; upvalues: d (val), OP_CL_ADMIN_COMMAND (val)
+                local v1 = d(3)
+                buffer.writeu8(v1, 0, OP_CL_ADMIN_COMMAND)
+                buffer.writeu8(v1, 1, a1)
+                buffer.writeu8(v1, 2, a2)
+
+                return v1
+            end,
+            WriteAdminSync = function(a1, a2, a3, a4) -- Line: 4; upvalues: d (val), OP_SV_ADMIN_SYNC (val)
+                local v1 = d(6)
+                buffer.writeu8(v1, 0, OP_SV_ADMIN_SYNC)
+                buffer.writeu8(v1, 1, a1)
+
+                local v2 = if not a2 then 0 else 1
+                buffer.writeu8(v1, 2, v2)
+                buffer.writeu16(v1, 3, a3)
+                buffer.writeu8(v1, 5, a4 or 0)
+
+                return v1
+            end,
+            ReadAdminSync = function(a1) -- Line: 4
+                local v1 = buffer.readu8(a1, 1)
+                local v2 = buffer.readu8(a1, 2) ~= 0
+                local v3 = buffer.readu16(a1, 3)
+
+                if 6 <= (buffer.len(a1)) then
+                    return v1, v2, v3, (buffer.readu8(a1, 5))
+                end
+
+                return v1, v2, v3, 0
+            end,
+            WriteAdminAnnounce = function(a1, a2, a3, a4) -- Line: 4; upvalues: dy (val)
+                return dy.WriteAdminAnnounce(a1, a2, a3, a4)
+            end,
+            ReadAdminAnnounce = function(a1) -- Line: 4
+                local v1 = buffer.len(a1)
+
+                if v1 < 5 then
+                    return 0, 10, 0, ""
+                end
+
+                local v2 = buffer.readu8(a1, 1)
+                local v3 = buffer.readu8(a1, 2)
+                local v4 = buffer.readu8(a1, 3)
+                local v5 = buffer.readu8(a1, 4)
+
+                if not (v5 < 1) and not (v1 < v5 + 5) then
+                    return v2, v3, v4, (buffer.readstring(a1, 5, v5))
+                end
+
+                return v2, v3, v4, ""
+            end,
+            WriteServerAnnounce = Yn,
+            ReadServerAnnounce = YJ,
+        },
+        Misc = {
+            WriteMapVote = function(a1) -- Line: 4; upvalues: dy (val)
+                return dy.WriteMapVote(a1)
+            end,
+            ReadMapVote = function(a1) -- Line: 4
+                if (buffer.len(a1)) < 2 then
+                    return 0
+                end
+
+                return (buffer.readu8(a1, 1))
+            end,
+            WriteClientSetClantag = function(a1) -- Line: 4; upvalues: d (val), OP_CL_SET_CLANTAG (val)
+                local v1 = math.clamp(#(if not a1 then "" else tostring(a1)), 0, 32)
+                local v2 = d(v1 + 2)
+
+                buffer.writeu8(v2, 0, OP_CL_SET_CLANTAG)
+                buffer.writeu8(v2, 1, v1)
+
+                if v1 > 0 then
+                    local v3
+                    buffer.writestring(v2, 2, v3, v1)
+                end
+
+                return v2
+            end,
+            ReadClientSetClantag = function(a1) -- Line: 4
+                local v1 = buffer.len(a1)
+
+                if v1 < 2 then
+                    return ""
+                end
+
+                local v2 = buffer.readu8(a1, 1)
+
+                if v2 ~= 0 and not (v1 < v2 + 2) then
+                    return buffer.readstring(a1, 2, v2)
+                end
+
+                return ""
+            end,
+        },
+        WriteSpawnPacket = cg,
+        ReadSpawnPacket = ca,
+        WriteSpawn = cg,
+        ReadSpawn = ca,
+        WritePlayerRespawn = cL,
+        ReadPlayerRespawn = cw,
+        WriteServerWeaponAction = cm,
+        ReadServerWeaponAction = ck,
+        WriteClientWeaponAction = cS,
+        ReadClientWeaponAction = cM,
+        WriteHitNotify = cp,
+        ReadHitNotify = cQ,
+        WriteMissNotify = ci,
+        ReadMissNotify = cG,
+        WriteBulletImpact = cI,
+        ReadBulletImpact = cu,
+        WriteBuyPacket = cB,
+        ReadBuyPacket = cP,
+        WriteServerAnnounce = Yn,
+        ReadServerAnnounce = YJ,
+    },
+    Client = {
+        Send = function(a1, a2) -- Line: 4; upvalues: Ya (val), u228 (ref), u233 (ref), u227 (ref), u232 (ref)
+            Ya()
+
+            if a2 ~= false then
+                if u227 and u232 then
+                    u227(u232, a1)
+                end
+
+                return
+            end
+
+            if u228 and u233 then
+                u228(u233, a1)
+            end
+        end,
+        SendReliable = function(a1) -- Line: 4; upvalues: Ya (val), u227 (ref), u232 (ref)
+            Ya()
+
+            if u227 and u232 then
+                u227(u232, a1)
+            end
+        end,
+        SendUnreliable = function(a1) -- Line: 4; upvalues: Ya (val), u228 (ref), u233 (ref)
+            Ya()
+
+            if u228 and u233 then
+                u228(u233, a1)
+            end
+        end,
+    },
+    Server = {
+        Send = function(a1, a2, a3) -- Line: 4; upvalues: Ya (val), u231 (ref), u233 (ref), u229 (ref), u232 (ref)
+            Ya()
+
+            if a3 ~= false then
+                if u229 and u232 then
+                    u229(u232, a1, a2)
+                end
+
+                return
+            end
+
+            if u231 and u233 then
+                u231(u233, a1, a2)
+            end
+        end,
+        Broadcast = function(a1, a2) -- Line: 4; upvalues: Ya (val), u231 (ref), u233 (ref), u22 (val), u230 (ref), u232 (ref)
+            Ya()
+
+            if a2 ~= false then
+                if u230 and u232 then
+                    u230(u232, a1)
+                end
+
+                return
+            end
+
+            if u231 and u233 then
+                for i, j in u22:GetPlayers() do
+                    u231(u233, j, a1)
+                end
+            end
+        end,
+        BroadcastExcept = function(a1, a2, a3) -- Line: 4; upvalues: Ya (val), u22 (val), u231 (ref), u233 (ref), u229 (ref), u232 (ref)
+            Ya()
+
+            for i, j in u22:GetPlayers() do
+                if j ~= a1 then
+                    if a3 ~= false then
+                        if u229 and u232 then
+                            u229(u232, j, a2)
+                        end
+                    elseif u231 and u233 then
+                        u231(u233, j, a2)
+                    end
+                end
+            end
+        end,
+    },
+}
+
+if not v3.IsTrusted(v4, true) then
+    error("[SEC_VIOLATION] Net access denied: unauthorized caller context")
+end
+
+function Yk(a1) -- Line: 4; upvalues: Yk (val)
+    if type(a1) == "table" and not table.isfrozen(a1) then
+        for i, j in a1 do
+            if type(j) == "table" then
+                Yk(j)
+            end
+        end
+
+        table.freeze(a1)
+    end
+end
+
+Yk(v2)
+
+return v2
+
+========== PLAYER CLIENT CF ==========
+SOURCE BYTES=871616
+
+CF MATCHES: GetReliableEvent, GetUnreliableEvent, SendMoveConfig
+           if localCollide.Parent then
+                pcall(function() -- Line: 4; upvalues: u48 (val)
+                    localCollide.Parent:PivotTo(u48)
+                end)
+            end
+        end
+
+        CurrentCamera = workspace.CurrentCamera or CurrentCamera
+
+        if CurrentCamera then
+            CurrentCamera.CameraType = Enum.CameraType.Scriptable
+            local v1 = u2538(a1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+            CurrentCamera.CFrame = v1
+            CurrentCamera.Focus = v1
+        end
+    end
+
+    if v14 then
+        v14(function() -- Line: 4; upvalues: LocalPlayer (val), Rk (val)
+            local Characters = workspace:FindFirstChild("Characters")
+            local Character = Characters and Characters:FindFirstChild(LocalPlayer.Name)
+                or LocalPlayer.Character
+            local _localCollide = Character and Character:FindFirstChild("Collide") or localCollide
+            local v1 = if LocalPlayer:GetAttribute("Team") ~= "T" then
+                Vector3.new(-224.47000122070312, 838, -542.9000244140625)
+            else
+                Vector3.new(-334.1199951171875, 845, -759.4299926757812)
+
+            Rk(if not _localCollide then v1 else if not ((math.abs(_localCollide.Position.Y)) < 5000) then v1 else _localCollide.Position)
+        end)
+    end
+end
+
+local u2180 = require(u1748:WaitForChild("ds"))
+u2180.Init()
+
+local u2729 = u1934.GetUnreliableEvent()
+local u2752 = u1934.GetReliableEvent()
+local u2775 = 0
+local u2818 = nil
+local u2841 = nil
+local u2864 = nil
+local u2887 = nil
+local da = require(u1748:WaitForChild("da"))
+
+function da.OnLocalJumped(a1) -- Line: 4; upvalues: u2180 (val)
+    if u2180 and u2180.OnLocalPlayerJump then
+        u2180.OnLocalPlayerJump(a1)
+    end
+end
+
+function da.OnLocalLanded(a1) -- Line: 4; upvalues: u2180 (val)
+    if u2180 and u2180.OnLocalPlayerLand then
+        u2180.OnLocalPlayerLand(a1)
+    end
+end
+
+local EnumToId = eh.EnumToId
+local IdToEnum = eh.IdToEnum
+local u2958 = require(u1748:WaitForChild("en"))
+local u2980 = true
+local u3002 = false
+local u3024 = true
+local u3046 = false
+local u3068 = false
+local u409 = false
+local u410 = 0
+
+u2316.SetMovementOptions(u2980, u3002, u3024, u3046, u3068)
+
+local u419 = false
+local u420 = nil
+
+local function RB(a1)
+    -- Line: 4
+    -- upvalues: u419 (ref), u2058 (val), u409 (ref), u410 (ref), u17 (ref), u3024 (ref), u3046 (ref), u2316 (val)
+    -- upvalues: u2980 (ref), u3002 (ref), u3068 (ref), u420 (ref), u1934 (val)
+    local v1, v2, v3
+    u419 = false
+    local v4 = if not u2058 or u2058.Overrides.Yaw == nil then
+        u410
+    else
+        math.round((math.deg(u2058.Overrides.Yaw)))
+    local YawModifier_2 = if not u2058 or u2058.Overrides.YawModifier == nil then
+        u17 and u17.AntiAimYawModifier
+    else
+        if type(u2058.Overrides.YawModifier) ~= "string" then
+            u17 and u17.AntiAimYawModifier
+        else
+            u2058.Overrides.YawModifier
+    local v5 = 0
+
+    if YawModifier_2 == "Center" or YawModifier_2 == "Jitter" then
+        v5 = 1
+    elseif YawModifier_2 == "Offset" then
+        v5 = 2
+    elseif YawModifier_2 == "Random" then
+        v5 = 3
+    elseif YawModifier_2 == "Spin" then
+        v5 = 4
+    elseif YawModifier_2 == "3-Way" then
+        v5 = 5
+    elseif YawModifier_2 == "5-Way" then
+        v5 = 6
+    end
+
+    local FakeLagLimit = if not u2058 then
+        if not u2058 then
+            if not u17 then 0 else if u17.FakeLag ~= true then 0 else u17.FakeLagLimit or 14
+        else
+            if not u2058.IsFakeLagActive() then
+                if not u17 then
+                    0
+                else
+                    if u17.FakeLag ~= true then 0 else u17.FakeLagLimit or 14
+            else
+                u2058.GetFakeLagLimit()
+    else
+        if not u2058.GetConfiguredFakeLagLimit then
+            if not u2058 then
+                if not u17 then
+                    0
+                else
+                    if u17.FakeLag ~= true then 0 else u17.FakeLagLimit or 14
+            else
+                if not u2058.IsFakeLagActive() then
+                    if not u17 then
+                        0
+                    else
+                        if u17.FakeLag ~= true then 0 else u17.FakeLagLimit or 14
+                else
+                    u2058.GetFakeLagLimit()
+        else
+            u2058.GetConfiguredFakeLagLimit()
+    local v6 = u17 and u17.DoubleTapIsCharging == true
+    local v7 = u17 and u17.GetFakeDuckActive and u17.GetFakeDuckActive() or false
+
+    if not u17 then
+        v3 = false
+    else
+        v3 = true
+
+        if u17.AntiAimAtTargets ~= true then
+            v3 = false
+        end
+    end
+
+    local AntiAimYawModifierOffset = u17 and u17.AntiAimYawModifierOffset or 0
+    local v8 = u17 and u17.AutoStop == true
+    local AutoStopOptions = v8
+
+    if AutoStopOptions then
+        AutoStopOptions = false
+
+        if u17.RagebotWantsAutoStop == true then
+            AutoStopOptions = u17.AutoStopOptions and u17.AutoStopOptions.IfAir == true
+        end
+    end
+
+    local v9 = u3024 or v8
+    v8 = u3046 or AutoStopOptions == true
+
+    u2316.SetMovementOptions(u2980, u3002, v9, v8, u3068)
+    u2316.SetFakeLagUi(FakeLagLimit)
+
+    local v10 = if not u2058 then 0 else u2058.GetFakePitchAngle()
+    local v11 = if not u2058 then 0 else u2058.GetRollAngle()
+    local format = string.format
+    local v12 = tostring(u2980)
+    local v13 = tostring(u3002)
+    local v14 = tostring(v9)
+    local v15 = tostring(if not u2058 then u409 else u2058.IsYawActive())
+    local v16 = tostring(v8)
+    local v17 = tostring(v3)
+    local v18 = tostring(v6)
+    local v19 = tostring(v7)
+    local v20 = u3068
+    local v21 = format("%s_%s_%s_%s_%d_%s_%s_%d_%d_%d_%s_%s_%d_%d_%d_%s", v12, v13, v14, v15, v4, v16, v17, v5, AntiAimYawModifierOffset, FakeLagLimit, v18, v19, if not u2058 then 0 else u2058.GetExtendedAngles(), v10, v11, (tostring(v20)))
+
+    if a1 == true then
+        u420 = nil
+    end
+
+    if not a1 and v21 == u420 then
+        return
+    end
+
+    u420 = v21
+    u1934.SendMoveConfig(u2980, u3002, v9, v1, v4, v8, v3, v5, AntiAimYawModifierOffset, FakeLagLimit, v6, v7, v2, v10, v11, u3068)
+end
+
+local function u2795(a1, a2) -- Line: 4; upvalues: RB (val), u420 (ref), u419 (ref)
+    if a1 == true then
+        RB(a2)
+        return
+    end
+
+    if a2 == true then
+        u420 = nil
+    end
+
+    if not u419 then
+        u419 = true
+        task.defer(RB)
+    end
+end
+
+if u2058 then
+    u2058.SyncMoveConfig = u2795
+end
+
+function u2514.SetBhopEnabled(a1)
+    -- Line: 4
+    -- upvalues: u2980 (ref), u2316 (val), u3002 (ref), u3024 (ref), u3046 (ref), u3068 (ref), u2795 (ref)
+    u2980 = true
+    u2316.SetMovementOptions(true, u3002, u3024, u3046, u3068)
+    u2795()
+end
+
+function u2514.GetBhopEnabled() -- Line: 4
+    return true
+end
+
+function u2514.SetWasdStrafeEnabled(a1)
+    -- Line: 4
+    -- upvalues: u3002 (ref), u2316 (val), u2980 (ref), u3024 (ref), u3046 (ref), u3068 (ref), u2795 (ref)
+    u3002 = a1
+    u2316.SetMovementOptions(u2980, a1, u3024, u3046, u3068)
+    u2795()
+end
+
+function u2514.GetWasdStrafeEnabled() -- Line: 4; upvalues: u3002 (ref)
+    return u3002
+end
+
+function u2514.SetFastStopEnabled(a1)
+    -- Line: 4
+    -- upvalues: u3024 (ref), u2316 (val), u2980 (ref), u3002 (ref), u3046 (ref), u3068 (ref), u2795 (ref)
+    u3024 = a1
+    u2316.SetMovementOptions(u2980, u3002, a1, u3046, u3068)
+    u2795()
+end
+
+function u2514.GetFastStopEnabled() -- Line: 4; upvalues: u3024 (ref)
+    return u3024
+end
+
+function u2514.SetFastStopInAirEnabled(a1)
+    -- Line: 4
+    -- upvalues: u3046 (ref), u2316 (val), u2980 (ref), u3002 (ref), u3024 (ref), u3068 (ref), u2795 (ref)
+    u3046 = a1 == true
+    u2316.SetMovementOptions(u2980, u3002, u3024, u3046, u3068)
+    u2795()
+end
+
+function u2514.SetFastLadderEnabled(a1)
+    -- Line: 4
+    -- upvalues: u3068 (ref), u2316 (val), u2980 (ref), u3002 (ref), u3024 (ref), u3046 (ref), u2795 (ref)
+    u3068 = a1 == true
+    u2316.SetMovementOptions(u2980, u3002, u3024, u3046, u3068)
+    u2795()
+end
+
+u17 = (function() -- Line: 4; upvalues: u2058 (val), u2061 (val)
+    local v1 = {
+        Ragebot = false,
+        SilentAim = true,
+        AutoScope = false,
+        AutoStop = false,
+        AutoReload = false,
+        RagebotWantsAutoStop = false,
+        AutoStopOptions = {Early = false, IfAir = false, FullStop = false, MoveBetweenShoots = false},
+        PeekAssist = false,
+        PeekAssistActive = false,
+        PeekAssistRetreatMode = "On shot",
+        PeekAssistOrigin = nil,
+        PeekAssistIsRetreating = false,
+        PeekMarkerPart = nil,
+        PeekAssistColorInactive = Color3.fromRGB(80, 160, 255),
+        PeekAssistColorActive = Color3.fromRGB(255, 120, 60),
+        PeekAssistSize = 3.5,
+        PeekAssistTransparency = 0.2,
+        TargetSelection = "Highest damage",
+        Hitchance = 0,
+        MinDmg = false,
+        MinDmgValue = 0,
+        OverrideMinDmg = false,
+        OverrideMinDmgActive = false,
+        OverrideMinDmgValue = 0,
+        BAim = false,
+        BAimActive = false,
+        BAimKey = "NONE",
+        BAimMode = "Always",
+        BAimTargetMode = "If lethal",
+        SafePoint = false,
+        SafePointActive = false,
+        SafePointKey = "NONE",
+      
+
+CF MATCHES: FakeLagChoking, UnchokeFakeLag
+    AntiAimYawOffset = 0,
+        AntiAimAtTargets = false,
+        AntiAimYawModifier = "Disabled",
+        AntiAimYawModifierOffset = 0,
+        CurrentLocalAntiAimYaw = 0,
+        LastRagebotSlotId = nil,
+        Hitparts = {
+            Head = false,
+            UpperTorso = false,
+            LowerTorso = false,
+            LeftArm = false,
+            RightArm = false,
+            LeftLeg = false,
+            RightLeg = false,
+        },
+        Multipoints = {
+            Head = false,
+            UpperTorso = false,
+            LowerTorso = false,
+            LeftArm = false,
+            RightArm = false,
+            LeftLeg = false,
+            RightLeg = false,
+        },
+        MultipointScale = 0,
+        FakeLag = false,
+        FakeLagLimit = 14,
+        FakeLagVariability = 0,
+        ShowFake = false,
+        FakeLagVisualizer = false,
+        Backtrack = false,
+        BacktrackTicks = 4,
+        Manuals = false,
+        ActiveManual = nil,
+        ManualIndicators = false,
+        ManualIndicatorsOffset = 80,
+        ManualIndicatorsScale = 1,
+        LastSentPos = Vector3.new(0, 0, 0),
+        LastSentYaw = 0,
+        LastSentFeetYaw = 0,
+        LastSentFakeFeetYaw = nil,
+        LastSentFakeTwist = nil,
+        LastSentPitch = nil,
+        LaggedFeetYaw = 0,
+        LaggedFakeFeetYaw = nil,
+        LaggedFakeTwist = nil,
+        LaggedPitch = nil,
+        FakeLagChoking = false,
+        FakeLagUnchokeTriggered = false,
+        ChokedAnimDuration = 0,
+        FlushChokedPackets = nil,
+        UnchokeFakeLag = nil,
+        PendingShot = false,
+        PendingShotYaw = nil,
+        PendingShotPitch = nil,
+        NoViewmodelBob = false,
+        VMScale = 0.2,
+        NoRecoil = false,
+        BodyYaw = false,
+        BodyYawInverter = false,
+        BodyYawLeftLimit = 84,
+        BodyYawRightLimit = 84,
+        BodyYawFreestandingMode = "Off",
+        BodyYawFreestanding = false,
+        FreestandingDisableModifiers = false,
+        FreestandingInverter = nil,
+        FreestandingYaw = nil,
+        FreestandingDebugData = nil,
+        BodyYawOptions = {Jitter = false, RandomizeJitter = false, AntiBruteforce = false, AvoidOverlap = false},
+        BodyYawAntiBruteforceInvert = false,
+        BodyYawAntiBruteforceLastHitTime = 0,
+        BodyYawJitterState = false,
+        BodyYawJitterNextTime = 0,
+        TriggerAntiBruteforce = nil,
+        DoubleTap = false,
+        DoubleTapActive = false,
+        DoubleTapChargedTicks = 0,
+        DoubleTapIsCharging = false,
+        DoubleTapShifting = false,
+        DoubleTapRechargeCooldownTicks = 0,
+        DoubleTapKey = "NONE",
+        DoubleTapMode = "Toggle",
+        DoubleTapKeybind = nil,
+        ExecuteDoubleTapShift = nil,
+        ResetDoubleTap = nil,
+        SetDoubleTapActive = nil,
+        FakeDuck = false,
+        FakeDuckActive = false,
+        FakeDuckKey = "NONE",
+        FakeDuckMode = "Hold",
+        FakeDuckKeybind = nil,
+        SetFakeDuckActive = nil,
+        GetFakeDuckActive = nil,
+        SyncMoveConfig = nil,
+        Knifebot = false,
+        Karambit = false,
+        Butterfly = false,
+        SmoothCamFollow = false,
+        SmoothCamFollowAmount = 50,
+        CurrentRagebotTargetSlot = nil,
+    }
+    v1.LastRagebotSlotId = nil
+
+    return v1
+end)()
+u17.SyncMoveConfig = u2795
+u2514.HvHCombat = u17
+
+if da then
+    da.HvHCombat = u17
+end
+
+do
+    local function Ru()
+        -- Line: 4
+        -- upvalues: LocalPlayer (val), u17 (ref), u1934 (val), u67 (ref), u68 (ref), u69 (ref), u1887 (ref)
+        local v1 = LocalPlayer:GetAttribute("Karambit") == true
+        u17.Karambit = v1
+
+        if u1934 and u1934.SendSetKarambit then
+            u1934.SendSetKarambit(v1)
+        end
+
+        if v1 and LocalPlayer:GetAttribute("Butterfly") == true then
+            return
+        end
+
+        if u67 and u68 then
+            local EquippedItem = u67:GetEquippedItem()
+
+            if EquippedItem and EquippedItem.Id == "Knife" then
+                if u69 and u1887 then
+                    u1887(u69, "Knife")
+                end
+
+                u68:StopLayer(4)
+                u68:StopLayer(3)
+                u68:PlayAnim(if not v1 then "KnifeHold" else "KarambitHold", true)
+                u68:PlayAnim(if not v1 then "KnifeEquip" else "KarambitEquip", true)
+            end
+        end
+    end
+
+    function u17.SetKarambit(a1) -- Line: 4; upvalues: Ru (val)
+        Ru()
+    end
+
+    local function Rq()
+        -- Line: 4
+        -- upvalues: LocalPlayer (val), u17 (ref), u1934 (val), u67 (ref), u68 (ref), u69 (ref), u1887 (ref), Ru (val)
+        local v1 = LocalPlayer:GetAttribute("Butterfly") == true
+        u17.Butterfly = v1
+
+        if u1934 and u1934.SendSetKarambit then
+            u1
+
+CF MATCHES: UnchokeFakeLag
+u2058.GetYawOffset()
+end
+
+function u17.SetAntiAimAtTargets(a1) -- Line: 4; upvalues: u17 (ref), u2058 (val), u2795 (ref)
+    u17.AntiAimAtTargets = a1 == true
+    u2058.SetAtTargets(a1)
+    u2795()
+end
+
+function u17.GetAntiAimAtTargets() -- Line: 4; upvalues: u2058 (val)
+    return u2058.GetAtTargets()
+end
+
+function u17.SetAntiAimYawModifier(a1) -- Line: 4; upvalues: u17 (ref), u2058 (val), u2795 (ref)
+    u17.AntiAimYawModifier = a1 or "Disabled"
+    u2058.SetYawModifier(a1)
+    u2795()
+end
+
+function u17.GetAntiAimYawModifier() -- Line: 4; upvalues: u2058 (val)
+    return u2058.GetYawModifier()
+end
+
+function u17.SetAntiAimYawModifierOffset(a1) -- Line: 4; upvalues: u17 (ref), u2058 (val), u2795 (ref)
+    u17.AntiAimYawModifierOffset = a1 or 0
+    u2058.SetYawModifierOffset(a1)
+    u2795()
+end
+
+function u17.GetAntiAimYawModifierOffset() -- Line: 4; upvalues: u2058 (val)
+    return u2058.GetYawModifierOffset()
+end
+
+function u17.SetFakeLagEnabled(a1) -- Line: 4; upvalues: u17 (ref), u2058 (val), u2795 (ref)
+    u17.FakeLag = a1 == true
+    u2058.SetFakeLagEnabled(a1)
+    u2795()
+end
+
+function u17.GetFakeLagEnabled() -- Line: 4; upvalues: u2058 (val)
+    return u2058.GetFakeLagEnabled()
+end
+
+function u17.SetFakeLagLimit(a1) -- Line: 4; upvalues: u17 (ref), u2058 (val), u2795 (ref)
+    local v1 = math.clamp(math.floor(a1 or 14), 0, 14)
+
+    if v1 < (u17.FakeLagLimit or 14) and u17.UnchokeFakeLag then
+        u17.UnchokeFakeLag()
+    end
+
+    u17.FakeLagLimit = v1
+    u2058.SetFakeLagLimit(v1)
+    u2795()
+end
+
+function u17.GetFakeLagLimit() -- Line: 4; upvalues: u2058 (val)
+    return u2058.GetFakeLagLimit()
+end
+
+function u17.SetFakeLagVariability(a1) -- Line: 4; upvalues: u17 (ref), u2058 (val)
+    local v1 = math.clamp(math.floor(a1 or 0), 0, 100)
+    u17.FakeLagVariability = v1
+
+    u2058.SetFakeLagVariability(v1)
+end
+
+function u17.GetFakeLagVariability() -- Line: 4; upvalues: u2058 (val)
+    return u2058.GetFakeLagVariability()
+end
+
+function u17.SetShowFakeEnabled(a1) -- Line: 4; upvalues: u17 (ref), u2036 (val)
+    u17.ShowFake = a1 == true
+
+    if u2036 then
+        u2036.SetVisible(a1 == true)
+    end
+end
+
+function u17.GetShowFakeEnabled() -- Line: 4; upvalues: u17 (ref)
+    return u17.ShowFake == true
+end
+
+function u17.SetFakeLagVisualizerEnabled(a1) -- Line: 4; upvalues: u17 (ref)
+    u17.FakeLagVisualizer = a1 == true
+end
+
+function u17.GetFakeLagVisualizerEnabled() -- Line: 4; upvalues: u17 (ref)
+    return u17.FakeLagVisualizer == true
+end
+
+function u17.SetBacktrackEnabled(a1) -- Line: 4; upvalues: u17 (ref), u2056 (val)
+    u17.Backtrack = a1 == true
+
+    if a1 ~= true and u2056 and u2056.SetAllVisible then
+        u2056.SetAllVisible(false)
+    end
+end
+
+function u17.GetBacktrackEnabled() -- Line: 4; upvalues: u17 (ref)
+    return u17.Backtrack == true
+end
+
+u17.BacktrackVisualize = true
+
+function u17.SetBacktrackVisualize(a1) -- Line: 4; upvalues: u17 (ref), u2056 (val)
+    u17.BacktrackVisualize = a1 == true
+
+    if a1 ~= true and u2056 and u2056.SetAllVisible then
+        u2056.SetAllVisible(false)
+    end
+end
+
+function u17.GetBacktrackVisualize() -- Line: 4; upvalues: u17 (ref)
+    return u17.BacktrackVisualize == true
+end
+
+local u3090 = nil
+local u3110 = nil
+
+function u17.GetBacktrackSnapshot(a1) -- Line: 4; upvalues: u3090 (ref)
+    if u3090 then
+        return u3090(a1)
+    end
+
+    return nil
+end
+
+function u17.GetBacktrackInterpolated(a1, a2) -- Line: 4; upvalues: u3110 (ref)
+    if u3110 then
+        return u3110(a1, a2)
+    end
+
+    return false, 0, 0, 0, 0, 0, 0, 0, false, nil
+end
+
+function u17.SetManualsEnabled(a1) -- Line: 4; upvalues: u17 (ref), u2058 (val), u2795 (ref)
+    u17.Manuals = a1 == true
+    u2058.SetManualsEnabled(a1)
+
+    if not u17.Manuals then
+        u17.ActiveManual = nil
+        u2058.SetActiveManual(nil)
+    end
+
+    u2795()
+end
+
+function u17.GetManualsEnabled() -- Line: 4; upvalues: u2058 (val)
+    return u2058.GetManualsEnabled()
+end
+
+function u17.SetActiveManual(a1) -- Line: 4; upvalues: u17 (ref), u2058 (val), u2795 (ref)
+    u17.ActiveManual = a1
+    u2058.SetActiveManual(a1)
+    u2795()
+end
+
+function u17.GetActiveManual() -- Line: 4; upvalues: u2058 (val)
+    return u2058.GetActiveManual()
+end
+
+function u17.SetManualIndicators(a1) -- Line: 4; upvalues: u17 (ref)
+    u17.ManualIndicators = a1 == true
+end
+
+function u17.GetManualIndicators() -- Line: 4; upvalues: u17 (ref)
+    return u17.ManualIndicators == true
+end
+
+function u17.SetManualIndicatorsOffset(a1) -- Line: 4; upvalues: u17 (ref)
+    u17.ManualIndicatorsOffset = math.clamp(a1 or 80, 0, 300)
+end
+
+function u17.GetManualIndicatorsOffset() -- Line: 4; upvalues: 
+
+CF MATCHES: ServerSimTimeOffset
+re((u1748:WaitForChild("db")))).Opcodes.SV_SNAPSHOT
+        local PlaySpatial = ft.PlaySpatial
+        local u11 = {}
+        local u12 = {}
+        local u13 = 0
+        local u14 = 0
+        local u15 = 0
+        local u16 = -1
+        local u17_2 = 0
+        local u18 = -1
+        local u19 = 0
+        local u20 = false
+        local STATE_ON_GROUND = u2224.STATE_ON_GROUND
+        local STATE_FORCE_SNAP = u2224.STATE_FORCE_SNAP
+        local STATE_CROUCHING = u2224.STATE_CROUCHING
+        local STATE_FAKELAG = u2224.STATE_FAKELAG
+        local STATE_CLIMBING = u2224.STATE_CLIMBING
+        local STATE_OWNER_CORR = u2224.STATE_OWNER_CORR
+        u1452.ReliableHandlers = {}
+        u1452.LastRemoteKnifeHitTimes = u12
+
+        function u1452.RegisterHandler(a1, a2) -- Line: 4; upvalues: u1452 (upval)
+            u1452.ReliableHandlers[a1] = a2
+        end
+
+        local function Yh(a1) -- Line: 4; upvalues: u18 (ref), u17_2 (ref)
+            if u18 == -1 then
+                u18 = a1
+                return a1
+            end
+
+            local v1 = (a1 - u18) % 65536
+
+            if v1 > 32768 then
+                v1 = v1 - 65536
+            end
+
+            u18 = a1
+            u17_2 = u17_2 + v1
+
+            return u17_2
+        end
+
+        function u1452.GetCurrentServerSimTime() -- Line: 4; upvalues: da (upval), u19 (ref)
+            local v1 = os.clock()
+            local ServerSimTimeOffset = da.ServerSimTimeOffset or u19 or 0
+
+            return v1 + ServerSimTimeOffset
+        end
+
+        function u1452.GetEstimatedServerTick() -- Line: 4; upvalues: u20 (ref), u18 (ref), u19 (ref), u2224 (upval)
+            if not u20 then
+                return u18 >= 0 and u18 or 0
+            end
+
+            return (os.clock() + u19) * u2224.TICK_RATE
+        end
+
+        function u1452.FindSlotCollide(a1) -- Line: 4; upvalues: u3189 (upval), Characters (upval), u3192 (upval)
+            local v1 = u3189[a1]
+
+            if v1 then
+                return v1
+            end
+
+            if Characters then
+                for i, j in Characters:GetChildren() do
+                    v1 = j:FindFirstChild("Collide")
+
+                    if v1 then
+                        if v1:GetAttribute("SlotId") ~= a1 and j:GetAttribute("SlotId") ~= a1 then
+                            continue
+                        end
+
+                        u3189[a1] = v1
+                        u3192[v1] = a1
+
+                        return v1
+                    end
+                end
+            end
+
+            return nil
+        end
+
+        function u1452.ResolveWeaponPrefix(a1, a2) -- Line: 4; upvalues: u3195 (upval)
+            if a1 ~= "Knife" then
+                return a1
+            end
+
+            local v1 = u3195[a2]
+
+            if a2:GetAttribute("Butterfly") == true then
+                return "Butterfly"
+            end
+
+            if v1 and v1:GetAttribute("Butterfly") == true then
+                return "Butterfly"
+            end
+
+            if a2:GetAttribute("Karambit") == true then
+                return "Karambit"
+            end
+
+            if v1 and v1:GetAttribute("Karambit") == true then
+                return "Karambit"
+            end
+
+            return a1
+        end
+
+        local function YY(a1) -- Line: 4; upvalues: u2204 (upval), dh (upval), da (upval)
+            local v1 = u2204[a1]
+            local v2 = v1 and dh.GetLatest(v1)
+
+            if v2 then
+                return v2.yaw
+            end
+
+            return da.Yaw[a1] or 0
+        end
+
+        function u1452.ExecuteRemoteAttack(a1, a2, a3, a4, a5, a6)
+            -- Line: 4
+            -- upvalues: u3134 (upval), u3132 (upval), u11 (val), u3179 (upval), u2512 (upval), u3187 (upval)
+            -- upvalues: u1452 (upval), u3211 (upval), u12 (val), u2204 (upval), dh (upval), da (upval), u2486 (upval)
+            -- upvalues: u2510 (upval), PlaySpatial (val), u1982 (upval), eh (upval), u17 (upval), u64 (upval)
+            -- upvalues: u63 (upval), u1287 (upval), u1302 (upval), u1286 (upval), u1288 (upval)
+            if a3 and a3 ~= u3134 and a1 ~= u3132 then
+                local v1
+                local u9 = os.clock()
+                local v2 = u11[a1] or 0
+                local v3 = if a2 == "Scout" then
+                    0.5
+                else
+                    if a2 ~= "AWP" then
+                        if a2 ~= "G3SG1" then
+                            if a2 == "Knife" then 0.2 else if a2 ~= "Zeus" then 0.07 else 0.2
+                        else
+                            0.2
+                    else
+                        0.5
+
+                if u9 - v2 < v3 then
+                    return
+                end
+
+                u11[a1
+
+CF MATCHES: OnAckOnly, ServerSimTimeOffset
+   local v21, v22, v23, v24 = u2248.UnpackSnapshot(a1)
+            local v25 = os.clock()
+
+            if u18 ~= -1 then
+                v19 = (v21 - u18) % 65536
+
+                if v19 > 32768 then
+                    v19 = v19 - 65536
+                end
+
+                u18 = v21
+                u17_2 = u17_2 + v19
+                v18 = u17_2
+            else
+                u18 = v21
+                v18 = v21
+            end
+
+            local v26 = v18 * FIXED_DT - v25
+
+            if u16 ~= -1 then
+                v19 = v18 - u16
+
+                if v19 > 0 then
+                    v20 = v19 * FIXED_DT
+                    local v27 = math.max(0, (math.abs(v25 - u15 - v20)) - 0.016666666666666666)
+                    u14 = u14 * 0.85 + math.min(v27, 0.1) * 0.15
+                end
+            end
+
+            u15 = v25
+            u16 = v18
+
+            if u20 then
+                v18 = v26 - u19
+                v20 = math.abs(v18)
+
+                if not (v20 > 1.5) then
+                    v20 = u19
+                    u19 = v20 + v18 * (if not (v18 > 0) then 0.025 else 0.12)
+                else
+                    u19 = v26
+                end
+            else
+                u19 = v26
+                u20 = true
+            end
+
+            da.AdaptiveInterpDelay = math.clamp(2 * FIXED_DT + u14 * 2, 0.015625, 0.046875)
+            da.PredictiveLead = 0
+            da.ServerSimTimeOffset = u19
+
+            if v23 == 0 then
+                u2316.OnAckOnly(v22, u14)
+                return
+            end
+
+            v26 = u2157.GetSharedParams()
+            v20 = false
+
+            for i = 1, v23 do
+                v1 = v24[i]
+                slotId = v1.slotId
+                stateFlags = v1.stateFlags
+                v3 = bit32.band(stateFlags, STATE_ON_GROUND) ~= 0
+                v4 = bit32.band(stateFlags, STATE_FORCE_SNAP) ~= 0
+                v5 = bit32.band(stateFlags, STATE_CROUCHING) ~= 0
+                v6 = bit32.band(stateFlags, STATE_FAKELAG) ~= 0
+                v7 = bit32.band(stateFlags, STATE_CLIMBING) ~= 0
+                v8 = bit32.band(stateFlags, STATE_OWNER_CORR) ~= 0
+                v2 = v1.duckByte / 255
+                v9 = v1.tagPenaltyByte / 255
+
+                if u3132 == nil or slotId ~= u3132 then
+                    v10 = u3189[slotId]
+
+                    if not v10 and Characters and 0.05 < v25 - u13 then
+                        u13 = v25
+                        v10 = u1452.FindSlotCollide(slotId)
+                    end
+
+                    if v10 and v10 ~= u3134 then
+                        if not u3132 then
+                            if v10.Parent and v10.Parent.Name ~= LocalPlayer.Name then
+                                if not u3176[v10] or not u3176[v10].Parent then
+                                    VisualSkin = v10.Parent:FindFirstChild("VisualSkin")
+                                    HumanoidRootPart = VisualSkin
+                                        and VisualSkin:FindFirstChild("HumanoidRootPart")
+                                        or VisualSkin:IsA("Model") and VisualSkin.PrimaryPart
+
+                                    if HumanoidRootPart and HumanoidRootPart.Parent then
+                                        u3176[v10] = HumanoidRootPart
+
+                                        if not u3179[v10] and VisualSkin and VisualSkin:IsA("Model") then
+                                            u3179[v10] = (u1986.CreateController(VisualSkin))
+                                        end
+                                    end
+                                end
+                            end
+                        elseif slotId ~= u3132
+                            and v10.Parent
+                            and v10.Parent.Name ~= LocalPlayer.Name then
+                            if not u3176[v10] or not u3176[v10].Parent then
+                                VisualSkin = v10.Parent:FindFirstChild("VisualSkin")
+                                HumanoidRootPart = VisualSkin and VisualSkin:FindFirstChild("HumanoidRootPart")
+                                    or VisualSkin:IsA("Model") and VisualSkin.PrimaryPart
+
+                                if HumanoidRootPart and HumanoidRootPart.Parent then
+                                    u3176[v10] = HumanoidRootPart
+
+                                    if not u3179[v10] and VisualSkin and VisualSkin:IsA("Model") then
+                                        u3179[v10] = (u1986.CreateController(VisualSkin))
+                                    end
+                                end
+                            end
+                        end
+                    end
+
+                    v11 = u2248.Dequ
+
+CF MATCHES: OnAckOnly, OnSnapshot
+    da.Pitch[slotId] = v12
+                    da.Twist[slotId] = v13
+                    da.AnimCode[slotId] = v1.animCode
+                    da.Crouching[slotId] = v5
+                    da.ScopeLevel[slotId] = v1.scopeLevel
+                    v17 = if not v6 then 0 else 1
+                    da.FakeLag[slotId] = v17
+                    v16 = da
+                    ExtendedAngles = da.ExtendedAngles or {}
+                    v16.ExtendedAngles = ExtendedAngles
+                    da.ExtendedAngles[slotId] = v14
+                    v16 = da
+                    RollAngles = da.RollAngles or {}
+                    v16.RollAngles = RollAngles
+                    da.RollAngles[slotId] = v15
+
+                    if v4 then
+                        da.DTTeleported[slotId] = true
+                    end
+
+                    if v10 and u3179[v10] then
+                        u3179[v10].ExtendedAngle = v14
+                        u3179[v10].RollAngle = v15
+                    end
+
+                    v10 = u2204[slotId]
+
+                    if not v10 then
+                        v10 = dh.CreateState()
+                        u2204[slotId] = v10
+                    end
+
+                    dh.PushSnapshot(v10, v21, v1.pos, v1.vel, v3, v5, v2, v11, v12, v13, v1.animCode, v1.scopeLevel, v14, v15, v6, v4, v25)
+                else
+                    v20 = true
+                    u2316.OnSnapshot(v21, v22, v1.pos, v1.vel, v3, v5, v2, v7, v9, v4, v8, u14, v26)
+
+                    if v8 or v4 then
+                        v10 = u2316.GetPos()
+                        v11 = u2316.GetVel()
+                        X = v10.X
+                        Y = v10.Y
+                        Z = v10.Z
+                        u1286 = X
+                        u1287 = Y
+                        u1288 = Z
+                        X_2 = v11.X
+                        Y_2 = v11.Y
+                        Z_2 = v11.Z
+                        u1296 = X_2
+                        u1297 = Y_2
+                        u1298 = Z_2
+                        u1301 = u2316.IsOnGround()
+                        u1302 = u2316.IsCrouching()
+                        u1303 = u2316.GetDuckAmount()
+                        u1304 = u1303
+                        u1305 = u2316.IsClimbing()
+                        u1322 = u2316.GetClientTick()
+                    end
+                end
+            end
+
+            if not v20 then
+                u2316.OnAckOnly(v22, u14)
+            end
+        end)
+    end)()
+
+    ;(function()
+        -- Line: 4
+        -- upvalues: u1748 (val), ft (val), u1452 (val), u63 (ref), u64 (ref), u2775 (ref), u1286 (ref), u1287 (ref)
+        -- upvalues: u1288 (ref), u1289 (ref), u1290 (ref), u1291 (ref), u1293 (ref), u1294 (ref), u1295 (ref)
+        -- upvalues: u1296 (ref), u1297 (ref), u1298 (ref), u1301 (ref), u1302 (ref), u1303 (ref), u1304 (ref)
+        -- upvalues: u1305 (ref), u2316 (val), u3132 (ref), u1322 (ref), u1817 (ref), u1841 (ref), da (val), u1266 (val)
+        -- upvalues: u1272 (ref), u1274 (ref), u1273 (ref), u1267 (ref), u1430 (ref), u1271 (ref), u1275 (ref)
+        -- upvalues: u1326 (ref), u1327 (ref), u1675 (val), u2061 (val), LocalPlayer (val), DUCK_BOX (val)
+        -- upvalues: STAND_BOX (val), u3134 (ref), u1310 (ref), u3205 (ref), u69 (ref), u2414 (val), u17 (ref)
+        -- upvalues: u2752 (val), u2980 (ref), u3002 (ref), u3024 (ref), u2795 (ref), u67 (ref), EnumToId (val)
+        -- upvalues: u3189 (val), u1645 (ref), u3179 (val), u2512 (val), u3212 (val), u1586 (val), u3176 (val)
+        -- upvalues: u1887 (ref), u2056 (val), u2109 (val), u2204 (val), dh (val), u3184 (val), u1647 (val)
+        local db = require(u1748:WaitForChild("db"))
+        local ReadSpawnPacket = db.Packets.ReadSpawnPacket
+        local WriteWorldSync = db.Packets.Movement.WriteWorldSync
+        local ReadPlayerRespawn = db.Packets.ReadPlayerRespawn
+        local ReadServerWeaponAction = db.Packets.ReadServerWeaponAction
+        local SV_SPAWN = db.Opcodes.SV_SPAWN
+        local SV_BACKPACK_SYNC = db.Opcodes.SV_BACKPACK_SYNC
+        local SV_WEAPON_ACTION = db.Opcodes.SV_WEAPON_ACTION
+        local SV_FULL_PLAYER_STATE = db.Opcodes.SV_FULL_PLAYER_STATE
+        local SV_PLAYER_RESPAWN = db.Opcodes.SV_PLAYER_RESPAWN
+        local PlaySpatial = ft.PlaySpatial
+        local PlaySequence = ft.PlaySequence
+        local u30 = {}
+        local u31 = nil
+        local u32 = nil
+
+        u1452.RegisterHandler(
+            SV_SPAWN,
+            function(a1, a2)
+                -- Line: 4
+                -- upvalues: ReadSpawnPacket (val), u63 (upval), u64 (upval), u31 (ref), u32 (ref), u2775 (upval)
+                -- upvalues: u1286 (upval), u1287 (upval), u1288 (upval), u1289 (upval), u1290 (upval), u1291 (upval)
+                -- upvalues: u1293 (upval), u1294 (upval), u1295 (upval), u1296 (upval), u1297 (upval), u1298 (upval)
+                -- upvalues: u1301 (upval), u1302 (upval), u1303 (upval), u1304 (upval), u1305 (upval), u2316 (upval)
+                -- upvalues: u3132 (upval), u1322 (upval), u1817 (upval), u1841 (upval), da (upval), u1266 (upval)
+                -- upvalues: u1272 (upval), u1274 (upval), u1273 (upval), u1267 (upval), u1430 (upval), u1271 (upval)
+                -- upvalues: u1275 (upval), u1326 (upval), u1327 (upval), u1675 (upval), u2061 (upval)
+                -- upvalues: LocalPlayer (upval), DUCK_BOX (upval), STAND_BOX (upval), u3134 (upval), u1310 (upval)
+                -- upvalues: u3205 (upval), u69 (upval), u2414 (upval), u17 (upval), u2752 (upval), WriteWorldSync (val)
+                -- upvalues: u2980 (upval), u3002 (upval), u3024 (upv
+
+CF MATCHES: FireServer, ResetFakeLagQueue
+     {player = LocalPlayer, slot = u3132}
+                    )
+                end
+
+                local Y = u1302 and DUCK_BOX.Y or STAND_BOX.Y
+
+                if u3134 then
+                    v4 = (CFrame.new(u1286, u1287 + Y * 0.5, u1288))
+                        * CFrame.Angles(0, u1310, 0)
+                    u3134.CFrame = v4
 
                     if u3134.Parent then
                         u3205(u3134.Parent, true)
@@ -327,146 +4520,156 @@ i6, i7 in eh.Weapons, v20, v21 do
                         u1452.ExecuteRemoteAttack(u5, v8, u16, v5, v6, v7)
 
                         return
-                    end
+                    e
 
-                    if v2 == 2 then
-                        v4 = if v8 ~= "Knife" then
-                            u3212[v8]
+CF MATCHES: UnchokeFakeLag
+spatch < 54 then
+                                            dispatch = if v58 then 55 else 54
+                                        elseif dispatch < 55 then
+                                            u68:StopLayer(3)
+
+                                            dispatch = 55
+                                        else
+                                            u68:PlayAnim(v59, true)
+
+                                            dispatch = 56
+                                        end
+                                    elseif dispatch < 57 then
+                                        v59 = a2
+                                        dispatch = if v59 then 58 else 57
+                                    elseif dispatch < 58 then
+                                        v59 = u1310
+                                        dispatch = 58
+                                    else
+                                        v60 = a1
+                                        dispatch = if v60 then 60 else 59
+                                    end
+                                elseif dispatch < 62 then
+                                    if dispatch < 60 then
+                                        v60 = u1311
+                                        dispatch = 60
+                                    elseif dispatch < 61 then
+                                        dispatch = if not u17.UnchokeFakeLag then 62 else 61
+                                    else
+                                        u17.UnchokeFakeLag()
+
+                                        dispatch = 62
+                                    end
+                                elseif dispatch < 64 then
+                                    if dispatch < 63 then
+                                        SendWeaponAction(1, EquippedItem.Id, u1322, v59, v60, 0, 0, nil, nil, u1286, u1287, u1288)
+                                        Ye(EquippedItem)
+
+                                        dispatch = if v58 then 108 else 63
+                                    else
+                                        EquippedSlot = u67:GetEquippedSlot()
+                                        dispatch = if not EquippedSlot then 66 else 64
+                                    end
+                                elseif dispatch < 65 then
+                                    dispatch = if not (EquippedSlot > 0) then 66 else 65
+                                else
+                                    v59 = u67:GetItem(EquippedSlot)
+                                    dispatch = 67
+                                end
+                            elseif dispatch < 73 then
+                                if dispatch < 69 then
+                                    if dispatch < 67 then
+                                        v59 = nil
+                                        dispatch = 67
+                                    else
+                                        dispatch = if dispatch < 68 then
+                                            if not v59 then 70 else 68
+                                        else
+                                            if v59.Id ~= EquippedItem.Id then 70 else 69
+                                    end
+                                elseif dispatch < 71 then
+                                    v2 = if dispatch < 70 then EquippedSlot else 0
+                                    dispatch = 71
+                                elseif dispatch < 72 then
+                                    dispatch = if not (v2 > 0) then 73 else 72
+                                else
+                                    u67:SetItem(v2, nil)
+
+                                    dispatch = 78
+                                end
+                            elseif dispatch < 80 then
+                                if dispatch < 78 then
+                                    v3 = {4, 6}
+                                    v4 = nil
+                                    v5 = nil
+                                    local dispatchExit = nil
+
+                                    for i8, i9 in v3, v4, v5 do
+                                        local dispatch2 = 74
+
+                                        while true do
+                                            if dispatch2 < 75 then
+                                                v60 = u67:GetItem(i9)
+
+                                                if not v60 then
+                                                    break
+                                                else
+                                                    dispatch2 = 75
+                                                end
+                                            else
+                                
+
+CF MATCHES: RemoteRenderTick, ServerSimTimeOffset, UnchokeFakeLag
+atch = if Magnitude_5 then 527 else 526
+                            elseif dispatch < 527 then
+                                Magnitude_5 = v55.Recoil.Magnitude
+                                dispatch = 527
+                            else
+                                v27, v28, v29, v30 = u1958.KickBack(Angle, Magnitude_5, u1319, u1320, u1313, u1314)
+                                dispatch = if u17.NoRecoil then 529 else 528
+                            end
+                        elseif dispatch < 530 then
+                            if dispatch < 529 then
+                                u1319 = v27
+                                u1320 = v28
+                                u1313 = v29
+                                u1314 = v30
+                            else
+                                u1319 = 0
+                                u1320 = 0
+                                u1313 = 0
+                                u1314 = 0
+                            end
+
+                            dispatch = 530
+                        elseif dispatch < 531 then
+                            u1429 = u1429 + 1
+                            dispatch = 531
                         else
-                            (u1452.ResolveWeaponPrefix("Knife", u16)) .. "Inspect"
-
-                        if not v4 then
-                            return
+                            u17.PendingShotYaw = v60
+                            u17.PendingShotPitch = v44
+                            u17.PendingShot = true
+                            dispatch = if not u17.UnchokeFakeLag then 533 else 532
                         end
+                    elseif dispatch < 535 then
+                        if dispatch < 533 then
+                            u17.UnchokeFakeLag()
 
-                        v9:PlayAnim(v4, true)
-
-        
-
---- BYTES 331266-336084 ---
-= os.clock() + DeployTime
-
-                    u1934.SendEquip(a1)
-                end
-            end
-        end
-
-        u17.TriggerReload = hW
-        u17.RequestReload = YR
-        u17.ToggleScope = hP
-        u17.ResetScope = Ya
-        u17.EquipSlot = Yh
-        da.ResetScope = Ya
-        da.EquipSlot = Yh
-        local u60 = u1619[7]
-        local u65 = CFrame.new(0, 1.5, 0)
-        local u70 = CFrame.new(1.5, 0, 0)
-        local u75 = CFrame.new(-1.5, 0, 0)
-        local u80 = CFrame.new(0.5, -2, 0)
-        local u85 = CFrame.new(-0.5, -2, 0)
-        local u88 = table.create(7)
-        local u89 = 0
-        local u90 = nil
-
-        u2061.InitSolver({
-            camYaw = function() -- Line: 4; upvalues: u1310 (upval)
-                return u1310
-            end,
-            camPitch = function() -- Line: 4; upvalues: u1311 (upval)
-                return u1311
-            end,
-            slotToCollide = u3189,
-            collideToSlot = u3192,
-            getLocalCollide = function() -- Line: 4; upvalues: u3134 (upval)
-                return u3134
-            end,
-            isTeammate = at,
-            isProtected = ho,
-            remoteVisualRigs = u3176,
-            remotePrevPositions = u3184,
-            remoteAnimControllers = u3179,
-            getBacktrackInterp = function(a1) -- Line: 4; upvalues: u2204 (upval), dh (upval)
-                return u2204[a1], dh
-            end,
-            getEquippedItem = function() -- Line: 4; upvalues: u67 (upval)
-                if u67 then
-                    return (u67:GetEquippedItem())
-                end
-
-                return nil
-            end,
-            worldBulletRaycast = u2486,
-            worldBulletRayParams = u2462,
-            hvhCombat = u17,
-            adminModifiers = u3070,
-            clientState = da,
-        })
-
-        local PredictDamage = u2061.PredictDamage
-        local CalculateHitchance = u2061.CalculateHitchance
-        local GetEffectiveMinDmgValue = u2061.GetEffectiveMinDmgValue
-        u17.PredictDamage = PredictDamage
-        u17.CalculateHitchance = CalculateHitchance
-
-        function u17.GetRagebotTarget(a1, a2, a3, a4, a5, a6, a7, a8) -- Line: 4; upvalues: u2061 (upval)
-            return u2061.GetTarget(a1, a2, a3, a4, a5, a6, a7, a8)
-        end
-
-        u17.GetEffectiveMinDmg = GetEffectiveMinDmgValue
-
-        local function Ye(a1) -- Line: 4; upvalues: u17 (upval), u2316 (upval), u1793 (upval), u2224 (upval)
-            local v1 = u17
-            local v2 = v1 and v1.DoubleTap == true
-            local v3 = v1 and v1.DoubleTapActive == true
-            local v4, v5, v6 = u2316.GetDTStats()
-            local DoubleTapRechargeCooldownTicks = v1 and v1.DoubleTapRechargeCooldownTicks or 0
-
-            if u1793 then
-                return false
-            end
-
-            if v1
-                and v2
-                and v3
-                and v5 <= v4
-                and not v6
-                and DoubleTapRechargeCooldownTicks <= 0 then
-                u2316.QueueDTRelease()
-
-                v1.DoubleTapChargedTicks = 0
-                v1.DoubleTapIsCharging = false
-                v1.DoubleTapRechargeCooldownTicks = u2224.DT_COOLDOWN_TICKS
-
-                if a1 and a1.Id == "Deagle" and v1.ShiftWeaponTimersForDT then
-                    v1.ShiftWeaponTimersForDT(v5, true)
-                end
-
-                return true
-            end
-
-            return false
-        end
-
-        u17.TryReleaseDoubleTap = Ye
-        local u124 = 0
-        local u125 = 0
-
-        local function YI(a1, a2, a3, a4)
-            -- Line: 4
-            -- upvalues: u1773 (upval), u17 (upval), u67 (upval), u1271 (upval), u1267 (upval), u1268 (upval)
-            -- upvalues: u1958 (upval), u3070 (upval), u1430 (upval), u1645 (upval), u1275 (upval), LocalPlayer (upval)
-            -- upvalues: u1934 (upval), u1322 (upval), u1310 (upval), u1311 (upval), u68 (upval), u3211 (upval)
-            -- upvalues: SendWeaponAction (val), u1286 (upval), u1287 (upval), u1288 (upval), Ye (val), u1266 (upval)
-            -- upvalues: u69 (upval), u1887 (upval), eh (upval), PlayDeploy (val), u1273 (upval), u1274 (upval)
-            -- upvalues: hW (val), u124 (ref), u125 (ref), u1302 (upval), u2010 (upval), u3189 (upval), u3134 (upval)
-            -- upvalues: da (upval), u3176 (upval), u3179 (upval), u3184 (upval), u2061 (upval), u65 (val), u70 (val)
-            -- upvalues: u75 (val), u80 (val), u85 (val), u2486 (upval), StopDeploy (val), at (upval), u2109 (upval)
-            -- upvalues: ho (val), PlaySpatial (val), u2510 (upval), u1982 (upval), PlayLocalShoot (val), u1301 (upval)
-            -- upvalues: u1305 (upval), u2958 (upval), u1303 (upval), CurrentCamera (upval), u2610 (upval)
-            -- upvalues: u1272 (upval), u1296 (upval), u1297 (upval), u1298 (u
-
---- BYTES 472443-477382 ---
- else 539
+                            dispatch = 533
+                        elseif dispatch < 534 then
+                            target_2 = v12
+                            dispatch = if target_2 then 537 else 534
+                        else
+                            dispatch = if not rageShotData then 536 else 535
+                        end
+                    elseif dispatch < 537 then
+                        if dispatch < 536 then
+                            target_2 = rageShotData.target
+                            dispatch = if target_2 then 537 else 536
+                        else
+                            target_2 = v2
+                            dispatch = 537
+                        end
+                    elseif dispatch < 538 then
+                        hitbox_id = v23
+                        dispatch = if hitbox_id then 541 else 538
+                    else
+                        dispatch = if not rageShotData then 540 else 539
                     end
                 elseif dispatch < 552 then
                     if dispatch < 545 then
@@ -575,10 +4778,18 @@ i6, i7 in eh.Weapons, v20, v21 do
 
         u17.ExecutePrimaryFire = YI
 
-        u60.InputBegan:Connect(f
+        u60.InputBegan:Connect(function(a1, a2)
+            -- Line: 4
+            -- upvalues: u60 (val), u1400 (upval), da (upval), u1345 (upval), u1344 (upval), LocalPlayer (upval)
+            -- upvalues: u64 (upval), u3132 (upval), u2958 (upval), u63 (upval), u17 (upval), u1323 (upval)
+  
 
---- BYTES 497636-502445 ---
-              dispatch = if not WeaponDropSwap then 115 else 114
+CF MATCHES: FireServer
+ad") == true then 122 else 113
+                    elseif dispatch < 114 then
+                        v4 = ReplicatedStorage:FindFirstChild("ex")
+                        WeaponDropSwap = v4
+                        dispatch = if not WeaponDropSwap then 115 else 114
                     else
                         WeaponDropSwap = v4:FindFirstChild("WeaponDropSwap")
                         dispatch = 115
@@ -692,23 +4903,61 @@ i6, i7 in eh.Weapons, v20, v21 do
                 if not u1773 then
                     v1 = false
 
-                    if v7 ~= nil then
-                        v1 = v7.Parent ~= nil
-                    end
-                else
-                    v1 = true
+          
 
-                    if u1773:GetAttribute("BombPlanted") ~= true then
-                        v1 = false
+CF MATCHES: FakeLagChoking, ResetFakeLagQueue, UnchokeFakeLag
+tion(a1)
+            -- Line: 4
+            -- upvalues: u40 (val), u39 (val), u41 (val), u43 (val), u42 (val)
+            local v1 = table.find(u40, a1)
 
-                        if v7 ~= nil then
-                            v1 = v7.Parent ~= nil
+            if v1 then
+                local v2 = table.remove(u40, v1)
+
+                if v2 then
+                    u39(u41[v2], u43[v2])
+
+                    u41[v2] = nil
+                    u43[v2] = nil
+                    local v3 = u42[v2]
+
+                    if v3 then
+                        for i, j in v3 do
+                            j:Disconnect()
                         end
+
+                        u42[v2] = nil
                     end
+                end
+            end
+        end)
 
+        for j, k in workspace:GetChildren() do
+            hg(k)
+        end
+    end)()
 
---- BYTES 603865-608672 ---
-A
+    ;(function()
+        -- Line: 4
+        -- upvalues: u1451 (val), u17 (ref), u2058 (val), da (val), u2296 (val), u3165 (ref), u1286 (ref), u1287 (ref)
+        -- upvalues: u1288 (ref)
+        u1451.a = 0
+        u1451.b = 6
+        u1451.e = -999999
+        u1451.c = -999999
+        u1451.d = -999
+        u1451.f = nil
+        u1451.j = false
+
+        local function hA() -- Line: 4; upvalues: u1451 (upval)
+            u1451.e = -999999
+            u1451.c = -999999
+            u1451.d = -999
+            u1451.f = nil
+            u1451.j = false
+        end
+
+        u17.ResetDeltaSentCache = hA
         u1451.r = hA
 
         function u17.ResetFakeLagQueue() -- Line: 4; upvalues: u1451 (upval), u2058 (upval), u17 (upval), da (upval)
@@ -845,356 +5094,147 @@ A
             u2316.ResetDTState()
         end
 
-        fun
+        function u1451.s(a1)
+            -- Line: 4
+            -- upvalues: u17 (upval), u1305 (upval), u1286 (upval), u1288 (upval), u2958 (upval)
+            if a1 then
+                return false
+            end
 
---- BYTES 623131-627938 ---
-(upval), u3171 (upval)
-            if u63 and u2316.IsInitialized() then
-                local Attribute = LocalPlayer:GetAttribute("Team")
-                local v1 = true
+            if u17.DoubleTap and u17.DoubleTapActive then
+                if u17.PeekAssist
+                    and u17.PeekAssistActive
+                    and u17.PeekAssistOrigin
+                    and not u1305 then
+                    local PeekAssistOrigin = u17.PeekAssistOrigin
+                    local v1 = PeekAssistOrigin.X - u1286
+                    local v2 = PeekAssistOrigin.Z - u1288
 
-                if LocalPlayer:GetAttribute("IsDead") ~= true then
-                    v1 = (LocalPlayer:GetAttribute("Health") or 0) <= 0
+                    if 0.5625 < v1 * v1 + v2 * v2 then
+                        if u17.PeekAssistRetreatMode == "On shot"
+                            and u17.PeekAssistIsRetreating == true then
+                            return false
+                        end
+
+                        if u17.PeekAssistRetreatMode == "On key release"
+                            and not u2958.IsActionDown("MoveForward")
+                            and not u2958.IsActionDown("MoveBackward")
+                            and not u2958.IsActionDown("MoveLeft")
+                            and not u2958.IsActionDown("MoveRight") then
+                            return false
+                        end
+                    end
                 end
 
-                if not u64 then
-                    if u3132 and da.IsDead[u3132] == true then
-                        u12 = true
-                        u1296 = 0
-                        u1297 = 0
-                        u1298 = 0
-                        u1323 = false
-                        u1273 = false
-                        u1272 = 0
-                        u1274 = 0
-                        u1267 = false
+                return true
+            end
 
-                        if u17 and u17.ResetPeekAssist then
-                            u17.ResetPeekAssist()
-                        end
+            return false
+        end
 
-                        if u17 then
-                            u17.DoubleTapChargedTicks = 0
-                            u17.DoubleTapIsCharging = false
-                            u17.DoubleTapRechargeCooldownTicks = 0
-                        end
+        function u17.ShiftWeaponTimersForDT(a1, a2)
+            -- Line: 4
+            -- upvalues: u2272 (upval), FIXED_DT (upval), u67 (upval), u1958 (upval), u1430 (upval), u1271 (upval)
+            -- upvalues: u1269 (upval), u1268 (upval), u0 (ref), u1275 (upval)
+            local v1 = (math.clamp(a1 or u2272.GetEffectiveTicks(), 1, 16)) * FIXED_DT
+            local v2 = u67 and u67:GetEquippedItem()
+            local v3 = v2 and u1958.Weapons[v2.Id]
 
-                        u1451.a = 0
-                        da.LocalVel = Vector3.new(0, 0, 0)
-                        da.LocalState = "Standing"
+            if v2 and v2.Id == "Deagle" then
+                u1430 = u1430 - v1
+                u1271 = u1271 - v1
+                u1269 = u1269 - v1
+                u1268 = u1268 - v1
 
-                        return
-                    end
+                if a2 then
+                    local FireRat
 
-                    if not v1 and Attribute ~= "Spectator" then
-                        local v2, v3, v4, v5, v6, v7
+CF MATCHES: FakeLagChoking
+                                       local EquippedItem_5 = u67:GetEquippedItem()
 
-                        if u12 then
-                            u12 = false
-                            u1451.r()
+                                        if EquippedItem_5 then
+                                            v5 = os.clock()
 
-                            if u17 and u17.ResetPeekAssist then
-                                u17.ResetPeekAssist()
-                            end
+                                            if u1271 <= v5 then
+                                                v5 = u1958.Weapons[EquippedItem_5.Id]
 
-                            if u17.SyncMoveConfig then
-                                u17.SyncMoveConfig()
-                            end
-                        end
-
-                        if u1675:GetFocusedTextBox() ~= nil then
-                            u1323 = false
-                        end
-
-                        v1 = u1793
-                        local v8 = false
-
-                        if LocalPlayer ~= nil then
-                            v8 = true
-
-                            if LocalPlayer:GetAttribute("IsPlanting") ~= true then
-                                v8 = LocalPlayer:GetAttribute("IsDefusing") == true
-                            end
-                        end
-
-                        local v9 = v1 or v8 or LocalPlayer:GetAttribute("AdminFreeze") == true
-                        local u89 = LocalPlayer:GetAttribute("AdminNoclip") == true
-                        local Jump = u2958.IsActionDown("Jump")
-                        local v10 = if u2980 then
-                            Jump or u1323
-                        else
-                            if not u89 then Jump and not u11 or u1323 else Jump or u1323
-                        local Crouch = u2958.IsActionDown("Crouch")
-                        local u119 = false
-
-                        if u17.FakeDuck == true then
-                            u119 = false
-
-                            if u17.FakeDuckActive == true then
-                                u119 = u1301
-
-                                if u119 then
-                                    u119 = not u1305
-
-                                    if u119 then
-                                        u119 = not v10
-
-                                        if u119 then
-                                            u119 = not Jump
-                                        end
-                                    end
-                                end
-                            end
-                        end
-
-                        if not u119 then
-                            u13 = 0
-                        end
-
-                        u1451.k = u13
-                        local u133 = u119
-
-                        if u133 then
-                            u133 = false
-
-                            if u13 >= 10 then
-                                u133 = 12 <= u13 % 14
-                            end
-                        end
-
-                        local v11 = u119 and not u133
-                        u17.FakeDuckRollback = u133
-                        u17.FakeDuckVisualCrouch = v11
-
-                        if da then
-                            da.FakeDuckRollback = u133
-                        end
-
-                        local u157 = u2958.IsActionDown("Walk")
-                        local v12 = u2958.IsActionDown("MoveForward")
-                        local MoveBackward = u2958.IsActionDown("MoveBackward")
-                        local v13 = u2958.IsActionDown("MoveLeft")
-                        local MoveRight = u2958.IsActionDown("MoveRight")
-                        local v14 = math.floor(u1310 %
-
---- BYTES 640863-645670 ---
-Y
-                                u1288 = Z
-                                local X_2 = a1.vel.X
-                                local Y_2 = a1.vel.Y
-                                local Z_2 = a1.vel.Z
-                                u1296 = X_2
-                                u1297 = Y_2
-                                u1298 = Z_2
-                                u1301 = a1.onGround
-                                u1302 = a1.crouching
-                                u1303 = a1.duckAmount
-                                u1305 = a1.climbing
-                                local X_3 = a1.ladderNormal.X
-                                local Y_3 = a1.ladderNormal.Y
-                                local Z_3 = a1.ladderNormal.Z
-                                u1306 = X_3
-                                u1307 = Y_3
-                                u1308 = Z_3
-                                u1309 = a1.animCode
-                                u1322 = a1.tick
-
-                                if u119 then
-                                    u13 = u13 + 1
-                                    u1451.k = u13
-                                end
-
-                                v1, v7, v8, v3, v4 = u1451.o(u237, u238, u470, u649)
-                                a1.lookYawRad = v1
-                                a1.lookPitchRad = v7
-                                a1.twistRad = v8
-                                a1.fakeTwistRad = v3
-                                u696 = v4
-                                u17.DoubleTapChargedTicks = a1.dtCharged
-                                u17.DoubleTapIsCharging = a1.dtIsCharging
-                                local v9 = u17.DoubleTapRechargeCooldownTicks or 0
-
-                                if v9 > 0 then
-                                    v9 = u17
-                                    v9.DoubleTapRechargeCooldownTicks = v9.DoubleTapRechargeCooldownTicks - 1
-                                end
-
-                                if a1.didTeleport then
-                                    u17.DoubleTapChargedTicks = 0
-                                    u17.DoubleTapIsCharging = false
-                                    u17.DoubleTapRechargeCooldownTicks = u2224.DT_COOLDOWN_TICKS
-                                    u743 = true
-                                end
-
-                                if u119 then
-                                    v4 = 0
-                                elseif not u89 then
-                                    if Crouch then
-                                        v4 = 1
-                                    elseif not u1302 then
-                                        v4 = 0
-                                    else
-                                        v4 = 1
-                                    end
-                                else
-                                    v4 = 0
-                                end
-
-                                if u1304 ~= v4 then
-                                    u1304 = math.clamp(u1304 + (v4 - u1304) * (FIXED_DT * 14), 0, 1)
-                                end
-
-                                if a1.didJump then
-                                    if not u2180 or not u2180.OnLocalPlayerJump then
-                                        if da then
-                                            if da.OnLocalJumped then
-                                                pcall(da.OnLocalJumped, a1.pos)
-                                            end
-                                        end
-                                    else
-                                        pcall(u2180.OnLocalPlayerJump, a1.pos)
-                                    end
-                                end
-
-                                if a1.didLand then
-                                    if not a1.didJump or not u2180 or not u2180.JumpCirclesOnJump then
-                                        if not u2180 or not u2180.OnLocalPlayerLand then
-                                            if da then
-                                                if da.OnLocalLanded then
-                                                    pcall(da.OnLocalLanded, a1.pos)
-                                                end
-                                            end
-                                        else
-                                            pcall(u2180.OnLocalPlayerLand, a1.pos)
-                                        end
-                                    end
-                                end
-
-                                v4 = u1296 * u1296 + u1298 * u1298
-
-                                if v4 > 1.44 then
-                                    v3 = true
-                                else
-                                    v3 = false
-                                
-
---- BYTES 650383-655734 ---
-         if u1301 then
-                                    if not u1302 then
-                                        if v3 then
-                                            if u157 then
-                                                v1 = "Walk"
-                                            elseif not (v4 < 200) then
-                                                v1 = "Run"
-                                            else
-                                                v1 = "Walk"
-                                            end
-                                        else
-                                            v1 = "Standing"
-                                        end
-                                    elseif not v3 then
-                                        v1 = "Crouch"
-                                    else
-                                        v1 = "CrouchWalk"
-                                    end
-                                elseif not (u1297 > 2) then
-                                    v1 = "Falling"
-                                else
-                                    v1 = "Jumping"
-                                end
-
-                                da.LocalPos = a1.pos
-                                da.LocalVel = a1.vel
-                                da.LocalYaw = u1310
-                                da.LocalPitch = u1311
-                                da.LocalRoll = 0
-                                da.LocalOnGround = u1301
-                                da.LocalCrouching = u1302
-                                da.LocalDuckAmount = u1303
-                                da.LocalAnimCode = u1309
-                                da.LocalState = v1
-                                da.LocalTick = a1.tick
-
-                                if not u67 then
-                                    EquippedItem = nil
-                                else
-                                    EquippedItem = u67:GetEquippedItem()
-                                end
-
-                                v9 = da
-
-                                if not EquippedItem then
-                                    Id = ""
-                                else
-                                    Id = EquippedItem.Id
-                                end
-
-                                v9.LocalWeaponId = Id
-                                da.LocalWeaponEnum = EquippedItem
-                                    and eh.GetEnumById(EquippedItem.Id)
-                                    or 1
-                                da.LocalScopeLevel = u1272
-                                da.LocalFeetYaw = u3165
-
-                                if LocalPlayer:GetAttribute("AdminMinify") == true then
-                                    v4 = true
-                                else
-                                    v4 = false
-                                end
-
-                                if u1302 then
-                                    v3 = DUCK_BOX
-
-                                    if not v3 then
-                                        v3 = STAND_BOX
-                                    end
-                                elseif not u119 or u133 then
-                                    v3 = STAND_BOX
-                                else
-                                    v3 = DUCK_BOX
-
-                                    if not v3 then
-                                        v3 = STAND_BOX
-                                    end
-                                end
-
-                                if not v4 then
-                                    v1 = v3
-                                else
-                                    v1 = v3 * 0.5
-                                end
-
-                                if u3134 then
-                                    u3134.Size = v1
-                                    u3134.CFrame = (CFrame.new(u1286, u1287 + v1.Y * 0.5, u1288))
-                                        * CFrame.Angles(0, u696, 0)
-                                end
-
-                                if u1267 then
-                                    if not u1270 then
-                                        v9 = os.clock()
-
-                                        if u1269 <= v9 then
-                                            u1270 = true
-                                            local EquippedItem_2 = u67:GetEquippedItem()
-
-                                            if EquippedItem_2 then
-                                                v3 = u1958.Weapons[EquippedItem_2.Id]
-
-                                                if v3 then
-                                                    if 0 < v3.ClipSize then
-                                                        v1 = math.min(v3.ClipSize - (EquippedItem_2.Ammo or 0), EquippedItem_2.Reserve or 0)
-                                                        EquippedItem_2.Ammo = (EquippedItem_2.Ammo or 0) + v1
-                                                        EquippedItem_2.Reserve = (EquippedItem_2.Reserve or 0)
-                                                            - v1
-
-                                                        u67:NotifySlotChanged(EquippedItem_2.Slot, EquippedItem_2)
+                                                if v5 then
+                                                    if 0 < (v5.ClipSize or 0) then
+                                                        if (EquippedItem_5.Ammo or 0) <= 0 then
+                                                            if 0 < (EquippedItem_5.Reserve or 0) then
+                                                                if u17.RequestReload then
+                                                                    u17.RequestReload()
+                                                                end
+                                                            end
+                                                        end
                                                     end
                                                 end
-               
+                                            end
+                                        end
+                                    end
+                                end
 
---- BYTES 666272-676740 ---
- = 0
+                                if not u2058.State.IsFakeLagChoking then
+                                    LaggedFeetYaw = u3165
+
+                                    if not LaggedFeetYaw then
+                                        LaggedFeetYaw = u2058.State.LaggedFeetYaw
+
+                                        if not LaggedFeetYaw then
+                                            LaggedFeetYaw = 0
+                                        end
+                                    end
+                                else
+                                    LaggedFeetYaw = u2058.State.LaggedFeetYaw
+
+                                    if not LaggedFeetYaw then
+                                        LaggedFeetYaw = u17.LaggedFeetYaw
+
+                                        if not LaggedFeetYaw then
+                                            LaggedFeetYaw = u3165
+
+                                            if not LaggedFeetYaw then
+                                                LaggedFeetYaw = 0
+                                            end
+                                        end
+                                    end
+                                end
+
+                                if not u2058.State.IsFakeLagChoking then
+                                    LaggedPitch = u2058.GetDisplayPitch(u1311)
+                                else
+                                    LaggedPitch = u2058.State.LaggedPitch
+
+                                    if not LaggedPitch then
+                                        LaggedPitch = u17.LaggedPitch
+
+                                        if not LaggedPitch then
+                                            LaggedPitch = 0
+                                        end
+                                    end
+                                end
+
+                                v6 = u2058.GetDisplayTargetYaw(u2058.GetTargetYaw(u1310))
+
+                                if not u2058.IsBodyYawActive() then
+                                    v2 = ((v6 - LaggedFeetYaw + 3.141592653589793) % 6.283185307179586
+                                        + 6.283185307179586)
+                                        % 6.283185307179586
+                                        - 3.141592653589793
+                                else
+                                    v2 = u3171
+                                end
+
+                                if not u2058.State.IsFakeLagChoking then
+                                    LaggedRealTwist = v2
+                                else
+                                    LaggedRealTwist = u2058.State.LaggedRealTwist
+
+                                    if not LaggedRealTwist then
+                                        LaggedRealTwist = u17.LaggedRealTwist
+
+                                        if not LaggedRealTwist then
+                                            LaggedRealTwist = 0
                                         end
                                     end
                                 end
@@ -1205,279 +5245,162 @@ Y
                             u11 = Jump
                             u1323 = false
 
-                            if u743 then
-                                u1451.n(u119)
+       
+
+CF MATCHES: ServerSimTimeOffset
+ upvalues: u2058 (upval), u3165 (upval), u3171 (upval), u3174 (upval), u3138 (upval), u69 (upval)
+                -- upvalues: u2414 (upval), u64_2 (ref), u68 (upval), u2634 (upval), u2706 (upval), u1397 (upval)
+                -- upvalues: u3142 (upval), u3162 (upval), u3146 (upval), u3154 (upval), u74 (val), u1302 (upval)
+                -- upvalues: u1297 (upval), u2036 (upval), u2056 (upval), u3134 (upval), u3179 (upval), u1986 (upval)
+                -- upvalues: FIXED_DT (upval), u3192 (upval), u47 (val), u3205 (upval), u2204 (upval), u1452 (upval)
+                -- upvalues: dh (upval), u2061 (upval), u32 (val), u33 (val), u3184 (upval), u34 (val), u35 (val)
+                -- upvalues: u36 (val), u37 (val), u38 (val), u39 (val), u3195 (upval), u1647 (upval), DUCK_BOX (upval)
+                -- upvalues: STAND_BOX (upval), u3187 (upval), u42 (val), u45 (val), at (upval), u3198 (upval)
+                -- upvalues: u75 (val), u3207 (upval), u3182 (upval), u46 (ref)
+                local AdaptiveInterpDelay, AltFunction, ArmsTransparency, BaseC0, Collide, Collide_2, CurrentCamera_2,
+                    CurrentYawDelta_3, DeathStats, DeathStats_2, DeathStats_3, EquippedItem, FakePitch,
+                    HumanoidRootPart, KillerName, KillerName_2, KillerSlotId, KillerSlotId_2, LaggedFakeFeetYaw,
+                    LaggedFakeTwist, Parent, Parent_2, Position, PrimaryPart, ServerSimTimeOffset, UpdateSlot,
+                    VisualSkin, Walk, WeaponTransparency, X, X_3, X_4, Y, Y_2, Z, Z_4, Z_5, _crouch, _isSpectating,
+                    _isSpectating_2, a, a_2, a_3, b, b_2, c, c_2, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12,
+                    v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31,
+                    v32, v33, v34, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51
+                local dispatch = 0
+
+                while true do
+                    if dispatch < 192 then
+                        if dispatch < 96 then
+                            if dispatch < 48 then
+                                if dispatch < 24 then
+                                    if dispatch < 12 then
+                                        if dispatch < 6 then
+                                            if dispatch < 3 then
+                                                if dispatch < 1 then
+                                                    CurrentCamera_2 = workspace.CurrentCamera
+                                                    dispatch = if CurrentCamera_2 then 2 else 1
+                                                elseif dispatch < 2 then
+                                                    CurrentCamera_2 = CurrentCamera
+                                                    dispatch = 2
+                                                else
+                                                    dispatch = if not CurrentCamera_2 then 5 else 3
+                                                end
+                                            elseif dispatch < 4 then
+                                                dispatch = if CurrentCamera.CameraType
+                                                    == Enum.CameraType.Scriptable then
+                                                    5
+                                                else
+                                                    4
+                                            elseif dispatch < 5 then
+                                                CurrentCamera.CameraType = Enum.CameraType.Scriptable
+                                                dispatch = 5
+                                            else
+                                                u1345()
+
+                                                u7 = u7 + a1
+                                                dispatch = if not (u7 >= 0.05) then 10 else 6
+                                            end
+                                        elseif dispatch < 9 then
+                                            if dispatch < 7 then
+                                                u7 = 0
+                                                v2, v13 = fs.DetectHoveredDrop(CurrentCamera)
+                                                dispatch = if LocalPlayer:GetAttribute("HoveredDropId")
+                                                    == v2 then
+                                                    8
+                                                else
+                                                    7
+                                      
+
+CF MATCHES: ServerSimTimeOffset
+ not (dispatch7 < 408) then
+                                            if not (dispatch7 < 409) then
+                                                u3179[i8] = (u1986.CreateController(v7))
+                                                break
+                                            end
+
+                                            if not v7:IsA("Model") then
+                                                break
+                                            else
+                                                dispatch7 = 409
+                                            end
+                                        elseif not v7 then
+                                            break
+                                        else
+                                            dispatch7 = 408
+                                        end
+                                    end
+
+                                    if dispatchExit8 then
+                                        break
+                                    end
+                                end
+
+                                dispatch = 411
                             end
+                        elseif dispatch < 414 then
+                            if dispatch < 412 then
+                                dispatch = if not da then 413 else 412
+                            elseif dispatch < 413 then
+                                ServerSimTimeOffset = da.ServerSimTimeOffset
+                                dispatch = if ServerSimTimeOffset then 414 else 413
+                            else
+                                ServerSimTimeOffset = 0
+                                dispatch = 414
+                            end
+                        elseif dispatch < 415 then
+                            v46 = os.clock() + ServerSimTimeOffset
+                            dispatch = if not da then 416 else 415
+                        elseif dispatch < 416 then
+                            AdaptiveInterpDelay = da.AdaptiveInterpDelay
+                            dispatch = if AdaptiveInterpDelay then 417 else 416
+                        else
+                            AdaptiveInterpDelay = FIXED_DT * 0.65
+                            dispatch = 417
                         end
+                    elseif dispatch < 681 then
+                        if dispatch < 420 then
+                            dispatch = if dispatch < 418 then
+                                if not da then 419 else 418
+                            else
+                                if dispatch < 419 then if da.PredictiveLead then 420 else 419 else 420
+                        elseif dispatch < 679 then
+                            v24 = v46 - AdaptiveInterpDelay
+                            v50 = math.exp(-18 * v1)
+                            v46 = 0
+                            v9 = u3176
+                            v10 = nil
+                            v11 = nil
+                            local dispatchExit9 = nil
 
-                        return
-                    end
-                end
+                            for i9, i10 in v9, v10, v11 do
+                                local dispatch8 = 421
 
-                u12 = true
-                u1296 = 0
-                u1297 = 0
-                u1298 = 0
-                u1323 = false
-                u1273 = false
-                u1272 = 0
-                u1274 = 0
-                u1267 = false
+                                while true do
+                                    if dispatch8 < 549 then
+                                        if dispatch8 < 485 then
+                                            if dispatch8 < 453 then
+                                                if dispatch8 < 437 then
+                                                    if dispatch8 < 429 then
+                                                        if dispatch8 < 425 then
+                                                            if not (dispatch8 < 423) then
+                                                                dispatch8 = if dispatch8 < 424 then
+                                                                    if Parent.Name
+                                                                        == LocalPlayer.Name then
+                                                                        426
+                                                                    else
+                                                                        424
+                                                                else
+                                                                    if not u3132 then 427 else 425
+                                                            elseif dispatch8 < 422 then
+                                                                Parent = i9.Parent
+                                                                Parent_2 = i10.Parent
+                                                                dispat
 
-                if u17 and u17.ResetPeekAssist then
-                    u17.ResetPeekAssist()
-                end
-
-                if u17 then
-                    u17.DoubleTapChargedTicks = 0
-                    u17.DoubleTapIsCharging = false
-                    u17.DoubleTapRechargeCooldownTicks = 0
-                end
-
-                u1451.a = 0
-                da.LocalVel = Vector3.new(0, 0, 0)
-                da.LocalState = "Standing"
-            end
-        end)
-    end)()
-
-    ;(function()
-        -- Line: 4
-        -- upvalues: u17 (ref), u2058 (val), u1286 (ref), u1287 (ref), u1288 (ref), u1302 (ref), u1310 (ref)
-        -- upvalues: u1311 (ref), u1305 (ref), u1451 (val), u2296 (val), u3171 (ref), u3174 (ref)
-        function u1451.o(a1, a2, a3, a4)
-            -- Line: 4
-            -- upvalues: u17 (upval), u2058 (upval), u1286 (upval), u1287 (upval), u1288 (upval), u1302 (upval)
-            -- upvalues: u1310 (upval), u1311 (upval), u1305 (upval), u1451 (upval), u2296 (upval), u3171 (upval)
-            -- upvalues: u3174 (upval)
-            local v1, v2
-            local v3 = nil
-            local v4 = nil
-            local v5 = true
-
-            if u17.BodyYawFreestanding ~= true then
-                v5 = if u17.BodyYaw == true then
-                    (u17.BodyYawFreestandingMode or "Off") ~= "Off"
-                else
-                    u2058.IsBodyYawActive() and (u17.BodyYawFreestandingMode or "Off") ~= "Off"
-            end
-
-            if v5 and u17.CalculateFreestanding then
-                local err, success
-                v1 = u1310
-                success, err, v2 = pcall(u17.CalculateFreestanding, u1286, u1287, u1288, u1302, v1)
-
-                if success then
-                    v3 = err
-                    v4 = v2
-                end
-            end
-
-            u17.FreestandingInverter = v4
-            u17.FreestandingYaw = v3
-            u2058.State.FreestandingInverter = v4
-            u2058.State.FreestandingYaw = v3
-            v5 = u2058.EvaluateYaw(u1310, u1286, u1288, u17.GetAtTargetsYaw)
-            u17.CurrentLocalAntiAimYaw = v5
-            v4 = u2058.EvaluatePitch(u1311)
-            u17.CurrentLocalAntiAimPitch = v4
-            v3 = false
-            local PendingShotYaw = u17.PendingShotYaw
-            local PendingShotPitch = u17.PendingShotPitch
-
-            if u17.PendingShot then
-                v3 = true
-                u17.PendingShot = false
-                u17.PendingShotYaw = nil
-                u17.PendingShotPitch = nil
-            end
-
-            local CurrentLocalAntiAimYaw = u2058
-                and u2058.IsYawActive and u2058.IsYawActive() and u17.CurrentLocalAntiAimYaw
-                or u1310
-            local v6 = v4
-
-            if v3 and PendingShotYaw and PendingShotPitch then
-                CurrentLocalAntiAimYaw = PendingShotYaw
-                v6 = PendingShotPitch
-            end
-
-            if u1305 then
-                CurrentLocalAntiAimYaw = a1
-                v6 = a2
-            end
-
-            local v7 = u2058.IsFakeLagActive() and not a4
-            local v8 = if not a4 then u2058.GetFakeLagLimit() else 0
-            local j = u1451.j
-            local e = (math.floor(CurrentLocalAntiAimYaw % 6.283185307179586 * 0.15915494309189535 * 65535))
-            local c = (math.clamp(math.round(v6 * 0.6366197723675814 * 127), -127, 127))
-            local v9 = false
-            v6 = true
-
-            if u17.RagebotWantsAutoStop ~= true then
-                v6 = a3
-            end
-
-            if not v3 and not j and v7 and v8 > 0 and not u1305 and not a4 and not v6 then
-                if u1451.b <= 0 then
-                    u1451.b = u1451.h()
-                end
-
-                v2 = u2296.ToEffectiveTicks(v8)
-                u1451.b = math.min(u1451.b, (math.max(1, v2)))
-
-                if u1451.a < u1451.b and 0 <= u1451.e then
-                    v9 = true
-                    e = u1451.e
-
-                    if -127 <= u1451.c and u1451.c <= 127 then
-                        c = u1451.c
-                    end
-                end
-            end
-
-            v6 = math.clamp(math.round(u3171 * 0.3183098861837907 * 127), -127, 127)
-            local v10 = math.clamp(math.round(u3174 * 0.3183098861837907 * 127), -127, 127)
-            local d = v6
-            v6 = u2058.IsBodyYawActive()
-            local f = if not v6 then nil else v10
-            u1451.j = v3
-            v10 = Vector3.new(u1286, u1287, u1288)
-
-            if v3 or j then
-                u1451.a = 0
-                u1451.b = u1451.h()
-                u2058.State.ChokedTicks = 0
-                u1451.e = e
-                u1451.c = c
-                u1451.d = d
-                u1451.f = f
-
-                u1451.g(e * 9.587526218325454e-05, c * 0.012368475014133044, d * 0.024736950028266088, (f or d) * 0.024736950028266088, v10, false, true)
-            elseif not v7 or not (v8 > 0) or u1305 or a4 then
-                u1451.a = 0
-                u2058.State.ChokedTicks = 0
-                u1451.e = e
-                u1451.c = c
-                u1451.d = d
-                u1451.f = f
-
-                u1451.g(e * 9.587526218325454e-05, c * 0.012368475014133044, d * 0.024736950028266088, (f or d) * 0.024736950028266088, v10, false, false)
-            elseif not v9 then
-                u1451.a = 0
-                u2058.State.ChokedTicks = 0
-                u1451.b = u1451.h()
-                u1451.e = e
-                u1451.c = c
-                u1451.d = d
-                u1451.f = f
-
-                u1451.g(e * 9.587526218325454e-05, c * 0.012368475014133044, d * 0.024736950028266088, (f or d) * 0.024736950028266088, v10, false, true)
-            else
-                u1451.a = math.min(u1451.a + 1, u1451.b)
-                u2058.State.ChokedTicks = u1451.a
-
-                if -127 <= u1451.d and u1451.d <= 127 then
-                    d = u1451.d
-                end
-
-                if v6 and u1451.f ~= nil then
-                    f = u1451.f
-                end
-
-                u1451.g(e * 9.587526218325454e-05, c * 0.012368475014133044, d * 0.024736950028266088, (f or d) * 0.024736950028266088, v10, true, false)
-            end
-
-            v10 = e * 9.587526218325454e-05
-            local v11 = c * 0.012368475014133044
-            v1 = d * 0.024736950028266088
-
-            return v10, v11, v1, if f == nil then nil else f * 0.024736950028266088, v5
-        end
-    end)()
-
-    ;(function()
-        -- Line: 4
-        -- upvalues: u1748 (val), da (val), u1647 (val), u2056 (val), u1817 (ref), u2706 (ref), u1703 (val)
-        -- upvalues: CurrentCamera (ref), u1345 (ref), LocalPlayer (val), u17 (ref), u1313 (ref), u1314 (ref)
-        -- upvalues: u1315 (ref), u1316 (ref), u1317 (ref), u1318 (ref), u1319 (ref), u1320 (ref), u1321 (ref)
-        -- upvalues: u2562 (ref), u2316 (val), u1286 (ref), u1287 (ref), u1288 (ref), u1301 (ref), u1305 (ref)
-        -- upvalues: u2958 (val), u1304 (ref), u64 (ref), u1841 (ref), u1342 (ref), u63 (ref), u3132 (ref), u3189 (val)
-        -- upvalues: u3176 (val), Characters (val), u2610 (ref), u2538 (ref), u1311 (ref), u1310 (ref), u2658 (ref)
-        -- upvalues: u1272 (ref), u67 (ref), u1958 (val), u1273 (ref), u1274 (ref), u2682 (ref), u1296 (ref)
-        -- upvalues: u1298 (ref), u2058 (val), u3165 (ref), u3171 (ref), u3174 (ref), u3138 (ref), u69 (ref)
-        -- upvalues: u2414 (val), u68 (ref), u2634 (ref), u1397 (ref), u3142 (val), u3162 (ref), u3146 (ref)
-        -- upvalues: u3154 (val), u1302 (ref), u1297 (ref), u2036 (val), u3134 (ref), u3179 (val), u1986 (val)
-        -- upvalues: FIXED_DT (val), u3192 (val), u3205 (ref), u2204 (val), u1452 (val), dh (val), u2061 (val)
-        -- upvalues: u3184 (val), u3195 (val), DUCK_BOX (val), STAND_BOX (val), u3187 (val), at (val), u3198 (val)
-        -- upvalues: u3207 (ref), u3182 (val)
-        local fs = require(u1748:WaitForChild("fs"))
-        local u7 = 0
-        local u8 = 0
-        local u13 = CFrame.new(0, 0, 0)
-        local u18 = CFrame.new(0, 0, 0)
-        local u19 = nil
-        local u20 = nil
-        local u21 = false
-
-        local function hz(a1, a2) -- Line: 4; upvalues: da (upval), u1647 (upval)
-            if a1 and a1 > 0 then
-                if da.IsDead and da.IsDead[a1] == true then
-                    return true
-                end
-
-                if da.Health and da.Health[a1] ~= nil and da.Health[a1] <= 0 then
-                    return true
-                end
-            end
-
-            if a2 and a2 ~= "" then
-                local v1 = u1647:FindFirstChild(a2)
-
-                if v1 then
-                    local v2 = true
-
-                    if v1:GetAttribute("IsDead") ~= true then
-                        v2 = (v1:GetAttribute("Health") or 0) <= 0
-                    end
-
-                    if v2 then
-                        return true
-                    end
-                end
-            end
-
-            return false
-        end
-
-        local OnPlayerDied = da.OnPlayerDied
-
-        function da.OnPlayerDied(a1)
-            -- Line: 4
-            -- upvalues: u2056 (upval), u1817 (upval), u21 (ref), da (upval), u19 (ref), OnPlayerDied (val)
-            if u2056 and u2056.HideSlot then
-                u2056.HideSlot(a1)
-            end
-
-            if u1817 and not u21 then
-                local KillerSlotId = da.DeathStats.KillerSlotId
-
-                if KillerSlotId and KillerSlotId == a1 then
-                    u21 = true
-                    u19 = nil
-                end
-            end
-
-            if OnPlayerDied then
-                OnPlayerDied(a1)
-            end
-        end
-
-        local
-
---- BYTES 798080-802895 ---
-                                      elseif dispatch8 < 477 then
+CF MATCHES: RemoteRenderTick
+               break
+                                                else
+                                                    dispatch8 = 468
+                                                end
+                                            elseif dispatch8 < 477 then
                                                 if dispatch8 < 473 then
                                                     if dispatch8 < 471 then
                                                         v18 = if dispatch8 < 470 then
@@ -1538,2837 +5461,11 @@ Y
                                                 dispatch8 = if not u2061.GetResolvedEnemyPitch then
                                                     485
                                                 else
-                                                    484
-                                            else
-                                                v27 = u2061.GetResolvedEnemyPitch(v2, v28)
-                                                dispatch8 = 486
-                                            end
-                                        elseif dispatch8 < 517 then
-                       
 
-SOURCE: ReplicatedStorage.SharedEngine.ep | bytes=5825
-MATCH: EvaluateFakeLag
+========== REMOTE IDENTITIES ==========
+aq | UnreliableRemoteEvent | ReplicatedStorage.ex.aq
+dx | RemoteEvent | ReplicatedStorage.ex.dx
 
---- BYTES 1-4469 ---
--- Script path: game:GetService("ReplicatedStorage").SharedEngine.ep
--- Decompile time: 1.03 ms
-
-local u7 = require(script:WaitForChild("c"))
-local v1 = require(script:WaitForChild("ek"))
-local z = require(script:WaitForChild("z"))
-local v2 = {
-    Config = u7.Config,
-    Overrides = u7.Overrides,
-    State = u7.State,
-    IsAntiAimActive = u7.IsAntiAimActive,
-    IsYawActive = u7.IsYawActive,
-    IsBodyYawActive = u7.IsBodyYawActive,
-    IsPitchActive = u7.IsPitchActive,
-    IsFakeLagActive = u7.IsFakeLagActive,
-    GetFakeLagLimit = u7.GetFakeLagLimit,
-    GetConfiguredFakeLagLimit = u7.GetConfiguredFakeLagLimit,
-    GetFakeLagVariability = u7.GetFakeLagVariability,
-    UnchokeFakeLag = v1.UnchokeFakeLag,
-    EvaluatePitch = v1.EvaluatePitch,
-    EvaluateYaw = v1.EvaluateYaw,
-    EvaluateDesync = v1.EvaluateDesync,
-    EvaluateFakeLag = v1.EvaluateFakeLag,
-    GetDisplayPitch = v1.GetDisplayPitch,
-    GetTargetYaw = v1.GetTargetYaw,
-    GetDisplayTargetYaw = v1.GetDisplayTargetYaw,
-    GetDisplayFeetYaw = v1.GetDisplayFeetYaw,
-    GetDisplayTwist = v1.GetDisplayTwist,
-    StepAnimationFreeze = v1.StepAnimationFreeze,
-    SetPitch = u7.SetPitch,
-    GetPitch = u7.GetPitch,
-    SetYawEnabled = u7.SetYawEnabled,
-    GetYawEnabled = u7.GetYawEnabled,
-    SetYawOffset = u7.SetYawOffset,
-    GetYawOffset = u7.GetYawOffset,
-    SetAtTargets = u7.SetAtTargets,
-    GetAtTargets = u7.GetAtTargets,
-    SetYawModifier = u7.SetYawModifier,
-    GetYawModifier = u7.GetYawModifier,
-    SetYawModifierOffset = u7.SetYawModifierOffset,
-    GetYawModifierOffset = u7.GetYawModifierOffset,
-    SetBodyYawEnabled = u7.SetBodyYawEnabled,
-    GetBodyYawEnabled = u7.GetBodyYawEnabled,
-    SetBodyYawInverter = u7.SetBodyYawInverter,
-    GetBodyYawInverter = u7.GetBodyYawInverter,
-    SetBodyYawLimits = u7.SetBodyYawLimits,
-    GetBodyYawLimits = u7.GetBodyYawLimits,
-    SetBodyYawOptions = u7.SetBodyYawOptions,
-    GetBodyYawOptions = u7.GetBodyYawOptions,
-    SetFreestanding = u7.SetFreestanding,
-    GetFreestanding = u7.GetFreestanding,
-    SetFreestandingMode = u7.SetFreestandingMode,
-    GetFreestandingMode = u7.GetFreestandingMode,
-    SetFreestandingDisableModifiers = u7.SetFreestandingDisableModifiers,
-    GetFreestandingDisableModifiers = u7.GetFreestandingDisableModifiers,
-    SetManualsEnabled = u7.SetManualsEnabled,
-    GetManualsEnabled = u7.GetManualsEnabled,
-    SetActiveManual = u7.SetActiveManual,
-    GetActiveManual = u7.GetActiveManual,
-    IsManualActive = u7.IsManualActive,
-    SetFakeLagEnabled = u7.SetFakeLagEnabled,
-    GetFakeLagEnabled = u7.GetFakeLagEnabled,
-    SetFakeLagLimit = u7.SetFakeLagLimit,
-    SetFakeLagVariability = u7.SetFakeLagVariability,
-    GetChokedTicks = u7.GetChokedTicks,
-    IsFakeLagChoking = u7.IsFakeLagChoking,
-    OverridePitch = u7.OverridePitch,
-    OverrideFakePitch = u7.OverrideFakePitch,
-    GetOverrideFakePitch = u7.GetOverrideFakePitch,
-    IsFakePitchOverridden = u7.IsFakePitchOverridden,
-    GetOverridePitch = u7.GetOverridePitch,
-    IsPitchOverridden = u7.IsPitchOverridden,
-    OverrideYaw = u7.OverrideYaw,
-    SetYawBase = u7.SetYawBase,
-    GetYawBase = u7.GetYawBase,
-    GetOverrideYaw = u7.GetOverrideYaw,
-    OverrideYawOffset = u7.OverrideYawOffset,
-    GetOverrideYawOffset = u7.GetOverrideYawOffset,
-    OverrideYawModifier = u7.OverrideYawModifier,
-    IsYawOverridden = u7.IsYawOverridden,
-    OverrideBodyYaw = u7.OverrideBodyYaw,
-    OverrideInverter = u7.OverrideInverter,
-    OverrideDesyncLimits = u7.OverrideDesyncLimits,
-    OverrideDesync = u7.OverrideDesync,
-    OverrideFakeLag = u7.OverrideFakeLag,
-    OverrideFakeLagLimit = u7.OverrideFakeLagLimit,
-    OverrideFakeLagVariability = u7.OverrideFakeLagVariability,
-    OverrideShowFake = u7.OverrideShowFake,
-    GetOverrideShowFake = u7.GetOverrideShowFake,
-    GetRoll = u7.GetRoll,
-    OverrideRoll = u7.OverrideRoll,
-    ResetOverrides = u7.ResetOverrides,
-    GetRealFeetYaw = u7.GetRealFeetYaw,
-    GetLBY = u7.GetRealFeetYaw,
-    GetFakeFeetYaw = u7.GetFakeFeetYaw,
-    GetFakeLBY = u7.GetFakeFeetYaw,
-    GetRealTwist = u7.GetRealTwist,
-    GetTwist = u7.GetRealTwist,
-    GetFakeTwist = u7.GetFakeTwist,
-    GetTurnStepState = u7.GetTurnStepState,
-    GetChokeTarget = u7.GetChokeTarget,
-    SetFakePitchMode = u7.SetFakePitchMode,
-    GetFakePitchMode = u7.GetFakePitchMode,
-    SetRollAngle = u7.SetRollAngle,
-    GetRollAngle = u7.GetRollAngle,
-    SetFakePitchAngle = u7.SetFakePitchAngle,
-  
-
-SOURCE: ReplicatedStorage.SharedEngine.ep.ek | bytes=23238
-MATCH: EvaluateFakeLag
-
---- BYTES 17755-22569 ---
-
-            State.LastEvaluatedModRad or NormalizeAngle(a1 - v2)
-
-        if not v9 then
-            v5 = NormalizeAngle(LastPlantBaseYaw + LastEvaluatedModRad)
-            v6 = v5
-            v8 = (NormalizeAngle(a1 - v5))
-        else
-            v5 = NormalizeAngle(LastPlantBaseYaw + LastEvaluatedModRad - v10)
-            v6 = NormalizeAngle(LastPlantBaseYaw + LastEvaluatedModRad - v11)
-            v7 = v10
-            v8 = v11
-        end
-    else
-        State.LastMoveTime = v13
-        State.NextLbyUpdateTime = v13 + 0.22
-        State.IsStepping = false
-        State.StepProgress = 0
-        State.StepWeight = max(0, State.StepWeight - v1 * 10)
-        State.LastPlantBaseYaw = nil
-
-        if not v9 then
-            v5 = NormalizeAngle(RealFeetYaw + (NormalizeAngle(a1 - RealFeetYaw)) * (clamp(v1 * 15, 0, 1)))
-            v6 = v5
-            v8 = (NormalizeAngle(a1 - v5))
-        else
-            v5 = NormalizeAngle(a1 - v10)
-            v6 = NormalizeAngle(a1 - v11)
-            v7 = v10
-            v8 = v11
-        end
-    end
-
-    State.RealFeetYaw = v5
-    State.FakeFeetYaw = v6
-    State.RealTwist = v7
-    State.FakeTwist = v8
-
-    return v5, v6, v7, v8
-end
-
-function v1.EvaluateFakeLag(a1, a2, a3) -- Line: 4; upvalues: u11 (val), State (val), q (val)
-    local v1 = u11.IsDoubleTapBlockingFakeLag((u11.GetHvHCombat()))
-    local v2 = u11.IsFakeLagActive() and not v1
-    local v3 = if not v1 then u11.GetEffectiveFakeLagLimit() else 0
-
-    if not a1 and not a2 and not a3 and v2 and not (v3 <= 0) and not v1 then
-        if State.ChokedTicks < State.ChokeTarget then
-            State.ChokedTicks = State.ChokedTicks + 1
-            State.IsFakeLagChoking = true
-
-            return true
-        end
-
-        State.ChokedTicks = 0
-        State.ChokeTarget = q()
-        State.IsFakeLagChoking = false
-        State.FakeLagUnchokeTriggered = true
-
-        return false
-    end
-
-    State.ChokedTicks = 0
-    State.IsFakeLagChoking = false
-    State.FakeLagUnchokeTriggered = true
-
-    return false
-end
-
-function v1.GetDisplayPitch(a1)
-    -- Line: 4
-    -- upvalues: u11 (val), State (val), Overrides (val), PITCH_LIMIT (val), clamp (val), Config (val)
-    if u11.IsFakeLagActive() and State.IsFakeLagChoking and State.LaggedPitch ~= nil then
-        return State.LaggedPitch
-    end
-
-    if Overrides.Pitch ~= nil then
-        return (clamp(Overrides.Pitch, -PITCH_LIMIT, PITCH_LIMIT))
-    end
-
-    local v1 = Config.Pitch or "Disabled"
-
-    if v1 == "Up" then
-        return PITCH_LIMIT
-    end
-
-    if v1 == "Down" then
-        return -PITCH_LIMIT
-    end
-
-    if v1 == "Zero" then
-        return 0
-    end
-
-    if u11.IsPitchActive() and State.CurrentPitch ~= nil then
-        return State.CurrentPitch
-    end
-
-    return a1
-end
-
-function v1.GetTargetYaw(a1) -- Line: 4; upvalues: u11 (val), Overrides (val), State (val), NormalizeAngle (val)
-    if not u11.IsYawActive() then
-        return a1
-    end
-
-    if Overrides.YawBase == "world" then
-        return State.CurrentYaw
-    end
-
-    return NormalizeAngle(a1 + State.LastEvaluatedYawOffset)
-end
-
-function v1.GetDisplayTargetYaw(a1) -- Line: 4; upvalues: u11 (val), State (val)
-    if u11.IsFakeLagActive() and State.IsFakeLagChoking and State.LaggedYaw ~= nil then
-        return State.LaggedYaw
-    end
-
-    return a1
-end
-
-function v1.GetDisplayFeetYaw(a1) -- Line: 4; upvalues: u11 (val), State (val)
-    if u11.IsFakeLagActive() and State.IsFakeLagChoking then
-        return State.LaggedFeetYaw
-    end
-
-    return a1
-end
-
-function v1.GetDisplayTwist(a1) -- Line: 4; upvalues: u11 (val), State (val)
-    if u11.IsFakeLagActive() and State.IsFakeLagChoking and State.LaggedRealTwist ~= nil then
-        return State.LaggedRealTwist
-    end
-
-    return a1
-end
-
-function v1.StepAnimationFreeze(a1, a2, a3)
-    -- Line: 4
-    -- upvalues: u11 (val), State (val), FIXED_DELTA (val), clamp (val)
-    if not a1 then
-        return
-    end
-
-    local v1 = u11.GetHvHCombat()
-    local v2 = u11.IsDoubleTapBlockingFakeLag(v1)
-    local v3 = u11.IsFakeLagActive() and not v2
-
-    if v3 and a3 then
-        local v4 = State.ChokedDuration + a2
-        local v5 = true
-
-        if State.FakeLagUnchokeTriggered ~= true then
-            v5 = v1 and v1.FakeLagUnchokeTriggered == true
-        end
-
-        if not v5 then
-            State.ChokedDuration = clamp(v4, 0, 0.35)
-            a1.Frozen = true
-
-            if a1.SetFrozen then
-                a1:SetFrozen(true)
-            end
-
-            if a1.Update then
-                a1:Update(0)
-                return
-            end
-
-            return
-        end
-
-        State.FakeLagUnchokeTriggered = false
-
-        if v1 then
-            v1.FakeLagUnchokeTriggered = false
-        end
-
-        State.ChokedDuration = 0
-        a1.Frozen = false
-
-        if a1.SetFrozen th
-
-SOURCE: ReplicatedStorage.SharedEngine.da | bytes=7834
-MATCH: LocalVel
-MATCH: LocalTick
-MATCH: LocalPos
-MATCH: RemoteRenderTick
-
---- BYTES 711-7834 ---
-u75 = create(257, 0)
-local v2 = create(257, 0)
-local v3 = create(257, 0)
-local v4 = create(257, 0)
-local v5 = create(257, 0)
-local v6 = create(257, false)
-local v7 = create(257, 0)
-local v8 = create(257, "CT")
-local v9 = create(257, false)
-local v10 = create(257, false)
-local v11 = create(257, 0)
-local v12 = create(257, 0)
-local v13 = create(257, (Vector3.new(0, 0, 0)))
-u45[0] = 100
-u50[0] = 0
-u55[0] = false
-u60[0] = false
-u65[0] = false
-u70[0] = 1
-u75[0] = 0
-v2[0] = 0
-v3[0] = 0
-v4[0] = 0
-v5[0] = 0
-v6[0] = false
-v7[0] = 0
-v8[0] = "CT"
-v9[0] = false
-v10[0] = false
-local u166 = {
-    killerSlotId = 0,
-    killerUserId = 0,
-    killerName = "",
-    damageTaken = 0,
-    hitsTaken = 0,
-    damageGiven = 0,
-    hitsGiven = 0,
-    KillerSlotId = 0,
-    KillerUserId = 0,
-    KillerName = "",
-    DamageTaken = 0,
-    HitsTaken = 0,
-    DamageGiven = 0,
-    HitsGiven = 0,
-}
-local u167 = {
-    Health = u45,
-    Armor = u50,
-    HasHelmet = u55,
-    HasKevlar = u60,
-    IsDead = u65,
-    WeaponEnum = u70,
-    ScopeLevel = u75,
-    FakeLag = v2,
-    Yaw = v3,
-    Pitch = v4,
-    Twist = v5,
-    Crouching = v6,
-    AnimCode = v7,
-    Team = v8,
-    Defensive = v9,
-    DTTeleported = v10,
-}
-u167.LocalPos = Vector3.new(0, 10, 0)
-u167.LocalVel = Vector3.new(0, 0, 0)
-u167.LocalYaw = 0
-u167.LocalPitch = 0
-u167.LocalRoll = 0
-u167.LocalOnGround = false
-u167.LocalCrouching = false
-u167.LocalDuckAmount = 0
-u167.LocalAnimCode = 0
-u167.LocalState = "Standing"
-u167.LocalTick = 0
-u167.LocalWeaponId = ""
-u167.LocalWeaponEnum = 1
-u167.LocalScopeLevel = 0
-u167.LocalFeetYaw = 0
-u167.MySlotId = 0
-u167.SetMySlotId = nil
-u167.LocalInventory = u31
-u167.OnLocalInventorySynced = nil
-
-function u167.GetEquippedItem() -- Line: 4; upvalues: u31 (val)
-    return u31:GetEquippedItem()
-end
-
-u167.GetScopeLevel = nil
-u167.GetLocalFeetYaw = nil
-u167.GetIsReloading = nil
-u167.GetSpreadSalt = nil
-u167.GetLocalTick = nil
-u167.AntiAimEngine = u11
-u167.AntiAimOverrides = u11.Overrides
-u167.ResetAntiAimOverrides = nil
-u167.FakeLagChoking = false
-u167.FakeDuckRollback = false
-u167.UnchokeFakeLag = u11.UnchokeFakeLag
-u167.RageEngine = v1
-u167.Cash = 16000
-u167.InBuyZone = false
-u167.PreserveKillfeed = false
-u167.SetPreserveKillfeed = nil
-u167.HitlogsEnabled = true
-u167.SetHitlogsEnabled = nil
-u167.GlowEnabled = true
-u167.SetGlowEnabled = nil
-u167.OnHitlog = nil
-u167.OnMisslog = nil
-u167.PredictHitlog = nil
-u167.ResolveHitlog = nil
-u167.RecentShots = {}
-u167.RoundPurchasedItems = {}
-u167.DeathStats = u166
-u167.IsDeathCamActive = false
-u167.OnDeathCamEnded = nil
-u167.TriggerInspect = nil
-u167.EquipSlot = nil
-u167.ResetScope = nil
-u167.OnLocalVitalsChanged = nil
-u167.OnLocalDeath = nil
-u167.OnLocalRespawn = nil
-u167.OnLocalJumped = nil
-u167.OnLocalLanded = nil
-u167.OnPlayerDied = nil
-u167.OnPlayerPredictedDied = nil
-u167.OnPlayerPredictedRevived = nil
-u167.OnPlayerRespawned = nil
-u167.OnPlayerWeaponChanged = nil
-u167.OnMoneyChanged = nil
-u167.OnBuyZoneChanged = nil
-u167.OnKillfeed = nil
-u167.PredictKillfeed = nil
-u167.ConfirmKillfeed = nil
-u167.RollbackKillfeed = nil
-u167.SetPlayerVitals = nil
-u167.SetPlayerRespawned = nil
-u167.SetLocalDeath = nil
-u167.ResetLocalState = nil
-u167.HookLocalRespawn = nil
-local u238 = {}
-
-local function D(a1)
-    -- Line: 4
-    -- upvalues: floor (val), clamp (val), u45 (val), u65 (val), u166 (val), u167 (val), u31 (val), u238 (val)
-    local v1 = if not a1 then nil else clamp(floor(a1), 0, 255)
-
-    if v1 then
-        u45[v1] = 100
-        u65[v1] = false
-    end
-
-    u166.killerSlotId = 0
-    u166.killerUserId = 0
-    u166.killerName = ""
-    u166.damageTaken = 0
-    u166.hitsTaken = 0
-    u166.damageGiven = 0
-    u166.hitsGiven = 0
-    u166.KillerSlotId = 0
-    u166.KillerUserId = 0
-    u166.KillerName = ""
-    u166.DamageTaken = 0
-    u166.HitsTaken = 0
-    u166.DamageGiven = 0
-    u166.HitsGiven = 0
-
-    if u167.RoundPurchasedItems then
-        table.clear(u167.RoundPurchasedItems)
-    end
-
-    if u31 then
-        u31.PredictedEquippedSlot = 0
-        u31.PredictedEquipTime = 0
-    end
-
-    u167.IsDeathCamActive = false
-
-    if u167.OnLocalRespawn then
-        pcall(u167.OnLocalRespawn)
-    end
-
-    local v2 = #u238
-
-    for i = 1, v2 do
-        pcall(u238[i])
-    end
-end
-
-function u167.SetMySlotId(a1) -- Line: 4; upvalues: u167 (val)
-    u167.MySlotId = a1
-end
-
-u167.RemoteRenderTick = v11
-u167.RemoteRenderAlpha = v12
-u167.RemoteVel = v13
-
-function u167.SetPlayerVitals(a1, a2, a3, a4, a5, a6, a7)
-    -- Line: 4
-    -- upvalues: floor (val), clamp (val), u45 (val), u50 (val), u65 (val), u55 (val), u60 (val), u167 (val)
-    local v1 = clamp(floor(a1 or 0), 0, 255)
-    local v2 = clamp(floor(a2 or 0), 0, 500)
-    local v3 = clamp(floor(a3 or 0), 0, 100)
-    local v4 = a4 == true
-    local v5 = a5 == true
-    local v6 = a6 == true
-    u45[v1] = v2
-    u50[v1] = v3
-    u65[v1] = v4
-    u55[v1] = v5
-    u60[v1] = v6
-
-    if a7 and u167.OnLocalVitalsChanged then
-        u167.OnLocalVitalsChanged(v2, v3, v5, v6)
-    end
-
-    if v4 and u167.OnPlayerDied then
-        u167.OnPlayerDied(v1)
-    end
-end
-
-function u167.SetPlayerRespawned(a1, a2, a3, a4, a5, a6, a7)
-    -- Line: 4
-    -- upvalues: floor (val), clamp (val), u45 (val), u50 (val), u55 (val), u60 (val), u65 (val), u70 (val), u75 (val)
-    -- upvalues: D (val), u167 (val)
-    local v1 = clamp(floor(a1 or 0), 0, 255)
-    local v2 = clamp(floor(a2 or 1), 0, 20)
-    u45[v1] = 100
-    local v3 = u50[v1] or 0
-    local v4 = u55[v1] or false
-    local v5 = u60[v1] or false
-    u65[v1] = false
-    u70[v1] = v2
-    u75[v1] = 0
-
-    if a3 then
-        D()
-
-        if u167.OnLocalVitalsChanged then
-            u167.OnLocalVitalsChanged(100, v3, v4, v5)
-        end
-    end
-
-    if u167.OnPlayerRespawned then
-        u167.OnPlayerRespawned(v1, v2, a4, a5, a6, a7)
-    end
-end
-
-function u167.SetLocalDeath(a1, a2, a3, a4, a5, a6, a7)
-    -- Line: 4
-    -- upvalues: u166 (val), floor (val), clamp (val), u167 (val)
-    u166.killerSlotId = clamp(floor(a1 or 0), 0, 255)
-    u166.killerUserId = a2 or 0
-    u166.killerName = a3 or ""
-    u166.damageTaken = clamp(floor(a4 or 0), 0, 5000)
-    u166.hitsTaken = clamp(floor(a5 or 0), 0, 255)
-    u166.damageGiven = clamp(floor(a6 or 0), 0, 5000)
-    u166.hitsGiven = clamp(floor(a7 or 0), 0, 255)
-    u166.KillerSlotId = u166.killerSlotId
-    u166.KillerUserId = u166.killerUserId
-    u166.KillerName = u166.killerName
-    u166.DamageTaken = u166.damageTaken
-    u166.HitsTaken = u166.hitsTaken
-    u166.DamageGiven = u166.damageGiven
-    u166.HitsGiven = u166.hitsGiven
-
-    if u167.OnLocalDeath then
-        u167.OnLocalDeath(u166.killerSlotId, u166.killerUserId, u166.killerName, u166.damageTaken, u166.hitsTaken, u166.damageGiven, u166.hitsGiven)
-    end
-end
-
-u167.ResetLocalState = D
-
-function u167.ResetAntiAimOverrides() -- Line: 4; upvalues: u11 (val)
-    u11.ResetOverrides()
-end
-
-function u167.HookLocalRespawn(a1) -- Line: 4; upvalues: u238 (val)
-    table.insert(u238, a1)
-end
-
-v13 = {
-    __metatable = "The metatable is locked",
-    __tostring = function() -- Line: 4
-        return "ClientState"
-    end,
-}
-
-setmetatable(u167, v13)
-
-return u167
-
-SOURCE: ReplicatedStorage.SharedEngine.p.ce.w | bytes=132091
-MATCH: LocalVel
-MATCH: LocalTick
-MATCH: LocalPos
-
---- BYTES 279-7119 ---
-cal v2 = ga[20]
-local u24 = game:GetService("ReplicatedStorage")
-local v3 = ga[6]
-local Parent = script.Parent.Parent
-local u35 = require(Parent:WaitForChild("fn"))
-local u42 = require(Parent:WaitForChild("bi"))
-local v4 = require(Parent:WaitForChild("ae"))
-local de = require(Parent:WaitForChild("de"))
-local BLOCKED_METHODS = v4.BLOCKED_METHODS
-local BLOCKED_CLASSES = v4.BLOCKED_CLASSES
-local BLOCKED_SERVICES = v4.BLOCKED_SERVICES
-local u67 = require(script.Parent:WaitForChild("fw"))
-local STATIC_ENTITY_API = require(script.Parent:WaitForChild("bt")).STATIC_ENTITY_API
-local sharedEngine = u67.sharedEngine
-local ClientState = u67.ClientState
-local AntiAimEngine = u67.AntiAimEngine
-local RageEngine = u67.RageEngine
-local WeaponRegistry = u67.WeaponRegistry
-local SoundEngine = u67.SoundEngine
-local WeaponMath = u67.WeaponMath
-local ChamsEngine = u67.ChamsEngine
-local ChamsMaterials = u67.ChamsMaterials
-local ClantagEngine = u67.ClantagEngine
-local getEngineDelta = u67.getEngineDelta
-local RAD_TO_DEG = u67.RAD_TO_DEG
-local DEG_TO_RAD = u67.DEG_TO_RAD
-local STATIC_DRAWING_FONTS = u67.STATIC_DRAWING_FONTS
-local NormalizeAngle = u67.NormalizeAngle
-local toVector2 = u67.toVector2
-local getLocalTick = u67.getLocalTick
-local getLocalPos = u67.getLocalPos
-local getLocalVel = u67.getLocalVel
-local getLocalAngles = u67.getLocalAngles
-local getLocalSlotId = u67.getLocalSlotId
-local getLocalScopeLevel = u67.getLocalScopeLevel
-local getLocalWeapon = u67.getLocalWeapon
-local getLocalState = u67.getLocalState
-local getLocalLBY = u67.getLocalLBY
-local getLocalFakeLBY = u67.getLocalFakeLBY
-local getLocalTwist = u67.getLocalTwist
-local resolvePlayer = u67.resolvePlayer
-local resolveSlot = u67.resolveSlot
-local isLocalTarget = u67.isLocalTarget
-local getPlayerCharacter = u67.getPlayerCharacter
-local getCharacterHead = u67.getCharacterHead
-local getCharacterRoot = u67.getCharacterRoot
-local getCharacterTorso = u67.getCharacterTorso
-local getPlayerParts = u67.getPlayerParts
-local getPlayerTeam = u67.getPlayerTeam
-local isPlayerEnemy = u67.isPlayerEnemy
-local getPlayerScopeLevel = u67.getPlayerScopeLevel
-local getPlayerWeapon = u67.getPlayerWeapon
-local computePlayerState = u67.computePlayerState
-local getPlayerLBY = u67.getPlayerLBY
-local getPlayerTwist = u67.getPlayerTwist
-local resolveInputTarget = u67.resolveInputTarget
-local PERSISTENT_SCRIPT_DATABASES = u67.PERSISTENT_SCRIPT_DATABASES
-local v5 = {}
-local u122 = {}
-
-function u122.screen_size() -- Line: 4; upvalues: u15 (val)
-    local CurrentCamera = u15.CurrentCamera
-
-    if CurrentCamera then
-        return CurrentCamera.ViewportSize.X, CurrentCamera.ViewportSize.Y
-    end
-
-    return 1920, 1080
-end
-
-function u122.system_time() -- Line: 4
-    return os.time()
-end
-
-function u122.get_tick() -- Line: 4; upvalues: getLocalTick (val)
-    return getLocalTick()
-end
-
-function u122.get_local_position() -- Line: 4; upvalues: getLocalPos (val)
-    return getLocalPos()
-end
-
-u122.get_position = u122.get_local_position
-
-function u122.get_local_velocity() -- Line: 4; upvalues: getLocalVel (val)
-    return getLocalVel()
-end
-
-u122.get_velocity = u122.get_local_velocity
-
-function u122.get_local_speed() -- Line: 4; upvalues: getLocalVel (val)
-    local v1 = getLocalVel()
-    return (math.sqrt(v1.X * v1.X + v1.Z * v1.Z))
-end
-
-u122.get_speed = u122.get_local_speed
-
-function u122.get_local_state() -- Line: 4; upvalues: computePlayerState (val)
-    return computePlayerState(nil)
-end
-
-u122.get_state = u122.get_local_state
-
-function u122.get_camera_angles() -- Line: 4; upvalues: getLocalAngles (val)
-    return getLocalAngles()
-end
-
-function u122.get_camera_angles_deg() -- Line: 4; upvalues: getLocalAngles (val), RAD_TO_DEG (val)
-    local v1, v2, v3 = getLocalAngles()
-    return v1 * RAD_TO_DEG, v2 * RAD_TO_DEG, v3 * RAD_TO_DEG
-end
-
-function u122.get_pitch_yaw() -- Line: 4; upvalues: getLocalAngles (val)
-    local v1, v2 = getLocalAngles()
-    return v1, v2
-end
-
-u122.get_angles = u122.get_camera_angles
-
-function u122.get_weapon() -- Line: 4; upvalues: getLocalWeapon (val)
-    return getLocalWeapon()
-end
-
-function u122.get_weapon_name() -- Line: 4; upvalues: getLocalWeapon (val)
-    return getLocalWeapon().id or ""
-end
-
-function u122.get_scope_level() -- Line: 4; upvalues: getLocalScopeLevel (val)
-    return getLocalScopeLevel()
-end
-
-u122.get_scope_state = u122.get_scope_level
-
-function u122.is_scoped() -- Line: 4; upvalues: getLocalScopeLevel (val)
-    return 0 < getLocalScopeLevel()
-end
-
-function u122.is_sniper() -- Line: 4; upvalues: getLocalWeapon (val)
-    return getLocalWeapon().is_sniper == true
-end
-
-function u122.get_lby() -- Line: 4; upvalues: getLocalLBY (val)
-    return getLocalLBY()
-end
-
-u122.get_lower_body_yaw = u122.get_lby
-u122.get_feet_yaw = u122.get_lby
-
-function u122.get_lby_deg() -- Line: 4; upvalues: getLocalLBY (val), RAD_TO_DEG (val)
-    return getLocalLBY() * RAD_TO_DEG
-end
-
-u122.get_lower_body_yaw_deg = u122.get_lby_deg
-u122.get_feet_yaw_deg = u122.get_lby_deg
-
-function u122.get_fake_lby() -- Line: 4; upvalues: getLocalFakeLBY (val)
-    return getLocalFakeLBY()
-end
-
-u122.get_fake_lower_body_yaw = u122.get_fake_lby
-u122.get_fake_feet_yaw = u122.get_fake_lby
-
-function u122.get_fake_lby_deg() -- Line: 4; upvalues: getLocalFakeLBY (val), RAD_TO_DEG (val)
-    return getLocalFakeLBY() * RAD_TO_DEG
-end
-
-u122.get_fake_lower_body_yaw_deg = u122.get_fake_lby_deg
-u122.get_fake_feet_yaw_deg = u122.get_fake_lby_deg
-
-function u122.get_twist() -- Line: 4; upvalues: getLocalTwist (val)
-    return getLocalTwist()
-end
-
-function u122.get_twist_deg() -- Line: 4; upvalues: getLocalTwist (val), RAD_TO_DEG (val)
-    return getLocalTwist() * RAD_TO_DEG
-end
-
-function u122.is_key_down(a1) -- Line: 4; upvalues: resolveInputTarget (val), u17 (val)
-    local u3 = resolveInputTarget(a1)
-
-    if not u3 then
-        return false
-    end
-
-    local success, err = pcall(function() -- Line: 4; upvalues: u3 (val), u17 (upval)
-        if u3.EnumType == Enum.KeyCode then
-            return u17:IsKeyDown(u3)
-        end
-
-        if u3.EnumType == Enum.UserInputType then
-            return u17:IsMouseButtonPressed(u3)
-        end
-
-        return false
-    end)
-
-    return success and err == true
-end
-
-u122.key_state = u122.is_key_down
-u122.is_key_pressed = u122.is_key_down
-
-function u122.is_mouse_down(a1) -- Line: 4; upvalues: resolveInputTarget (val), u35 (val), u17 (val)
-    local err, success
-    local MouseButton3 = resolveInputTarget(a1)
-
-    if not MouseButton3 then
-        if a1 == 1 or a1 == "1" or a1 == "left" or a1 == "Left" then
-            MouseButton3 = Enum.UserInputType.MouseButton1
-        elseif a1 == 2 or a1 == "2" or a1 == "right" or a1 == "Right" then
-            MouseButton3 = Enum.UserInputType.MouseButton2
-        elseif a1 == 3 or a1 == "3" or a1 == "middle" or a1 == "Middle" then
-            Mouse
-
---- BYTES 7974-12999 ---
-utton3 (ref)
-            return u17:IsMouseButtonPressed(MouseButton3)
-        end)
-        return success and err == true
-    end
-
-    return false
-end
-
-function u122.get_mouse_position() -- Line: 4; upvalues: u17 (val)
-    local MouseLocation = u17:GetMouseLocation()
-    return MouseLocation.X, MouseLocation.Y
-end
-
-u122.get_mouse_pos = u122.get_mouse_position
-u122.mouse_position = u122.get_mouse_position
-
-function u122.mouse_pos() -- Line: 4; upvalues: u17 (val)
-    local MouseLocation = u17:GetMouseLocation()
-    return Vector2.new(MouseLocation.X, MouseLocation.Y)
-end
-
-function u122.latency() -- Line: 4; upvalues: u16 (val)
-    local LocalPlayer = u16.LocalPlayer
-
-    if LocalPlayer then
-        local success, err = pcall(LocalPlayer.GetNetworkPing, LocalPlayer)
-
-        if success and type(err) == "number" and err >= 0 then
-            return err
-        end
-    end
-
-    return 0.025
-end
-
-u122.real_latency = u122.latency
-
-function u122.timestamp() -- Line: 4
-    return (math.floor((os.time()) * 1000))
-end
-
-function u122.camera_angles() -- Line: 4; upvalues: u122 (val)
-    return u122.get_camera_angles_deg()
-end
-
-function u122.eye_position() -- Line: 4; upvalues: u15 (val), getLocalPos (val)
-    local CurrentCamera = u15.CurrentCamera
-
-    if CurrentCamera then
-        local Position = CurrentCamera.CFrame.Position
-        return Position.X, Position.Y, Position.Z
-    end
-
-    local v1 = getLocalPos()
-
-    return v1.X, v1.Y + 1.5, v1.Z
-end
-
-function u122.userid_to_entindex(a1) -- Line: 4; upvalues: u16 (val)
-    local v1
-    local v2 = tonumber(a1)
-
-    if not v2 then
-        return a1
-    end
-
-    local Players = u16:GetPlayers()
-    local v3 = #Players
-
-    for i = 1, v3 do
-        v1 = Players[i]
-
-        if v1.UserId == v2 then
-            return v1
-        end
-    end
-
-    return a1
-end
-
-function u122.exec(a1) -- Line: 4
-end
-
-function u122.error_log(...) -- Line: 4
-    warn(string.format("[%s]", "Lua Error"), ...)
-end
-
-function u122.is_crouching() -- Line: 4; upvalues: STATIC_ENTITY_API (val)
-    return STATIC_ENTITY_API.is_crouching(nil)
-end
-
-u122.is_ducking = u122.is_crouching
-
-function u122.is_in_air() -- Line: 4; upvalues: STATIC_ENTITY_API (val)
-    return STATIC_ENTITY_API.is_in_air(nil)
-end
-
-function u122.is_moving() -- Line: 4; upvalues: STATIC_ENTITY_API (val)
-    return STATIC_ENTITY_API.is_moving(nil)
-end
-
-function u122.get_desync_delta() -- Line: 4; upvalues: STATIC_ENTITY_API (val)
-    return STATIC_ENTITY_API.get_desync_delta(nil)
-end
-
-function u122.get_info() -- Line: 4; upvalues: STATIC_ENTITY_API (val)
-    return STATIC_ENTITY_API.get_info(nil)
-end
-
-function u122.get_local_player_name() -- Line: 4; upvalues: u16 (val)
-    local LocalPlayer = u16.LocalPlayer
-
-    if LocalPlayer then
-        return LocalPlayer.Name
-    end
-
-    return ""
-end
-
-local u181 = nil
-
-local function KT() -- Line: 4; upvalues: u181 (ref), sharedEngine (val), u24 (val)
-    if u181 == nil then
-        local SharedEngine = sharedEngine or u24:FindFirstChild("SharedEngine")
-        local be = SharedEngine and SharedEngine:FindFirstChild("be")
-
-        if be and be:IsA("ModuleScript") then
-            local success, err = pcall(require, be)
-
-            if success then
-                u181 = err
-            end
-        end
-    end
-
-    return u181
-end
-
-local u185 = RaycastParams.new()
-u185.FilterType = Enum.RaycastFilterType.Exclude
-
-function u122.raycast(a1, a2) -- Line: 4; upvalues: KT (val), u185 (val)
-    local v1 = KT()
-
-    if v1 and v1.BulletRaycast then
-        return v1.BulletRaycast(a1, a2)
-    end
-
-    return workspace.Raycast(workspace, a1, a2, u185)
-end
-
-local u188 = {}
-
-function u188.line(a1, a2)
-    -- Line: 4
-    -- upvalues: u16 (val), getPlayerCharacter (val), resolvePlayer (val), resolveSlot (val)
-    local v1 = a2 - a1
-    local Magnitude = v1.Magnitude
-
-    if Magnitude < 0.0001 then
-        return 1, nil, a2, (Vector3.new(0, 1, 0))
-    end
-
-    local v2 = RaycastParams.new()
-    local v3 = {}
-    local LocalPlayer = u16.LocalPlayer
-    local Character = if not LocalPlayer then
-        nil
-    else
-        getPlayerCharacter(LocalPlayer) or LocalPlayer.Character
-
-    if Character then
-        table.insert(v3, Character)
-    end
-
-    v2.FilterDescendantsInstances = v3
-    v2.FilterType = Enum.RaycastFilterType.Exclude
-    local v4 = workspace.Raycast(workspace, a1, v1, v2)
-
-    if not v4 then
-        return 1, nil, a2, (Vector3.new(0, 1, 0))
-    end
-
-    local v5 = math.clamp((v4.Position - a1).Magnitude / Magnitude, 0, 1)
-    local v6 = resolvePlayer(v4.Instance) or resolveSlot(v4.Instance)
-
-    return v5, v6, v4.Position, v4.Normal
-end
-
-u188.trace_line = u188.line
-
-function u122.trace_line(a1, a2) -- Line: 4; upvalues: u188 (val)
-    return u188.line(a1, a2)
-end
-
-function u122.get_server_info() -- Line: 4; upvalues: u24 (val), ClientState (val), getEngineDelta (val)
-    local v1
-    local GameStats = u24:FindFirstChild("GameStats")
-    local v2 = GameStats and GameStats:GetAttribute("Map") or "de_mirage"
-    local v3 
-
---- BYTES 32271-42891 ---
-PlayerScopeLevel (val)
-    local v1 = if a1 == nil then
-        getLocalScopeLevel()
-    else
-        if not isLocalTarget(a1, resolvePlayer(a1)) then
-            getPlayerScopeLevel(a1)
-        else
-            getLocalScopeLevel()
-    return v1 > 0
-end
-
-function u316.get_scope_level(a1)
-    -- Line: 4
-    -- upvalues: isLocalTarget (val), resolvePlayer (val), getLocalScopeLevel (val), getPlayerScopeLevel (val)
-    if a1 ~= nil and not isLocalTarget(a1, resolvePlayer(a1)) then
-        return (getPlayerScopeLevel(a1))
-    end
-
-    return (getLocalScopeLevel())
-end
-
-function u316.get_spread(a1) -- Line: 4; upvalues: u316 (val), WeaponRegistry (val)
-    local v1 = u316.get_active(a1)
-    local id = if not v1 then "" else v1.id
-    v1 = if not WeaponRegistry then nil else if id == "" then nil else WeaponRegistry.Get(id)
-
-    if v1 and v1.Spread then
-        return v1.Spread[if not (0 < u316.get_scope_level(a1)) then 1 else 2]
-            or v1.Spread[1] or 0
-    end
-
-    return 0
-end
-
-function u316.get_inaccuracy(a1)
-    -- Line: 4
-    -- upvalues: u316 (val), WeaponRegistry (val), isLocalTarget (val), resolvePlayer (val), STATIC_ENTITY_API (val)
-    -- upvalues: WeaponMath (val), getLocalVel (val), ClientState (val)
-    local v1 = u316.get_active(a1)
-    local id = if not v1 then "" else v1.id
-    v1 = if not WeaponRegistry then nil else if id == "" then nil else WeaponRegistry.Get(id)
-
-    if v1 and v1.Inaccuracy then
-        local v2 = if not (0 < u316.get_scope_level(a1)) then 1 else 2
-        local v3 = true
-
-        if a1 ~= nil then
-            v3 = isLocalTarget(a1, resolvePlayer(a1))
-        end
-
-        local v4 = STATIC_ENTITY_API.is_crouching(if not v3 then a1 else nil)
-        local v5 = if not v4 then
-            if not v1.Inaccuracy.Stand then
-                0
-            else
-                v1.Inaccuracy.Stand[v2] or v1.Inaccuracy.Stand[1] or 0
-        else
-            if not v1.Inaccuracy.Duck then
-                0
-            else
-                v1.Inaccuracy.Duck[v2] or v1.Inaccuracy.Duck[1] or 0
-
-        if v3 and WeaponMath and WeaponMath.GetInaccuracy then
-            local v6 = getLocalVel()
-            return WeaponMath.GetInaccuracy(v5, v1, v2, math.sqrt(v6.X * v6.X + v6.Z * v6.Z), v6.Y, if not ClientState then true else if ClientState.LocalOnGround == nil then true else ClientState.LocalOnGround, v4, false)
-        end
-
-        return v5
-    end
-
-    return 0
-end
-
-function u316.get_recoil(a1) -- Line: 4; upvalues: u316 (val), WeaponRegistry (val)
-    local v1 = u316.get_active(a1)
-    local id = if not v1 then "" else v1.id
-    v1 = if not WeaponRegistry then nil else if id == "" then nil else WeaponRegistry.Get(id)
-
-    if v1 and v1.Recoil then
-        return {
-            seed = v1.Recoil.Seed or 0,
-            angle = v1.Recoil.Angle or 0,
-            angle_variance = v1.Recoil.AngleVariance or 0,
-            magnitude = v1.Recoil.Magnitude or 0,
-            magnitude_variance = v1.Recoil.MagnitudeVariance or 0,
-        }
-    end
-
-    return {
-        seed = 0,
-        angle = 0,
-        angle_variance = 0,
-        magnitude = 0,
-        magnitude_variance = 0,
-    }
-end
-
-function u316.get_seed(a1)
-    -- Line: 4
-    -- upvalues: WeaponMath (val), isLocalTarget (val), resolvePlayer (val), getLocalTick (val), ClientState (val)
-    -- upvalues: getLocalAngles (val), u316 (val)
-    local v1
-
-    if WeaponMath then
-        if a1 ~= nil and not isLocalTarget(a1, resolvePlayer(a1)) then
-            v1 = u316.get_recoil(a1)
-            return v1 and v1.seed or 0
-        end
-
-        v1 = getLocalTick()
-        local v2 = ClientState and ClientState.GetSpreadSalt and ClientState.GetSpreadSalt()
-            or 0
-        local v3, v4 = getLocalAngles()
-        local success, err = pcall(WeaponMath.SpreadSeed, v1, v2, v4, v3)
-
-        if success and type(err) == "number" then
-            return err
-        end
-    end
-
-    v1 = u316.get_recoil(a1)
-
-    return v1 and v1.seed or 0
-end
-
-if type(u316) == "table" and not table.isfrozen(u316) then
-    table.freeze(u316)
-end
-
-local u370 = {}
-
-function u370.get_velocity(a1)
-    -- Line: 4
-    -- upvalues: isLocalTarget (val), resolvePlayer (val), getLocalVel (val), STATIC_ENTITY_API (val)
-    if a1 ~= nil and not isLocalTarget(a1, resolvePlayer(a1)) then
-        return STATIC_ENTITY_API.get_player_velocity(a1)
-    end
-
-    return getLocalVel()
-end
-
-function u370.get_speed(a1, a2) -- Line: 4; upvalues: u370 (val)
-    local v1 = u370.get_velocity(a1)
-
-    if a2 == true then
-        return v1.Magnitude
-    end
-
-    return (math.sqrt(v1.X * v1.X + v1.Z * v1.Z))
-end
-
-function u370.is_grounded(a1)
-    -- Line: 4
-    -- upvalues: isLocalTarget (val), resolvePlayer (val), ClientState (val), getLocalVel (val), STATIC_ENTITY_API (val)
-    -- upvalues: u122 (val)
-    if a1 ~= nil and not isLocalTarget(a1, resolvePlayer(a1)) then
-        if 1 <= (math.abs((STATIC_ENTITY_API.get_player_velocity(a1)).Y)) then
-            return false
-        end
-
-        local v1 = STATIC_ENTITY_API.get_player_position(a1)
-
-        if v1 then
-            return u122.raycast(v1, (Vector3.new(0, -3.200000047683716, 0))) ~= nil
-        end
-
-        return true
-    end
-
-    if ClientState and ClientState.LocalOnGround ~= nil then
-        return ClientState.LocalOnGround == true
-    end
-
-    return (math.abs((getLocalVel()).Y)) < 1
-end
-
-function u370.is_ducking(a1)
-    -- Line: 4
-    -- upvalues: isLocalTarget (val), resolvePlayer (val), ClientState (val), STATIC_ENTITY_API (val)
-    if a1 ~= nil and not isLocalTarget(a1, resolvePlayer(a1)) then
-        return STATIC_ENTITY_API.is_crouching(a1)
-    end
-
-    if ClientState and ClientState.LocalCrouching ~= nil then
-        return ClientState.LocalCrouching == true
-    end
-
-    return STATIC_ENTITY_API.is_crouching(nil)
-end
-
-u370.is_crouching = u370.is_ducking
-
-function u370.get_duck_amount(a1)
-    -- Line: 4
-    -- upvalues: isLocalTarget (val), resolvePlayer (val), ClientState (val), u370 (val)
-    if a1 ~= nil and not isLocalTarget(a1, resolvePlayer(a1)) then
-        if u370.is_ducking(a1) then
-            return 1
-        end
-
-        return 0
-    end
-
-    if ClientState and ClientState.LocalDuckAmount ~= nil then
-        return ClientState.LocalDuckAmount
-    end
-
-    if u370.is_ducking(nil) then
-        return 1
-    end
-
-    return 0
-end
-
-function u370.get_state(a1)
-    -- Line: 4
-    -- upvalues: isLocalTarget (val), resolvePlayer (val), getLocalState (val), STATIC_ENTITY_API (val)
-    if a1 ~= nil and not isLocalTarget(a1, resolvePlayer(a1)) then
-        return STATIC_ENTITY_API.get_player_state(a1)
-    end
-
-    return getLocalState()
-end
-
-function u370.predict_position(a1, a2)
-    -- Line: 4
-    -- upvalues: isLocalTarget (val), resolvePlayer (val), getLocalPos (val), getLocalVel (val), u370 (val)
-    -- upvalues: STATIC_ENTITY_API (val), u16 (val), getPlayerCharacter (val), u15 (val)
-    local v1, v2, v3
-    local v4 = math.clamp(math.floor(a2 or 1), 1, 128)
-
-    if a1 == nil then
-        v1 = getLocalPos()
-        v2 = getLocalVel()
-        v3 = u370.is_grounded(nil)
-    elseif not isLocalTarget(a1, resolvePlayer(a1)) then
-        v1 = STATIC_ENTITY_API.get_player_position(a1) or Vector3.new(0, 0, 0)
-        v2 = STATIC_ENTITY_API.get_player_velocity(a1) or Vector3.new(0, 0, 0)
-        v3 = u370.is_grounded(a1)
-    else
-        v1 = getLocalPos()
-        v2 = getLocalVel()
-        v3 = u370.is_grounded(nil)
-    end
-
-    if v1 == Vector3.new(0, 0, 0) then
-        return v1
-    end
-
-    local Position = v1
-    local v5 = v2
-    local v6 = RaycastParams.new()
-    v6.FilterType = Enum.RaycastFilterType.Exclude
-    local v7 = {}
-    local LocalPlayer = u16.LocalPlayer
-
-    if LocalPlayer and LocalPlayer.Character then
-        table.insert(v7, LocalPlayer.Character)
-    end
-
-    local v8 = getPlayerCharacter(a1)
-
-    if v8 then
-        table.insert(v7, v8)
-    end
-
-    v6.FilterDescendantsInstances = v7
-
-    for i = 1, v4 do
-        if not v3 then
-            v5 = Vector3.new(v5.X, v5.Y - 12.5, v5.Z)
-        end
-
-        v8 = v5 * 0.015625
-
-        if 0.001 < v8.Magnitude then
-            v7 = u15.Raycast(u15, Position, v8, v6)
-
-            if not v7 then
-                Position = Position + v8
-
-                if v3 and not u15.Raycast(u15, Position, Vector3.new(0, -2.5, 0), v6) then
-                    v3 = false
-                end
-            else
-                Position = v7.Position
-
-                if not (0.7 < v7.Normal.Y) then
-                    v5 = v5 - v7.Normal * v5:Dot(v7.Normal)
-                else
-                    v3 = true
-                    v5 = Vector3.new(v5.X, 0, v5.Z)
-                end
-            end
-        end
-    end
-
-    return Position
-end
-
-if type(u370) == "table" and not table.isfrozen(u370) then
-    table.freeze(u370)
-end
-
-local v12 = {
-    override_visible = function(a1, a2, a3) -- Line: 4; upvalues: Kb (val), ChamsEngine (val)
-        local v1 = if a1 == nil then nil else Kb(a1, Color3.fromRGB(150, 200, 60))
-        local v2 = if a2 == nil then nil else tostring(a2)
-        local v3 = if a3 == nil then nil else tonumber(a3)
-
-        if ChamsEngine and ChamsEngine.SetVisibleOverride then
-            ChamsEngine.SetVisibleOverride(v1, v2, v3)
-        end
-    end,
-    override_occluded = function(a1, a2, a3) -- Line: 4; upvalues: Kb (val), ChamsEngine (val)
-        local v1 = if a1 == nil then nil else Kb(a1, Color3.fromRGB(60, 120, 180))
-        local v2 = if a2 == nil then nil else tostring(a2)
-        local v3 = if a3 == nil then nil else tonumber(a3)
-
-        if ChamsEngine and ChamsEngine.SetOccludedOverride then
-            ChamsEngine.SetOccludedOverride(v1, v2, v3)
-        end
-    end,
-}
-v12.override_hidden = v12.override_occluded
-
-function v12.apply_to_player(a1, a2, a3)
-    -- Line: 4
-    -- upvalues: getPlayerCharacter (val), resolvePlayer (val), ChamsEngine (val)
-    local v1 = getPlayerCharacter(a1) or resolvePlayer(a1)
-
-    if v1 and typeof(v1) == "Instance" and not v1:IsA("Model") then
-        local v2 = resolvePlayer(v1)
-        v1 = v2 and v2.Character
-    end
-
-    if v1
-        and typeof(v1) == "Instance"
-        and v1:IsA("Model")
-        and ChamsEngine
-        and ChamsEngine.ApplyToPlayer then
-        ChamsEngine.ApplyToPlayer(v1, a2, a3)
-    end
-end
-
-v12.apply = v12.apply_to_player
-
-function v12.clear_overrides() -- Line: 4; upvalues: ChamsEngine (val)
-    if ChamsEngine and ChamsEngine.ClearOverrides then
-        ChamsEngine.ClearOverrides()
-    end
-end
-
-v12.reset = v12.clear_overrides
-
-function v12.set_enabled(a1) -- Line: 4; upvalues: ChamsEngine (val)
-    if ChamsEngine 
-
---- BYTES 117357-122165 ---
- u3[self._id]
-                v1._visible = a2 == true
-
-                return
-            end
-
-            if self._elem ~= nil and menu and menu.set_visible then
-                menu.set_visible(self._elem, a2 == true)
-                return
-            end
-
-            if self.set_visible and type(self.set_visible) == "function" then
-                self:set_visible(a2 == true)
-            end
-        end
-    end
-
-    function u4:set_callback(a2) -- Line: 4; upvalues: u3 (val), menu (val)
-        if type(self) == "table" then
-            if self._id and u3[self._id] then
-                u3[self._id]._callback = a2
-                return
-            end
-
-            if self._elem ~= nil and menu and menu.set_callback then
-                menu.set_callback(self._elem, a2)
-                return
-            end
-
-            if self.set_callback and type(self.set_callback) == "function" then
-                self:set_callback(a2)
-            end
-        end
-    end
-
-    u4.notify = KI
-    u4.notification = KI
-    a2.ui = u4
-
-    return u4, u3
-end
-
-function v5.CreateClientApis(a1, a2)
-    -- Line: 4
-    -- upvalues: u67 (val), de (val), u202 (val), u303 (val), ClantagEngine (val), getLocalTick (val)
-    -- upvalues: resolveInputTarget (val), u35 (val), u241 (val), u42 (val)
-    local STATIC_OS = u67.STATIC_OS
-    local getLuaEngine = u67.getLuaEngine
-    local formatArgs = u67.formatArgs
-    local u8 = {}
-
-    function u8.set_event_callback(a1_2, a2) -- Line: 4; upvalues: a1 (val)
-        if type(a1_2) == "string" and type(a2) == "function" then
-            local v1 = string.lower(a1_2)
-
-            if v1 == "paint_ui" or v1 == "draw" or v1 == "render" then
-                v1 = "paint"
-            elseif v1 == "predict_command"
-                or v1 == "run_command"
-                or v1 == "createmove"
-                or v1 == "setup_command"
-                or v1 == "frame"
-                or v1 == "frame_stage_notify" then
-                v1 = "create_move"
-            end
-
-            local v2 = a1.Callbacks[v1]
-
-            if not v2 then
-                a1.Callbacks[v1] = {}
-            end
-
-            table.insert(v2, a2)
-        end
-    end
-
-    function u8.unset_event_callback(a1_2, a2) -- Line: 4; upvalues: a1 (val)
-        local v1 = string.lower((tostring(a1_2 or "")))
-
-        if v1 == "paint_ui" or v1 == "draw" or v1 == "render" then
-            v1 = "paint"
-        elseif v1 == "predict_command"
-            or v1 == "run_command"
-            or v1 == "createmove"
-            or v1 == "setup_command"
-            or v1 == "frame"
-            or v1 == "frame_stage_notify" then
-            v1 = "create_move"
-        end
-
-        local v2 = a1.Callbacks[v1]
-
-        if not v2 then
-            return
-        end
-
-        for i = #v2, 1, -1 do
-            if v2[i] == a2 then
-                table.remove(v2, i)
-                return
-            end
-        end
-    end
-
-    function u8.log(...) -- Line: 4; upvalues: formatArgs (val), a1 (val), getLuaEngine (val)
-        local v1 = formatArgs(...)
-        print(string.format("[Lua: %s]", a1.Name), ...)
-
-        local v2 = getLuaEngine()
-
-        if v2 and v2.Log then
-            v2:Log("info", (string.format("[%s] %s", a1.Name, v1)))
-        end
-    end
-
-    function u8.color_log(a1_2, a2, a3, ...) -- Line: 4; upvalues: formatArgs (val), a1 (val), getLuaEngine (val)
-        local v1 = formatArgs(...)
-        print(string.format("[Lua: %s | rgb(%d,%d,%d)]", a1.Name, a1_2 or 255, a2 or 255, a3 or 255), ...)
-
-        local v2 = getLuaEngine()
-
-        if v2 and v2.Log then
-            v2:Log("info", (string.format("[%s] %s", a1.Name, v1)))
-        end
-    end
-
-    function u8.error(...) -- Line: 4; upvalues: formatArgs (val), a1 (val), getLuaEngine (val)
-        local v1 = formatArgs(...)
-        warn(string.format("[Lua Error: %s]", a1.Name), ...)
-
-        local v2 = getLuaEngine()
-
-        if v2 and v2.Log then
-            v2:Log("error", (string.format("[%s] %s", a1.Name, v1)))
-        end
-    end
-
-    function u8.delay_call(a1_2, a2) -- Line: 4; upvalues: a1 (val)
-        if type(a2) ~= "function" then
-            return
-        end
-
-        task.delay(
-            a1_2 or 0,
-            function() -- Line: 4; upvalues: a1 (upval), a2 (val)
-                if a1.IsActive then
-                    pcall(a2)
-                end
-            end
-        )
-    end
-
-    function u8.filter_text(a1) -- Line: 4; upvalues: de (upval)
-        return de.SanitizeSync((tostring(a1 or "")))
-    end
-
-    u8.filter_string = u8.filter_text
-
-    function u8.filter_text_async(a1, a2) -- Line: 4; upvalues: de (upval)
-        local v1 = tostring(a1 or "")
-
-        if a2 then
-            de.FilterAsync(v1, a2)
-            return nil
-        end
-
-        local u13 = coroutine.running()
-   
-
---- BYTES 123032-127840 ---
- then
-            a1.HasCustomClantag = false
-        end
-
-        if ClantagEngine then
-            ClantagEngine.Reset()
-        end
-    end
-
-    function u8.get_clantag() -- Line: 4; upvalues: ClantagEngine (upval)
-        if ClantagEngine then
-            return (ClantagEngine.Get())
-        end
-
-        return ""
-    end
-
-    a2.clantag = {
-        set = u8.set_clantag,
-        reset = u8.reset_clantag,
-        get = u8.get_clantag,
-        set_frames = function(a1_2, a2) -- Line: 4; upvalues: a1 (val), ClantagEngine (upval)
-            if a1 then
-                a1.HasCustomClantag = true
-            end
-
-            if ClantagEngine then
-                ClantagEngine.SetFrames(a1_2, a2)
-            end
-        end,
-        format = function(a1, a2) -- Line: 4; upvalues: ClantagEngine (upval)
-            if ClantagEngine then
-                return (ClantagEngine.FormatName(a1, a2))
-            end
-
-            return (tostring(a1 or ""))
-        end,
-    }
-    a2.set_clantag = u8.set_clantag
-    a2.reset_clantag = u8.reset_clantag
-    a2.get_clantag = u8.get_clantag
-    a2.client = u8
-    local u38 = {}
-    local u39 = 0
-
-    function u38.get_tick() -- Line: 4; upvalues: getLocalTick (upval)
-        return getLocalTick()
-    end
-
-    function u38.on_tick(a1) -- Line: 4; upvalues: u38 (val)
-        return u38.every_ticks(1, a1)
-    end
-
-    function u38.every_ticks(a1_2, a2) -- Line: 4; upvalues: u39 (ref), getLocalTick (upval), a1 (val)
-        if type(a2) ~= "function" then
-            return nil
-        end
-
-        local v1 = math.max(1, (math.floor(a1_2 or 1)))
-        u39 = u39 + 1
-        local v2 = getLocalTick()
-        local u16 = {
-            Type = "every",
-            TargetTick = 0,
-            Active = true,
-            Id = u39,
-            Interval = v1,
-        }
-        u16.LastTick = v2 - v1
-        u16.Callback = a2
-
-        table.insert(a1.TickListeners, u16)
-
-        v2 = {
-            Type = "every",
-            Active = true,
-            Id = u16.Id,
-            Interval = v1,
-            remove = function(self) -- Line: 4; upvalues: u16 (val), a1 (upval)
-                u16.Active = false
-                self.Active = false
-                local v1 = #a1.TickListeners
-
-                for i = 1, v1 do
-                    if a1.TickListeners[i] == u16 then
-                        table.remove(a1.TickListeners, i)
-                        return
-                    end
-                end
-            end,
-        }
-        v2.Destroy = v2.remove
-        v2.disconnect = v2.remove
-        v2.cancel = v2.remove
-
-        return v2
-    end
-
-    function u38.at_tick(a1_2, a2) -- Line: 4; upvalues: u39 (ref), a1 (val)
-        if type(a2) ~= "function" then
-            return nil
-        end
-
-        local v1 = math.floor(a1_2 or 0)
-        u39 = u39 + 1
-        local u11 = {
-            Type = "at",
-            Interval = 0,
-            LastTick = 0,
-            Active = true,
-            Id = u39,
-            TargetTick = v1,
-            Callback = a2,
-        }
-
-        table.insert(a1.TickListeners, u11)
-
-        local v2 = {
-            Type = "at",
-            Active = true,
-            Id = u11.Id,
-            TargetTick = v1,
-            remove = function(self) -- Line: 4; upvalues: u11 (val), a1 (upval)
-                u11.Active = false
-                self.Active = false
-                local v1 = #a1.TickListeners
-
-                for i = 1, v1 do
-                    if a1.TickListeners[i] == u11 then
-                        table.remove(a1.TickListeners, i)
-                        return
-                    end
-                end
-            end,
-        }
-        v2.Destroy = v2.remove
-        v2.disconnect = v2.remove
-        v2.cancel = v2.remove
-
-        return v2
-    end
-
-    function u38.delay_ticks(a1, a2) -- Line: 4; upvalues: getLocalTick (upval), u38 (val)
-        return u38.at_tick((getLocalTick()) + (math.max(1, (math.floor(a1 or 1)))), a2)
-    end
-
-    function u38.remove_listener(a1) -- Line: 4
-        if type(a1) == "table" and a1.remove then
-            a1:remove()
-            return true
-        end
-
-        return false
-    end
-
-    function u38.on(a1, a2) -- Line: 4; upvalues: u8 (val)
-        u8.set_event_callback(a1, a2)
-        return {
-            remove = function() -- Line: 4; upvalues: u8 (upval), a1 (val), a2 (val)
-                u8.unset_event_callback(a1, a2)
-            end,
-            Destroy = function() -- Line: 4; upvalues: u8 (upval), a1 (val), a2 (val)
-                u8.unset_event_callback(a1, a2)
-            end,
-        }
-    end
-
-    local v2 = {
-        __index = function(a1, a2) -- Line: 4; upvalues: u8 (val)
-            local u4 = tostring(a2)
-            local v1 = {
-                set = function(a1, a2) -- Line: 4; upvalues: u8 (upval),
-
-SOURCE: ReplicatedStorage.SharedEngine.p.ce.bt | bytes=105089
-MATCH: LocalVel
-MATCH: LocalTick
-MATCH: LocalPos
-
---- BYTES 429-7006 ---
-nt:WaitForChild("bi")))
-
-local v4 = require(Parent:WaitForChild("ae"))
-require(Parent:WaitForChild("de"))
-
-local BLOCKED_METHODS = v4.BLOCKED_METHODS
-local BLOCKED_CLASSES = v4.BLOCKED_CLASSES
-local BLOCKED_SERVICES = v4.BLOCKED_SERVICES
-local fw = require(script.Parent:WaitForChild("fw"))
-local sharedEngine = fw.sharedEngine
-local u79 = if not sharedEngine then
-    nil
-else
-    if not sharedEngine:FindFirstChild("ay") then nil else require(sharedEngine:WaitForChild("ay"))
-local u93 = if not sharedEngine then
-    nil
-else
-    if not sharedEngine:FindFirstChild("bo") then nil else require(sharedEngine:WaitForChild("bo"))
-local ClientState = fw.ClientState
-local AntiAimEngine = fw.AntiAimEngine
-local RageEngine = fw.RageEngine
-local WeaponRegistry = fw.WeaponRegistry
-local SoundEngine = fw.SoundEngine
-local WeaponMath = fw.WeaponMath
-local ChamsEngine = fw.ChamsEngine
-local ChamsMaterials = fw.ChamsMaterials
-local ClantagEngine = fw.ClantagEngine
-local getEngineDelta = fw.getEngineDelta
-local RAD_TO_DEG = fw.RAD_TO_DEG
-local DEG_TO_RAD = fw.DEG_TO_RAD
-local STATIC_DRAWING_FONTS = fw.STATIC_DRAWING_FONTS
-local NormalizeAngle = fw.NormalizeAngle
-local toVector2 = fw.toVector2
-local getLocalTick = fw.getLocalTick
-local getLocalPos = fw.getLocalPos
-local getLocalVel = fw.getLocalVel
-local getLocalAngles = fw.getLocalAngles
-local getLocalSlotId = fw.getLocalSlotId
-local getLocalScopeLevel = fw.getLocalScopeLevel
-local getLocalWeapon = fw.getLocalWeapon
-local getLocalState = fw.getLocalState
-local getLocalLBY = fw.getLocalLBY
-local getLocalFakeLBY = fw.getLocalFakeLBY
-local getLocalTwist = fw.getLocalTwist
-local resolvePlayer = fw.resolvePlayer
-local resolveSlot = fw.resolveSlot
-local isLocalTarget = fw.isLocalTarget
-local getPlayerCharacter = fw.getPlayerCharacter
-local getCharacterHead = fw.getCharacterHead
-local getCharacterRoot = fw.getCharacterRoot
-local getCharacterTorso = fw.getCharacterTorso
-local getPlayerParts = fw.getPlayerParts
-local getPlayerTeam = fw.getPlayerTeam
-local isPlayerEnemy = fw.isPlayerEnemy
-local getPlayerScopeLevel = fw.getPlayerScopeLevel
-local getPlayerWeapon = fw.getPlayerWeapon
-local computePlayerState = fw.computePlayerState
-local getPlayerLBY = fw.getPlayerLBY
-local getPlayerTwist = fw.getPlayerTwist
-local resolveInputTarget = fw.resolveInputTarget
-local PERSISTENT_SCRIPT_DATABASES = fw.PERSISTENT_SCRIPT_DATABASES
-local v5 = {}
-local v6 = table.freeze({
-    curtime = function() -- Line: 4; upvalues: u15 (val)
-        return u15:GetServerTimeNow()
-    end,
-    cur_time = function() -- Line: 4; upvalues: u15 (val)
-        return u15:GetServerTimeNow()
-    end,
-    realtime = function() -- Line: 4
-        return os.clock()
-    end,
-    real_time = function() -- Line: 4
-        return os.clock()
-    end,
-    tickcount = function() -- Line: 4; upvalues: getLocalTick (val)
-        return getLocalTick()
-    end,
-    tick_count = function() -- Line: 4; upvalues: getLocalTick (val)
-        return getLocalTick()
-    end,
-    tickinterval = function() -- Line: 4; upvalues: getEngineDelta (val)
-        if getEngineDelta then
-            return (getEngineDelta())
-        end
-
-        return 0.015625
-    end,
-    tick_interval = function() -- Line: 4; upvalues: getEngineDelta (val)
-        if getEngineDelta then
-            return (getEngineDelta())
-        end
-
-        return 0.015625
-    end,
-    frametime = function() -- Line: 4; upvalues: fw (val)
-        return fw.getLastRenderDelta()
-    end,
-    frame_time = function() -- Line: 4; upvalues: fw (val)
-        return fw.getLastRenderDelta()
-    end,
-    choke_ticks = function() -- Line: 4; upvalues: AntiAimEngine (val)
-        if AntiAimEngine and AntiAimEngine.GetChokedTicks then
-            return AntiAimEngine.GetChokedTicks()
-        end
-
-        return 0
-    end,
-    choked_ticks = function() -- Line: 4; upvalues: AntiAimEngine (val)
-        if AntiAimEngine and AntiAimEngine.GetChokedTicks then
-            return AntiAimEngine.GetChokedTicks()
-        end
-
-        return 0
-    end,
-})
-local u162 = {}
-local u163 = nil
-local u164 = nil
-local u165 = nil
-local u166 = nil
-
-function u162.override_pitch(a1, a2) -- Line: 4; upvalues: AntiAimEngine (val), u163 (ref)
-    if AntiAimEngine then
-        AntiAimEngine.OverridePitch(a1, a2)
-    end
-
-    u163 = tonumber(a1)
-        or (if a1 ~= "Down" then if a1 ~= "Up" then if a1 ~= "Zero" then nil else 0 else -89 else 89)
-end
-
-u162.set_pitch = u162.override_pitch
-
-function u162.override_fake_pitch(a1) -- Line: 4; upvalues: AntiAimEngine (val)
-    if AntiAimEngine and AntiAimEngine.OverrideFakePitch then
-        AntiAimEngine.OverrideFakePitch(a1)
-    end
-end
-
-u162.set_fake_pitch = u162.override_fake_pitch
-
-function u162.get_fake_pitch() -- Line: 4; upvalues: AntiAimEngine (val)
-    if AntiAimEngine and AntiAimEngine.GetOverrideFakePitch then
-        return AntiAimEngine.GetOverrideFakePitch()
-    end
-
-    return nil
-end
-
-function u162.is_fake_pitch_overridden() -- Line: 4; upvalues: AntiAimEngine (val)
-    if AntiAimEngine and AntiAimEngine.IsFakePitchOverridden then
-        return AntiAimEngine.IsFakePitchOverridden()
-    end
-
-    return false
-end
-
-function u162.override_fake_pitch_angle(a1) -- Line: 4; upvalues: AntiAimEngine (val)
-    if AntiAimEngine and AntiAimEngine.OverrideFakePitchAngle then
-        AntiAimEngine.OverrideFakePitchAngle(a1)
-    end
-end
-
-u162.set_fake_pitch_angle = u162.override_fake_pitch_angle
-
-function u162.get_fake_pitch_angle() -- Line: 4; upvalues: AntiAimEngine (val)
-    if AntiAimEngine and AntiAimEngine.GetFakePitchAngle then
-        return AntiAimEngine.GetFakePitchAngle()
-    end
-
-    return 0
-end
-
-function u162.is_fake_pitch_angle_overridden() -- Line: 4; upvalues: AntiAimEngine (val)
-    if AntiAimEngine and AntiAimEngine.IsFakePitchAngleOverridden then
-        return AntiAimEngine.IsFakePitchAngleOverridden()
-    end
-
-    return false
-end
-
-function u162.get_pitch() -- Line: 4; upvalues: AntiAimEngine (val), u163 (ref)
-    if AntiAimEngine then
-        local v1 = AntiAimEngine.GetOverridePitch()
-
-        if v1 ~= nil then
-            return v1
-        end
-    end
-
-    return u163
-end
-
-function u162.is_pitch_overridden() -- Line: 4; upvalues: AntiAimEngine (val), u163 (ref)
-    if AntiAimEngine then
-        return AntiAimEngine.IsPitchOverridden()
-    end
-
-    return u163 ~= nil
-end
-
-function u162.override_yaw(a1, a2) -- Line: 4; upvalues: AntiAimEngine (val), u166 (ref)
-    if AntiAimEngine then
-        AntiAimEngine.OverrideYaw(a1, a2)
-    end
-
-    u166 = a1
-end
-
-u162.set_yaw = u162.override_yaw
-
-function u162.
-
---- BYTES 17709-23373 ---
-  end
-
-    return false
-end
-
-function u162.set_extended_angles_enabled(a1) -- Line: 4; upvalues: AntiAimEngine (val)
-    if AntiAimEngine and AntiAimEngine.SetExtendedAnglesEnabled then
-        AntiAimEngine.SetExtendedAnglesEnabled(a1)
-    end
-end
-
-function u162.override_extended_angles_enabled(a1) -- Line: 4; upvalues: AntiAimEngine (val)
-    if AntiAimEngine and AntiAimEngine.OverrideExtendedAnglesEnabled then
-        AntiAimEngine.OverrideExtendedAnglesEnabled(a1)
-    end
-end
-
-function u162.get_extended_angles_enabled() -- Line: 4; upvalues: AntiAimEngine (val)
-    if AntiAimEngine and AntiAimEngine.GetExtendedAnglesEnabled then
-        return AntiAimEngine.GetExtendedAnglesEnabled()
-    end
-
-    return false
-end
-
-function u162.set_roll(a1) -- Line: 4; upvalues: AntiAimEngine (val)
-    if AntiAimEngine and AntiAimEngine.SetRollAngle then
-        AntiAimEngine.SetRollAngle(a1)
-    end
-end
-
-function u162.get_roll() -- Line: 4; upvalues: AntiAimEngine (val)
-    if AntiAimEngine and AntiAimEngine.GetRollAngle then
-        return AntiAimEngine.GetRollAngle()
-    end
-
-    return 0
-end
-
-function u162.get_info()
-    -- Line: 4
-    -- upvalues: AntiAimEngine (val), RAD_TO_DEG (val), getLocalPos (val), DEG_TO_RAD (val)
-    local v1 = (if not AntiAimEngine then
-        0
-    else
-        if not AntiAimEngine.GetRealFeetYaw then 0 else AntiAimEngine.GetRealFeetYaw())
-        * RAD_TO_DEG
-    local v2 = (if not AntiAimEngine then
-        0
-    else
-        if not AntiAimEngine.GetFakeFeetYaw then 0 else AntiAimEngine.GetFakeFeetYaw())
-        * RAD_TO_DEG
-    local v3 = if not AntiAimEngine then
-        0
-    else
-        if not AntiAimEngine.GetChokedTicks then 0 else AntiAimEngine.GetChokedTicks()
-    local v4 = false
-
-    if AntiAimEngine and AntiAimEngine.GetYawModifier then
-        v4 = AntiAimEngine.GetYawModifier() == "Defensive"
-    end
-
-    local v5 = "right"
-
-    if AntiAimEngine and AntiAimEngine.GetRealTwist then
-        v5 = if not (AntiAimEngine.GetRealTwist() < 0) then "right" else "left"
-    end
-
-    local v6 = getLocalPos()
-    local v7 = Vector3.new(v6.X, v6.Y + 1.5, v6.Z)
-    local v8 = math.rad(v1)
-    local v9 = Vector3.new(math.cos(v8), 0, -(math.sin(v8)))
-    local v10 = math.sin((math.clamp(math.abs(v1 - v2), 0, 84)) * DEG_TO_RAD)
-        * 0.82
-    local v11 = if v5 ~= "left" then v9 * v10 else -v9 * v10
-    v8 = v7 + v11
-
-    return {
-        real_yaw = v1,
-        fake_yaw = v2,
-        desync_side = v5,
-        choked_ticks = v3,
-        defensive = v4,
-        server_head_pos = v8,
-        server_head_position = v8,
-        v1,
-        v2,
-        v5,
-        v3,
-        v4,
-        v8,
-    }
-end
-
-function u162.reset() -- Line: 4; upvalues: u163 (ref), u164 (ref), u165 (ref), u166 (ref), AntiAimEngine (val)
-    u163 = nil
-    u164 = nil
-    u165 = nil
-    u166 = nil
-
-    if AntiAimEngine then
-        AntiAimEngine.ResetOverrides()
-    end
-end
-
-u162.clear = u162.reset
-local v7 = table.freeze(u162)
-local u268 = {}
-local u269 = {
-    "Force pitch",
-    "Force pitch value",
-    "Override pitch",
-    "Force body yaw",
-    "Override resolver",
-    "Force body yaw value",
-    "Override yaw",
-    "Override yaw offset",
-    "Force body yaw absolute",
-    "Override min damage",
-    "Override min dmg",
-    "Min dmg",
-    "Override prefer body aim",
-    "Force body aim",
-    "Prefer body aim",
-    "Override safe point",
-    "Prefer safe point",
-    "Force safe point",
-    "Override hitboxes",
-    "High priority",
-    "Whitelist",
-}
-
-table.freeze(u269)
-
-function u268.get_keys() -- Line: 4; upvalues: u269 (val)
-    return u269
-end
-
-u268.keys = u269
-
-function u268.get(a1, a2) -- Line: 4; upvalues: RageEngine (val)
-    if RageEngine then
-        return RageEngine.GetPlist(a1, a2)
-    end
-
-    return nil
-end
-
-function u268.set(a1, a2, a3) -- Line: 4; upvalues: RageEngine (val)
-    if RageEngine then
-        return RageEngine.SetPlist(a1, a2, a3)
-    end
-
-    return false
-end
-
-function u268.reset(a1) -- Line: 4; upvalues: RageEngine (val)
-    if RageEngine then
-        RageEngine.ResetPlist(a1)
-    end
-end
-
-function u268.set_all(a1, a2) -- Line: 4; upvalues: u16 (val), u268 (val)
-    local LocalPlayer = u16.LocalPlayer
-
-    for i, j in u16:GetPlayers() do
-        if j ~= LocalPlayer then
-            u268.set(j, a1, a2)
-        end
-    end
-end
-
-function u268.reset_all() -- Line: 4; upvalues: RageEngine (val)
-    if RageEngine then
-        RageEngine.ResetAllPlist()
-    end
-end
-
-local v8 = table.freeze(u268)
-local u308 = {}
-
-function u308.override_enabled(a1) -- Line: 4; upvalues: RageEngine (val)
-    if RageEngine then
-        RageEngine.OverrideEnabled(a1)
-    end
-end
-
-u308.set_enabled = u308.override_enabled
-
-function u308.is_enabled() -- Line: 4; upvalues: RageEngine (val), ClientState (val)
-    if RageEngine and RageEngine.IsRagebotActive then
-        local v1 = RageEngine.IsRagebotActive()
-
-        if v1 ~= nil then
-            return v1 == true
-        end
-    end
-
-    if ClientState and ClientState.HvHCombat then
-        return ClientState.HvHCombat.Ragebot == true
-    end
-
-    return false
-end
-
-u308.get_enabled = u308.is_enabled
-
-function u308.override_min_damage(a1) -- Line: 4; upvalues: RageEngine (val)
-    if RageEngine then
-        RageEngine.OverrideMinDmg(a1)
-    end
-end
-
-u308.set_min_damage = u308.override_min_damage
-u308.override_min_dmg = u308.override_min_damage
-u308.set_min_dmg = u308.override_min_damage
-
-function u308.get_min_damage() -- Line: 4; upvalues: RageEngine (val), ClientState (val)
-    if RageEngine and RageEngine.GetOverrideMinDmg then
-        local v1 = RageEngine.GetOverrideMinDmg()
-
-        if v1 ~= nil then
-            retu
-
---- BYTES 38118-46543 ---
-"torso"
-            and v1 ~= "chest"
-            and v1 ~= "uppertorso"
-            and v1 ~= "upper_torso" then
-            if v1 ~= "3"
-                and v1 ~= "pelvis"
-                and v1 ~= "stomach"
-                and v1 ~= "lowertorso"
-                and v1 ~= "lower_torso" then
-                if v1 ~= "4" and v1 ~= "right_arm" and v1 ~= "rightarm" then
-                    if v1 ~= "5" and v1 ~= "left_arm" and v1 ~= "leftarm" then
-                        if v1 ~= "6" and v1 ~= "right_leg" and v1 ~= "rightleg" then
-                            if v1 ~= "7" and v1 ~= "left_leg" and v1 ~= "leftleg" then
-                                return 1
-                            end
-
-                            return 7
-                        end
-
-                        return 6
-                    end
-
-                    return 5
-                end
-
-                return 4
-            end
-
-            return 3
-        end
-
-        return 2
-    end
-
-    return 1
-end
-
-local u412 = RaycastParams.new()
-u412.FilterType = Enum.RaycastFilterType.Exclude
-u412.RespectCanCollide = false
-u412.IgnoreWater = true
-
-function u308.get_damage(a1, a2, a3)
-    -- Line: 4
-    -- upvalues: getLocalPos (val), WeaponRegistry (val), getLocalWeapon (val), u79 (val), u16 (val)
-    -- upvalues: getPlayerCharacter (val), u15 (val), u412 (val), UC (val), resolveSlot (val), RageEngine (val)
-    local v1
-    local v2 = if typeof(a1) ~= "Vector3" then getLocalPos() + Vector3.new(0, 1.5, 0) else a1
-
-    if not (if typeof(a3) == "Vector3" then
-        a3
-    else
-        if a3 == nil then
-            entityApi.get_hitbox_position(a2, "head") or entityApi.get_player_position(a2)
-        else
-            entityApi.get_hitbox_position(a2, a3)) then
-        return 0, false, 0
-    end
-
-    local v3 = nil
-
-    if WeaponRegistry then
-        v1 = getLocalWeapon()
-        v3 = WeaponRegistry.Get(v1 and not (v1.id == "") and v1.id or "Scout")
-            or WeaponRegistry.Get("Scout")
-    end
-
-    if v3 and u79 and u79.SimulateBulletRayToTarget then
-        local v4
-        v1 = {}
-        local LocalPlayer = u16.LocalPlayer
-        local Character = if not LocalPlayer then
-            nil
-        else
-            getPlayerCharacter(LocalPlayer) or LocalPlayer.Character
-
-        if Character then
-            table.insert(v1, Character)
-        end
-
-        local Characters = u15:FindFirstChild("Characters")
-
-        if Characters then
-            table.insert(v1, Characters)
-        end
-
-        local v5 = getPlayerCharacter(a2)
-
-        if v5 and v5.Parent ~= Characters then
-            table.insert(v1, v5)
-        end
-
-        u412.FilterDescendantsInstances = v1
-        local v6, v7, v8, v9 = u79.SimulateBulletRayToTarget(v2, v4, v3, u412, false)
-
-        if v6 and not (v7 <= 0) then
-            local v10 = UC(a3)
-            local v11 = resolveSlot(a2)
-            local Collide = if not v5 then nil else v5:FindFirstChild("Collide")
-
-            if RageEngine and RageEngine.PredictDamage then
-                return RageEngine.PredictDamage(Collide, v10, (v4 - v2).Magnitude, v3, v7, v11), v9, v8
-            end
-
-            return math.floor(v7 * (v3.HitboxMultipliers and v3.HitboxMultipliers[v10] or 1)), v9, v8
-        end
-
-        return 0, v9 or false, v8 or 0
-    end
-
-    return 0, false, 0
-end
-
-function u308.get_hitchance(a1, a2)
-    -- Line: 4
-    -- upvalues: RageEngine (val), resolveSlot (val), resolvePlayer (val), getPlayerCharacter (val), getLocalPos (val)
-    -- upvalues: WeaponRegistry (val), getLocalWeapon (val), getLocalScopeLevel (val), getLocalVel (val)
-    -- upvalues: ClientState (val), WeaponMath (val), UC (val), u93 (val)
-    if RageEngine and RageEngine.CalculateHitchance then
-        local v1, v2, v3, v4, v5, v6
-        local v7 = resolveSlot(a1)
-
-        if v7 == nil then
-            return 0
-        end
-
-        local v8 = resolvePlayer(a1)
-        local v9 = getPlayerCharacter(v8 or a1)
-        local v10 = if not v9 then nil else v9:FindFirstChild("Collide")
-        local v11 = entityApi.get_hitbox_position(a1, a2)
-
-        if not v11 then
-            return 0
-        end
-
-        v9 = getLocalPos() + Vector3.new(0, 1.5, 0)
-        local v12 = v11 - v9
-        local Magnitude = v12.Magnitude
-
-        if Magnitude < 0.001 then
-            return 100
-        end
-
-        local v13 = math.clamp(math.asin((math.clamp(v12.Y * (1 / Magnitude), -1, 1))), -1.55, 1.55)
-        local v14 = math.atan2(-v12.X, -v12.Z)
-        local v15 = nil
-
-        if WeaponRegistry then
-            local v16 = getLocalWeapon()
-            v15 = WeaponRegistry.Get(v16 and not (v16.id == "") and v16.id or "Scout")
-                or WeaponRegistry.Get("Scout")
-        end
-
-        local v17 = if not (0 < getLocalScopeLevel()) then 1 else 2
-        local v18 = getLocalVel()
-        local v19 = math.sqrt(v18.X * v18.X + v18.Z * v18.Z)
-        local LocalOnGround = if not ClientState then
-            true
-        else
-            if ClientState.LocalOnGround == nil then true else ClientState.LocalOnGround
-        local LocalCrouching = if not ClientState then
-            false
-        else
-            if ClientState.LocalCrouching == nil then false else ClientState.LocalCrouching
-        local v20 = (if not v15 then
-            15.962
-        else
-            if not v15.Speed then 15.962 else v15.Speed[v17] or v15.Speed[1] or 15.962)
-            * 0.34
-        local v21 = LocalOnGround and v19 <= math.max(1.8, v20)
-        local v22 = 0.01
-        local v23 = 0.001
-
-        if WeaponMath and v15 then
-            v22 = WeaponMath.GetInaccuracy(if not LocalCrouching then if not v15.Inaccuracy then 0.003 else if not v15.Inaccuracy.Stand then 0.003 else v15.Inaccuracy.Stand[v17] or v15.Inaccuracy.Stand[1] or 0.003 else if not v15.Inaccuracy then 0.002 else if not v15.Inaccuracy.Duck then 0.002 else v15.Inaccuracy.Duck[v17] or v15.Inaccuracy.Duck[1] or 0.002, v15, v17, v19, v18.Y, LocalOnGround, LocalCrouching, false)
-            v23 = WeaponMath.GetSpread(v15, v17, v21, LocalCrouching)
-        end
-
-        local Range = v15 and v15.Range or 350
-        local v24 = UC(a2)
-        v21 = entityApi.get_player_position(a1)
-
-        if not u93 or not u93.EvaluateR6Transforms or not v21 then
-            v1 = CFrame.new(v11)
-            v2 = CFrame.new(v11 - Vector3.new(0, 1.2000000476837158, 0))
-            v3 = v2 * CFrame.new(1, 0, 0)
-            v4 = v2 * CFrame.new(-1, 0, 0)
-            v5 = v2 * CFrame.new(0.5, -1.2, 0)
-            v6 = v2 * CFrame.new(-0.5, -1.2, 0)
-        else
-            local v25, v26 = entityApi.get_player_angles(a1)
-            local v27 = entityApi.is_crouching(a1)
-            local v28 = ClientState and ClientState.AnimCode and ClientState.AnimCode[v7] or 0
-            local v29 = ClientState and ClientState.Twist and ClientState.Twist[v7] or 0
-            local v30 = ClientState and ClientState.WeaponEnum and ClientState.WeaponEnum[v7]
-                or 1
-            local v31 = ClientState
-                and ClientState.ExtendedAngles and ClientState.ExtendedAngles[v7]
-                or 0
-            local v32 = ClientState and ClientState.RollAngles and ClientState.RollAngles[v7]
-                or 0
-            local v33, v34, v35, v36, v37, v38 = u93.EvaluateR6Transforms(v21, v26, v25, v27, v28, os.clock(), v29, v30, v31, 1, v32)
-            v1 = v33
-            v2 = v34
-            v3 = v35
-            v4 = v36
-            v5 = v37
-            v6 = v38
-        end
-
-        local CalculateHitchance = RageEngine.CalculateHitchance
-
-        return CalculateHitchance(v10 or v8 and v8.Character and v8.Character.PrimaryPart, v9, v13, v14, v22, v23, Range, v1, v2, v3, v4, v5, v6, v11, 1, v15, false, v24)
-            or 0
-    end
-
-    return 0
-end
-
-function u308.reset() -- Line: 4; upvalues: RageEngine (val)
-    if RageEngine then
-        RageEngine.ResetOverrides()
-    end
-end
-
-u308.clear = u308.reset
-local v9 = table.freeze(u308)
-local u428 = {}
-
-function u428.get_local_player() -- Line: 4; upvalues: u16 (val)
-    return u16.LocalPlayer
-end
-
-function u428.get_player(a1) -- Line: 4; upvalues: resolvePlayer (val)
-    return resolvePlayer(a1)
-end
-
-function u428.get_character(a1) -- Line: 4; upvalues: resolvePlayer (val), getPlayerCharacter (val)
-    return getPlayerCharacter((resolvePlayer(a1)))
-end
-
-function u428.get_players(a1) -- Line: 4; upvalues: u16 (val), isPlayerEnemy (val)
- 
-
---- BYTES 53295-58237 ---
-= nil and ClientState and ClientState.IsDead and ClientState.Health then
-        if ClientState.IsDead[v1] ~= true and not ((ClientState.Health[v1] or 100) <= 0) then
-            v1 = getPlayerCharacter(v2 or a1)
-
-            if not v1 or v1:GetAttribute("IsDead") == true then
-                return false
-            end
-
-            v2 = v1:GetAttribute("Health")
-
-            if v2 ~= nil and (tonumber(v2) or 0) <= 0 then
-                return false
-            end
-
-            v2 = v1:FindFirstChildOfClass("Humanoid")
-
-            if v2 then
-                return 0 < v2.Health
-            end
-
-            return true
-        end
-
-        return false
-    end
-
-    v1 = getPlayerCharacter(v2 or a1)
-
-    if not v1 or v1:GetAttribute("IsDead") == true then
-        return false
-    end
-
-    v2 = v1:GetAttribute("Health")
-
-    if v2 ~= nil and (tonumber(v2) or 0) <= 0 then
-        return false
-    end
-
-    v2 = v1:FindFirstChildOfClass("Humanoid")
-
-    if v2 then
-        return 0 < v2.Health
-    end
-
-    return true
-end
-
-function u428.get_local_position() -- Line: 4; upvalues: getLocalPos (val)
-    return getLocalPos()
-end
-
-function u428.get_local_velocity() -- Line: 4; upvalues: getLocalVel (val)
-    return getLocalVel()
-end
-
-function u428.get_local_speed() -- Line: 4; upvalues: getLocalVel (val)
-    local v1 = getLocalVel()
-    return (math.sqrt(v1.X * v1.X + v1.Z * v1.Z))
-end
-
-function u428.get_local_state() -- Line: 4; upvalues: computePlayerState (val)
-    return computePlayerState(nil)
-end
-
-function u428.get_player_state(a1) -- Line: 4; upvalues: computePlayerState (val)
-    return computePlayerState(a1)
-end
-
-u428.get_state = u428.get_player_state
-
-function u428.is_crouching(a1) -- Line: 4; upvalues: resolveSlot (val), ClientState (val), u428 (val)
-    local v1 = resolveSlot(a1)
-
-    if v1 ~= nil
-        and ClientState
-        and ClientState.Crouching
-        and ClientState.Crouching[v1] ~= nil then
-        return ClientState.Crouching[v1] == true
-    end
-
-    v1 = string.lower(u428.get_player_state(a1) or "")
-    local v2 = true
-
-    if v1 ~= "duck" then
-        v2 = true
-
-        if v1 ~= "crouch" then
-            v2 = true
-
-            if v1 ~= "crouchwalk" then
-                v2 = true
-
-                if v1 ~= "crouch_walk" then
-                    v2 = v1 == "crouching"
-                end
-            end
-        end
-    end
-
-    return v2
-end
-
-u428.is_ducking = u428.is_crouching
-
-function u428.is_in_air(a1) -- Line: 4; upvalues: u428 (val)
-    local v1 = string.lower(u428.get_player_state(a1) or "")
-    local v2 = true
-
-    if v1 ~= "jumping" then
-        v2 = true
-
-        if v1 ~= "falling" then
-            v2 = true
-
-            if v1 ~= "air" then
-                v2 = v1 == "in_air"
-            end
-        end
-    end
-
-    return v2
-end
-
-u428.in_air = u428.is_in_air
-
-function u428.is_moving(a1) -- Line: 4; upvalues: u428 (val)
-    return 1.2 < u428.get_player_speed(a1)
-end
-
-function u428.is_standing(a1) -- Line: 4; upvalues: u428 (val)
-    local v1 = string.lower(u428.get_player_state(a1) or "")
-    local v2 = true
-
-    if v1 ~= "stand" then
-        v2 = v1 == "standing"
-    end
-
-    return v2
-end
-
-function u428.is_slow_walking(a1) -- Line: 4; upvalues: u428 (val)
-    local v1 = u428.get_player_state(a1)
-    local v2 = true
-
-    if v1 ~= "SlowWalk" then
-        v2 = v1 == "slow_walking"
-    end
-
-    return v2
-end
-
-function u428.get_desync_delta(a1) -- Line: 4; upvalues: u428 (val), NormalizeAngle (val), RAD_TO_DEG (val)
-    local v1
-    _, v1 = u428.get_player_angles(a1)
-    local v2 = u428.get_player_lby(a1)
-
-    if not v2 then
-        return 0
-    end
-
-    return (math.abs((NormalizeAngle(v1 - v2)))) * RAD_TO_DEG
-end
-
-u428.get_delta = u428.get_desync_delta
-
-function u428.get_player_position(a1)
-    -- Line: 4
-    -- upvalues: resolvePlayer (val), isLocalTarget (val), getLocalPos (val), getPlayerCharacter (val)
-    -- upvalues: getCharacterRoot (val)
-    local v1 = resolvePlayer(a1)
-
-    if isLocalTarget(a1, v1) then
-        return getLocalPos()
-    end
-
-    v1 = getCharacterRoot((getPlayerCharacter(v1 or a1)))
-
-    if v1 and v1:IsA("BasePart") then
-        return v1.Position
-    end
-
-    return nil
-end
-
-u428.get_position = u428.get_player_position
-u428.get_player_origin = u428.get_player_position
-u428.get_origin = u428.get_player_position
-
-function u428.get_player_head_position(a1)
-    -- Line: 4
-    -- upvalues: resolvePlayer (val), isLocalTarget (val), getLocalPos (val), getPlayerCharacter (val)
-    -- upvalues: getCharacterHead (val), getCharacterRoot (val)
-    local v1
-    local v2 = resolvePlayer(a1)
-
-    if isLocalTarget(a1, v2) then
-        v1 = getLocalPos()
-        return (Vector3.new(v1.X, v1.Y + 1.5, v1.Z))
-    end
-
-    v1 = getPlayerCharacter(v2 or a1)
-    v2 = getCharacterHead(v1)
-
-    if v2 and v2:IsA("BasePart") then
-        return v2.Position
-    end
-
-    v2 = getCharacterRoot(v1)
-
-    if v2 and v2:IsA("BasePart") 
-
---- BYTES 72958-77766 ---
-d
-    end
-
-    return {
-        eye_angles_y = v6,
-        eye_angles_x = v7,
-        eye_yaw = v6,
-        eye_pitch = v7,
-        torso_yaw = v2,
-        goal_feet_yaw = v13,
-        current_feet_yaw = v13,
-        feet_yaw = v13,
-        lby = v13,
-        twist = v12,
-        pitch = v7,
-        yaw = v6,
-        duck_amount = if not v10 then 0 else 1,
-        feet_speed_forwards_or_sideways = v9,
-        stop_to_full_running_fraction = math.clamp(v9 / 16, 0, 1),
-        m_velocity = v9,
-        speed = v9,
-        velocity = v8,
-        velocity_x = v8.X,
-        velocity_y = v8.Z,
-        velocity_z = v8.Y,
-        on_ground = not v11,
-        is_in_air = v11,
-        is_crouching = v10,
-        is_ducking = v10,
-        desync = v1,
-        desync_delta = v1,
-        max_desync = v14,
-        max_desync_delta = v14,
-    }
-end
-
-u428.get_player_anim_state = u428.get_anim_state
-u428.get_animstate = u428.get_anim_state
-u428.get_player_animstate = u428.get_anim_state
-u428.anim_state = u428.get_anim_state
-u428.animstate = u428.get_anim_state
-
-function u428.get_prop(a1, a2, a3)
-    -- Line: 4
-    -- upvalues: u428 (val), RageEngine (val), RAD_TO_DEG (val), NormalizeAngle (val), getLocalTick (val)
-    -- upvalues: AntiAimEngine (val), isPlayerEnemy (val), getPlayerCharacter (val), resolvePlayer (val)
-    if a2 and type(a2) == "string" then
-        local v1
-        local v2 = string.lower(a2)
-
-        if v2 ~= "eye_angles_y"
-            and v2 ~= "eye_angles[1]"
-            and v2 ~= "m_fleyeangles_y"
-            and v2 ~= "m_fleyeangles[1]" then
-            if v2 ~= "eye_angles_x"
-                and v2 ~= "eye_angles[0]"
-                and v2 ~= "m_fleyeangles_x"
-                and v2 ~= "m_fleyeangles[0]" then
-                local v3
-
-                if v2 ~= "resolved_pitch" and v2 ~= "m_angeyeangles_resolved[0]" then
-                    if v2 ~= "resolved_yaw" and v2 ~= "m_angeyeangles_resolved[1]" then
-                        if v2 ~= "torso_yaw" and v2 ~= "m_fltorsoyaw" then
-                            if v2 ~= "goal_feet_yaw"
-                                and v2 ~= "current_feet_yaw"
-                                and v2 ~= "m_flgoalfeetyaw"
-                                and v2 ~= "m_flcurrentfeetyaw"
-                                and v2 ~= "lby"
-                                and v2 ~= "m_fllowerbodyyawtarget" then
-                                if v2 ~= "duck_amount" and v2 ~= "m_fduckamount" and v2 ~= "m_flduckamount" then
-                                    if v2 ~= "feet_speed_forwards_or_sideways"
-                                        and v2 ~= "m_flfeetspeedforwardsorsideways" then
-                                        if v2 ~= "stop_to_full_running_fraction"
-                                            and v2 ~= "m_flstoptofullrunningfraction" then
-                                            if v2 ~= "m_vecorigin"
-                                                and v2 ~= "m_vecabsorigin"
-                                                and v2 ~= "origin" then
-                                                if v2 ~= "m_vecvelocity"
-                                                    and v2 ~= "m_vecabsvelocity"
-                                                    and v2 ~= "velocity" then
-                                                    if v2 ~= "m_vecvelocity[0]" and v2 ~= "m_vecabsvelocity[0]" then
-                                                        if v2 ~= "m_vecvelocity[1]"
-                                                            and v2 ~= "m_vecabsvelocity[1]" then
-                                                            if v2 ~= "m_vecvelocity[2]"
-                                                                and v2 ~= "m_vecabsvelocity[2]" then
-                                                                if v2 == "m_vecviewoffset[2]" then
-                                                                    return 64
-                                                                end
-
-                                                                if v2 == "m_vecviewoffset" then
-                                                                    return 0, 0, 64
-                                                                end
-
-                                                                if v2 == "m_angeyeangles[0]" then
-                                                                    return (u428.get_player_angles_deg(a1))
-                                                                end
-
-                                                                if v2 == "m_angeyeangles[1]" then
-                                                                    _, v1 = u428.get_player_angles_deg(a1)
-                                                                    retur
-
---- BYTES 96370-101178 ---
-                         v3 = v3 + 1
-                                                                                        end
-
-                                                                                        if u428.is_crouching(a1) then
-                                                                                            v3 = v3 + 2
-                                                                                        end
-
-                                                                                        return v3
-                                                                                    end
-
-                                                                                    if u428.is_crouching(a1) then
-                                                                                        return 1
-                                                                                    end
-
-                                                                                    return 0
-                                                                                end
-
-                                                                                return getLocalTick()
-                                                                            end
-
-                                                                            return getLocalTick() * 0.015625
-                                                                        end
-
-                                                                        if u428.is_player_scoped(a1) then
-                                                                            return 1
-                                                                        end
-
-                                                                        return 0
-                                                                    end
-
-                                                                    return u428.get_player_armor(a1)
-                                                                end
-
-                                                                return u428.get_player_health(a1)
-                                                            end
-
-                                                            v3 = u428.get_player_velocity(a1)
-
-                                                            if v3 then
-                                                                return v3.Z
-                                                            end
-
-                                                            return 0
-                                                        end
-
-                                                        v3 = u428.get_player_velocity(a1)
-
-                                                        if v3 then
-                                                            return v3.Y
-                                                        end
-
-                                                        return 0
-                                                    end
-
-                                                    v3 = u428.get_player_velocity(a1)
-
-                                                    if v3 then
-                                                        return v3.X
-                                                    end
-
-                                                    return 0
-                                                end
-
-                                                v3 = u428.get_player_velocity(a1)
-
-                                                if v3 then
-                                                    return v3.X, v3.Y, v3.Z
-                                                end
-
-                                                return 0, 0, 0
-                                            end
-
-                                            v3 = u428.get_player_position(a1)
-
-                                            if v3 then
-                                                return v3.X, v3.Y, v3.Z
-                                            end
-
-                                            return 0, 0, 0
-                                        end
-
-                                        v3 = u428.get_player_velocity(a1)
-
-                                        return (math.clamp((if not v3 then 0 else math.sqrt(v3.X * v3.X + v3.Z * v3.Z)) / 16, 0, 1))
-                                    end
-
-                                    v3 = u428.get_player_velocity(a1)
-
-                                    if v3 then
-                                        return (math.sqrt(v3.X * v3.X + v3.Z * v3.Z))
-                                    end
-
-                                    return 0
-                                end
-
-                  
-
-END OF TRACE
+========== SUMMARY ==========
+OUTPUT BYTES=180686
+END
